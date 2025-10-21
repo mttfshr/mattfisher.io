@@ -18,6 +18,28 @@ import './styles/main.css'
 // Mobile orientation fix
 import './scripts/mobile-orientation.js'
 
+// PrimeVue integration for admin components only
+import PrimeVue from 'primevue/config'
+import MattFisherPreset from './primevue-theme.js'
+// Import only admin-focused PrimeVue components
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+import InputText from 'primevue/inputtext'
+import MultiSelect from 'primevue/multiselect'
+import Button from 'primevue/button'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
+import Tree from 'primevue/tree'
+import Dialog from 'primevue/dialog'
+import Badge from 'primevue/badge'
+import Chip from 'primevue/chip'
+import Chips from 'primevue/chips'
+import Checkbox from 'primevue/checkbox'
+import Textarea from 'primevue/textarea'
+import InputNumber from 'primevue/inputnumber'
+import Dropdown from 'primevue/dropdown'
+import 'primeicons/primeicons.css'
+
 // Import custom components
 import CloudflareImage from './components/common/CloudflareImage.vue'
 import EnhancedMarkdown from './components/common/EnhancedMarkdown.vue'
@@ -66,15 +88,50 @@ import StructuredTagsDisplay from './components/collections/StructuredTagsDispla
 // Import admin components (dev-only)
 import AdminPanel from './components/admin/AdminPanel.vue'
 import PinOrganizer from './components/admin/PinOrganizer.vue'
+import PinOrganizerEnhanced from './components/admin/PinOrganizerEnhanced.vue'
 import CollectionManager from './components/admin/CollectionManager.vue'
 import TagManager from './components/admin/TagManager.vue'
 import SystemInfo from './components/admin/SystemInfo.vue'
+import PrimeVueTest from './components/admin/PrimeVueTest.vue'
+import PerformanceTest from './components/admin/PerformanceTest.vue'
 
 export default {
   extends: DefaultTheme,
   Layout, // Use our custom layout
   
   enhanceApp({ app }) {
+    // Configure PrimeVue with custom theme (admin components only)
+    app.use(PrimeVue, {
+      theme: {
+        preset: MattFisherPreset,
+        options: {
+          darkModeSelector: '.dark',
+          cssLayer: {
+            name: 'primevue',
+            order: 'reset, primevue, utilities'
+          }
+        }
+      }
+    })
+    
+    // Register PrimeVue components (prefixed to avoid conflicts)
+    app.component('PrimeDataTable', DataTable)
+    app.component('PrimeColumn', Column)
+    app.component('PrimeInputText', InputText)
+    app.component('PrimeMultiSelect', MultiSelect)
+    app.component('PrimeButton', Button)
+    app.component('PrimeIconField', IconField)
+    app.component('PrimeInputIcon', InputIcon)
+    app.component('PrimeTree', Tree)
+    app.component('PrimeDialog', Dialog)
+    app.component('PrimeBadge', Badge)
+    app.component('PrimeChip', Chip)
+    app.component('PrimeChips', Chips)
+    app.component('PrimeCheckbox', Checkbox)
+    app.component('PrimeTextarea', Textarea)
+    app.component('PrimeInputNumber', InputNumber)
+    app.component('PrimeDropdown', Dropdown)
+    
     // Register components globally
     app.component('EnhancedMarkdown', EnhancedMarkdown)
     app.component('EnhancedNote', EnhancedNote)
@@ -116,9 +173,12 @@ export default {
     // Register admin components (dev-only)
     app.component('AdminPanel', AdminPanel)
     app.component('PinOrganizer', PinOrganizer)
+    app.component('PinOrganizerEnhanced', PinOrganizerEnhanced)
     app.component('CollectionManager', CollectionManager)
     app.component('TagManager', TagManager)
     app.component('SystemInfo', SystemInfo)
+    app.component('PrimeVueTest', PrimeVueTest)
+    app.component('PerformanceTest', PerformanceTest)
     
     // Register Cloudflare Images component
     app.component('CloudflareImage', CloudflareImage)

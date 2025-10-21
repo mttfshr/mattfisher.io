@@ -202,9 +202,12 @@ const viewOptions = [
 
 // Computed properties
 const allPins = computed(() => {
-  return props.pins.flatMap(file => 
-    file.pins.map(pin => ({ ...pin, file: file.file }))
-  )
+  // Defensive check for pins array
+  if (!props.pins || !Array.isArray(props.pins)) {
+    return []
+  }
+  // Pins are already flat from usePinsData composable - no need to flatMap
+  return props.pins
 })
 
 const totalPins = computed(() => allPins.value.length)
@@ -239,7 +242,12 @@ const allTags = computed(() => {
 const totalTags = computed(() => allTags.value.length)
 
 const filteredTags = computed(() => {
-  let tags = allTags.value
+  // Guard against empty tags
+  if (!allTags.value || allTags.value.length === 0) {
+    return []
+  }
+  
+  let tags = [...allTags.value]
   
   // Filter by search query
   if (searchQuery.value) {
@@ -761,26 +769,80 @@ function confirmRename() {
 
 /* Responsive */
 @media (max-width: 768px) {
+  .manager-header {
+    padding: var(--space-4);
+  }
+  
+  .manager-title {
+    font-size: var(--text-lg);
+  }
+  
   .tag-actions {
     flex-direction: column;
     align-items: stretch;
+    padding: var(--space-4);
+  }
+  
+  .bulk-actions,
+  .view-options {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .action-btn,
+  .view-btn {
+    flex: 1;
+    justify-content: center;
   }
   
   .search-controls {
     flex-direction: column;
   }
   
-  .search-input {
+  .search-input,
+  .sort-select {
     min-width: auto;
+    width: 100%;
+  }
+  
+  .tags-list,
+  .tag-cloud {
+    padding: var(--space-4);
   }
   
   .modal-content {
     min-width: auto;
     margin: var(--space-4);
+    max-width: calc(100vw - var(--space-8));
   }
   
   .form-actions {
     flex-direction: column;
   }
+  
+  .form-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (max-width: 768px) and (pointer: coarse) {
+  .action-btn,
+  .view-btn,
+  .mini-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .tag-item {
+    min-height: 44px;
+  }
+  
+  .cloud-tag {
+    min-height: 36px;
+    padding: var(--space-2) var(--space-3);
+  }
 }
 </style>
+

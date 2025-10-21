@@ -9,8 +9,9 @@ import { getNotes } from './utils/services/content/notes.js'
 import { getLogEntries } from './utils/services/content/log.js'
 // import { getSessions } from './utils/services/content/sessions.js' // REMOVED: Sessions moved to project/sessions/
 import { getPins } from './utils/services/content/pins.js'
+import { setupDevAPI } from './dev-tools/api-routes.js'
 
-// Development mode detection
+// Check if we're in development mode
 const isDev = process.env.NODE_ENV === 'development'
 
 // Ensure the VitePress public directory exists (but NOT media directories - zero media policy)
@@ -126,15 +127,13 @@ export default defineConfig({
       cloudflareImagesPlugin(),
       
       // Development-only content management API
-      ...(isDev ? [{
+      {
         name: 'content-management-api',
         configureServer(server) {
-          // Import dev API routes
-          import('./dev-tools/api-routes.js').then(({ setupDevAPI }) => {
-            setupDevAPI(server);
-          });
+          // Setup dev API routes - only runs in dev mode
+          setupDevAPI(server);
         }
-      }] : [])
+      }
     ],
     // Disable asset inlining
     build: {

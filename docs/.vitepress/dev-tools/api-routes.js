@@ -1,6 +1,8 @@
 // Development-only API routes for content management
 import fs from 'fs/promises'
 import path from 'path'
+import setupTagAPI from './tagApiRoutes.js'
+import setupHistoryAPI from './historyApiRoutes.js'
 
 /**
  * Setup development API routes for content management
@@ -8,6 +10,12 @@ import path from 'path'
  */
 export function setupDevAPI(server) {
   console.log('🛠️  Setting up development content management API...')
+  
+  // Setup tag management API
+  setupTagAPI(server)
+  
+  // Setup history/undo/redo API
+  setupHistoryAPI(server)
   
   // Middleware to parse JSON bodies
   server.middlewares.use('/api/admin', (req, res, next) => {

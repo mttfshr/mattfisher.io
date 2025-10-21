@@ -5,127 +5,224 @@
         <Icon name="FolderOpen" />
         Collection Manager
       </h2>
-      <div class="manager-actions">
-        <button @click="createCollection" class="btn btn-primary">
-          <Icon name="Plus" />
-          Create Collection
-        </button>
+      <div class="manager-stats">
+        {{ collections.length }} collections with {{ totalItems }} total items
       </div>
     </div>
     
-    <div class="collections-grid">
-      <div 
-        v-for="collection in collections" 
-        :key="collection.name"
-        class="collection-card"
+    <div class="manager-toolbar">
+      <PrimeButton 
+        icon="pi pi-plus" 
+        label="New Collection" 
+        @click="createCollection"
+        severity="primary"
+      />
+      <PrimeButton 
+        icon="pi pi-refresh" 
+        label="Refresh" 
+        @click="refreshCollections"
+        severity="secondary"
+      />
+      <PrimeButton 
+        v-if="selectedNodes.length > 0"
+        icon="pi pi-trash" 
+        :label="`Delete Selected (${selectedNodes.length})`" 
+        @click="bulkDelete"
+        severity="danger"
+      />
+    </div>
+
+    <!-- PrimeVue Tree Component -->
+    <div class="tree-container">
+      <PrimeTree
+        v-model:selectionKeys="selectedNodes"
+        :value="treeNodes"
+        selectionMode="checkbox"
+        class="collections-tree"
+        :loading="loading"
       >
-        <div class="collection-info">
-          <h3 class="collection-name">{{ collection.name }}</h3>
-          <p class="collection-description">{{ collection.description }}</p>
-          <div class="collection-stats">
-            <span class="stat">
-              <Icon name="Pin" size="14" />
-              {{ getCollectionPinCount(collection.name) }} pins
-            </span>
+        <template #default="slotProps">
+          <div class="tree-node-content">
+            <div class="node-info">
+              <Icon :name="getCollectionIcon(slotProps.node)" :size="18" />
+              <span class="node-label">{{ slotProps.node.label }}</span>
+              <PrimeBadge 
+                :value="slotProps.node.data.count" 
+                :severity="getBadgeSeverity(slotProps.node.data.count)"
+              />
+            </div>
+            <div class="node-actions">
+              <PrimeButton 
+                icon="pi pi-eye" 
+                @click.stop="viewCollection(slotProps.node)"
+                text
+                rounded
+                size="small"
+                severity="secondary"
+                title="View collection"
+              />
+              <PrimeButton 
+                icon="pi pi-pencil" 
+                @click.stop="editCollection(slotProps.node)"
+                text
+                rounded
+                size="small"
+                severity="info"
+                title="Edit collection"
+              />
+              <PrimeButton 
+                icon="pi pi-trash" 
+                @click.stop="deleteCollection(slotProps.node)"
+                text
+                rounded
+                size="small"
+                severity="danger"
+                title="Delete collection"
+              />
+            </div>
+          </div>
+        </template>
+      </PrimeTree>
+    </div>
+
+    <!-- Collection Details Panel -->
+    <div v-if="selectedCollection" class="details-panel">
+      <div class="details-header">
+        <h3>{{ selectedCollection.label }}</h3>
+        <PrimeButton 
+          icon="pi pi-times" 
+          @click="selectedCollection = null"
+          text
+          rounded
+          size="small"
+        />
+      </div>
+      <div class="details-content">
+        <div class="detail-item">
+          <span class="detail-label">Items:</span>
+          <span class="detail-value">{{ selectedCollection.data.count }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Description:</span>
+          <span class="detail-value">{{ selectedCollection.data.description || 'No description' }}</span>
+        </div>
+        <div v-if="selectedCollection.data.tagQuery" class="detail-item">
+          <span class="detail-label">Tag Query:</span>
+          <div class="tag-chips">
+            <PrimeChip 
+              v-for="tag in selectedCollection.data.tagQuery.includes" 
+              :key="tag"
+              :label="tag"
+            />
           </div>
         </div>
-        
-        <div class="collection-actions">
-          <button 
-            @click="editCollection(collection)"
-            class="action-btn"
-            title="Edit collection"
-          >
-            <Icon name="Edit2" size="16" />
-          </button>
-          <button 
-            @click="deleteCollection(collection)"
-            class="action-btn danger"
-            title="Delete collection"
-          >
-            <Icon name="Trash2" size="16" />
-          </button>
+        <div class="detail-item">
+          <span class="detail-label">Path:</span>
+          <a :href="selectedCollection.data.path" target="_blank" class="detail-link">
+            {{ selectedCollection.data.path }}
+            <Icon name="ExternalLink" :size="14" />
+          </a>
         </div>
       </div>
     </div>
-    
-    <!-- Collection Form Modal -->
-    <div v-if="showCollectionForm" class="modal-overlay" @click="closeForm">
-      <div class="modal-content" @click.stop>
-        <div class="modal-header">
-          <h3>{{ editingCollection ? 'Edit Collection' : 'Create Collection' }}</h3>
-          <button @click="closeForm" class="close-btn">
-            <Icon name="X" />
-          </button>
+
+    <!-- Collection Form Dialog -->
+    <PrimeDialog 
+      v-model:visible="showForm"
+      :header="editingNode ? 'Edit Collection' : 'Create Collection'"
+      :style="{ width: '500px' }"
+      modal
+    >
+      <div class="collection-form">
+        <div class="form-field">
+          <label for="collection-title">Title</label>
+          <PrimeInputText 
+            id="collection-title"
+            v-model="formData.title"
+            placeholder="Enter collection title..."
+            class="w-full"
+          />
         </div>
-        
-        <form @submit.prevent="saveCollection" class="collection-form">
-          <div class="form-group">
-            <label for="collectionName">Collection Name</label>
-            <input 
-              id="collectionName"
-              v-model="formData.name"
-              type="text" 
-              required
-              class="form-input"
-              placeholder="Enter collection name..."
-            >
-          </div>
-          
-          <div class="form-group">
-            <label for="collectionDescription">Description</label>
-            <textarea 
-              id="collectionDescription"
-              v-model="formData.description"
-              class="form-textarea"
-              placeholder="Enter collection description..."
-              rows="3"
-            ></textarea>
-          </div>
-          
-          <div class="form-actions">
-            <button type="button" @click="closeForm" class="btn btn-ghost">
-              Cancel
-            </button>
-            <button type="submit" class="btn btn-primary">
-              {{ editingCollection ? 'Update' : 'Create' }} Collection
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-    
-    <!-- Delete Confirmation Modal -->
-    <div v-if="showDeleteConfirm" class="modal-overlay" @click="cancelDelete">
-      <div class="modal-content small" @click.stop>
-        <div class="modal-header">
-          <h3>Delete Collection</h3>
-          <button @click="cancelDelete" class="close-btn">
-            <Icon name="X" />
-          </button>
+
+        <div class="form-field">
+          <label for="collection-description">Description</label>
+          <PrimeTextarea 
+            id="collection-description"
+            v-model="formData.description"
+            placeholder="Enter collection description..."
+            rows="3"
+            class="w-full"
+          />
         </div>
-        
-        <div class="delete-content">
-          <p>Are you sure you want to delete the collection <strong>{{ deletingCollection?.name }}</strong>?</p>
-          <p class="warning">This will remove the collection from all pins but won't delete the pins themselves.</p>
+
+        <div class="form-field">
+          <label for="collection-order">Display Order</label>
+          <PrimeInputNumber 
+            id="collection-order"
+            v-model="formData.order"
+            :min="0"
+            :max="999"
+            class="w-full"
+          />
         </div>
-        
-        <div class="form-actions">
-          <button @click="cancelDelete" class="btn btn-ghost">
-            Cancel
-          </button>
-          <button @click="confirmDelete" class="btn btn-danger">
-            <Icon name="Trash2" />
-            Delete Collection
-          </button>
+
+        <div class="form-field">
+          <label>
+            <PrimeCheckbox 
+              v-model="formData.featured"
+              binary
+            />
+            Featured Collection
+          </label>
         </div>
       </div>
-    </div>
+
+      <template #footer>
+        <PrimeButton 
+          label="Cancel" 
+          @click="closeForm"
+          severity="secondary"
+        />
+        <PrimeButton 
+          label="Save" 
+          @click="saveCollection"
+          :loading="saving"
+        />
+      </template>
+    </PrimeDialog>
+
+    <!-- Delete Confirmation Dialog -->
+    <PrimeDialog
+      v-model:visible="showDeleteConfirm"
+      header="Delete Collection"
+      :style="{ width: '450px' }"
+      modal
+    >
+      <div class="delete-confirm-content">
+        <Icon name="AlertTriangle" :size="48" class="warning-icon" />
+        <p>Are you sure you want to delete <strong>{{ deletingNode?.label }}</strong>?</p>
+        <p class="warning-text">This action cannot be undone.</p>
+      </div>
+
+      <template #footer>
+        <PrimeButton 
+          label="Cancel" 
+          @click="cancelDelete"
+          severity="secondary"
+        />
+        <PrimeButton 
+          label="Delete" 
+          @click="confirmDelete"
+          severity="danger"
+          :loading="deleting"
+        />
+      </template>
+    </PrimeDialog>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import Icon from '../common/Icon.vue'
 
 const props = defineProps({
@@ -138,104 +235,155 @@ const props = defineProps({
 const emit = defineEmits(['update-collections'])
 
 // Component state
-const showCollectionForm = ref(false)
+const loading = ref(false)
+const saving = ref(false)
+const deleting = ref(false)
+const selectedNodes = ref({})
+const selectedCollection = ref(null)
+const showForm = ref(false)
 const showDeleteConfirm = ref(false)
-const editingCollection = ref(null)
-const deletingCollection = ref(null)
+const editingNode = ref(null)
+const deletingNode = ref(null)
 
 const formData = ref({
-  name: '',
-  description: ''
+  title: '',
+  description: '',
+  order: 0,
+  featured: false
 })
 
-// Mock pin count data (in real implementation, this would come from pins data)
-const pinCounts = ref({
-  'Favorites': 15,
-  'Music': 42,
-  'Video': 28,
-  'Design': 33,
-  'Development': 67
+// Transform collections to Tree node format
+const treeNodes = computed(() => {
+  return props.collections.map(collection => ({
+    key: collection.slug,
+    label: collection.title,
+    data: {
+      ...collection,
+      count: collection.totalItems || 0
+    },
+    icon: 'pi pi-folder',
+    children: [] // Future: support nested collections
+  }))
 })
 
-// Computed properties
-const collections = computed(() => props.collections)
+// Total items across all collections
+const totalItems = computed(() => {
+  return props.collections.reduce((sum, c) => sum + (c.totalItems || 0), 0)
+})
 
-// Collection management
+// Tree node helpers
+function getCollectionIcon(node) {
+  if (node.data.featured) return 'Star'
+  if (node.data.count > 20) return 'FolderOpen'
+  return 'Folder'
+}
+
+function getBadgeSeverity(count) {
+  if (count > 30) return 'success'
+  if (count > 10) return 'info'
+  if (count > 0) return 'secondary'
+  return 'contrast'
+}
+
+// Collection actions
 function createCollection() {
-  editingCollection.value = null
+  editingNode.value = null
   formData.value = {
-    name: '',
-    description: ''
+    title: '',
+    description: '',
+    order: props.collections.length,
+    featured: false
   }
-  showCollectionForm.value = true
+  showForm.value = true
 }
 
-function editCollection(collection) {
-  editingCollection.value = collection
-  formData.value = {
-    name: collection.name,
-    description: collection.description
-  }
-  showCollectionForm.value = true
+function viewCollection(node) {
+  selectedCollection.value = node
 }
 
-function deleteCollection(collection) {
-  deletingCollection.value = collection
+function editCollection(node) {
+  editingNode.value = node
+  formData.value = {
+    title: node.label,
+    description: node.data.description || '',
+    order: node.data.order || 0,
+    featured: node.data.featured || false
+  }
+  showForm.value = true
+}
+
+function deleteCollection(node) {
+  deletingNode.value = node
   showDeleteConfirm.value = true
 }
 
-function saveCollection() {
-  const updatedCollections = [...collections.value]
+function bulkDelete() {
+  const selectedCount = Object.keys(selectedNodes.value).length
+  if (selectedCount === 0) return
   
-  if (editingCollection.value) {
-    // Update existing collection
-    const index = updatedCollections.findIndex(c => c.name === editingCollection.value.name)
-    if (index > -1) {
-      updatedCollections[index] = {
-        ...updatedCollections[index],
-        name: formData.value.name,
-        description: formData.value.description
-      }
-    }
-  } else {
-    // Create new collection
-    updatedCollections.push({
-      name: formData.value.name,
-      description: formData.value.description
-    })
-  }
-  
-  emit('update-collections', updatedCollections)
-  closeForm()
+  // TODO: Implement bulk delete
+  console.log('Bulk delete requested for', selectedCount, 'collections')
 }
 
-function confirmDelete() {
-  if (deletingCollection.value) {
-    const updatedCollections = collections.value.filter(
-      c => c.name !== deletingCollection.value.name
-    )
-    emit('update-collections', updatedCollections)
+function refreshCollections() {
+  loading.value = true
+  setTimeout(() => {
+    loading.value = false
+  }, 500)
+}
+
+// Form actions
+function closeForm() {
+  showForm.value = false
+  editingNode.value = null
+}
+
+async function saveCollection() {
+  saving.value = true
+  
+  try {
+    // TODO: Implement file system write operations
+    console.log('⚙️ Collection save requested:', formData.value)
+    console.log('⚠️ File system updates not yet implemented')
+    
+    await new Promise(resolve => setTimeout(resolve, 500))
+    
+    closeForm()
+  } catch (error) {
+    console.error('Error saving collection:', error)
+  } finally {
+    saving.value = false
   }
-  cancelDelete()
 }
 
 function cancelDelete() {
-  deletingCollection.value = null
   showDeleteConfirm.value = false
+  deletingNode.value = null
 }
 
-function closeForm() {
-  showCollectionForm.value = false
-  editingCollection.value = null
-  formData.value = {
-    name: '',
-    description: ''
+async function confirmDelete() {
+  deleting.value = true
+  
+  try {
+    // TODO: Implement file system delete operations
+    console.log('⚙️ Collection delete requested:', deletingNode.value.label)
+    console.log('⚠️ File system updates not yet implemented')
+    
+    await new Promise(resolve => setTimeout(resolve, 500))
+    
+    showDeleteConfirm.value = false
+    deletingNode.value = null
+  } catch (error) {
+    console.error('Error deleting collection:', error)
+  } finally {
+    deleting.value = false
   }
 }
 
-function getCollectionPinCount(collectionName) {
-  return pinCounts.value[collectionName] || 0
-}
+// Lifecycle
+onMounted(() => {
+  console.log('📁 CollectionManager initialized with', props.collections.length, 'collections')
+})
 </script>
 
 <style scoped>
@@ -247,11 +395,8 @@ function getCollectionPinCount(collectionName) {
 
 .manager-header {
   padding: var(--space-6);
-  background: var(--surface-secondary);
   border-bottom: 1px solid var(--border-primary);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  background: var(--surface-secondary);
 }
 
 .manager-title {
@@ -264,277 +409,232 @@ function getCollectionPinCount(collectionName) {
   color: var(--text-primary);
 }
 
-.manager-actions {
+.manager-stats {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+}
+
+.manager-toolbar {
+  padding: var(--space-4);
   display: flex;
   gap: var(--space-2);
-}
-
-.collections-grid {
-  padding: var(--space-6);
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)));
-  gap: var(--space-4);
-}
-
-.collection-card {
+  border-bottom: 1px solid var(--border-primary);
   background: var(--surface-secondary);
-  border: 1px solid var(--border-primary);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
+}
+
+.tree-container {
+  padding: var(--space-4);
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.collections-tree {
+  background: transparent !important;
+  border: none !important;
+}
+
+.tree-node-content {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
   transition: var(--transition-fast);
 }
 
-.collection-card:hover {
-  border-color: var(--border-secondary);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.tree-node-content:hover {
+  background: var(--surface-secondary);
 }
 
-.collection-info {
+.node-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   flex: 1;
 }
 
-.collection-name {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  margin: 0 0 var(--space-2);
+.node-label {
+  font-weight: 500;
   color: var(--text-primary);
 }
 
-.collection-description {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  margin: 0 0 var(--space-3);
-  line-height: 1.5;
-}
-
-.collection-stats {
-  display: flex;
-  gap: var(--space-3);
-}
-
-.stat {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
-}
-
-.collection-actions {
+.node-actions {
   display: flex;
   gap: var(--space-1);
-  margin-left: var(--space-3);
-}
-
-.action-btn {
-  padding: var(--space-2);
-  background: none;
-  border: 1px solid var(--border-primary);
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: var(--transition-fast);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.action-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--border-secondary);
-  background: var(--surface-primary);
-}
-
-.action-btn.danger:hover {
-  color: var(--error-primary);
-  border-color: var(--error-primary);
-}
-
-/* Modal Styles */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modal-content {
-  background: var(--surface-primary);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-primary);
-  min-width: 400px;
-  max-width: 90vw;
-  max-height: 90vh;
-  overflow: auto;
-}
-
-.modal-content.small {
-  min-width: 320px;
-}
-
-.modal-header {
-  padding: var(--space-5);
-  border-bottom: 1px solid var(--border-primary);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.modal-header h3 {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  margin: 0;
-  color: var(--text-primary);
-}
-
-.close-btn {
-  padding: var(--space-2);
-  background: none;
-  border: none;
-  color: var(--text-secondary);
-  cursor: pointer;
-  border-radius: var(--radius-md);
+  opacity: 0;
   transition: var(--transition-fast);
 }
 
-.close-btn:hover {
-  color: var(--text-primary);
+.tree-node-content:hover .node-actions {
+  opacity: 1;
+}
+
+.details-panel {
+  border-top: 1px solid var(--border-primary);
   background: var(--surface-secondary);
+  padding: var(--space-6);
 }
 
-.collection-form {
-  padding: var(--space-5);
-}
-
-.form-group {
+.details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: var(--space-4);
 }
 
-.form-group label {
-  display: block;
-  font-size: var(--text-sm);
-  font-weight: 500;
+.details-header h3 {
+  margin: 0;
+  font-size: var(--text-lg);
   color: var(--text-primary);
-  margin-bottom: var(--space-2);
 }
 
-.form-input,
-.form-textarea {
-  width: 100%;
-  padding: var(--space-3);
-  border: 1px solid var(--border-primary);
-  border-radius: var(--radius-md);
-  background: var(--surface-secondary);
-  color: var(--text-primary);
-  font-size: var(--text-sm);
-  transition: var(--transition-fast);
-}
-
-.form-input:focus,
-.form-textarea:focus {
-  outline: none;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
-}
-
-.form-textarea {
-  resize: vertical;
-  min-height: 80px;
-}
-
-.form-actions {
+.details-content {
   display: flex;
-  gap: var(--space-3);
-  justify-content: flex-end;
-  margin-top: var(--space-5);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border-primary);
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
-.delete-content {
-  padding: var(--space-5);
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-.delete-content p {
-  margin: 0 0 var(--space-3);
+.detail-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
   color: var(--text-primary);
 }
 
-.delete-content .warning {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-}
-
-.btn {
+.detail-link {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.detail-link:hover {
+  color: var(--accent-hover);
+}
+
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.collection-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-field label {
   font-size: var(--text-sm);
   font-weight: 500;
-  cursor: pointer;
-  transition: var(--transition-fast);
-  border: 1px solid transparent;
-}
-
-.btn-ghost {
-  background: none;
-  color: var(--text-secondary);
-  border-color: var(--border-primary);
-}
-
-.btn-ghost:hover {
   color: var(--text-primary);
-  background: var(--surface-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
-.btn-primary {
-  background: var(--accent-primary);
-  color: white;
+.delete-confirm-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  text-align: center;
 }
 
-.btn-primary:hover {
-  background: var(--accent-secondary);
+.warning-icon {
+  color: var(--warning);
 }
 
-.btn-danger {
-  background: var(--error-primary);
-  color: white;
+.warning-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin: 0;
 }
 
-.btn-danger:hover {
-  background: var(--error-secondary);
+.w-full {
+  width: 100%;
 }
 
-/* Responsive */
+/* Responsive Mobile Optimizations */
 @media (max-width: 768px) {
   .manager-header {
+    padding: var(--space-4);
+  }
+  
+  .manager-title {
+    font-size: var(--text-lg);
+  }
+  
+  .manager-toolbar {
     flex-direction: column;
     align-items: stretch;
+    padding: var(--space-4);
+  }
+  
+  .manager-toolbar button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  
+  .tree-container {
+    padding: var(--space-4);
+  }
+  
+  .node-actions {
+    gap: var(--space-1);
+  }
+  
+  .node-actions button {
+    padding: var(--space-1);
+  }
+  
+  .details-panel {
+    padding: var(--space-4);
+  }
+  
+  .collection-form {
     gap: var(--space-3);
   }
-  
-  .collections-grid {
-    grid-template-columns: 1fr;
+}
+
+/* Touch-friendly improvements for mobile */
+@media (max-width: 768px) and (pointer: coarse) {
+  .node-actions button {
+    min-width: 44px;
+    min-height: 44px;
   }
   
-  .modal-content {
-    min-width: auto;
-    margin: var(--space-4);
-  }
-  
-  .form-actions {
-    flex-direction: column;
+  .tree-node-content {
+    min-height: 44px;
+    padding: var(--space-2);
   }
 }
 </style>

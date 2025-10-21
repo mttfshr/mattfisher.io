@@ -26,10 +26,10 @@
     <div class="admin-content">
       <!-- Pins Manager -->
       <div v-if="activeSection === 'pins'" class="admin-section">
-        <PinOrganizer 
-          v-if="pinsData"
-          :pins="pinsData.pins" 
-          :collections="pinsData.collections"
+        <PinOrganizerEnhanced 
+          v-if="pinsLoaded"
+          :pins="pins" 
+          :collections="collections"
           @update-pins="handlePinsUpdate"
         />
         <div v-else class="loading">
@@ -41,8 +41,8 @@
       <!-- Collections Manager -->
       <div v-if="activeSection === 'collections'" class="admin-section">
         <CollectionManager 
-          v-if="collectionsData"
-          :collections="collectionsData.collections"
+          v-if="collectionsLoaded"
+          :collections="themeCollections"
           @update-collections="handleCollectionsUpdate"
         />
         <div v-else class="loading">
@@ -54,8 +54,10 @@
       <!-- Tag Manager -->
       <div v-if="activeSection === 'tags'" class="admin-section">
         <TagManager 
-          v-if="pinsData"
-          :pins="pinsData.pins"
+          v-if="pinsLoaded"
+          :pins="pins"
+          :all-tags="allTags"
+          :user-tags="userTags"
           @update-tags="handleTagsUpdate"
         />
       </div>
@@ -63,6 +65,16 @@
       <!-- System Info -->
       <div v-if="activeSection === 'system'" class="admin-section">
         <SystemInfo />
+      </div>
+      
+      <!-- PrimeVue Test -->
+      <div v-if="activeSection === 'primevue-test'" class="admin-section">
+        <PrimeVueTest />
+      </div>
+      
+      <!-- Performance Test -->
+      <div v-if="activeSection === 'performance'" class="admin-section">
+        <PerformanceTest />
       </div>
     </div>
   </div>
@@ -77,101 +89,112 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useData } from 'vitepress'
+import { usePinsData } from '../../composables/usePinsData.js'
 import Icon from '../common/Icon.vue'
-import PinOrganizer from './PinOrganizer.vue'
+import PinOrganizerEnhanced from './PinOrganizerEnhanced.vue'
 import CollectionManager from './CollectionManager.vue'
 import TagManager from './TagManager.vue'
 import SystemInfo from './SystemInfo.vue'
+import PrimeVueTest from './PrimeVueTest.vue'
+import PerformanceTest from './PerformanceTest.vue'
 
-const { isDark, theme } = useData()
+const { theme } = useData()
+
+// Use the pins data composable for real VitePress data
+const { 
+  pins, 
+  contentTypes, 
+  allTags, 
+  userTags, 
+  sections 
+} = usePinsData()
 
 // Development mode detection
-const isDevMode = computed(() => {
-  return theme.value.devTools?.enabled || false
-})
+const isDevMode = computed(() => import.meta.env.DEV || false)
 
 // Admin interface state
 const activeSection = ref('pins')
-const pinsData = ref(null)
-const collectionsData = ref(null)
-const loading = ref(false)
 
-// Admin sections configuration
+// Data loading states
+const pinsLoaded = computed(() => pins.value && pins.value.length > 0)
+const collectionsLoaded = computed(() => themeCollections.value && themeCollections.value.length > 0)
+
+// Collections from theme data
+const themeCollections = computed(() => theme.value.collections || [])
+
+// Collections array for PinOrganizer (extracted from pins data)
+const collections = computed(() => {
+  const collectionsSet = new Set()
+  pins.value.forEach(pin => {
+    if (pin.collections && Array.isArray(pin.collections)) {
+      pin.collections.forEach(collection => collectionsSet.add(collection))
+    }
+  })
+  return Array.from(collectionsSet).sort()
+})
+
+// Admin sections configuration with real data counts
 const adminSections = computed(() => [
   {
     id: 'pins',
     label: 'Pin Organizer',
     icon: 'Pin',
-    count: pinsData.value?.pins?.length || null
+    count: pins.value?.length || null
   },
   {
     id: 'collections',
     label: 'Collections',
     icon: 'FolderOpen',
-    count: collectionsData.value?.collections?.length || null
+    count: themeCollections.value?.length || null
   },
   {
     id: 'tags',
     label: 'Tag Manager',
     icon: 'Tags',
-    count: null
+    count: allTags.value?.length || null
   },
   {
     id: 'system',
     label: 'System Info',
     icon: 'Info',
     count: null
+  },
+  {
+    id: 'primevue-test',
+    label: 'PrimeVue Test',
+    icon: 'TestTube',
+    count: null
+  },
+  {
+    id: 'performance',
+    label: 'Performance',
+    icon: 'Zap',
+    count: null
   }
 ])
 
-// Load data on mount
-onMounted(async () => {
+// Lifecycle
+onMounted(() => {
   if (isDevMode.value) {
-    await loadAdminData()
+    console.log('🎯 AdminPanel initialized with real data:', {
+      pins: pins.value.length,
+      collections: collections.value.length,
+      tags: allTags.value.length,
+      contentTypes: contentTypes.value.length
+    })
   }
 })
-
-// Load admin data
-async function loadAdminData() {
-  loading.value = true
-  
-  try {
-    // Load pins data
-    const pinsResponse = await fetch('/api/admin/pins')
-    if (pinsResponse.ok) {
-      pinsData.value = await pinsResponse.json()
-    }
-    
-    // Load collections data
-    const collectionsResponse = await fetch('/api/admin/collections')
-    if (collectionsResponse.ok) {
-      collectionsData.value = await collectionsResponse.json()
-    }
-  } catch (error) {
-    console.error('Error loading admin data:', error)
-  } finally {
-    loading.value = false
-  }
-}
 
 // Event handlers
 async function handlePinsUpdate(updatedPins) {
   try {
-    const response = await fetch('/api/admin/pins/update', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ pins: updatedPins })
-    })
+    console.log('⚙️ Pin update requested...', { count: updatedPins.length })
     
-    if (response.ok) {
-      console.log('✅ Pins updated successfully')
-      // Reload data
-      await loadAdminData()
-    } else {
-      console.error('❌ Failed to update pins')
-    }
+    // TODO: Implement file system write operations
+    // For now, just log the update request
+    console.log('⚠️ File system updates not yet implemented')
+    console.log('📝 Would write updated pins to source files')
+    
   } catch (error) {
     console.error('Error updating pins:', error)
   }
@@ -179,28 +202,28 @@ async function handlePinsUpdate(updatedPins) {
 
 async function handleCollectionsUpdate(updatedCollections) {
   try {
-    const response = await fetch('/api/admin/collections/update', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ collections: updatedCollections })
-    })
+    console.log('⚙️ Collection update requested...', { count: updatedCollections.length })
     
-    if (response.ok) {
-      console.log('✅ Collections updated successfully')
-      await loadAdminData()
-    } else {
-      console.error('❌ Failed to update collections')
-    }
+    // TODO: Implement file system write operations
+    console.log('⚠️ File system updates not yet implemented')
+    console.log('📝 Would write updated collections to source files')
+    
   } catch (error) {
     console.error('Error updating collections:', error)
   }
 }
 
-function handleTagsUpdate(updatedTags) {
-  console.log('Tags updated:', updatedTags)
-  // Handle tag updates
+async function handleTagsUpdate(updatedTags) {
+  try {
+    console.log('⚙️ Tag update requested...', updatedTags)
+    
+    // TODO: Implement file system write operations
+    console.log('⚠️ File system updates not yet implemented')
+    console.log('📝 Would write updated tags to source files')
+    
+  } catch (error) {
+    console.error('Error updating tags:', error)
+  }
 }
 </script>
 

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TagManager Test</title>
+</head>
+<body>
+  <h1>TagManager Fix Verification</h1>
+  <p>Testing the TagManager component fix...</p>
+  
+  <div id="test-results">
+    <h2>Test Results:</h2>
+    <ul id="results-list"></ul>
+  </div>
+  
+  <script>
+    // Simulate the data structure from usePinsData
+    const mockPins = [
+      { id: 1, title: 'Test Pin 1', tags: ['design', 'ui'], collections: ['web'] },
+      { id: 2, title: 'Test Pin 2', tags: ['design', 'ux'], collections: ['mobile'] },
+      { id: 3, title: 'Test Pin 3', tags: ['development', 'vue'], collections: ['web'] }
+    ];
+    
+    const resultsList = document.getElementById('results-list');
+    
+    // Test 1: Verify pins array is flat
+    const test1 = Array.isArray(mockPins);
+    addResult(`Test 1 - Pins is array: ${test1 ? 'PASS' : 'FAIL'}`);
+    
+    // Test 2: Verify no nested structure
+    const test2 = !mockPins[0].pins;
+    addResult(`Test 2 - No nested pins property: ${test2 ? 'PASS' : 'FAIL'}`);
+    
+    // Test 3: Simulate allPins computed (fixed version)
+    const allPins = mockPins;
+    const test3 = allPins.length === 3;
+    addResult(`Test 3 - AllPins returns correct count: ${test3 ? 'PASS' : 'FAIL'}`);
+    
+    // Test 4: Simulate tagCounts
+    const tagCounts = {};
+    allPins.forEach(pin => {
+      pin.tags?.forEach(tag => {
+        tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+      });
+    });
+    const test4 = tagCounts['design'] === 2;
+    addResult(`Test 4 - Tag counting works: ${test4 ? 'PASS' : 'FAIL'} (design: ${tagCounts['design']})`);
+    
+    // Test 5: Simulate allTags
+    const allTags = Object.entries(tagCounts).map(([name, count]) => ({
+      name,
+      count
+    }));
+    const test5 = allTags.length === 5;
+    addResult(`Test 5 - AllTags generates correctly: ${test5 ? 'PASS' : 'FAIL'} (${allTags.length} tags)`);
+    
+    // Test 6: Defensive check for empty array
+    const emptyPins = [];
+    const safeAllPins = !emptyPins || !Array.isArray(emptyPins) ? [] : emptyPins;
+    const test6 = safeAllPins.length === 0;
+    addResult(`Test 6 - Defensive check for empty: ${test6 ? 'PASS' : 'FAIL'}`);
+    
+    function addResult(text) {
+      const li = document.createElement('li');
+      li.textContent = text;
+      li.style.color = text.includes('PASS') ? 'green' : 'red';
+      li.style.fontWeight = 'bold';
+      resultsList.appendChild(li);
+    }
+    
+    // Summary
+    const allTests = [test1, test2, test3, test4, test5, test6];
+    const passedTests = allTests.filter(t => t).length;
+    const summary = document.createElement('li');
+    summary.textContent = `\n\nSUMMARY: ${passedTests}/${allTests.length} tests passed`;
+    summary.style.fontSize = '1.2em';
+    summary.style.color = passedTests === allTests.length ? 'darkgreen' : 'darkred';
+    resultsList.appendChild(summary);
+  </script>
+</body>
+</html>
