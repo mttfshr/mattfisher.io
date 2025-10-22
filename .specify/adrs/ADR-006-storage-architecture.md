@@ -33,7 +33,7 @@ We need to decide on the fundamental storage architecture for pin data (and all 
 ### Should Have (Important)
 6. **Query capabilities**: Support complex searches (e.g., "pins with tag X AND support link platform Y")
 7. **Relationship modeling**: Handle collections ↔ pins ↔ tags cleanly
-8. **Performance at scale**: Handle 500-1000+ pins without degradation
+8. **Performance at scale**: Handle 5000+ pins without degradation
 9. **Developer UX**: Fast iteration, clear debugging, simple mental model
 10. **Migration path**: Can evolve without complete rewrites
 
@@ -99,7 +99,186 @@ const results = allPins.filter(p =>
 
 ---
 
-### Option B: Database-Backed Storage (SQLite + Alternative SSG)
+### Option B: Graph Database (Neo4j, ArangoDB)
+
+**Architecture**:
+```
+data/
+└── neo4j/                # Neo4j database (or ArangoDB)
+    ├── data/
+    └── logs/
+
+dev-tools/
+└── graph-explorer/       # Visual graph editor
+    ├── NodeEditor.vue
+    └── RelationshipViz.vue
+
+dist/                     # Generated static site
+├── index.html
+└── ...
+```
+
+**How it works**:
+- Dev mode: Neo4j graph database with visual node/edge editor
+- Data model: Nodes (Pin, Collection, Tag) and Relationships (CONTAINS, HAS_TAG, HAS_SUPPORT_LINK)
+- Build: Export graph to JSON, generate static site
+- Public: Static HTML + Vue components
+
+**Pros**:
+- ✅ **Many-to-many native**: Collections ↔ Pins ↔ Tags modeled as graph edges (no join tables)
+- ✅ **Relationship metadata**: Store pin position per-collection on the CONTAINS relationship
+- ✅ **Traversal queries**: "Find all pins in collection X with tag Y" is natural Cypher query
+- ✅ **Visual thinking**: Graph database matches spatial/relationship-heavy mental model
+- ✅ **Flexible schema**: Easy to add new node types and relationships
+- ✅ **Performance at scale**: Graph traversals are O(1) per hop (not O(n) like files)
+
+**Cons**:
+- ❌ **Complexity**: Neo4j/ArangoDB is heavier than SQLite (requires Java for Neo4j)
+- ❌ **Learning curve**: Cypher query language (Neo4j) or AQL (ArangoDB) unfamiliar
+- ❌ **Portability concern**: Binary graph database, export to JSON required
+- ❌ **Deployment**: Neo4j server process (not just a file like SQLite)
+- ❌ **Overkill risk**: If relationships are simple, graph DB may be over-engineered
+
+**Data Model Example**:
+```cypher
+// Nodes
+(p:Pin {id: 'pin-001', title: 'Jazz Album', url: '...'})
+(c:Collection {id: 'coll-001', name: 'Favorite Jazz', visibility: 'public'})
+(t:Tag {name: 'jazz'})
+(sl:SupportLink {platform: 'Bandcamp', url: '...'})
+
+// Relationships (edges)
+(c)-[:CONTAINS {x: 100, y: 200, addedAt: '2025-10-21'}]->(p)
+(p)-[:HAS_TAG]->(t)
+(p)-[:HAS_SUPPORT_LINK]->(sl)
+```
+
+**Example Query - Complex Relationship Traversal**:
+```cypher
+// Find all public collections containing pins with tag "jazz" AND Bandcamp support link
+MATCH (c:Collection {visibility: 'public'})-[:CONTAINS]->(p:Pin)-[:HAS_TAG]->(t:Tag {name: 'jazz'})
+WHERE EXISTS((p)-[:HAS_SUPPORT_LINK]->(:SupportLink {platform: 'Bandcamp'}))
+RETURN c.name, p.title, p.url
+```
+
+**When to Choose This**:
+- ✅ You expect heavy cross-referencing (pins in 5+ collections each)
+- ✅ Relationship metadata is important (pin position per collection context)
+- ✅ You want visual graph editor for exploring connections
+- ✅ Spatial/relationship thinking is core to your mental model
+
+**Constitution Alignment**:
+- ⚠️ Principle I (Portability): Requires export to JSON (Cypher export is also possible)
+- ✅ Can export full graph to JSON with relationships intact
+- ⚠️ Not "human-readable by default" but relationships are explicit
+
+---
+
+### Option C: Document Database (MongoDB, CouchDB)
+
+**Architecture**:
+```
+data/
+└── mongodb/              # MongoDB (or CouchDB with JSON files)
+    ├── pins/
+    │   ├── pin-001.json  # Self-contained documents
+    │   └── pin-002.json
+    └── collections/
+        └── coll-001.json
+
+dev-tools/
+└── document-editor/      # JSON document editor
+    └── PinEditor.vue
+
+dist/                     # Generated static site
+├── index.html
+└── ...
+```
+
+**How it works**:
+- Dev mode: MongoDB or CouchDB (CouchDB is actually file-based JSON)
+- Data model: JSON documents with embedded arrays or ID references
+- Build: Export documents to JSON (trivial for CouchDB, simple for MongoDB)
+- Public: Static HTML + Vue components
+
+**Pros**:
+- ✅ **JSON-native**: Documents are already JSON (easy export, human-readable)
+- ✅ **Flexible schema**: No rigid schema, easy to evolve documents
+- ✅ **Self-contained entities**: Pin document has all its data (title, URL, tags, support links)
+- ✅ **CouchDB option**: CouchDB stores documents as JSON files (hybrid file/DB approach)
+- ✅ **Query flexibility**: MongoDB aggregation pipeline for complex queries
+- ✅ **Constitution friendly**: JSON export is trivial and lossless
+
+**Cons**:
+- ❌ **Many-to-many complexity**: Collections ↔ Pins requires manual management (array of IDs)
+- ❌ **Denormalization vs duplication**: Either duplicate data or manually join via IDs
+- ❌ **Complex queries harder**: Aggregation pipelines are verbose for multi-hop relationships
+- ❌ **Relationship integrity**: No foreign keys (easy to create orphaned references)
+- ⚠️ **MongoDB deployment**: MongoDB server required (though lightweight)
+
+**Data Model Example (Embedded)**:
+```json
+// Pin document (embedded approach)
+{
+  "_id": "pin-001",
+  "title": "Jazz Album",
+  "url": "https://...",
+  "visibility": "public",
+  "collectionIds": ["coll-001", "coll-002"],  // References (manual join)
+  "tags": ["jazz", "music"],                   // Embedded
+  "supportLinks": [                            // Embedded
+    {"platform": "Bandcamp", "url": "..."}
+  ],
+  "spatialPositions": {                        // Position per collection
+    "coll-001": {"x": 100, "y": 200},
+    "coll-002": {"x": 50, "y": 75}
+  }
+}
+
+// Collection document
+{
+  "_id": "coll-001",
+  "name": "Favorite Jazz",
+  "visibility": "public",
+  "pinIds": ["pin-001", "pin-002"]  // References (manual join)
+}
+```
+
+**Example Query - Manual Join**:
+```javascript
+// Find all public collections containing pins with tag "jazz" AND Bandcamp support link
+const matchingPins = await db.pins.find({
+  tags: "jazz",
+  "supportLinks.platform": "Bandcamp"
+}).toArray();
+
+const pinIds = matchingPins.map(p => p._id);
+
+const publicCollections = await db.collections.find({
+  visibility: "public",
+  pinIds: { $in: pinIds }
+}).toArray();
+```
+
+**CouchDB Variant**:
+- CouchDB stores documents as individual JSON files (like your current approach)
+- Adds indexing, querying, replication without losing file-based benefits
+- **Hybrid**: Files + database index (best of both worlds?)
+
+**When to Choose This**:
+- ✅ You like JSON documents and want flexible schema
+- ✅ Relationships are moderate (not too many cross-references)
+- ✅ You want easy export/portability (JSON native)
+- ✅ You're willing to manage many-to-many manually
+
+**Constitution Alignment**:
+- ✅ Principle I (Portability): Strong (JSON export is native format)
+- ✅ Human-readable (JSON documents)
+- ⚠️ Manual relationship management (no integrity enforcement)
+
+---
+
+### Option D: Relational Database (SQLite, PostgreSQL)
 
 **Architecture**:
 ```
@@ -154,7 +333,7 @@ WHERE pt.tag = 'jazz'
 
 ---
 
-### Option C: Hybrid Approach (Database Dev, Export to Markdown Build)
+### Option E: Hybrid Approach (Database Dev, Export to Markdown Build)
 
 **Architecture**:
 ```
@@ -209,7 +388,7 @@ git commit -m "Add new pins"
 
 ---
 
-### Option D: Defer Decision (Implement with Files, Migrate Later if Needed)
+### Option F: Defer Decision (Implement with Files, Migrate Later if Needed)
 
 **Architecture**: Same as Option A (file-based)
 
@@ -520,6 +699,113 @@ Run **Experiment 3 (Hybrid)** first:
 
 ---
 
+## Option Comparison Matrix
+
+| Criterion | A: Files | B: Graph (Neo4j) | C: Document (Mongo/Couch) | D: Relational (SQLite) | E: Hybrid | F: Defer |
+|-----------|----------|-----------------|---------------------------|----------------------|-----------|----------|
+| **Many-to-Many Relations** | ⚠️ Manual | ✅ Native (edges) | ⚠️ Manual (IDs) | ✅ Join tables | Depends on DB | ⚠️ Manual |
+| **Relationship Metadata** | ❌ Hard | ✅ On edges | ⚠️ In documents | ⚠️ Join table fields | Depends on DB | ❌ Hard |
+| **Complex Queries** | ❌ Load all | ✅ Cypher (fast) | ⚠️ Aggregation | ✅ SQL (verbose) | Depends on DB | ❌ Load all |
+| **Portability** | ✅ Native JSON | ⚠️ Export needed | ✅ Native JSON | ⚠️ Export needed | ✅ Export to JSON | ✅ Native JSON |
+| **Human-Readable** | ✅ Yes | ❌ Binary | ✅ Yes (esp. Couch) | ❌ Binary | ⚠️ Export only | ✅ Yes |
+| **Git-Friendly** | ✅ Text diffs | ❌ Binary diffs | ✅ Text diffs (Couch) | ❌ Binary diffs | ⚠️ Export diffs | ✅ Text diffs |
+| **Performance (500+ pins)** | ❌ Slow | ✅ Excellent | ✅ Good | ✅ Excellent | ✅ Good-Excellent | ❌ Slow |
+| **Setup Complexity** | ✅ Zero | ❌ High (Java) | ⚠️ Medium | ✅ Low (1 file) | ⚠️ Medium | ✅ Zero |
+| **Learning Curve** | ✅ Minimal | ❌ Steep (Cypher) | ⚠️ Medium (queries) | ⚠️ Medium (SQL) | Depends on DB | ✅ Minimal |
+| **Data Integrity** | ❌ None | ✅ Strong | ⚠️ Weak | ✅ Strong | Depends on DB | ❌ None |
+| **Spatial Position Per Collection** | ❌ Hard to model | ✅ Perfect fit | ⚠️ Nested object | ⚠️ Join table | Depends on DB | ❌ Hard to model |
+| **Migration Cost** | ✅ None | ❌ High | ⚠️ Medium | ⚠️ Medium | ⚠️ Medium | ⚠️ Deferred |
+| **Constitution Principle I** | ✅ Strong | ⚠️ With export | ✅ Strong | ⚠️ With export | ✅ Strong | ✅ Strong |
+
+## Data Model Fit Analysis
+
+Based on spec analysis (see [ADR-006-data-model-analysis.md](./ADR-006-data-model-analysis.md)):
+
+### Your Data Model Characteristics
+
+1. **Many-to-many relationships dominate**:
+   - Pins ↔ Collections (pin can be in 5+ collections)
+   - Pins ↔ Tags (pin has 3+ tags, tag used in 50+ pins)
+   - Collections ↔ Theme Tags
+
+2. **Relationship metadata is important**:
+   - Pin position (X/Y) is **per-collection context** (not global)
+   - Date added to collection
+   - Order within collection
+
+3. **Traversal queries are frequent** (based on specs):
+   - "Find all public collections containing pins with tag X"
+   - "Find all pins in collection Y with support link platform Z"
+   - "Find all collections this pin appears in"
+
+4. **Self-contained entities with nested data**:
+   - Pin has arrays (tags, supportLinks)
+   - Collection has arrays (pinIds)
+
+### Database Type Fitness Ranking
+
+**For your specific data model:**
+
+| Rank | Database Type | Reasoning |
+|------|--------------|-----------|
+| 🥇 **1st** | **Graph (Option B)** | Perfect fit for many-to-many + relationship metadata (position per collection on edge). Natural model for spatial/relational thinking. |
+| 🥈 **2nd** | **Document (Option C)** | JSON-native, portable, flexible. Can handle moderate relationships with manual joins. CouchDB variant is file-based. |
+| 🥉 **3rd** | **Relational (Option D)** | Strong data integrity, complex queries via SQL. Verbose JOINs, less intuitive for spatial data. |
+| 4th | **Hybrid (Option E)** | Combines DB power with file portability, but adds complexity (two systems to maintain). |
+| 5th | **Files (Option A)** | Great portability, but struggles with many-to-many and position-per-collection modeling. Performance degrades at scale. |
+| 6th | **Defer (Option F)** | Kicks can down road. Good if uncertain, but may incur migration cost later. |
+
+### Key Decision Point: Relationship Metadata
+
+**Critical question**: Do pins have **different spatial positions in different collections**?
+
+- **If YES** → Graph database (Option B) is **strongly recommended** (relationship metadata is first-class)
+- **If NO** (position is global or per-pin) → Document (Option C) or Files (Option A) might suffice
+
+**From Spec 007**: Collections are like "Pinterest boards" - suggests pins might be arranged differently in each collection context.
+
+## Recommendation Matrix
+
+### If You Value...
+
+| Priority | Choose |
+|----------|--------|
+| **Portability above all** | **Option A** (Files) or **Option C** (Document - CouchDB) |
+| **Relationship modeling + spatial thinking** | **Option B** (Graph) |
+| **JSON-native + moderate relationships** | **Option C** (Document - MongoDB/CouchDB) |
+| **Data integrity + complex queries** | **Option D** (Relational) |
+| **Best of both worlds (willing to manage complexity)** | **Option E** (Hybrid) |
+| **Speed to start + learn by doing** | **Option F** (Defer) |
+
+### Quick Decision Tree
+
+```
+START: Do you need different pin positions in different collections?
+  ├─ YES → Many-to-many is core?
+  │    ├─ YES → Choose B (Graph) or E (Hybrid with graph)
+  │    └─ NO → Choose D (Relational)
+  └─ NO → How important is portability?
+       ├─ Critical → Choose A (Files) or C (Document)
+       └─ Moderate → Choose D (Relational) or E (Hybrid)
+```
+
+## Updated Questions (With New Options)
+
+Original 10 questions remain, plus:
+
+### Data Model Questions
+11. **Do pins have different spatial positions in different collections?** (Same pin at X:100,Y:200 in Collection A, X:50,Y:75 in Collection B?)
+12. **How many collections will a typical pin belong to?** (1? 3? 5+?)
+13. **How many pins will a typical collection have?** (10? 50? 200+?)
+14. **How often will you do relationship traversal queries?** (e.g., "find all collections containing this pin")
+
+### Database Type Preferences
+15. **Are you comfortable learning Cypher (Neo4j) or staying with SQL/JavaScript queries?**
+16. **Do you want visual graph editing tools?** (Neo4j has excellent graph visualization)
+17. **Is CouchDB's file-based JSON approach appealing?** (Hybrid of files + database index)
+
+---
+
 ## Questions for You (Decision Checklist)
 
 Please answer these to help finalize the decision:
@@ -564,5 +850,18 @@ Please answer these to help finalize the decision:
 **Next Reviewer**: Matt Fisher
 
 **When to Revisit**:
-- If choosing Option D (defer): Revisit in 2-3 months or at 200 pins
-- If choosing Option A/B/C: Revisit only if major pain points emerge
+- If choosing Option F (defer): Revisit in 2-3 months or at 200 pins
+- If choosing Option A/B/C/D/E: Revisit only if major pain points emerge
+
+## Summary of Changes
+
+**2025-10-22**: Expanded ADR to include graph and document database options based on spec-driven data model analysis:
+- Added Option B (Graph: Neo4j, ArangoDB) - best for many-to-many + relationship metadata
+- Added Option C (Document: MongoDB, CouchDB) - JSON-native, portable
+- Renumbered old Options B/C/D to D/E/F (Relational, Hybrid, Defer)
+- Added comparison matrix for all 6 options
+- Added data model fit analysis (see ADR-006-data-model-analysis.md)
+- Added 7 new decision questions focused on relationship complexity
+- Ranking: Graph > Document > Relational > Hybrid > Files > Defer (for this data model)
+
+**Key insight**: Pins with different positions per collection (relationship metadata) makes graph database (Option B) the best technical fit, though portability concerns may favor Options A or C.
