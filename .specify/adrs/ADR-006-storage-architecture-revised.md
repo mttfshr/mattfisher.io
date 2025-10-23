@@ -1,6 +1,6 @@
 # ADR 006: Storage Architecture (REVISED)
 
-**Status**: Proposed
+**Status**: Accepted
 **Date**: 2025-10-22 (Revised from 2025-10-21)
 **Deciders**: Matt Fisher
 **Related Specs**: 001 (Idea Space Explorer), 009 (Artist Support Links), all future specs
@@ -570,11 +570,17 @@ db.prepare(`
 
 ## Status
 
-**Current Status**: Proposed (awaiting decision)
+**Current Status**: Accepted (2025-10-22)
 
-**Decision Required By**: Before implementing spec 001 (Pin data model)
+**Decision**: SQLite + JSON columns for structured data, keep markdown for authored documents
 
-**Next Reviewer**: Matt Fisher
+**Rationale**: Best balance of simplicity (single file, zero server), power (SQL relationships + JSON flexibility), and portability (built-in JSON export)
+
+**Next Steps**:
+1. Create implementation spike/prototype (test SQLite + JSON with sample data)
+2. Update spec 001 plan to use SQLite schema instead of JSON files
+3. Update spec 009 plan to use SQLite queries
+4. Begin Phase 1 implementation when ready
 
 ## Summary of Changes
 
