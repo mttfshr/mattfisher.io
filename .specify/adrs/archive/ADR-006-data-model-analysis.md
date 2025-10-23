@@ -1,6 +1,9 @@
-# Data Model Analysis from Specs
+# Data Model Analysis from Specs (ARCHIVED)
 
+**Status**: Archived - analysis was integrated into canonical ADR-006
 **Purpose**: Understand the actual data structures and relationships to inform storage architecture decision (ADR-006)
+
+**Note**: This was a supporting document created during the ADR-006 revision process. The analysis has been integrated into the canonical [ADR-006-storage-architecture.md](../ADR-006-storage-architecture.md). Kept here for reference.
 
 ## Entities from Specs
 

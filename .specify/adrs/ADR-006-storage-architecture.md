@@ -1,867 +1,597 @@
-# ADR 006: Storage Architecture for Pin Data
+# ADR-006: Storage Architecture
 
-**Status**: Proposed
-**Date**: 2025-10-21
+**Status**: Accepted
+**Date**: 2025-10-22 (Revised from 2025-10-21)
 **Deciders**: Matt Fisher
 **Related Specs**: 001 (Idea Space Explorer), 009 (Artist Support Links), all future specs
 **Blocks**: Implementation planning for all data-dependent features
 
 ## Context and Problem Statement
 
-We need to decide on the fundamental storage architecture for pin data (and all content entities) before proceeding with detailed implementation planning. The current implementation uses markdown/JSON files with VitePress, but this was an early prototype decision that may not scale to the full feature set envisioned.
+After surveying the actual content in the repository, we discovered that the initial framing of this ADR was incorrect.
 
-**Key question**: Should we continue with file-based storage (markdown/JSON) or migrate to a database-backed approach?
+**Initial assumption**: Choice between markdown/JSON files vs database
+**Actual situation**: We already have structured relational data stored in markdown/YAML as a serialization format
 
-**Why this matters now**:
-- Spec 001 (Idea Space Explorer) defines the Pin data model that all other specs depend on
-- Spec 009 (Artist Support Links) assumes VitePress + file-based storage in its planning
-- Multiple upcoming specs (002, 006, 008) will have similar dependencies
-- Changing storage architecture mid-implementation would be costly
+### What We Actually Have
 
-**Constitution Principle at Stake**:
-- **Principle I: Portability First** - "Content and its structure are portable by default, with minimal dependencies and human-readable formats where possible."
+**Three content patterns**:
+
+1. **Structured Data** (2099+ Pinterest pins, 47+ videos, collections, tags)
+   - Currently: Markdown files with YAML frontmatter or inline hashtags
+   - Reality: This is relational data (pins ↔ collections ↔ tags, many-to-many)
+   - Usage: Derived from platform exports (Spotify, Pinterest, Vimeo)
+   - Editing: Never manually edited after creation, managed via UI/scripts
+
+2. **Authored Documents** (log entries, notes)
+   - Currently: Markdown files with minimal frontmatter
+   - Reality: These are actual documents (human-written, edited over time)
+   - Usage: Personal writing, long-form thoughts
+   - Editing: Frequently edited, tinkered with in text editor
+
+3. **Problem**: Mixing both types in markdown is making frontmatter **less human-readable**
+   - Video frontmatter: 13 lines of YAML, 3 lines of markdown
+   - The serialization format is fighting the data model
+
+### User Requirements (from clarifying questions)
+
+1. ❌ **Don't want to manually edit** structured data (pins, video metadata)
+2. ✅ **Do want to manually edit** authored content (log, notes)
+3. ❌ **Don't need granular Git diffs** per field
+4. ✅ **Want UI for editing** structured data
+5. ✅ **Want AI/ML features eventually** (semantic search: "find similar pins")
+6. ⚠️ **Maybe want to leverage Git more** (as source of truth)
+
+## The Honest Reframing
+
+**This is not "files vs database"**.
+
+This is: **"What's the right storage for structured relational data that needs to be portable, queryable, and UI-editable?"**
+
+The markdown is just a **serialization format** that's becoming inadequate as the data grows more structured.
 
 ## Decision Drivers
 
 ### Must Have (Non-Negotiable)
-1. **Portability**: Can export full dataset in open format
-2. **Git-compatible**: Changes can be version controlled
-3. **Vue compatibility**: Can use Vue 3 components in public views
-4. **Dev/Production separation**: Dev-time tooling separate from public views
-5. **Constitution compliance**: Aligns with all 5 principles
+1. **Separate storage** for structured data vs authored documents
+2. **Portability**: Can export full dataset in open format (Constitution Principle I)
+3. **Git-friendly**: Changes can be version controlled (at least via export)
+4. **UI-editable**: Structured data edited via UI, not files
+5. **Query power**: Handle many-to-many (pins ↔ collections ↔ tags)
+6. **Relationship metadata**: Pin position per-collection (X/Y coordinates)
 
 ### Should Have (Important)
-6. **Query capabilities**: Support complex searches (e.g., "pins with tag X AND support link platform Y")
-7. **Relationship modeling**: Handle collections ↔ pins ↔ tags cleanly
-8. **Performance at scale**: Handle 5000+ pins without degradation
-9. **Developer UX**: Fast iteration, clear debugging, simple mental model
-10. **Migration path**: Can evolve without complete rewrites
+7. **Human-readable exports**: JSON not binary (where reasonable)
+8. **Simple setup**: Minimal dependencies, no server if possible
+9. **Fast queries**: Handle 2000+ pins, complex relationship traversals
+10. **Future-proof**: Can add AI/ML later (embeddings, semantic search)
 
 ### Nice to Have (Desirable)
-11. **Direct file editing**: Can edit data without running an app
-12. **Zero build dependencies**: No database server setup required
-13. **Familiar tools**: Use existing ecosystem (VitePress, markdown, etc.)
+11. **Visual editing tools**: GUI for database browsing
+12. **Familiar technology**: Lower learning curve
+13. **Single file storage**: Like current markdown (easy to backup)
 
-## Options Considered
+## Recommended Architecture: Split by Content Type
 
-### Option A: File-Based Storage (Current - Markdown/JSON + VitePress)
+### For Structured Data: **SQLite + JSON Columns**
 
-**Architecture**:
+**What**: Relational database with JSON flexibility
+**Why**: Best balance of simplicity, power, and portability
+
 ```
-docs/.vitepress/pins/
-├── pin-001.json          # JSON file per pin
-├── pin-002.json
-└── ...
+data/
+└── mattfisher.db         # Single SQLite file
 
-docs/
-├── index.md              # Markdown content
-├── collections/
-│   └── jazz.md           # Collection pages
+Schema:
+┌─────────────────────────────────────────────┐
+│ pins                                        │
+├─────────────┬───────────────────────────────┤
+│ id          │ TEXT PRIMARY KEY              │
+│ title       │ TEXT                          │
+│ url         │ TEXT                          │
+│ source      │ TEXT (spotify/pinterest/...)  │
+│ data        │ JSON (flexible metadata)      │
+│ created_at  │ TEXT (ISO-8601)              │
+└─────────────┴───────────────────────────────┘
+
+┌─────────────────────────────────────────────┐
+│ collections                                 │
+├─────────────┬───────────────────────────────┤
+│ id          │ TEXT PRIMARY KEY              │
+│ name        │ TEXT                          │
+│ visibility  │ TEXT (public/private)         │
+│ data        │ JSON (description, metadata)  │
+└─────────────┴───────────────────────────────┘
+
+┌─────────────────────────────────────────────┐
+│ collection_pins (relationship table)        │
+├─────────────┬───────────────────────────────┤
+│ collection  │ TEXT REFERENCES collections   │
+│ pin_id      │ TEXT REFERENCES pins          │
+│ position    │ JSON ({x: 100, y: 200})      │
+│ added_at    │ TEXT (ISO-8601)              │
+│ PRIMARY KEY │ (collection_id, pin_id)      │
+└─────────────┴───────────────────────────────┘
+
+┌─────────────────────────────────────────────┐
+│ tags                                        │
+├─────────────┬───────────────────────────────┤
+│ name        │ TEXT PRIMARY KEY              │
+└─────────────┴───────────────────────────────┘
+
+┌─────────────────────────────────────────────┐
+│ pin_tags (relationship table)               │
+├─────────────┬───────────────────────────────┤
+│ pin_id      │ TEXT REFERENCES pins          │
+│ tag_name    │ TEXT REFERENCES tags          │
+│ PRIMARY KEY │ (pin_id, tag_name)           │
+└─────────────┴───────────────────────────────┘
+
+┌─────────────────────────────────────────────┐
+│ videos                                      │
+├─────────────┬───────────────────────────────┤
+│ id          │ TEXT PRIMARY KEY              │
+│ title       │ TEXT                          │
+│ vimeo_id    │ TEXT                          │
+│ duration    │ INTEGER                       │
+│ public      │ BOOLEAN                       │
+│ data        │ JSON (provider, tags, etc)    │
+│ created_at  │ TEXT                          │
+└─────────────┴───────────────────────────────┘
 ```
 
-**How it works**:
-- Dev mode: Edit JSON files directly or via Vue dev tools
-- Build: VitePress reads JSON, generates static HTML with Vue components
-- Public: Static HTML + Vue components (SSG, not SSR)
+**JSON Column Examples**:
+```json
+// pins.data column
+{
+  "artist": "Asake",
+  "year": 2023,
+  "popularity": "medium",
+  "supportLinks": [
+    {
+      "platform": "Bandcamp",
+      "url": "https://artist.bandcamp.com",
+      "linkType": "purchase"
+    }
+  ]
+}
+
+// collection_pins.position column
+{
+  "x": 150,
+  "y": 300,
+  "z": 0
+}
+```
+
+**Query Examples**:
+```sql
+-- Find all pins by artist "Asake"
+SELECT * FROM pins
+WHERE json_extract(data, '$.artist') = 'Asake';
+
+-- Find pins in collection "jazz" with Bandcamp support link
+SELECT p.*,
+       json_extract(cp.position, '$.x') as x,
+       json_extract(cp.position, '$.y') as y
+FROM pins p
+JOIN collection_pins cp ON p.id = cp.pin_id
+JOIN collections c ON cp.collection_id = c.id
+WHERE c.name = 'jazz'
+  AND EXISTS(
+    SELECT 1 FROM json_each(p.data, '$.supportLinks')
+    WHERE json_extract(value, '$.platform') = 'Bandcamp'
+  );
+
+-- Export all pins as JSON (single query)
+SELECT json_group_array(
+  json_object(
+    'id', id,
+    'title', title,
+    'url', url,
+    'source', source,
+    'data', json(data),
+    'created_at', created_at
+  )
+) FROM pins;
+```
+
+**Implementation**: `better-sqlite3` npm package
+```javascript
+import Database from 'better-sqlite3';
+
+const db = new Database('data/mattfisher.db');
+
+// Create pin with JSON data
+const insert = db.prepare(`
+  INSERT INTO pins (id, title, url, source, data, created_at)
+  VALUES (?, ?, ?, ?, json(?), ?)
+`);
+
+insert.run(
+  'pin-001',
+  'Amazing Jazz Album',
+  'https://spotify.com/album/xyz',
+  'spotify',
+  JSON.stringify({
+    artist: 'Asake',
+    year: 2023,
+    tags: ['jazz', 'music'],
+    supportLinks: [{platform: 'Bandcamp', url: '...'}]
+  }),
+  new Date().toISOString()
+);
+
+// Query with JSON extraction
+const findJazz = db.prepare(`
+  SELECT * FROM pins p
+  JOIN pin_tags pt ON p.id = pt.pin_id
+  WHERE pt.tag_name = 'jazz'
+`);
+
+const jazzPins = findJazz.all();
+```
 
 **Pros**:
-- ✅ **Portability**: Raw files, no export needed (human-readable JSON)
-- ✅ **Git-compatible**: Every change tracked automatically
-- ✅ **Zero dependencies**: No database server, just Node.js
-- ✅ **Direct editing**: Can edit JSON in any text editor
-- ✅ **Existing work**: ~80% of VitePress/Vue work is reusable
-- ✅ **Constitution compliant**: Strong alignment with Principle I
+- ✅ **Simple setup**: Single file, zero server, `npm install better-sqlite3`
+- ✅ **Powerful queries**: SQL for relationships, JSON functions for flexible data
+- ✅ **Relationship metadata**: Position per collection in JOIN table
+- ✅ **Flexible schema**: JSON columns for varying metadata (artist, year, etc.)
+- ✅ **Portable**: Built-in JSON export (one SQL query dumps everything)
+- ✅ **Performant**: Indexes on JSON fields, handles 10k+ pins easily
+- ✅ **GUI tools**: DB Browser for SQLite, TablePlus (free), Beekeeper Studio
+- ✅ **Future-proof**: Can add vector columns later for AI/ML (SQLite VSS extension)
+- ✅ **Git-friendly**: Export JSON to Git for version control
+- ✅ **Industry standard**: SQLite is everywhere (browsers, mobile, embedded)
 
 **Cons**:
-- ❌ **Query limitations**: Complex searches require loading all files, filtering in memory
-- ❌ **Relationship modeling**: Manual foreign key tracking (pin IDs in collection files)
-- ❌ **Atomic updates**: Read file → parse → modify → write (race conditions possible)
-- ❌ **Performance at scale**: 1000+ files = slow file I/O
-- ❌ **Data integrity**: No schema enforcement, easy to create invalid JSON
+- ⚠️ **Learning curve**: Need to learn SQL (but widely known, lots of resources)
+- ⚠️ **JSON queries verbose**: `json_extract()` syntax is longer than native JS
+- ⚠️ **Binary format**: DB file not human-readable (but export is trivial)
+- ⚠️ **Migration needed**: Convert existing markdown to database schema
 
-**Example - Complex Query Challenge**:
+**Constitution Alignment**:
+- ✅ **Principle I (Portability)**: JSON export is built-in, one query dumps all data
+- ✅ **Principle II (Exploration)**: Manual UI editing, no automation
+- ✅ **Principle III (Public/Private)**: Visibility flag in collections table
+- ✅ **Principle IV (Simple Data Model)**: Clear schema, normalized tables
+- ✅ **Principle V (Spatial Metaphor)**: Position stored in collection_pins
+
+---
+
+### For Authored Documents: **Keep Markdown**
+
+**What**: Markdown files with minimal frontmatter
+**Why**: These are actual documents, not structured data
+
+```
+docs/
+├── log/
+│   └── entries.md        # Microblog posts (keep as-is)
+├── notes/
+│   ├── what-is-this.md   # Long-form writing (keep as-is)
+│   └── ...
+```
+
+**No change needed** - this works well for human-authored content.
+
+**Editing**: Text editor, Git commits for version control
+
+---
+
+### Export Strategy (Satisfies Portability)
+
+**Dev Mode**: Work directly with SQLite database
+**Build Time**: Export database to JSON, commit to Git
+**Version Control**: JSON exports tracked in Git (not binary DB)
+
+```bash
+# Export script
+npm run export:database
+
+# Generates:
+exports/
+├── pins.json            # All pins with metadata
+├── collections.json     # All collections
+├── videos.json         # All videos
+└── relationships.json  # collection_pins, pin_tags
+```
+
+**Git workflow**:
+```bash
+# Make changes in database via UI
+# Export to JSON
+npm run export:database
+
+# Commit JSON exports
+git add exports/
+git commit -m "Add new jazz collection with 50 pins"
+
+# JSON diffs show what changed
+git diff exports/pins.json
+```
+
+**Constitution Compliance**: Exported JSON is human-readable open format.
+
+---
+
+## Alternative Options Considered
+
+### Option B: CouchDB (Pure JSON Document Store)
+
+**What**: Document database that stores JSON files on disk
+
+**Pros**:
+- ✅ JSON-native (human-readable on disk)
+- ✅ Built-in web UI (Fauxton)
+- ✅ No schema needed
+
+**Cons**:
+- ❌ **Server required** (not single-file like SQLite)
+- ❌ **Relationships manual** (arrays of IDs, no foreign keys)
+- ❌ **Complex queries harder** (MapReduce not as intuitive as SQL)
+- ❌ **More setup** (install CouchDB server)
+
+**When to choose**: If you strongly prefer JSON-native storage and don't mind running a server.
+
+---
+
+### Option C: ArangoDB (Multi-Model)
+
+**What**: Graph + Document database in one
+
+**Pros**:
+- ✅ **Perfect data model fit**: Graph for relationships, document for content
+- ✅ **Relationship metadata first-class**: Position on graph edges
+- ✅ **Built-in web UI**: Excellent graph visualization
+- ✅ **AQL query language**: Works for both graph and document queries
+
+**Cons**:
+- ❌ **Complex setup**: Requires Java, heavier than SQLite
+- ❌ **Learning curve**: AQL + graph concepts unfamiliar
+- ❌ **Overkill**: More power than you likely need
+- ❌ **Binary format**: Requires export for portability
+
+**When to choose**: If relationship traversal queries dominate and you want visual graph editing.
+
+---
+
+### Option D: Pure JSON Files (Structured)
+
+**What**: Individual JSON files per entity, indexed at runtime
+
+```
+data/
+├── pins/
+│   ├── pin-001.json
+│   ├── pin-002.json
+├── collections/
+│   ├── coll-001.json
+```
+
+**Pros**:
+- ✅ **Human-readable**: Can inspect any file
+- ✅ **Git-friendly**: Granular diffs per entity
+- ✅ **Zero dependencies**: No database needed
+
+**Cons**:
+- ❌ **No relationships**: Manual ID management, no integrity
+- ❌ **Slow at scale**: Loading 2000+ files into memory
+- ❌ **No indexes**: Every query is linear scan
+- ❌ **No UI tools**: Need to build everything custom
+
+**When to choose**: If you have <100 items and prioritize simplicity over query power.
+
+---
+
+### Option E: Markdown + Search Index (Status Quo Enhanced)
+
+**What**: Keep current markdown, add Lunr.js/Pagefind index at build time
+
+**Pros**:
+- ✅ **Minimal change**: Keep current structure
+- ✅ **Git-friendly**: Already working
+- ✅ **Human-readable**: Markdown + inline tags
+
+**Cons**:
+- ❌ **Frontmatter still unwieldy**: Doesn't solve the core problem
+- ❌ **No UI editing**: Still manual file editing
+- ❌ **Weak queries**: Search index can't do complex relationships
+- ❌ **No relationship metadata**: Position per collection impossible
+- ❌ **Performance degrades**: Parsing 2000+ markdown files on every dev start
+
+**When to choose**: If you want to avoid any database, willing to accept limitations.
+
+---
+
+## Comparison Matrix
+
+| Criterion | SQLite + JSON | CouchDB | ArangoDB | JSON Files | Markdown + Index |
+|-----------|--------------|---------|----------|----------|------------------|
+| **Setup Complexity** | 🟢 Low (1 file) | 🟡 Medium (server) | 🔴 High (Java) | 🟢 Minimal | 🟢 Minimal |
+| **Query Power** | 🟢 Excellent | 🟡 Good | 🟢 Excellent | 🔴 Weak | 🔴 Weak |
+| **Relationships** | 🟢 Foreign keys | 🔴 Manual | 🟢 Graph edges | 🔴 Manual | 🔴 Manual |
+| **Position-per-Collection** | 🟢 JOIN table | 🟡 Nested JSON | 🟢 Edge properties | 🔴 Hard | 🔴 Hard |
+| **JSON Export** | 🟢 Built-in | 🟢 Native | 🟡 Export needed | 🟢 Already JSON | 🟡 Parse MD |
+| **Human-Readable** | 🔴 Binary (export OK) | 🟢 JSON on disk | 🔴 Binary | 🟢 JSON files | 🟢 Markdown |
+| **UI Tools** | 🟢 Many free GUIs | 🟢 Fauxton (built-in) | 🟢 Web UI (built-in) | 🔴 Build custom | 🔴 Text editor |
+| **Performance (2k pins)** | 🟢 Excellent | 🟢 Good | 🟢 Excellent | 🔴 Slow | 🔴 Slow |
+| **Git-Friendly** | 🟡 Via export | 🟢 JSON files | 🟡 Via export | 🟢 Native | 🟢 Native |
+| **AI/ML Ready** | 🟢 VSS extension | 🔴 Limited | 🟢 Vector support | 🔴 No | 🔴 No |
+| **Learning Curve** | 🟡 SQL (familiar) | 🟡 MapReduce | 🔴 AQL + graphs | 🟢 Minimal | 🟢 Minimal |
+| **Constitution I** | 🟢 JSON export | 🟢 Native JSON | 🟡 Export needed | 🟢 Native JSON | 🟢 Markdown |
+
+## Recommendation
+
+**Primary**: **SQLite + JSON Columns** (Option A)
+
+**Why**:
+1. Best balance of simplicity (single file) and power (SQL + JSON)
+2. Handles relationships properly (foreign keys, JOINs)
+3. Stores position-per-collection cleanly (relationship table)
+4. JSON export built-in (satisfies Constitution Principle I)
+5. Excellent tooling (DB Browser, TablePlus, many free GUIs)
+6. Future-proof (add vector columns for AI/ML later)
+7. Industry standard (SQLite is everywhere, won't go away)
+
+**Alternative**: **CouchDB** if you strongly prefer JSON-native storage and don't mind running a server.
+
+**Don't choose**:
+- Markdown + Index (doesn't solve core problem: frontmatter is unwieldy)
+- Pure JSON files (too slow at scale, no query power)
+- ArangoDB (overkill for current needs, complex setup)
+
+---
+
+## Implementation Plan
+
+### Phase 1: Database Setup (1 day)
+1. Install `better-sqlite3`
+2. Create schema (pins, collections, tags, relationship tables)
+3. Create indexes on commonly queried JSON fields
+4. Write export script (database → JSON files)
+
+### Phase 2: Migration (2-3 days)
+1. Parse existing markdown/YAML files
+2. Extract structured data (pins, videos, collections, tags)
+3. Import into SQLite with proper relationships
+4. Verify data integrity (all relationships preserved)
+
+### Phase 3: Dev UI (3-5 days)
+1. Create Vue components for CRUD operations
+2. Pin editor (title, URL, tags, support links)
+3. Collection manager (create, add/remove pins, set visibility)
+4. Spatial canvas (drag pins, save positions to collection_pins table)
+
+### Phase 4: Build Integration (1 day)
+1. Update VitePress build to query SQLite
+2. Export JSON before build
+3. Commit JSON exports to Git
+
+### Phase 5: Verify (1 day)
+1. Test all queries from specs (001, 009)
+2. Verify export/import round-trips losslessly
+3. Test spatial position per collection
+4. Performance test with 2000+ pins
+
+**Total Estimate**: 1-2 weeks
+
+---
+
+## Migration Strategy
+
+### Converting Existing Content
+
+**Pins** (from `docs/pins/spotify.md`, `pinterest-pins.md`):
 ```javascript
-// Find all pins with tag "jazz" AND a Bandcamp support link
-// Requires: Read all 500 JSON files, parse, filter in memory
-const allPins = await loadAllPins(); // Slow!
-const results = allPins.filter(p =>
-  p.tags.includes('jazz') &&
-  p.supportLinks?.some(l => l.platform === 'Bandcamp')
+// Parse markdown line:
+// - [Title](url) #tag1:val #tag2:val #collection:name
+
+const parsePinLine = (line) => {
+  const [, title, url] = line.match(/\[(.+?)\]\((.+?)\)/);
+  const tags = line.match(/#(\w+):(\w+)/g).map(tag => {
+    const [key, val] = tag.slice(1).split(':');
+    return {key, val};
+  });
+
+  return {
+    id: generateId(url),
+    title,
+    url,
+    source: tags.find(t => t.key === 'source')?.val,
+    data: {
+      artist: tags.find(t => t.key === 'artist')?.val,
+      year: tags.find(t => t.key === 'year')?.val,
+      // ... other metadata
+    }
+  };
+};
+
+// Insert into SQLite
+db.prepare(`
+  INSERT INTO pins (id, title, url, source, data)
+  VALUES (?, ?, ?, ?, json(?))
+`).run(pin.id, pin.title, pin.url, pin.source, JSON.stringify(pin.data));
+```
+
+**Videos** (from `docs/workbook/videos/*.md`):
+```javascript
+// Parse YAML frontmatter
+const matter = require('gray-matter');
+const {data} = matter.read('docs/workbook/videos/video-001.md');
+
+// Insert into SQLite
+db.prepare(`
+  INSERT INTO videos (id, title, vimeo_id, duration, public, data)
+  VALUES (?, ?, ?, ?, ?, json(?))
+`).run(
+  data.vimeoId,
+  data.title,
+  data.vimeoId,
+  data.duration,
+  data.public,
+  JSON.stringify({
+    provider: data.media?.provider,
+    tags: data.tags,
+    date: data.date
+  })
 );
 ```
 
-**Existing Work Assessment**:
-- Vue components (theme/components/): **Portable** to any Vue SSG
-- VitePress config/plugins: **Not portable** (VitePress-specific)
-- Markdown content: **Portable** (any SSG can consume)
-- JSON data files: **Portable** (can import to database)
-- **Estimate**: ~70% of existing work is reusable if we switch
+**No data loss**: All metadata preserved in JSON columns.
 
 ---
 
-### Option B: Graph Database (Neo4j, ArangoDB)
+## Open Questions
 
-**Architecture**:
-```
-data/
-└── neo4j/                # Neo4j database (or ArangoDB)
-    ├── data/
-    └── logs/
+1. **Dev UI vs Desktop GUI**: Build custom Vue UI or use DB Browser for SQLite?
+   - **Recommendation**: Start with DB Browser (free, works immediately), build custom UI later if needed
 
-dev-tools/
-└── graph-explorer/       # Visual graph editor
-    ├── NodeEditor.vue
-    └── RelationshipViz.vue
+2. **Export frequency**: Export on every save or on-demand?
+   - **Recommendation**: On-demand (via `npm run export:database`), commit when ready
 
-dist/                     # Generated static site
-├── index.html
-└── ...
-```
+3. **Schema migrations**: How to handle schema changes?
+   - **Recommendation**: SQLite has `ALTER TABLE` for adding columns, JSON columns are schema-flexible
 
-**How it works**:
-- Dev mode: Neo4j graph database with visual node/edge editor
-- Data model: Nodes (Pin, Collection, Tag) and Relationships (CONTAINS, HAS_TAG, HAS_SUPPORT_LINK)
-- Build: Export graph to JSON, generate static site
-- Public: Static HTML + Vue components
-
-**Pros**:
-- ✅ **Many-to-many native**: Collections ↔ Pins ↔ Tags modeled as graph edges (no join tables)
-- ✅ **Relationship metadata**: Store pin position per-collection on the CONTAINS relationship
-- ✅ **Traversal queries**: "Find all pins in collection X with tag Y" is natural Cypher query
-- ✅ **Visual thinking**: Graph database matches spatial/relationship-heavy mental model
-- ✅ **Flexible schema**: Easy to add new node types and relationships
-- ✅ **Performance at scale**: Graph traversals are O(1) per hop (not O(n) like files)
-
-**Cons**:
-- ❌ **Complexity**: Neo4j/ArangoDB is heavier than SQLite (requires Java for Neo4j)
-- ❌ **Learning curve**: Cypher query language (Neo4j) or AQL (ArangoDB) unfamiliar
-- ❌ **Portability concern**: Binary graph database, export to JSON required
-- ❌ **Deployment**: Neo4j server process (not just a file like SQLite)
-- ❌ **Overkill risk**: If relationships are simple, graph DB may be over-engineered
-
-**Data Model Example**:
-```cypher
-// Nodes
-(p:Pin {id: 'pin-001', title: 'Jazz Album', url: '...'})
-(c:Collection {id: 'coll-001', name: 'Favorite Jazz', visibility: 'public'})
-(t:Tag {name: 'jazz'})
-(sl:SupportLink {platform: 'Bandcamp', url: '...'})
-
-// Relationships (edges)
-(c)-[:CONTAINS {x: 100, y: 200, addedAt: '2025-10-21'}]->(p)
-(p)-[:HAS_TAG]->(t)
-(p)-[:HAS_SUPPORT_LINK]->(sl)
-```
-
-**Example Query - Complex Relationship Traversal**:
-```cypher
-// Find all public collections containing pins with tag "jazz" AND Bandcamp support link
-MATCH (c:Collection {visibility: 'public'})-[:CONTAINS]->(p:Pin)-[:HAS_TAG]->(t:Tag {name: 'jazz'})
-WHERE EXISTS((p)-[:HAS_SUPPORT_LINK]->(:SupportLink {platform: 'Bandcamp'}))
-RETURN c.name, p.title, p.url
-```
-
-**When to Choose This**:
-- ✅ You expect heavy cross-referencing (pins in 5+ collections each)
-- ✅ Relationship metadata is important (pin position per collection context)
-- ✅ You want visual graph editor for exploring connections
-- ✅ Spatial/relationship thinking is core to your mental model
-
-**Constitution Alignment**:
-- ⚠️ Principle I (Portability): Requires export to JSON (Cypher export is also possible)
-- ✅ Can export full graph to JSON with relationships intact
-- ⚠️ Not "human-readable by default" but relationships are explicit
+4. **Vector embeddings**: When to add AI/ML features?
+   - **Recommendation**: Add later via SQLite VSS extension when needed (doesn't require migration)
 
 ---
 
-### Option C: Document Database (MongoDB, CouchDB)
-
-**Architecture**:
-```
-data/
-└── mongodb/              # MongoDB (or CouchDB with JSON files)
-    ├── pins/
-    │   ├── pin-001.json  # Self-contained documents
-    │   └── pin-002.json
-    └── collections/
-        └── coll-001.json
-
-dev-tools/
-└── document-editor/      # JSON document editor
-    └── PinEditor.vue
-
-dist/                     # Generated static site
-├── index.html
-└── ...
-```
-
-**How it works**:
-- Dev mode: MongoDB or CouchDB (CouchDB is actually file-based JSON)
-- Data model: JSON documents with embedded arrays or ID references
-- Build: Export documents to JSON (trivial for CouchDB, simple for MongoDB)
-- Public: Static HTML + Vue components
-
-**Pros**:
-- ✅ **JSON-native**: Documents are already JSON (easy export, human-readable)
-- ✅ **Flexible schema**: No rigid schema, easy to evolve documents
-- ✅ **Self-contained entities**: Pin document has all its data (title, URL, tags, support links)
-- ✅ **CouchDB option**: CouchDB stores documents as JSON files (hybrid file/DB approach)
-- ✅ **Query flexibility**: MongoDB aggregation pipeline for complex queries
-- ✅ **Constitution friendly**: JSON export is trivial and lossless
-
-**Cons**:
-- ❌ **Many-to-many complexity**: Collections ↔ Pins requires manual management (array of IDs)
-- ❌ **Denormalization vs duplication**: Either duplicate data or manually join via IDs
-- ❌ **Complex queries harder**: Aggregation pipelines are verbose for multi-hop relationships
-- ❌ **Relationship integrity**: No foreign keys (easy to create orphaned references)
-- ⚠️ **MongoDB deployment**: MongoDB server required (though lightweight)
-
-**Data Model Example (Embedded)**:
-```json
-// Pin document (embedded approach)
-{
-  "_id": "pin-001",
-  "title": "Jazz Album",
-  "url": "https://...",
-  "visibility": "public",
-  "collectionIds": ["coll-001", "coll-002"],  // References (manual join)
-  "tags": ["jazz", "music"],                   // Embedded
-  "supportLinks": [                            // Embedded
-    {"platform": "Bandcamp", "url": "..."}
-  ],
-  "spatialPositions": {                        // Position per collection
-    "coll-001": {"x": 100, "y": 200},
-    "coll-002": {"x": 50, "y": 75}
-  }
-}
-
-// Collection document
-{
-  "_id": "coll-001",
-  "name": "Favorite Jazz",
-  "visibility": "public",
-  "pinIds": ["pin-001", "pin-002"]  // References (manual join)
-}
-```
-
-**Example Query - Manual Join**:
-```javascript
-// Find all public collections containing pins with tag "jazz" AND Bandcamp support link
-const matchingPins = await db.pins.find({
-  tags: "jazz",
-  "supportLinks.platform": "Bandcamp"
-}).toArray();
-
-const pinIds = matchingPins.map(p => p._id);
-
-const publicCollections = await db.collections.find({
-  visibility: "public",
-  pinIds: { $in: pinIds }
-}).toArray();
-```
-
-**CouchDB Variant**:
-- CouchDB stores documents as individual JSON files (like your current approach)
-- Adds indexing, querying, replication without losing file-based benefits
-- **Hybrid**: Files + database index (best of both worlds?)
-
-**When to Choose This**:
-- ✅ You like JSON documents and want flexible schema
-- ✅ Relationships are moderate (not too many cross-references)
-- ✅ You want easy export/portability (JSON native)
-- ✅ You're willing to manage many-to-many manually
-
-**Constitution Alignment**:
-- ✅ Principle I (Portability): Strong (JSON export is native format)
-- ✅ Human-readable (JSON documents)
-- ⚠️ Manual relationship management (no integrity enforcement)
-
----
-
-### Option D: Relational Database (SQLite, PostgreSQL)
-
-**Architecture**:
-```
-data/
-└── mattfisher.db         # SQLite database file
-
-dev-tools/
-└── pin-manager/          # Dev UI for database editing
-    ├── PinEditor.vue
-    └── CollectionManager.vue
-
-dist/                     # Generated static site
-├── index.html
-└── ...
-```
-
-**How it works**:
-- Dev mode: SQLite database, edit via custom dev UI (Vue components)
-- Build: Read from database, generate static HTML with SSG (Nuxt static, VitePress alternative, or custom Vite)
-- Public: Static HTML + Vue components (same as Option A)
-
-**Pros**:
-- ✅ **Query capabilities**: SQL for complex searches (fast, expressive)
-- ✅ **Relationship modeling**: Foreign keys, joins, constraints (database native)
-- ✅ **Atomic updates**: ACID transactions, no race conditions
-- ✅ **Performance at scale**: Indexes, query optimization (handles 10k+ pins)
-- ✅ **Data integrity**: Schema enforcement, validation at database level
-- ✅ **Developer UX**: Rich dev tools (database browser, query inspector)
-
-**Cons**:
-- ❌ **Portability reduced**: Database is binary (not human-readable), requires export step
-- ❌ **Git compatibility**: Binary file diffs not useful, need export-to-JSON for version control
-- ❌ **Migration cost**: Need to rebuild dev UI, data loading, possibly choose new SSG
-- ❌ **Dependency added**: SQLite (though lightweight and ubiquitous)
-- ❌ **Constitution tension**: Principle I prefers "human-readable formats where possible"
-
-**Example - Complex Query Advantage**:
-```sql
--- Same query as above, but fast and clean
-SELECT p.* FROM pins p
-JOIN pin_tags pt ON p.id = pt.pin_id
-JOIN support_links sl ON p.id = sl.pin_id
-WHERE pt.tag = 'jazz'
-  AND sl.platform = 'Bandcamp';
-```
-
-**SSG Options**:
-- **Nuxt 3 (static mode)**: Full-featured, large bundle, Vue 3 native
-- **VitePress with database plugin**: Keep VitePress, load from DB instead of files
-- **Astro**: Multi-framework, but less Vue-focused
-- **Custom Vite + Vue SSG**: Lightweight, full control, more dev work
-
----
-
-### Option E: Hybrid Approach (Database Dev, Export to Markdown Build)
-
-**Architecture**:
-```
-data/
-└── mattfisher.db         # SQLite database (dev mode)
-
-docs/.vitepress/pins/
-├── pin-001.json          # Exported JSON (build time)
-└── ...
-
-docs/
-└── index.md              # VitePress content (unchanged)
-```
-
-**How it works**:
-- Dev mode: SQLite database for rich queries and fast updates
-- Build step: Export database to JSON files (one-time at build)
-- Build: VitePress reads exported JSON (same as Option A)
-- Public: Static HTML + Vue components (same as Option A)
-- Version control: Commit exported JSON files, not database
-
-**Pros**:
-- ✅ **Best of both worlds**: Database queries in dev, file portability for build
-- ✅ **Portability maintained**: Export is standard JSON (human-readable)
-- ✅ **Git-compatible**: Version control exported JSON (meaningful diffs)
-- ✅ **Keep VitePress**: No SSG migration needed
-- ✅ **Query capabilities**: Full SQL in dev mode
-- ✅ **Gradual migration**: Can implement incrementally
-
-**Cons**:
-- ❌ **Two storage systems**: Database AND files (complexity)
-- ❌ **Export step required**: Build process more complex
-- ❌ **Sync challenges**: Database is source of truth, exported files can drift
-- ❌ **Git diffs noisy**: Large JSON files change frequently (many line diffs)
-- ❌ **Partial solution**: Doesn't solve all problems of either approach
-
-**Example Workflow**:
-```bash
-# Dev mode: Work with database
-npm run dev  # Starts dev server + database-backed UI
-
-# Build: Export to JSON, then build site
-npm run export  # SQLite → JSON files
-npm run docs:build  # VitePress build (reads JSON)
-
-# Git: Commit exported JSON (not database)
-git add docs/.vitepress/pins/*.json
-git commit -m "Add new pins"
-```
-
-**Key Question**: Is the export step worth the dev-time database benefits?
-
----
-
-### Option F: Defer Decision (Implement with Files, Migrate Later if Needed)
-
-**Architecture**: Same as Option A (file-based)
-
-**Strategy**:
-- Implement specs 001-009 with markdown/JSON + VitePress
-- Abstract storage behind service layer (e.g., `pins.js` with `loadPin()`, `savePin()`)
-- Monitor for pain points (slow queries, relationship complexity)
-- Migrate to database if/when file-based becomes limiting
-- Migration cost deferred but accepted
-
-**Pros**:
-- ✅ **Start immediately**: No decision paralysis
-- ✅ **Learn by doing**: Real usage data informs future decision
-- ✅ **Service layer**: If abstracted well, migration is easier
-- ✅ **Keep existing work**: No immediate migration cost
-- ✅ **Validate assumptions**: May discover file-based is sufficient
-
-**Cons**:
-- ❌ **Technical debt risk**: May build on wrong foundation
-- ❌ **Migration cost later**: Harder to migrate with more features built
-- ❌ **Uncertainty**: Don't know if/when migration will be needed
-- ❌ **Possible rework**: Features might need redesign for database
-
-**Key Assumption**: File-based limitations (if any) won't appear until 500+ pins or complex relationship queries.
-
----
-
-## Decision Criteria & Evaluation
-
-### Criterion 1: Constitution Alignment
-
-**Principle I: Portability First**
-- "Content and its structure are portable by default, with minimal dependencies and human-readable formats **where possible**."
-
-**Question**: Does "where possible" allow for a database if export is simple?
-
-| Option | Compliance | Notes |
-|--------|-----------|-------|
-| **A (Files)** | ✅ Strong | Raw JSON files, zero export step |
-| **B (Database)** | ⚠️ Conditional | Binary database, but JSON export trivial (`SELECT * → JSON`) |
-| **C (Hybrid)** | ✅ Strong | Database in dev, but exported JSON is versioned/portable |
-| **D (Defer)** | ✅ Strong | Start with files, reassess later |
-
-**My interpretation**: Database doesn't violate Principle I if:
-1. Export to open format (JSON) is simple (one command)
-2. Export is lossless (no data lost)
-3. Export is versioned (Git tracks human-readable JSON)
-
-**Hybrid (Option C)** might be the sweet spot: Database power with file portability.
-
----
-
-### Criterion 2: Query Complexity
-
-**What queries do specs require?**
-
-**From Spec 001 (Idea Space Explorer)**:
-- Find pins by tag(s)
-- Find pins in collection
-- Find pins by visibility (public/private)
-- Search pins by title/description
-
-**From Spec 009 (Artist Support Links)**:
-- Find pins with support links from platform X
-- Find pins with linkType Y
-
-**From Spec 007 (Collection Visibility Model)**:
-- Find all collections containing pin X
-- Find all pins in collection Y with tag Z
-
-**Complexity Assessment**:
-
-| Query Type | File-Based | Database |
-|-----------|-----------|----------|
-| Single pin by ID | ✅ Fast (`readFile`) | ✅ Fast (`SELECT WHERE id`) |
-| All pins with tag X | ⚠️ Load all, filter | ✅ Fast (`SELECT JOIN`) |
-| Pins in collection Y | ⚠️ Load collection + all pins | ✅ Fast (`SELECT JOIN`) |
-| Tag X AND platform Y | ❌ Load all, double filter | ✅ Fast (`SELECT JOIN x2`) |
-| Relationship queries | ❌ Manual joins in code | ✅ Native SQL joins |
-
-**Question for you**: How often will you do complex queries vs simple lookups?
-- If mostly browsing/adding pins → Files probably fine
-- If frequently reorganizing/searching → Database shines
-
----
-
-### Criterion 3: Scale Expectations
-
-**How many pins do you expect?**
-
-| Scale | File-Based Performance | Database Performance |
-|-------|----------------------|---------------------|
-| **10-50 pins** | ✅ Excellent (<50ms) | ✅ Excellent (<10ms) |
-| **50-200 pins** | ✅ Good (50-200ms) | ✅ Excellent (<20ms) |
-| **200-500 pins** | ⚠️ Acceptable (200-500ms) | ✅ Excellent (<50ms) |
-| **500-1000 pins** | ❌ Slow (500ms-2s) | ✅ Good (50-100ms) |
-| **1000+ pins** | ❌ Very slow (2s+) | ✅ Excellent (<200ms) |
-
-**Question for you**: What's your realistic pin count in 1 year? 2 years?
-
-**File-based tipping point**: ~500 pins is where load-all-files becomes painful.
-
----
-
-### Criterion 4: Migration Cost
-
-**What gets thrown away with each option?**
-
-| Component | Option A (Keep) | Option B (Database) | Option C (Hybrid) |
-|-----------|----------------|-------------------|------------------|
-| **Vue components** | ✅ Keep all | ✅ Keep all | ✅ Keep all |
-| **VitePress config** | ✅ Keep | ❌ Lose (new SSG) | ✅ Keep |
-| **Markdown content** | ✅ Keep | ⚠️ Convert | ✅ Keep |
-| **JSON data files** | ✅ Keep | ⚠️ Import to DB | ⚠️ Use as export target |
-| **Dev tools** | ✅ Keep | ❌ Rebuild | ⚠️ Rebuild (DB UI) |
-
-**Estimated migration effort**:
-- **Option B (Full database)**: 1-2 weeks (rebuild dev UI, choose SSG, migrate data)
-- **Option C (Hybrid)**: 3-5 days (add database layer, export script, keep VitePress)
-- **Option D → B (Defer, then migrate)**: 2-3 weeks (migration cost + refactor cost)
-
----
-
-### Criterion 5: Developer Experience
-
-**Day-to-day workflow comparison**:
-
-**Option A (Files)**:
-```bash
-# Add a pin
-vim docs/.vitepress/pins/pin-042.json  # Direct file edit
-npm run dev  # See changes
-
-# Search for pins with tag "jazz"
-grep -r "jazz" docs/.vitepress/pins/  # Unix tools work!
-
-# Backup
-git commit -am "Add jazz pins"  # Just Git
-```
-
-**Option B (Database)**:
-```bash
-# Add a pin
-npm run dev  # Open dev UI, use form/modal
-# OR
-sqlite3 data/mattfisher.db "INSERT INTO pins ..."
-
-# Search for pins with tag "jazz"
-sqlite3 data/mattfisher.db "SELECT * FROM pins JOIN pin_tags WHERE tag='jazz'"
-
-# Backup
-npm run export  # Export to JSON
-git commit -am "Add jazz pins"  # Commit exported JSON
-```
-
-**Option C (Hybrid)**:
-```bash
-# Add a pin (same as Option B)
-npm run dev  # Dev UI with database
-
-# Search for pins with tag "jazz" (same as Option B)
-sqlite3 data/mattfisher.db "SELECT ..."
-
-# Build
-npm run export  # DB → JSON
-npm run docs:build  # VitePress build
-
-# Backup
-git add docs/.vitepress/pins/*.json  # Commit exported files
-git commit -m "Add jazz pins"
-```
-
-**Question for you**: Do you prefer:
-- Direct file editing (Option A) - more Unix-like, editor-friendly
-- App-based editing (Option B/C) - more GUI, form validation
-
----
-
-## Constitution Deep-Dive: Principle I
-
-Let me examine whether database storage violates **Principle I: Portability First**.
-
-### Principle I Full Text
-> "Content and its structure are portable by default, with minimal dependencies and human-readable formats **where possible**."
-
-### Key Phrase: "Where Possible"
-
-This suggests pragmatism, not absolutism. The principle doesn't say "always use human-readable formats" but rather "where possible."
-
-**Interpretation**: If a database provides essential capabilities (query performance, relationship integrity) that file-based can't deliver at scale, AND if export to human-readable format is trivial, then it might still be compliant.
-
-### Compliance Test Questions
-
-1. **Can you export full dataset in open format?**
-   - Files: Yes (already open JSON)
-   - Database: Yes (JSON export via SQL, one command)
-   - **Both pass ✅**
-
-2. **Is export lossless?**
-   - Files: Yes (no export needed)
-   - Database: Yes (all data, all relationships preserved in JSON)
-   - **Both pass ✅**
-
-3. **Are minimal dependencies maintained?**
-   - Files: Yes (just Node.js + npm)
-   - Database: Mostly (adds SQLite, but it's ~600KB, no server required)
-   - **Database acceptable ⚠️**
-
-4. **Is it human-readable "where possible"?**
-   - Files: Yes (JSON is human-readable)
-   - Database: No (binary), but export is human-readable
-   - **This is the tension ⚠️**
-
-### My Opinion
-
-**Database is conditionally compliant** with Principle I IF:
-- JSON export is mandatory (documented in constitution implementation)
-- Export is part of build process (never skip it)
-- Exported JSON is what gets version controlled (not binary DB)
-
-**Hybrid (Option C) is most compliant**: Database for dev, human-readable JSON for Git/build.
-
-**Question for you**: Is "portable via export" acceptable, or must it be "portable by default without export step"?
-
-If the latter, **Option A (files) or Option D (defer)** is required.
-
----
-
-## Experiments to Run (Before Deciding)
-
-If you're unsure, I recommend small spikes to gather data:
-
-### Experiment 1: File-Based Query Performance (30 minutes)
-**Goal**: Measure how slow file-based queries become at scale
-
-**Method**:
-1. Generate 500 fake pin JSON files
-2. Time complex query: "Find all pins with tag X AND support link platform Y"
-3. Repeat with 1000 files
-
-**Success criteria**: If <500ms at 1000 pins, files might be fine
-
-### Experiment 2: Database Export Simplicity (1 hour)
-**Goal**: Verify JSON export is trivial
-
-**Method**:
-1. Create SQLite database with pin schema
-2. Insert 10 test pins
-3. Write export script: `sqlite3 → JSON files`
-4. Measure export time, verify lossless
-
-**Success criteria**: If export is <5s for 1000 pins and 100% lossless, database is viable
-
-### Experiment 3: Hybrid Export to VitePress (2 hours)
-**Goal**: Prove Option C (hybrid) works end-to-end
-
-**Method**:
-1. Create SQLite database
-2. Write export script (DB → JSON files in `docs/.vitepress/pins/`)
-3. Verify VitePress build still works
-4. Measure build time increase
-
-**Success criteria**: VitePress build works unchanged, export adds <10s to build time
-
----
-
-## My Recommendation
-
-Based on everything above, here's what I'd recommend:
-
-### For Immediate Next Steps (This Session)
-**Choose Option D (Defer)** with a **service layer abstraction**:
-
-1. Continue with file-based (Option A) for now
-2. **Critical**: Abstract storage behind `pins.js` service layer:
-   ```javascript
-   // pins.js - Abstract storage
-   export async function loadPin(id) { /* ... */ }
-   export async function savePin(pin) { /* ... */ }
-   export async function queryPins(filter) { /* ... */ }
-   ```
-3. Implement spec 001 with files
-4. Monitor for pain points (slow queries, relationship complexity)
-
-**Why**: Start making progress, learn what you actually need, migrate later if justified.
-
-### Trigger Points for Migration
-
-Migrate to database (Option B or C) IF:
-- ✅ You exceed 200 pins and queries feel slow
-- ✅ You need complex relationship queries frequently
-- ✅ You're spending significant time on manual relationship tracking
-- ✅ File-based data integrity bugs become frequent
-
-### For Long-Term (After Spec 001 Implementation)
-Revisit this ADR in **2-3 months** (or after 200 pins) with real usage data:
-- How many pins do you actually have?
-- What queries are you running most?
-- Have you hit file-based limitations?
-
-Then decide Option B (full database) or stick with Option A (files).
-
-### If You Want to Decide NOW
-Run **Experiment 3 (Hybrid)** first:
-- 2 hours to prototype
-- If it works cleanly → Choose Option C (hybrid)
-- If it feels clunky → Choose Option A (files) + defer
-
----
-
-## Option Comparison Matrix
-
-| Criterion | A: Files | B: Graph (Neo4j) | C: Document (Mongo/Couch) | D: Relational (SQLite) | E: Hybrid | F: Defer |
-|-----------|----------|-----------------|---------------------------|----------------------|-----------|----------|
-| **Many-to-Many Relations** | ⚠️ Manual | ✅ Native (edges) | ⚠️ Manual (IDs) | ✅ Join tables | Depends on DB | ⚠️ Manual |
-| **Relationship Metadata** | ❌ Hard | ✅ On edges | ⚠️ In documents | ⚠️ Join table fields | Depends on DB | ❌ Hard |
-| **Complex Queries** | ❌ Load all | ✅ Cypher (fast) | ⚠️ Aggregation | ✅ SQL (verbose) | Depends on DB | ❌ Load all |
-| **Portability** | ✅ Native JSON | ⚠️ Export needed | ✅ Native JSON | ⚠️ Export needed | ✅ Export to JSON | ✅ Native JSON |
-| **Human-Readable** | ✅ Yes | ❌ Binary | ✅ Yes (esp. Couch) | ❌ Binary | ⚠️ Export only | ✅ Yes |
-| **Git-Friendly** | ✅ Text diffs | ❌ Binary diffs | ✅ Text diffs (Couch) | ❌ Binary diffs | ⚠️ Export diffs | ✅ Text diffs |
-| **Performance (500+ pins)** | ❌ Slow | ✅ Excellent | ✅ Good | ✅ Excellent | ✅ Good-Excellent | ❌ Slow |
-| **Setup Complexity** | ✅ Zero | ❌ High (Java) | ⚠️ Medium | ✅ Low (1 file) | ⚠️ Medium | ✅ Zero |
-| **Learning Curve** | ✅ Minimal | ❌ Steep (Cypher) | ⚠️ Medium (queries) | ⚠️ Medium (SQL) | Depends on DB | ✅ Minimal |
-| **Data Integrity** | ❌ None | ✅ Strong | ⚠️ Weak | ✅ Strong | Depends on DB | ❌ None |
-| **Spatial Position Per Collection** | ❌ Hard to model | ✅ Perfect fit | ⚠️ Nested object | ⚠️ Join table | Depends on DB | ❌ Hard to model |
-| **Migration Cost** | ✅ None | ❌ High | ⚠️ Medium | ⚠️ Medium | ⚠️ Medium | ⚠️ Deferred |
-| **Constitution Principle I** | ✅ Strong | ⚠️ With export | ✅ Strong | ⚠️ With export | ✅ Strong | ✅ Strong |
-
-## Data Model Fit Analysis
-
-Based on spec analysis (see [ADR-006-data-model-analysis.md](./ADR-006-data-model-analysis.md)):
-
-### Your Data Model Characteristics
-
-1. **Many-to-many relationships dominate**:
-   - Pins ↔ Collections (pin can be in 5+ collections)
-   - Pins ↔ Tags (pin has 3+ tags, tag used in 50+ pins)
-   - Collections ↔ Theme Tags
-
-2. **Relationship metadata is important**:
-   - Pin position (X/Y) is **per-collection context** (not global)
-   - Date added to collection
-   - Order within collection
-
-3. **Traversal queries are frequent** (based on specs):
-   - "Find all public collections containing pins with tag X"
-   - "Find all pins in collection Y with support link platform Z"
-   - "Find all collections this pin appears in"
-
-4. **Self-contained entities with nested data**:
-   - Pin has arrays (tags, supportLinks)
-   - Collection has arrays (pinIds)
-
-### Database Type Fitness Ranking
-
-**For your specific data model:**
-
-| Rank | Database Type | Reasoning |
-|------|--------------|-----------|
-| 🥇 **1st** | **Graph (Option B)** | Perfect fit for many-to-many + relationship metadata (position per collection on edge). Natural model for spatial/relational thinking. |
-| 🥈 **2nd** | **Document (Option C)** | JSON-native, portable, flexible. Can handle moderate relationships with manual joins. CouchDB variant is file-based. |
-| 🥉 **3rd** | **Relational (Option D)** | Strong data integrity, complex queries via SQL. Verbose JOINs, less intuitive for spatial data. |
-| 4th | **Hybrid (Option E)** | Combines DB power with file portability, but adds complexity (two systems to maintain). |
-| 5th | **Files (Option A)** | Great portability, but struggles with many-to-many and position-per-collection modeling. Performance degrades at scale. |
-| 6th | **Defer (Option F)** | Kicks can down road. Good if uncertain, but may incur migration cost later. |
-
-### Key Decision Point: Relationship Metadata
-
-**Critical question**: Do pins have **different spatial positions in different collections**?
-
-- **If YES** → Graph database (Option B) is **strongly recommended** (relationship metadata is first-class)
-- **If NO** (position is global or per-pin) → Document (Option C) or Files (Option A) might suffice
-
-**From Spec 007**: Collections are like "Pinterest boards" - suggests pins might be arranged differently in each collection context.
-
-## Recommendation Matrix
-
-### If You Value...
-
-| Priority | Choose |
-|----------|--------|
-| **Portability above all** | **Option A** (Files) or **Option C** (Document - CouchDB) |
-| **Relationship modeling + spatial thinking** | **Option B** (Graph) |
-| **JSON-native + moderate relationships** | **Option C** (Document - MongoDB/CouchDB) |
-| **Data integrity + complex queries** | **Option D** (Relational) |
-| **Best of both worlds (willing to manage complexity)** | **Option E** (Hybrid) |
-| **Speed to start + learn by doing** | **Option F** (Defer) |
-
-### Quick Decision Tree
-
-```
-START: Do you need different pin positions in different collections?
-  ├─ YES → Many-to-many is core?
-  │    ├─ YES → Choose B (Graph) or E (Hybrid with graph)
-  │    └─ NO → Choose D (Relational)
-  └─ NO → How important is portability?
-       ├─ Critical → Choose A (Files) or C (Document)
-       └─ Moderate → Choose D (Relational) or E (Hybrid)
-```
-
-## Updated Questions (With New Options)
-
-Original 10 questions remain, plus:
-
-### Data Model Questions
-11. **Do pins have different spatial positions in different collections?** (Same pin at X:100,Y:200 in Collection A, X:50,Y:75 in Collection B?)
-12. **How many collections will a typical pin belong to?** (1? 3? 5+?)
-13. **How many pins will a typical collection have?** (10? 50? 200+?)
-14. **How often will you do relationship traversal queries?** (e.g., "find all collections containing this pin")
-
-### Database Type Preferences
-15. **Are you comfortable learning Cypher (Neo4j) or staying with SQL/JavaScript queries?**
-16. **Do you want visual graph editing tools?** (Neo4j has excellent graph visualization)
-17. **Is CouchDB's file-based JSON approach appealing?** (Hybrid of files + database index)
-
----
-
-## Questions for You (Decision Checklist)
-
-Please answer these to help finalize the decision:
-
-### Scale & Usage
-1. **How many pins do you expect in 1 year?** (10? 100? 1000?)
-2. **How often will you do complex queries?** (Daily? Weekly? Rarely?)
-3. **What's your most common workflow?** (Add pins? Search/reorganize? Export?)
-
-### Preferences
-4. **Do you prefer direct file editing or app-based editing?**
-5. **How important is it to edit data without running an app?** (Critical? Nice-to-have? Don't care?)
-6. **Are you willing to run an export step before every build?** (If hybrid)
-
-### Constitution Interpretation
-7. **Does "portability" require human-readable files by default, or is "exportable to JSON" sufficient?**
-8. **Is SQLite dependency (lightweight, no server) acceptable, or does it violate "minimal dependencies"?**
-
-### Risk Tolerance
-9. **Would you rather start fast (files) and possibly migrate later, or architect for scale up-front (database)?**
-10. **How much migration work are you willing to accept if you choose wrong?** (None? 1 week? 2 weeks?)
-
----
-
-## Next Actions
-
-1. **Answer the 10 questions above** (helps clarify what you actually need)
-2. **Optionally run Experiment 3** (2 hours to prototype hybrid approach)
-3. **Update this ADR with decision** (Option A/B/C/D + rationale)
-4. **If database chosen**: Revise spec 001 plan (data model → database schema)
-5. **If files chosen**: Continue with current spec 001 plan (JSON files)
-6. **Resume spec 009 planning** (after spec 001 architecture is clear)
+## Next Steps
+
+1. **Review this revised ADR** and confirm SQLite + JSON approach
+2. **Answer open questions** (Dev UI, export frequency)
+3. **Update ADR status** to "Accepted" when decision finalized
+4. **Begin Phase 1** (database setup) when ready
+5. **Unblock spec planning**: Update spec 001 and 009 with SQLite architecture
 
 ---
 
 ## Status
 
-**Current Status**: Proposed (awaiting decision)
+**Current Status**: Accepted (2025-10-22)
 
-**Decision Required By**: Before implementing spec 001 (Pin data model)
+**Decision**: SQLite + JSON columns for structured data, keep markdown for authored documents
 
-**Next Reviewer**: Matt Fisher
+**Rationale**: Best balance of simplicity (single file, zero server), power (SQL relationships + JSON flexibility), and portability (built-in JSON export)
 
-**When to Revisit**:
-- If choosing Option F (defer): Revisit in 2-3 months or at 200 pins
-- If choosing Option A/B/C/D/E: Revisit only if major pain points emerge
+**Next Steps**:
+1. Create implementation spike/prototype (test SQLite + JSON with sample data)
+2. Update spec 001 plan to use SQLite schema instead of JSON files
+3. Update spec 009 plan to use SQLite queries
+4. Begin Phase 1 implementation when ready
 
 ## Summary of Changes
 
-**2025-10-22**: Expanded ADR to include graph and document database options based on spec-driven data model analysis:
-- Added Option B (Graph: Neo4j, ArangoDB) - best for many-to-many + relationship metadata
-- Added Option C (Document: MongoDB, CouchDB) - JSON-native, portable
-- Renumbered old Options B/C/D to D/E/F (Relational, Hybrid, Defer)
-- Added comparison matrix for all 6 options
-- Added data model fit analysis (see ADR-006-data-model-analysis.md)
-- Added 7 new decision questions focused on relationship complexity
-- Ranking: Graph > Document > Relational > Hybrid > Files > Defer (for this data model)
+**2025-10-21**: Initial ADR created, incorrectly assumed choice was "files vs database"
 
-**Key insight**: Pins with different positions per collection (relationship metadata) makes graph database (Option B) the best technical fit, though portability concerns may favor Options A or C.
+**2025-10-22**: Major revision based on actual content survey:
+- Discovered heterogeneous content (structured data + authored documents)
+- Realized markdown is serialization format for relational data
+- Reframed as "storage by content type" not "files vs database"
+- Added SQLite + JSON columns as primary recommendation
+- User confirmed: wants UI editing, doesn't manually edit structured data
+- Split architecture: SQLite for structured data, markdown for authored documents
+
+**Key Insight**: The problem isn't "database or not" - it's admitting that structured relational data shouldn't be stored in markdown frontmatter. SQLite + JSON columns gives database power with JSON flexibility and simple setup.
