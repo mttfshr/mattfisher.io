@@ -1,309 +1,228 @@
 # Feature Specification: Idea-Space Explorer
 
 **Feature Branch**: `001-idea-space-explorer`
-**Created**: 2025-10-20
-**Updated**: 2025-10-21
+**Created**: 2025-10-23
 **Status**: Draft
-**Input**: User description: "Create the Idea-Space Explorer: a spatial tool for personal idea exploration and creative contextualization with two interfaces from one data source. Studio (Private): a corkboard-like canvas where you arrange collected ideas spatially to understand connections through proximity. Gallery (Public): a curated showcase of creative work (videos) with contextual links to related ideas."
-
-## Clarifications
-
-### Session 2025-10-21
-
-- Q: Terminology alignment with collection-based model from spec 007? → A: Replace "Studio/Gallery" with collection-based terminology (aligns with spec 007 - avoids quality/finish implications)
-- Q: Dual-mode spatial explorer access? → A: Spatial explorer available but simplified for production visitors
-- Q: Collection-based data model? → A: Adopt Pinterest-style collection model with visibility per collection (spec 007 model)
-- Q: Alternative presentation views? → A: Alternative views available alongside spatial explorer in both modes (spec 007 approach)
-- Q: Videos relationship to collections? → A: Videos are special items within public collections (consistent with collection model)
-
-**Note**: This spec uses "Studio" and "Gallery" throughout for historical reasons. These should be understood as:
-- **Studio** → **Private Collections** (dev mode / authoring context)
-- **Gallery** → **Public Collections** (production / visitor context)
-
-The distinction is about collection visibility (private vs public, like Pinterest boards), NOT about presentation style or content quality. Collections (called "Themes" in this spec) have visibility settings that determine whether they appear in production. The spatial explorer is available in both contexts, with simplified/read-only interaction for production visitors (no editing, dragging, or organizing - viewing and navigation only).
-
-**Collection Model**: Visibility is set at the collection/theme level (like Pinterest boards). When a collection is marked public, all its items become visible in the public context. Individual pins don't have separate public/private flags - they inherit visibility from the collections they belong to.
-
-**Presentation Views**: Collections can be viewed through multiple presentation styles (spatial explorer, list view, grid view, timeline, etc.) in both dev mode and production. The same collection data is viewable through different lenses. Spatial explorer is the primary interface but alternative views are available alongside it in both contexts.
-
-**Videos in Collections**: Videos are treated as special items within collections (alongside idea pins). When a collection containing videos is marked public, both the videos and related idea pins become visible in production. Videos have relationships to other pins (ideas that influenced the work) within the collection context.
+**Input**: User description: "A spatial canvas tool for exploration with dual interfaces for tagged content, which we'll call 'ideas': 1. Create mode (private) for infinite canvas spatial organization where I can arrange thumbnails representing any/all ideas from the site. 2. Show mode (public) for showcasing select collections and their spatial relationships. Ideas includes: pins (bookmarks), workbook items (my digital creations), log items (microblog entires), and notes (longer form writing). Given the high number of ideas and their ability to be organized spatially in different ways relative to membership in multiple collections, it's impractical to apply the idea-space explorer to the entire global set of ideas in the same view. The idea-space explorer is intended as a way to organize ideas spatially WITHIN a tag set or collection only. In the idea-space creator ideas are represented by thumbnails and/or icons. No playable video or media embeds in this view. Thumbnails act as links that open a lightbox-style viewer/player or item preview. The idea-space explorer is not where items are created. From within the explorer there is an admin overlay button in Create mode that allows for redirect to item creation. In the idea-space explorer view, the visual distinction between my work and the work of others (eg pins) should be subtle but clear. Private collections do not appear in Show mode. They are excluded at build time and are not built into the static site at all."
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Studio Spatial Arrangement (Priority: P1)
+### User Story 1 - Spatial Idea Arrangement (Priority: P1)
 
-As a Studio user, I need to arrange pins spatially on a canvas and have their positions persist, so that I can organize my ideas visually and understand connections through proximity.
+As site owner, I need to arrange ideas spatially on an infinite canvas, so that I can understand connections through proximity and visual clustering rather than hierarchical folders or tags alone.
 
-**Why this priority**: This is the core value proposition—spatial arrangement for idea exploration. Without this, the tool has no purpose. This story alone creates a minimal viable product for personal use.
+**Why this priority**: This is the core value proposition—spatial thinking for idea exploration. Without this, the tool is just another bookmark manager. This story alone delivers the primary differentiator and provides immediate value for personal research workflows.
 
-**Independent Test**: Can be fully tested by creating 100+ pins, dragging them to different canvas positions, refreshing the browser, and verifying all positions are preserved exactly as arranged.
+**Independent Test**: Can be fully tested by creating a collection with 20+ ideas, dragging them to different positions on a canvas, panning/zooming to navigate, and verifying positions persist after page refresh. 
 
 **Acceptance Scenarios**:
 
-1. **Given** I am authenticated and viewing the Studio canvas, **When** I drag a pin to a new position on the canvas, **Then** the pin's position updates immediately and persists after page refresh
-2. **Given** I have arranged 100+ pins on the canvas, **When** I zoom in/out or pan around the canvas, **Then** all pin positions remain stable and relative to each other
-3. **Given** I have pins arranged in spatial clusters, **When** I add a new pin, **Then** I can place it anywhere on the canvas and it persists at that exact position
-4. **Given** I have multiple pins selected, **When** I drag them as a group, **Then** their relative positions to each other are maintained and all new positions persist
+1. **Given** I have ideas I want to organize and a contextual idea-space (tag or collection) that displays the ideas, **When** I tag a new idea to belong to the set, **Then** the idea appears on the canvas and I can drag it to any position
+2. **Given** I have ideas scattered across the canvas, **When** I drag ideas near related ideas, **Then** I can visually cluster related concepts by proximity
+3. **Given** I have arranged ideas spatially, **When** I pan and zoom the canvas, **Then** I can navigate smoothly through my idea space without lag (60fps with 2000+ ideas)
+4. **Given** I have positioned ideas deliberately, **When** I close and reopen the workspace in Create mode, **Then** all idea positions are preserved exactly as I left them
 
 ---
 
-### User Story 2 - Theme-Based Organization (Priority: P2)
+### User Story 2 - Collection-Based Organization (Priority: P2)
 
-As a Studio user, I need to manually create themes and group pins into them using tag rules, so that I can organize related ideas into meaningful collections without losing spatial flexibility.
+As site owner, I need to create collections that group related ideas using tag-based rules, so that I can organize my idea space into coherent explorations without manual duplication.
 
-**Why this priority**: Themes provide organizational structure on top of spatial arrangement. This enables curating content for the Gallery and managing large numbers of pins (2000+). Still valuable independently—you can organize themes without spatial canvas.
-
-**Independent Test**: Can be fully tested by creating 10 themes in under 15 minutes, assigning tag rules to each theme, and verifying that pins matching those tags appear in the correct themes while maintaining their independence on the spatial canvas.
+**Why this priority**: Enables working with subsets of ideas without losing the full idea space. Provides the scaffolding for public/private separation (collections can be public or private).
+**Independent Test**: Can be fully tested by creating a collection with tag rules (e.g., "must have #music AND #synthesis"), auto-populating it with matching ideas, and verifying the spatial canvas shows only theme ideas. Theme visibility (public/private) can be toggled and tested independently.
 
 **Acceptance Scenarios**:
 
-1. **Given** I am in the Studio, **When** I create a new theme with a name and tag rules (e.g., "must have #music AND #synthesis"), **Then** the theme appears in my theme list and automatically includes all matching pins
-2. **Given** I have created a theme with tag rules, **When** I add a new pin with tags that match the rules, **Then** the pin automatically appears in that theme's collection
-3. **Given** I have multiple themes, **When** I edit a theme's tag rules, **Then** the theme's pin collection updates in real-time to reflect the new rules
-4. **Given** I have a pin that matches multiple theme tag rules, **When** I view my themes, **Then** that pin appears in all matching themes (pins can belong to multiple themes)
+1. **Given** I have content tagged with various topics, **When** I create a collection with tag rules (e.g., must have #music, any of #jazz or #synthesis), **Then** the system auto-populates the collection with matching ideas
+2. **Given** I have multiple collections representing different research areas, **When** I switch between collections, **Then** the canvas shows only ideas belonging to the selected collection with their saved positions
+3. **Given** I want to curate a public-facing collection, **When** I mark a collection as "public", **Then** it becomes available for Show mode while private collections remain hidden
+4. **Given** I add or remove tags from ideas, **When** I refresh a collection with tag rules, **Then** the collection auto-updates to include/exclude ideas based on current tags
 
 ---
 
-### User Story 3 - Gallery Contextual Showcase (Priority: P3)
+### User Story 3 - Creative Work Showcase (Priority: P3)
 
-As a Gallery visitor (public user), I need to see curated videos with contextual links to related ideas, so that I can understand the creator's creative process and explore the ideas that influenced the work.
+As a creative professional sharing my work publicly, I need to display media and digital content with contextual links to related idea pins, so that viewers understand the research and inspiration behind each creative piece.
 
-**Why this priority**: This is the public-facing interface that showcases creative work with context. It depends on pins and themes being marked as public, but delivers unique value by connecting finished work to the idea space.
+**Why this priority**: Enables the Show mode interface—showcasing creative output with contextual connections to the idea space. This is the public-facing value: not just sharing work, but sharing the thinking behind it. Lower priority than core Create mode functionality.
 
-**Independent Test**: Can be fully tested by marking specific videos and pins as public, visiting the Gallery as an unauthenticated user, and verifying that only public videos are shown with accurate links to their related public pins.
+**Independent Test**: Can be fully tested by adding a video with Vimeo ID, linking it to 3-5 related ideas from public collections, marking the video as public, and verifying it appears in the Show mode build with clickable links to related ideas. No Create mode canvas interaction required for this test.
 
 **Acceptance Scenarios**:
 
-1. **Given** I am viewing the Gallery as a visitor, **When** I see a video, **Then** I can see contextual links to related ideas (pins) that influenced that work
-2. **Given** I click on a related idea link from a video, **When** the pin details appear, **Then** I see only public information (title, URL, thumbnail, tags, notes) without access to the private Studio
-3. **Given** I am in the Studio, **When** I mark a video and its related pins as public, **Then** they appear in the Gallery and private pins remain hidden
-4. **Given** I am viewing multiple videos in the Gallery, **When** I notice common related ideas across videos, **Then** I can see how ideas connect across different creative works
+1. **Given** I have created a video and want to share it publicly, **When** I add a video entry with a Vimeo ID and mark it public, **Then** the video appears in the Show mode as a thumbnail with link to embedded player
+2. **Given** I want to provide context for my creative work, **When** I link a video to related ideas from my research, **Then** the Show mode video page shows those ideas as related ideas with thumbnails and titles
+3. **Given** I have videos linked to ideas, **When** viewers click a related idea, **Then** they navigate to a page showing that idea's details (only if it's in a public collection)
+4. **Given** I want to control visibility, **When** I mark a collection as private by removing its 'public' tag, **Then** it does not appear in the Show mode build but remains accessible in the Create mode
 
 ---
 
-### User Story 4 - Studio Search & Discovery (Priority: P4)
+### User Story 4 - Search and Discovery (Priority: P4)
 
-As a Studio user, I need to search pins by title, tags, and notes, so that I can quickly find specific ideas among thousands of pins without manually scanning the canvas.
+As a user managing thousands of ideas, I need to search across titles, tags, and notes, so that I can quickly find specific ideas without manually scanning the entire canvas.
 
-**Why this priority**: Essential for usability at scale (2000+ pins), but the spatial canvas is still functional without search. This story improves efficiency but isn't blocking for MVP.
+**Why this priority**: Essential for scale—once you have 4000+ ideas, visual browsing alone becomes insufficient. However, search is a supporting feature; the core value is spatial arrangement and thematic organization. Can be added after core workflows are functional.
 
-**Independent Test**: Can be fully tested by creating 50+ pins with varied titles, tags, and notes, then performing searches and verifying that results match the search criteria and appear instantly.
+**Independent Test**: Can be fully tested by creating 50+ ideas with varied titles, tags, and notes, then searching for specific keywords and verifying results appear instantly (<500ms) with highlighted matches. Search works in Create mode only.
 
 **Acceptance Scenarios**:
 
-1. **Given** I am in the Studio with 2000+ pins, **When** I type a search query into the search field, **Then** I see matching pins filtered by title, tags, or notes in real-time as I type
-2. **Given** I have search results displayed, **When** I click on a result pin, **Then** the canvas pans to that pin's location and highlights it
-3. **Given** I have an active search filter, **When** I clear the search, **Then** all pins become visible again and the canvas returns to my previous view
-4. **Given** I search for a tag (e.g., "#music"), **When** results appear, **Then** I see all pins containing that tag regardless of other content
+1. **Given** I have a large collection of ideas, **When** I search for a keyword in the search bar, **Then** the system returns matching ideas (title, tags, or notes) within 500ms
+2. **Given** I want to narrow search results, **When** I filter by tag or theme, **Then** the search only returns ideas matching both the keyword and filter criteria
+3. **Given** I find an idea via search, **When** I click the result, **Then** the canvas pans to that idea's location in Create mode
 
 ---
 
-### User Story 5 - Data Portability & Export (Priority: P5)
+### User Story 5 - Data Ownership and Portability (Priority: P5)
 
-As a Studio user, I need to export all my data in a human-readable format, so that I own my data completely and can migrate to other tools or back up my workspace.
+As a user concerned about data ownership, I need to export my entire idea space as human-readable JSON and re-import it later, so that I own my data completely and can migrate to other tools if needed.
 
-**Why this priority**: Non-negotiable per Constitution (Principle I: Portability First), but can be implemented after core features are working. Export doesn't affect daily usage but ensures users are never locked in.
+**Why this priority**: Critical for trust and constitutional compliance (Principle I: Portability First), but users rarely export until they have substantial data invested. Can be implemented after core workflows are mature and there's data worth exporting.
 
-**Independent Test**: Can be fully tested by clicking the export button, receiving a JSON file in under 10 seconds, then importing that file into a fresh instance and verifying that all pins, relationships, themes, positions, and visibility settings are perfectly reconstructed.
-
-**Acceptance Scenarios**:
-
-1. **Given** I have a workspace with 2000+ pins, relationships, themes, and spatial positions, **When** I click "Export Data", **Then** I receive a human-readable JSON file containing all my data in under 10 seconds
-2. **Given** I have exported my data, **When** I open the JSON file in a text editor, **Then** I can read and understand the structure (pins, relationships, themes, positions, visibility)
-3. **Given** I have an export file, **When** I import it into a new workspace, **Then** all pins, relationships, themes, spatial positions, and public/private settings are restored exactly
-4. **Given** I want to back up my work, **When** I export data, **Then** the export includes all content needed to fully reconstruct my workspace with no data loss
-
----
-
-### User Story 6 - Gallery Video Full-Screen & Navigation (Priority: P2)
-
-As a Gallery visitor, I need to view videos in full-screen mode with next/previous navigation controls, so that I can watch creative work immersively and move between related videos easily.
-
-**Why this priority**: Enhances Gallery experience for video showcase. Visitors expect video viewing to be primary interaction. Full-screen + navigation makes Gallery more like a proper portfolio.
-
-**Independent Test**: Can be fully tested by clicking a video in the Gallery, entering full-screen mode, navigating to next/previous videos without exiting full-screen, and returning to the Gallery view.
+**Independent Test**: Can be fully tested by creating 100+ ideas across multiple themes, exporting to JSON file, clearing the database, then re-importing and verifying all ideas, themes, positions, tags, and videos are restored exactly. No other functionality required for this test.
 
 **Acceptance Scenarios**:
 
-1. **Given** I am viewing a video in the Gallery, **When** I click the full-screen button, **Then** the video expands to fill the screen with playback controls visible
-2. **Given** I am watching a video in full-screen, **When** I want to see related videos, **Then** I have next/previous navigation controls to move between videos
-3. **Given** I click next/previous in full-screen, **When** I navigate to another video, **Then** the new video plays in full-screen without exiting the immersive experience
-4. **Given** I'm done viewing videos, **When** I exit full-screen, **Then** I return to the Gallery view with my scroll position restored (or at least in the same area)
+1. **Given** I have built a substantial idea space with ideas, and collections, **When** I trigger an export, **Then** the system generates a JSON file containing all my data in under 10 seconds (for 2000 ideas)
+2. **Given** I have exported my data, **When** I open the export file in a text editor, **Then** I can read and understand the structure (human-readable JSON with clear schema)
+3. **Given** I want to restore my data or migrate to a new installation, **When** I import the JSON file, **Then** the system reconstructs my complete workspace including all spatial positions, theme configurations, and relationships
+4. **Given** I export data including private and public items, **When** I inspect the export, **Then** it includes visibility flags so I can selectively publish or maintain privacy boundaries
 
 ---
 
 ### Edge Cases
 
-- What happens when a user drags a pin partially off the visible canvas area? (System allows infinite canvas; pin remains accessible via pan/zoom)
-- What happens when two pins are placed at the exact same coordinates? (System allows overlapping; users can separate them manually)
-- What happens when a theme's tag rules match zero pins? (Theme remains empty but valid; displays "No pins match these rules" message)
-- What happens when a pin URL becomes invalid or returns 404? (Pin persists with broken thumbnail; user can update URL or delete pin)
-- What happens when export is triggered with 10,000+ pins? (System may take >10 seconds; display progress indicator but complete export successfully)
-- What happens when a Gallery visitor tries to access the Studio URL? (System redirects to Gallery or shows login prompt; Studio remains private)
-- What happens when search returns 1000+ results? (System displays all results but limits DOM rendering to visible items for performance)
+- What happens when an idea is dragged outside the visible canvas boundary? (Canvas should auto-extend; no arbitrary limits on workspace size)
+- What happens when multiple ideas overlap at the exact same position? (Ideas have z-index ordering; user can drag to reorder; visual indicator shows stacking)
+- What happens when a theme has no matching ideas (tag rules match zero items)? (Theme displays as empty with message prompting user to adjust tag rules or add matching ideas)
+- What happens when an idea's source URL returns 404 or is broken? (Idea remains functional with broken link indicator; thumbnail fails gracefully to placeholder; user can update URL manually)
+- What happens when exporting a very large dataset (5000+ ideas)? (Export streams to file progressively; user sees progress indicator; completes within 15 seconds per success criteria)
+- What happens when a user tries to access a private theme or video in Show mode? (404 or not listed; privacy enforced at build time, not just UI hiding)
+- What happens when search returns 500+ results? (Results paginated or limited to top 100 most relevant; user can refine search with filters)
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-#### Studio (Private Interface)
+#### Spatial Canvas (User Story 1)
 
-- **FR-001**: System MUST provide an infinite canvas interface where authenticated users can view all their pins
-- **FR-002**: System MUST allow users to drag pins to any position on the canvas and persist those exact coordinates
-- **FR-003**: System MUST support zooming in/out and panning across the canvas without losing pin positions
-- **FR-004**: System MUST allow users to select multiple pins and move them as a group while maintaining relative positions
-- **FR-005**: System MUST render canvas responsively with 2000+ pins without degradation (smooth dragging, panning, zooming)
+- **FR-001**: System MUST provide an infinite canvas interface where users can freely position ideas anywhere in 2D space
+- **FR-002**: System MUST allow users to drag ideas to reposition them with smooth visual feedback
+- **FR-003**: System MUST persist idea positions so spatial arrangements survive page refresh and app restart
+- **FR-004**: System MUST support pan and zoom navigation on the canvas with mouse/trackpad gestures
+- **FR-005**: System MUST maintain 60fps rendering performance with 2000+ ideas visible simultaneously
+#### Theme/Collection Management (User Story 2)
 
-#### Pins (Ideas)
+- **FR-012**: Users MUST be able to create collections with tag-based rules
+- **FR-013**: System MUST default new collections to "private" visibility
+- **FR-014**: Users MUST be able to define tag-based rules for collections using "must have", "any of", "not" logic
+- **FR-015**: System MUST auto-populate collections with ideas matching tag rules when rules are applied
+- **FR-016**: Users MUST be able to manually add ideas to collections regardless of tag rules
+- **FR-017**: Users MUST be able to remove ideas from collections without deleting the idea itself
+- **FR-019**: System MUST allow a single idea to exist in multiple collections with different spatial positions
+- **FR-020**: System MUST save viewport state (pan/zoom position) per collection
+#### Public/Private Separation (User Story 3)
 
-- **FR-006**: System MUST store pins with URL, title, thumbnail, tags (array), notes (text), and canvas position (x, y coordinates)
-- **FR-007**: System MUST allow users to create new pins by providing at minimum a URL
-- **FR-008**: System MUST allow users to edit pin details (title, thumbnail, tags, notes) after creation
-- **FR-009**: System MUST allow users to delete pins with confirmation prompt
-- **FR-010**: System MUST display pin thumbnails visually on the canvas (fallback image if thumbnail unavailable)
+- **FR-021**: System MUST maintain separate interfaces: Create mode (private, development mode) and Show mode (public, static build)
+- **FR-022**: System MUST show all ideas and collections in Create mode regardless of visibility
+- **FR-023**: System MUST show only public collections and their ideas in Show mode
+- **FR-024**: System MUST enforce privacy at data query level (WHERE visibility = 'public'), not just UI filtering
+- **FR-025**: System MUST never expose private idea notes, private collections, or private videos in Show mode build
 
-#### Relationships
+#### Search Functionality (User Story 4)
 
-- **FR-011**: System MUST support simple "connected_to" relationships between pins (no direction, no metadata for MVP)
-- **FR-012**: System MUST allow users to create relationships by connecting two pins
-- **FR-013**: System MUST display relationships as visual connections (lines/curves) between connected pins on the canvas
-- **FR-014**: System MUST allow users to delete relationships without deleting the pins
+- **FR-026**: Users MUST be able to search ideas by title, tags, or notes content
+- **FR-027**: Search MUST return results in under 500ms for datasets up to 2000 ideas
 
-#### Themes (Collections)
+#### Export/Import (User Story 5)
 
-- **FR-015**: System MUST allow users to create themes with a name and tag rules (e.g., "tags must include #music AND #synthesis")
-- **FR-016**: System MUST automatically populate themes with pins that match the theme's tag rules
-- **FR-017**: System MUST update theme collections in real-time when pins' tags change or new pins are added
-- **FR-018**: System MUST allow pins to belong to multiple themes simultaneously
-- **FR-019**: System MUST allow users to edit theme names and tag rules after creation
-- **FR-020**: System MUST allow users to delete themes without deleting the pins within them
-
-#### Gallery (Public Interface)
-
-- **FR-021**: System MUST provide a public Gallery interface that displays only content marked as public (no authentication required)
-- **FR-021a**: System MUST provide a simplified/read-only spatial explorer in production for visitors to view public collections (no editing, dragging, or organizing capabilities)
-- **FR-021b**: System MUST provide alternative presentation views (list, grid, or other formats) alongside spatial explorer in both dev mode and production
-- **FR-021c**: The same collection data MUST be viewable through different presentation lenses (spatial, list, grid, etc.) without changing the underlying organization
-- **FR-022**: System MUST display videos in the Gallery with visual thumbnails and titles
-- **FR-023**: System MUST show contextual links from videos to their related pins (ideas)
-- **FR-024**: System MUST display only public pins in the Gallery; private pins MUST never be visible
-- **FR-025**: Gallery visitors MUST NOT be able to access Studio interface or see private content
-- **FR-025a**: Gallery visitors using the spatial explorer MUST be able to pan, zoom, and navigate to view public pins but MUST NOT be able to move, edit, or create pins
-
-#### Search (Studio Only)
-
-- **FR-026**: System MUST provide real-time search filtering by pin title, tags, and notes (Studio only)
-- **FR-027**: System MUST display search results as user types (incremental search)
-- **FR-028**: System MUST allow users to click search results to navigate canvas to that pin's location
-- **FR-029**: System MUST allow users to clear search and return to full canvas view
-
-#### Data Portability
-
-- **FR-030**: System MUST provide an export function that generates a human-readable JSON file
-- **FR-031**: Export MUST include all pins (URL, title, thumbnail, tags, notes, canvas position, public/private status)
-- **FR-032**: Export MUST include all relationships (pin IDs of connected pins)
-- **FR-033**: Export MUST include all themes (name, tag rules, public/private status)
-- **FR-034**: Export MUST complete in under 10 seconds for datasets up to 2000 pins
-- **FR-035**: System MUST provide an import function that reconstructs workspace from exported JSON file with no data loss
-
-#### Privacy & Access Control
-
-- **FR-036**: Studio interface MUST require authentication (only owner can access)
-- **FR-037**: Gallery interface MUST be public (no authentication required)
-- **FR-038**: Visibility MUST be controlled at the collection/theme level (like Pinterest boards) - collections are marked public or private, not individual pins
-- **FR-038a**: When a collection is marked public, all pins within that collection become visible in the public context
-- **FR-039**: Default state for all new collections MUST be private
-- **FR-040**: System MUST enforce privacy boundaries at data layer, not just UI (private data never served to public requests)
-
-### Key Entities
-
-- **Pin**: Represents a captured idea with URL (source), title, thumbnail (visual), tags (array of strings), notes (freeform text), and canvas position (x, y coordinates). Pins don't have individual visibility flags - they inherit visibility from the collections/themes they belong to.
-
-- **Relationship**: Represents a simple connection between two pins using "connected_to" semantic (no direction, no metadata, no types for MVP). Stored as pin ID pairs.
-
-- **Theme** (Collection): Represents a curated collection defined by tag rules (e.g., "must include #music AND #synthesis"). Automatically populated with matching pins and videos. Has name, tag rules (query logic), and visibility (public/private boolean). Visibility is controlled at this level - when a theme is public, all its items (pins and videos) are visible in the public context.
-
-- **Video**: A special type of item within collections representing creative work. Has title, URL, thumbnail, tags, and relationships to other pins (ideas that influenced the work). Videos are included in collections based on tag rules like regular pins, and inherit visibility from the collections they belong to.
+- **FR-036**: Users MUST be able to export complete dataset (ideas, collections, positions, tags, videos) to JSON file
+- **FR-037**: Export format MUST be human-readable JSON with clear schema documentation
+- **FR-038**: Export MUST include all data needed to reconstruct exact workspace state (positions, visibility, relationships)
+- **FR-039**: Users MUST be able to import previously exported JSON to restore workspace
+- **FR-040**: Import MUST validate JSON structure and report errors for corrupted data
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
-- **SC-001**: Users can arrange 100+ pins on the Studio canvas with positions persisting perfectly after page refresh, browser close, and device change
+- **SC-001**: Users can create and spatially arrange 100+ ideas within 15 minutes of first using Create mode
 
-- **SC-002**: Users can create 10 themes with tag rules in under 15 minutes, with themes automatically populating with correct pins based on rules
+- **SC-002**: Canvas maintains smooth interaction (60fps) with 2000+ ideas visible simultaneously during pan, zoom, and drag operations
 
-- **SC-003**: Gallery visitors viewing a video can see contextual links to related ideas and understand the creative context without accessing private Studio content
+- **SC-003**: Users can export their complete workspace (2000 ideas, 20 collections, 10 videos) in under 10 seconds, and import completes in under 15 seconds
+- **SC-004**: Search returns results in under 500ms for queries across 2000 ideas
 
-- **SC-004**: Users can perform searches across 2000+ pins and see results instantly as they type (<500ms response time for typical queries)
+- **SC-005**: Show mode static build completes in under 60 seconds for a workspace with 2000 ideas, 20 public collections, and 10 public videos
 
-- **SC-005**: Users can export their entire dataset (2000+ pins, relationships, themes, positions) as a JSON file in under 10 seconds
+- **SC-006**: Users can create a collection, define tag rules, and auto-populate it with matching ideas in under 2 minutes
 
-- **SC-006**: System remains responsive (smooth dragging, panning, zooming without lag) with 2000+ pins loaded on the canvas
+- **SC-007**: Exported JSON can be opened in a text editor and read by a human to understand structure and content without technical tools
 
-- **SC-007**: Imported data from export file reconstructs workspace with 100% accuracy (all pins, relationships, themes, positions, visibility settings match original)
+- **SC-008**: Show mode page load time is under 3 seconds on 3G connection (static HTML with embedded data)
 
-- **SC-008**: Private Studio content never appears in public Gallery interface (zero data leaks confirmed by security testing)
+- **SC-009**: Users successfully distinguish between private (Create mode-only) and public (Show mode-visible) content through explicit visibility controls
 
-- **SC-009**: Users can move groups of 50+ pins simultaneously while maintaining their relative positions with no visual glitches
-
-- **SC-010**: Gallery interface loads and displays videos with related ideas in under 3 seconds on standard 3G connection
-
+- **SC-010**: Zero private ideas or videos appear in Show mode build verification (privacy enforcement at build time prevents accidental exposure)
 ## Assumptions
 
-- **Single-User Architecture**: System designed for single user (site owner) only. No multi-user support, user management, or access control layers required. All Studio features are personal tools for the site owner.
+- **Single-User Architecture**: System designed for single user (site owner) only. No multi-user collaboration, sharing, or access control needed beyond public/private visibility.
 
-- **Local Development Environment**: All development and content management tools run on single local machine or dev instance. No remote dev server, admin backend, or cloud-based editing environment needed.
+- **Local Development Environment**: Create mode runs locally on user's development machine. SQLite database stored locally. No cloud sync or remote access required.
 
-- **Local-Only Database** (if needed): Any database storage lives on local development machine, not production server. Build process generates static output from local data. No remote database hosting or synchronization required.
+- **Static Site Deployment**: Show mode is static HTML/CSS/JS deployed to hosting (Cloudflare Pages, Netlify, etc.). No runtime database or server-side logic in production.
 
-- **No Authentication Required**: Published static site (Gallery) is read-only and public. Studio features run in local development environment without login/auth flows. No user sessions, passwords, or OAuth required for production deployment.
+- **Vimeo Hosting**: Videos assumed to be hosted on Vimeo. System stores only Vimeo ID for embedding. No local video uploads or alternative platforms for MVP.
 
-- **Static Output Only**: Production deployment is pure static HTML/CSS/JS with no server-side logic or database. All dynamic features (Studio, pin management, theme editing) are development-time only. Gallery is generated at build time.
+- **Manual Spatial Arrangement**: User manually positions ideas. No auto-layout algorithms, force-directed graphs, or automatic clustering. Manual arrangement is a feature, not a limitation (per Constitution Principle II).
 
-- **Data Storage**: Assume persistent local data storage (database or file-based) that survives restarts. Specific storage technology deferred to planning phase. Local-only per architectural constraints.
+- **Build-Time Privacy Enforcement**: Public/private separation enforced during Show mode build process. Static build queries only public data. No runtime authorization checks needed.
 
-- **Canvas Technology**: Assume modern browser canvas rendering (HTML5 Canvas or SVG). Specific implementation deferred to planning phase.
+- **Tag Syntax**: Tags use `#hashtag` format (case-insensitive). Tags are freeform user input, not predefined taxonomy.
 
-- **Thumbnail Generation**: Assume external URLs provide OpenGraph images or system generates thumbnails. Thumbnail extraction logic deferred to planning phase. Per spec 003, external images only (no local storage).
-
-- **Hosting Environment**: Assume deployment to VitePress-compatible static hosting (Cloudflare Pages, Netlify) with build-time data processing per project architecture.
-
-- **Performance Baseline**: Assume modern browser (Chrome, Firefox, Safari last 2 versions) on desktop or mobile device with reasonable performance (not ancient hardware).
-
-- **Video Hosting**: Assume videos are hosted externally (Vimeo, YouTube, etc.) and Gallery displays embeds or links. Video upload/hosting out of scope.
+- **Performance Baseline**: Target environment is modern desktop browser (Chrome, Firefox, Safari). Mobile optimization deferred to post-MVP.
 
 ## Dependencies
 
-- VitePress static site generator (existing project foundation)
-- Vue.js 3 (VitePress theme system)
-- Local development environment (Node.js, build tools)
-- Build-time data processing infrastructure (per Constitution Principle II)
+- Existing VitePress static site generator setup (already in use per project context)
+- SQLite database with JSON column support (already in use per ADR-006)
+- Vimeo account for video hosting (user already hosts videos on Vimeo)
+- Local Node.js development environment (assumed available for Create mode dev)
 
 ## Scope Boundaries
 
 ### In Scope for MVP
 
-- Spatial canvas for arranging pins (infinite canvas)
-- Pin CRUD operations (create, read, update, delete)
-- Simple "connected_to" relationships between pins
-- Theme creation with tag-based rules
-- Canvas position persistence
-- Public/private visibility controls
-- Gallery public interface for videos + related ideas
-- Studio-only search by title/tags/notes
-- Export/import in JSON format
+- Spatial canvas with infinite pan/zoom and drag-to-position ideas
+- Theme creation with tag-based auto-population rules and manual pin management
+- Public/private visibility controls at theme and video level
+- Video gallery with related pin links (Vimeo embeds only)
+- Full-text search across pins (title, tags, notes)
+- Export/import to human-readable JSON
+- Dual interface: Create mode (private dev mode) and Show mode (public static build)
 
 ### Explicitly Out of Scope
 
-- Graph visualization or network diagrams (per Constitution Principle II: no automation)
-- Relationship metadata (types, weights, categories) - deferred post-MVP
-- Hierarchical structures (nested themes, folders) - deferred post-MVP
-- Auto-clustering or algorithmic suggestions (per Constitution Principle II)
-- Public search or discovery features (Studio search only)
-- Social features (collaboration, comments, sharing) - per Constitution scope boundaries
-- Video editing, image curation, or media production tools (per Constitution scope boundaries)
-- Mobile native apps (web-only for MVP)
-- Real-time collaboration or multi-user editing (single-user system)
-- Undo/redo functionality (may be added post-MVP)
-- Pin version history or change tracking (may be added post-MVP)
+- **Graph visualization or network diagrams** (spatial canvas yes, force-directed graphs no - per Constitution Principle V)
+- **Auto-clustering or algorithmic suggestions** (manual organization only - per Constitution Principle II)
+- **Relationship metadata** (type, strength, directionality) - deferred to post-MVP
+- **Hierarchical structures** (nested themes, folders, parent-child relationships) - keep flat for MVP
+- **Multi-user collaboration** (no shared workspaces, real-time sync, or permissions)
+- **Social features** (no comments, likes, follows, or public discovery)
+- **Alternative video platforms** (YouTube, self-hosted) - Vimeo only for MVP
+- **Mobile-optimized UI** (desktop-first, mobile deferred)
+- **Advanced search** (fuzzy matching, boolean operators, saved searches) - basic keyword search only
+- **Automated backup or version control** (user responsible for export/backup)
+- **Public search or discovery** (Show mode is for sharing direct links, not public browsing)
+
+### Constitutional Validation
+
+This feature aligns with mattfisher.io Constitution v1.0.0:
+
+- **Principle I (Portability First)**: FR-036 through FR-040 mandate export/import with human-readable JSON. SC-007 ensures data ownership.
+- **Principle II (Exploration Over Automation)**: FR-015 through FR-020 specify manual theme rules and spatial arrangement. No auto-clustering or algorithmic organization.
+- **Principle III (Public/Private Explicit)**: FR-021 through FR-025 enforce Create/Show mode separation. SC-009 and SC-010 validate privacy controls.
+- **Principle IV (Simple Data Model)**: Key Entities limited to essentials (pins, themes, videos, tags). JSON columns enable extension without schema bloat.
+- **Principle V (Spatial Metaphor)**: FR-001 through FR-005 provide canvas interface. User stories use spatial language (canvas, proximity, arrangement) not technical abstractions (nodes, edges, graphs).
+
+**No automation of organization**: Manual pin positioning and tag-based rules (user-defined, not algorithmic) respect user agency in idea exploration.
