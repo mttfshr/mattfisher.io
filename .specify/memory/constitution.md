@@ -1,31 +1,37 @@
 <!--
 Sync Impact Report - Constitution Update
-Version: None → 1.0.0 (Initial Creation)
-Date: 2025-10-20
+Version: 1.0.0 → 1.1.0 (Minor Update)
+Date: 2025-10-25
 
 Changes Made:
+- Added Principle VI: Minimal Viable Complexity (complexity evaluation for every feature)
+- Added Principle VII: Test Coverage (reasonable test coverage for core features)
+- Updated terminology: "Studio" → "Create", "Gallery" → "Show" throughout
+- Updated Principle IV: Added "videos and media (public work)" to essentials
+- Updated Lean MVP Scope: Clarified "Spatial canvas" and added "Pin creation (Create mode)"
+
+Principles Modified:
+3. Public/Private Boundary - Terminology changed to Create/Show (was Studio/Gallery)
+4. Simple Data Model - Added "videos and media" to essentials list
+
+Principles Added:
+6. Minimal Viable Complexity - Evaluate complexity impact, prefer simplicity, reduce dependencies
+7. Test Coverage - Core features must include reasonable test coverage for main use cases
+
+Affected Templates:
+- ✅ All specs should use "Create mode" and "Show mode" terminology going forward
+- ✅ Plan template should include complexity impact assessment (Principle VI)
+- ✅ Tasks template should include test tasks for core features (Principle VII)
+
+Follow-up Actions:
+- Review existing specs (005, 006, 011) for Studio/Gallery terminology consistency
+- Ensure future specs document complexity impact per Principle VI
+- Ensure future specs include test coverage per Principle VII
+
+Previous Report (v1.0.0 Initial Creation - 2025-10-20):
 - Created initial constitution from template
-- All placeholders filled with project-specific values
-- Defined 5 core principles for mattfisher.io spatial idea exploration tool
+- Defined 5 core principles for mattfisher.io
 - Established guardrails, scope boundaries, and governance rules
-
-Principles Defined:
-1. Portability First - Complete data ownership, open formats, no vendor lock-in
-2. Exploration Over Automation - Manual organization, no algorithmic predictions
-3. Public/Private Boundary is Explicit - Clear separation between Studio and Gallery
-4. Simple Data Model, Extensible Structure - Start essential, add complexity when needed
-5. Spatial Metaphor Over Technical Model - Interface matches mental model (corkboard/desktop)
-
-Scope Boundaries Established:
-- What we're NOT building: knowledge graphs, automation, social features, tool replacements
-- Guardrails: data ownership, simplicity first, public/private separation, lean MVP
-
-Templates Status:
-- ✅ plan-template.md - Constitution Check section ready for principle validation
-- ✅ spec-template.md - Requirements structure supports spatial UI and data model features
-- ✅ tasks-template.md - Task categorization compatible with VitePress/Vue development
-
-Follow-up Actions: None - initial version complete
 -->
 
 # mattfisher.io Constitution
@@ -46,13 +52,13 @@ Manual organization MUST take precedence over algorithmic discovery. Users arran
 
 ### III. Public/Private Boundary is Explicit
 
-Not everything is public. The same data source MUST power both Studio (private: all ideas, all relationships) and Gallery (public: curated subset with explicit visibility rules). The boundary is a first-class feature. Private data MUST never leak to public views by accident. Users have full control over what becomes visible.
+Not everything is public. The same data source MUST power both Create (private: all ideas, all relationships) and Show (public: curated subset with explicit visibility rules). The boundary is a first-class feature. Private data MUST never leak to public views by accident. Users have full control over what becomes visible.
 
-**Rationale**: Personal idea exploration requires safety to be messy, incomplete, and experimental. The Studio is a private thinking space. The Gallery is intentional presentation. Conflating these spaces destroys the safety needed for genuine exploration. Explicit boundaries prevent accidental exposure and enable authentic creative process.
+**Rationale**: Personal idea exploration requires safety to be messy, incomplete, and experimental. Create mode is a private thinking space. Show mode is intentional presentation. Conflating these spaces destroys the safety needed for genuine exploration. Explicit boundaries prevent accidental exposure and enable authentic creative process.
 
 ### IV. Simple Data Model, Extensible Structure
 
-Start with essentials: pins (ideas), relationships (connections), themes (curated collections), videos (public work). Do NOT anticipate future needs. Add complexity only when real use cases emerge and prove necessity. Each feature MUST solve a concrete, demonstrated problem. YAGNI principle is mandatory.
+Start with essentials: pins (ideas), relationships (connections), themes (curated collections), videos and media (public work). Do NOT anticipate future needs. Add complexity only when real use cases emerge and prove necessity. Each feature MUST solve a concrete, demonstrated problem. YAGNI principle is mandatory.
 
 **Rationale**: Premature abstraction creates maintenance burden and cognitive overhead. Simple models are easier to understand, debug, export, and migrate. Future requirements are often wrong guesses. Building for imagined use cases wastes time and complicates the system. Start lean; grow deliberately based on actual usage.
 
@@ -61,6 +67,14 @@ Start with essentials: pins (ideas), relationships (connections), themes (curate
 Users think in terms of corkboards and desktops, NOT directed graphs or database schemas. Interface language, interaction patterns, and visual design MUST match the spatial mental model. Proximity and visual arrangement matter more than formal relationship types or graph structures. Technical implementation must serve the metaphor, not expose itself.
 
 **Rationale**: Mental model alignment reduces cognitive load and makes the tool feel intuitive. Users already understand physical spatial organization (desks, walls, corkboards). Forcing them to learn graph theory or technical taxonomy creates friction. The metaphor is the interface; technical details are implementation concerns.
+
+### VI. Minimal Viable Complexity
+
+Complexity is fine when it adds value, but we should avoid excessive complexity that degrades maintainability. Regularly evaluate when overall architecture could be simplified or when dependencies can be reduced, removed or refactored for better maintainability. Every new feature MUST be evaluated for complexity impact.  
+
+### VII. Test coverage 
+
+Core features MUST include reasonable test coverage. Tests should cover main non-edge cases, user scenarios, and integration points. Build automated tests where feasible to ensure long-term maintainability and reliability. Do not over-engineer tests for trivial features, but ensure critical paths are well-tested.
 
 ## Scope Boundaries
 
@@ -96,18 +110,18 @@ This constitution explicitly excludes the following to maintain focus and preven
 
 ### Public/Private Separation
 
-- Studio content ≠ Gallery content (separate views, separate data access patterns)
+- Create mode content ≠ Show mode content (separate views, separate data access patterns)
 - Visibility rules MUST be explicit: pins/themes/videos marked public or private, never ambiguous
 - Private data MUST never leak to public views (enforce at data layer, not just UI)
 - Users have full control: no auto-publishing, no default-public, no implied sharing
-- Gallery content is curated subset, not filtered view of all data
-
+- Show mode content is curated subset, not filtered view of all data
 ### Lean MVP Scope
 
 **Phase 1 Includes (Approved)**:
-- Spatial canvas for arranging pins (Studio)
+- Spatial canvas for arranging pins (Create mode with presentaion in Show mode)
+- Pin creation (Create mode)
 - Theme-based organization (curated collections)
-- Video gallery with contextual idea links (Gallery)
+- Video gallery with contextual idea links (Show mode)
 - Basic pin relationships (connections between ideas)
 - Export functionality (data portability)
 
@@ -136,7 +150,7 @@ This constitution explicitly excludes the following to maintain focus and preven
 
 ### Before Deployment
 
-- Feature MUST work in Studio (private mode) and Gallery (public mode) with correct visibility enforcement
+- Feature MUST work in Create mode (private mode) and Show mode (public mode) with correct visibility enforcement
 - Export functionality MUST include new data types introduced by feature
 - No automated behaviors that override user's spatial arrangements
 - User maintains full control over what is public vs private
@@ -184,4 +198,4 @@ When architecture choices conflict with these principles, **the constitution win
 - All feature planning documents MUST reference constitution version used
 - Breaking changes (MAJOR version bumps) require impact assessment on in-flight features
 
-**Version**: 1.0.0 | **Ratified**: 2025-10-20 | **Last Amended**: 2025-10-20
+**Version**: 1.1.0 | **Ratified**: 2025-10-20 | **Last Amended**: 2025-10-25
