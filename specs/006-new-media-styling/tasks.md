@@ -1,344 +1,213 @@
 # Tasks: Contemporary Art New-Media Styling
 
-**Feature ID**: 006
-**Feature Name**: New-Media Styling
-**Status**: Ready for Implementation
-**Created**: 2025-10-25
-**Last Updated**: 2025-10-25
+**Feature**: 006-new-media-styling  
+**Input**: Design documents from `/specs/006-new-media-styling/`  
+**Prerequisites**: plan.md, spec.md, research.md, quickstart.md
+
+**Tests**: Not included - styling is presentation-only with manual visual validation
+
+**Organization**: Tasks grouped by user story to enable independent implementation
+
+## Format: `[ID] [P?] [Story] Description`
+- **[P]**: Can run in parallel (different files, no dependencies)
+- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
+- Include exact file paths in descriptions
 
 ---
 
-## Task Summary
+## Phase 1: Setup (Shared Infrastructure)
 
-**Total Tasks**: 42
-**Parallelizable**: 28 (67%)
-**User Stories**: 3
+**Purpose**: Create design token foundation and base styling structure
 
-**Organization**:
-- **Phase 1**: Setup & Foundation (T001-T012)
-- **Phase 2**: User Story 1 - First-Time Visitor Experience (T013-T024) [P1]
-- **Phase 3**: User Story 2 - Content Readability (T025-T033) [P2]
-- **Phase 4**: User Story 3 - Visual Distinctiveness (T034-T039) [P3]
-- **Phase 5**: Polish & Cross-Cutting (T040-T042)
+- [ ] T001 Create design token files structure in `docs/.vitepress/theme/styles/tokens/`
+- [ ] T002 [P] Create `tokens/colors-vibrant.css` with vibrant zone color palette (cyan, magenta, yellow accents on dark)
+- [ ] T003 [P] Create `tokens/colors-immersive.css` with minimal immersive zone palette (deep blacks, subtle grays)
+- [ ] T004 [P] Create `tokens/typography.css` with font families (Archivo display, Inter body, Fira Code mono), sizes, weights, line heights
+- [ ] T005 [P] Create `tokens/spacing.css` with generous spacing scale (space-1 through space-12)
+- [ ] T006 [P] Create `tokens/layout.css` with grid, breakpoint, and container variables
+- [ ] T007 Update `docs/.vitepress/theme/styles/base.css` to import all token files
 
----
-
-## Legend
-
-- `[P]`: Parallelizable (no dependencies, can run concurrently)
-- `[US1]`, `[US2]`, `[US3]`: User Story identifier
-- File paths are absolute from repo root
+**Checkpoint**: All design tokens defined and available as CSS variables
 
 ---
 
-## Phase 1: Setup & Foundation (T001-T012)
+## Phase 2: Foundational (Blocking Prerequisites)
 
-**Goal**: Establish design system infrastructure and design tokens
+**Purpose**: Typography, reset, and base styles that ALL pages depend on
 
-### Directory Structure
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] **T001** [P] Create directory structure at `docs/.vitepress/theme/styles/` with subdirectories: `tokens/`, `zones/`, `components/`
-- [ ] **T002** [P] Create directory `docs/.vitepress/theme/styles/tokens/` for design token CSS files
-- [ ] **T003** [P] Create directory `docs/.vitepress/theme/styles/zones/` for zone-specific styling
-- [ ] **T004** [P] Create directory `docs/.vitepress/theme/styles/components/` for component patterns
+- [ ] T008 Set up web font loading in `docs/.vitepress/config.mts` head configuration (Google Fonts CDN or self-hosted)
+- [ ] T009 Create `docs/.vitepress/theme/styles/01-foundation/reset.css` with comprehensive CSS reset
+- [ ] T010 Create `docs/.vitepress/theme/styles/01-foundation/typography.css` with base typography styles using design tokens
+- [ ] T011 Update `docs/.vitepress/theme/index.ts` to import foundation styles
+- [ ] T012 Test font loading and base typography renders correctly across browsers
 
-### Design Tokens
-
-- [ ] **T005** [P] Create `docs/.vitepress/theme/styles/tokens/colors-vibrant.css` with vibrant zone color palette (cyan #00ff9f, magenta #ff006e, yellow #ffed4e, dark backgrounds)
-- [ ] **T006** [P] Create `docs/.vitepress/theme/styles/tokens/colors-immersive.css` with immersive zone color palette (pure black #000000, soft white #e0e0e0, minimal grays)
-- [ ] **T007** [P] Create `docs/.vitepress/theme/styles/tokens/typography.css` with font families (Archivo display, Inter body, Fira Code mono) and size scale (Perfect Fourth ratio: 0.75rem to 4.209rem)
-- [ ] **T008** [P] Create `docs/.vitepress/theme/styles/tokens/spacing.css` with spacing scale (16px base unit: 4px to 128px) and semantic spacing variables
-- [ ] **T009** [P] Create `docs/.vitepress/theme/styles/tokens/layout.css` with width constraints (prose: 65ch, narrow: 45rem, medium: 60rem, wide: 80rem), border radius, shadows, z-index, transitions
-
-### Base Styles
-
-- [ ] **T010** Create `docs/.vitepress/theme/styles/base.css` with CSS reset, base typography (font smoothing, responsive font sizing 16px→18px→20px), focus states, and reduced motion support
-  - **Depends**: T005, T006, T007, T008, T009
-
-### Web Fonts
-
-- [ ] **T011** [P] Add web font loading to `docs/.vitepress/config.js` head configuration with Google Fonts preconnect and font stylesheet link for Archivo, Inter, and Fira Code with `font-display: swap`
-
-### Theme Registration
-
-- [ ] **T012** Update `docs/.vitepress/theme/index.js` to import base.css and extend DefaultTheme
-  - **Depends**: T010
+**Checkpoint**: Foundation ready - typography, reset, and design tokens working globally
 
 ---
 
-## Phase 2: User Story 1 - First-Time Visitor Experience (P1)
+## Phase 3: User Story 1 - First-Time Visitor Experience (Priority: P1) 🎯 MVP
 
-**Goal**: Establish immediate contemporary art/new-media visual identity
+**Goal**: Site immediately feels like contemporary art/new-media project through visual design
 
-**Independent Test**: Load homepage and verify distinctive artistic aesthetic (typography, electric colors, generous spacing) clearly signals "art project" not "corporate blog"
+**Independent Test**: Load any public page, verify distinctive art-project aesthetic vs generic blog/portfolio
 
-### Typography & Layout Foundation
+### Implementation for User Story 1
 
-- [ ] **T013** [P] [US1] Create `docs/.vitepress/theme/styles/components/typography.css` with prose component styles (headings h1-h3 with Archivo font, paragraph styling, link colors cyan→magenta hover, inline code with vibrant background, code blocks with cyan border)
-- [ ] **T014** [P] [US1] Create `docs/.vitepress/theme/styles/components/navigation.css` with primary nav styling (logo with Archivo font, nav links with hover states, breadcrumbs with separators)
+- [ ] T013 [P] [US1] Create `styles/zones/vibrant.css` with vibrant zone styling (default for most pages)
+- [ ] T014 [P] [US1] Create `styles/zones/immersive.css` with immersive zone styling (video/media pages)
+- [ ] T015 [P] [US1] Create VitePress layout `docs/.vitepress/theme/layouts/VibrantZone.vue` wrapping content with vibrant zone class
+- [ ] T016 [P] [US1] Create VitePress layout `docs/.vitepress/theme/layouts/ImmersiveZone.vue` wrapping content with immersive zone class
+- [ ] T017 [US1] Update homepage `docs/index.md` frontmatter to use vibrant zone layout
+- [ ] T018 [US1] Test homepage renders with correct vibrant dark aesthetic (cyan/magenta/yellow accents)
 
-### Vibrant Zone Styling
-
-- [ ] **T015** [P] [US1] Create `docs/.vitepress/theme/styles/zones/vibrant.css` with vibrant zone base styles (dark background #0a0a0f, electric accent colors, high contrast borders)
-- [ ] **T016** [US1] Update `docs/.vitepress/theme/index.js` to import vibrant.css
-  - **Depends**: T015
-
-### Card Component Pattern
-
-- [ ] **T017** [P] [US1] Create `docs/.vitepress/theme/styles/components/cards.css` with card component styles (elevated background, transparent border, border-radius 0.5rem, hover transform translateY(-2px), cyan border on hover, title with Archivo font, excerpt with Inter font, meta text styling, tag chips)
-
-### Homepage Styling
-
-- [ ] **T018** [US1] Create or update `docs/index.md` frontmatter to specify vibrant zone layout
-  - **Depends**: T015, T016
-- [ ] **T019** [US1] Apply typography component styles to homepage content
-  - **Depends**: T013, T018
-- [ ] **T020** [US1] Apply navigation component styles to site header
-  - **Depends**: T014
-
-### Visual Testing
-
-- [ ] **T021** [US1] Test homepage in Chrome, Firefox, Safari to verify Archivo headings, Inter body text, Fira Code for code blocks render correctly
-  - **Depends**: T018, T019, T020
-- [ ] **T022** [US1] Verify electric color palette (cyan, magenta, yellow) appears on homepage with high contrast against dark background
-  - **Depends**: T018, T019, T020
-- [ ] **T023** [US1] Verify generous spacing (3rem+ margins) creates art-gallery feel on homepage
-  - **Depends**: T018, T019, T020
-- [ ] **T024** [US1] Verify homepage clearly distinguishable from standard blog/portfolio sites through distinctive visual choices
-  - **Depends**: T021, T022, T023
+**Checkpoint**: Homepage has distinctive new-media feel, immediately recognizable as art project
 
 ---
 
-## Phase 3: User Story 2 - Content Readability (P2)
+## Phase 4: User Story 2 - Content Readability (Priority: P2)
 
-**Goal**: Ensure artistic styling enhances (not hinders) content consumption
+**Goal**: Typography, contrast, and spacing support comfortable reading within artistic aesthetic
 
-**Independent Test**: Read microblog/log entry and note content with varying lengths (100-2000 words) and confirm typography, contrast, spacing support comfortable reading
+**Independent Test**: Read microblog posts and long-form content, verify readability without sacrificing style
 
-### Content Page Styling
+### Implementation for User Story 2
 
-- [ ] **T025** [P] [US2] Update `docs/log/index.md` (microblog) to use vibrant zone layout
-- [ ] **T026** [P] [US2] Update `docs/notes/index.md` (notes browser) to use vibrant zone layout
+- [ ] T019 [P] [US2] Create `styles/04-components/prose.css` with markdown content styling (headings, paragraphs, lists, code blocks)
+- [ ] T020 [P] [US2] Create `styles/04-components/cards.css` with card component patterns for content items
+- [ ] T021 [P] [US2] Create `styles/04-components/buttons.css` with button and link treatments aligned to aesthetic
+- [ ] T022 [US2] Update existing log/microblog pages to use prose styling (wrap content in `.prose` class)
+- [ ] T023 [US2] Update existing notes pages to use prose styling
+- [ ] T024 [US2] Test readability: verify contrast ratios meet minimum 4.5:1 for body text, test with long-form content
+- [ ] T025 [US2] Test responsive behavior: verify typography scales appropriately on mobile/tablet/desktop
 
-### LogEntryCard Styling
-
-- [ ] **T027** [US2] Update `docs/.vitepress/theme/components/LogEntryCard.vue` to use card component pattern from cards.css (replace existing styles with design system tokens)
-  - **Depends**: T017
-
-### NoteCard Styling
-
-- [ ] **T028** [US2] Update `docs/.vitepress/theme/components/NoteCard.vue` to use card component pattern from cards.css (replace existing styles with design system tokens)
-  - **Depends**: T017
-
-### Prose Content Styling
-
-- [ ] **T029** [US2] Apply prose component styles to LogEntryPage.vue markdown rendering
-  - **Depends**: T013
-- [ ] **T030** [US2] Apply prose component styles to NotePage.vue markdown rendering
-  - **Depends**: T013
-
-### Readability Testing
-
-- [ ] **T031** [US2] Test reading short content (100-300 words) on microblog page and verify font size (1rem base), line height (1.6), and color contrast support easy reading
-  - **Depends**: T025, T027, T029
-- [ ] **T032** [US2] Test reading long-form content (1000-2000 words) on note page and verify prose max-width (65ch) and line spacing prevent eye strain
-  - **Depends**: T026, T028, T030
-- [ ] **T033** [US2] Test scanning multiple cards in grid layout and verify visual hierarchy (title prominence, excerpt readability, meta text subtlety)
-  - **Depends**: T027, T028
+**Checkpoint**: All text content is readable and scannable while maintaining art-project aesthetic
 
 ---
 
-## Phase 4: User Story 3 - Visual Distinctiveness (P3)
+## Phase 5: User Story 3 - Visual Distinctiveness Across Sections (Priority: P3)
 
-**Goal**: Create distinct zone aesthetics (vibrant vs immersive) while maintaining cohesion
+**Goal**: Video/media areas feel immersive and minimal, browsing areas feel vibrant, both cohesive
 
-**Independent Test**: Navigate from video page to microblog and verify immersive zone (black background, minimal UI) feels distinct from vibrant zone (electric colors, energetic) yet both recognizably part of same artistic vision
+**Independent Test**: Navigate between video page and microblog, verify distinct aesthetics with shared coherence
 
-### Immersive Zone Styling
+### Implementation for User Story 3
 
-- [ ] **T034** [P] [US3] Create `docs/.vitepress/theme/styles/zones/immersive.css` with immersive zone base styles (pure black background #000000, minimal UI chrome, subtle borders #1a1a1a, no shadows)
-- [ ] **T035** [US3] Update `docs/.vitepress/theme/index.js` to import immersive.css
-  - **Depends**: T034
+- [ ] T026 [P] [US3] Apply immersive zone layout to video/workbook pages via frontmatter
+- [ ] T027 [P] [US3] Apply vibrant zone layout to log/notes/pins pages via frontmatter  
+- [ ] T028 [US3] Create navigation component in `docs/.vitepress/theme/components/Navigation.vue` that adapts styling based on zone
+- [ ] T029 [US3] Test zone transitions: navigate video → microblog, verify instant context switch (no animation)
+- [ ] T030 [US3] Test external media handling: embed YouTube video in microblog post, verify it displays as-is without filters
+- [ ] T031 [US3] Visual regression test: capture screenshots of each section, verify vibrant vs immersive distinction
 
-### Video/Media Page Styling
-
-- [ ] **T036** [US3] Create or update video presentation page template to use immersive zone layout
-  - **Depends**: T034, T035
-- [ ] **T037** [US3] Apply immersive styling to video container (centered, max-width 80rem, minimal metadata display with muted text #808080)
-  - **Depends**: T036
-
-### Zone Transition Testing
-
-- [ ] **T038** [US3] Test navigation from vibrant zone page (/log/) to immersive zone page (/videos/) and verify instant context switch (no animated transition, immediate aesthetic shift)
-  - **Depends**: T025, T036
-- [ ] **T039** [US3] Verify both zones feel part of same artistic project (typography consistency: Archivo headings across zones, shared new-media aesthetic) while having distinct visual intensity
-  - **Depends**: T038
+**Checkpoint**: All sections have distinct but cohesive aesthetics, immersive vs vibrant contexts clear
 
 ---
 
-## Phase 5: Polish & Cross-Cutting Concerns (T040-T042)
+## Phase 6: Polish & Cross-Cutting Concerns
 
-**Goal**: Responsive design, accessibility, and performance optimization
+**Purpose**: Refinement, edge cases, and responsive behavior
 
-### Responsive Design
-
-- [ ] **T040** Add responsive breakpoints to base.css (mobile: 640px, tablet: 768px, desktop: 1024px) and test typography scaling (16px mobile → 18px tablet → 20px desktop) and grid layouts (1 col → 2 col → 3 col)
-  - **Depends**: T010
-
-### Accessibility Audit
-
-- [ ] **T041** Run Lighthouse accessibility audit on homepage, microblog, and video pages and verify WCAG AA contrast ratios (cyan #00ff9f on dark: 8.5:1, white on dark: 18:1) and focus states visible
-  - **Depends**: T024, T033, T039
-
-### Performance Optimization
-
-- [ ] **T042** Verify web fonts load with `font-display: swap` (no FOIT), CSS bundle size under 50KB compressed, and Lighthouse Performance score 90+ with page load under 3 seconds
-  - **Depends**: T011, T012, T041
+- [ ] T032 [P] Test mobile responsiveness: verify all pages work on 375px viewport (iPhone SE)
+- [ ] T033 [P] Test tablet responsiveness: verify all pages work on 768px viewport (iPad)
+- [ ] T034 [P] Test desktop responsiveness: verify all pages work on 1440px+ viewport
+- [ ] T035 [P] Test keyboard navigation: verify focus states are visible and styled appropriately
+- [ ] T036 [P] Test with browser zoom: verify layout doesn't break at 200% zoom
+- [ ] T037 Add `:focus-visible` styling for accessibility in `base.css`
+- [ ] T038 Add `@media (prefers-reduced-motion: reduce)` support to disable any animations
+- [ ] T039 Test browser compatibility: Chrome, Firefox, Safari
+- [ ] T040 Run Lighthouse audit: verify Performance score 90+, Accessibility best effort
+- [ ] T041 Document styling system in `specs/006-new-media-styling/STYLING-GUIDE.md`
+- [ ] T042 Run quickstart.md validation (manual visual review of all pages)
 
 ---
 
-## Task Dependencies (Graph)
+## Dependencies & Execution Order
 
+### Phase Dependencies
+
+- **Setup (Phase 1)**: No dependencies - create token files immediately
+- **Foundational (Phase 2)**: Depends on Setup - BLOCKS all user stories
+- **User Stories (Phase 3-5)**: All depend on Foundational phase completion
+  - Can proceed in priority order: US1 → US2 → US3
+  - US1 and US2 can partially overlap (different files)
+- **Polish (Phase 6)**: Depends on all user stories being complete
+
+### User Story Dependencies
+
+- **User Story 1 (P1)**: Can start after Foundational - Creates zone styling foundation
+- **User Story 2 (P2)**: Can start after Foundational - Applies styling to content components
+- **User Story 3 (P3)**: Depends on US1 zones existing - Applies zones to specific pages
+
+### Within Each User Story
+
+- Zone CSS files can be created in parallel
+- Layout components can be created in parallel
+- Page updates depend on layouts and CSS existing
+- Testing comes after implementation
+
+### Parallel Opportunities
+
+- All Setup token files (T002-T006) can run in parallel
+- Zone CSS files (T013-T014) can run in parallel
+- Zone layout components (T015-T016) can run in parallel
+- Component CSS files in US2 (T019-T021) can run in parallel
+- Final polish tasks (T032-T041) can run in parallel
+
+---
+
+## Parallel Example: User Story 1
+
+```bash
+# Launch zone styling together:
+Task: "Create styles/zones/vibrant.css with vibrant zone styling"
+Task: "Create styles/zones/immersive.css with immersive zone styling"
+
+# Launch layout components together:
+Task: "Create VitePress layout VibrantZone.vue"
+Task: "Create VitePress layout ImmersiveZone.vue"
 ```
-Setup Phase:
-T001, T002, T003, T004 → (parallel directory creation)
-T005, T006, T007, T008, T009 → (parallel token creation)
-T005, T006, T007, T008, T009 → T010 (base.css needs all tokens)
-T010 → T012 (theme registration needs base.css)
-T011 (parallel, independent web font loading)
-
-User Story 1:
-T013, T014 → (parallel component CSS creation)
-T015 → T016 (vibrant zone registration)
-T017 (parallel card component)
-T015, T016 → T018 (homepage needs vibrant zone)
-T013, T018 → T019 (typography styles need component CSS)
-T014 → T020 (navigation styles need component CSS)
-T018, T019, T020 → T021, T022, T023 (testing depends on all styles applied)
-T021, T022, T023 → T024 (final test depends on all prior tests)
-
-User Story 2:
-T025, T026 → (parallel layout updates)
-T017 → T027, T028 (card updates need card component)
-T013 → T029, T030 (prose styling needs typography component)
-T025, T027, T029 → T031 (short content test)
-T026, T028, T030 → T032 (long content test)
-T027, T028 → T033 (scanning test)
-
-User Story 3:
-T034 → T035 (immersive zone registration)
-T034, T035 → T036 (video template needs immersive zone)
-T036 → T037 (video styling needs template)
-T025, T036 → T038 (zone transition test)
-T038 → T039 (cohesion test)
-
-Polish Phase:
-T010 → T040 (responsive needs base.css)
-T024, T033, T039 → T041 (accessibility audit after all UX complete)
-T011, T012, T041 → T042 (performance optimization last)
-```
-
----
-
-## Parallel Execution Opportunities
-
-### Phase 1 (Setup) - 9 parallel tasks:
-- T001, T002, T003, T004 (directories)
-- T005, T006, T007, T008, T009 (design tokens)
-- T011 (web fonts)
-
-### Phase 2 (US1) - 3 parallel tasks:
-- T013, T014, T017 (component CSS files)
-
-### Phase 3 (US2) - 2 parallel tasks:
-- T025, T026 (layout updates)
-
-### Phase 4 (US3) - 1 parallel task:
-- T034 (immersive zone CSS)
-
-**Total Parallelizable**: 28 tasks (67%)
 
 ---
 
 ## Implementation Strategy
 
-### MVP Scope (User Story 1 Only)
+### MVP First (User Story 1 Only)
 
-**Minimum Viable Product**: Complete Phase 1 + Phase 2 (T001-T024)
-
-**Deliverable**: Homepage with distinctive contemporary art aesthetic
-- Electric color palette (cyan, magenta, yellow)
-- Experimental typography (Archivo, Inter, Fira Code)
-- Generous art-gallery spacing
-- Dark-first aesthetic
-
-**Test**: Load homepage and verify immediate recognition as art project site
+1. Complete Phase 1: Setup (design tokens)
+2. Complete Phase 2: Foundational (typography, reset, base styles)
+3. Complete Phase 3: User Story 1 (zone styling + homepage)
+4. **STOP and VALIDATE**: Does homepage feel like art project?
+5. Deploy/demo homepage if satisfied
 
 ### Incremental Delivery
 
-**Phase 1**: Foundation (T001-T012) → ~2-3 hours
-- Design tokens established
-- Web fonts loaded
-- Base styles applied
+1. Complete Setup + Foundational → Design system ready
+2. Add User Story 1 → Test homepage → Deploy (MVP with art-project feel!)
+3. Add User Story 2 → Test content readability → Deploy (readable + artistic)
+4. Add User Story 3 → Test section distinctiveness → Deploy (complete experience)
 
-**Phase 2**: Visual Identity (T013-T024) → ~3-4 hours
-- Homepage styled with new-media aesthetic
-- Navigation and typography components
-- Visual testing complete
+### Parallel Team Strategy
 
-**Phase 3**: Content Styling (T025-T033) → ~2-3 hours
-- Microblog and notes styled
-- Prose content readable
-- Card components updated
+With multiple developers:
 
-**Phase 4**: Zone Differentiation (T034-T039) → ~2-3 hours
-- Immersive zone for videos
-- Zone transition tested
-- Cohesion verified
-
-**Phase 5**: Polish (T040-T042) → ~1-2 hours
-- Responsive design
-- Accessibility audit
-- Performance optimization
-
-**Total Estimated Time**: 10-15 hours
+1. Team completes Setup + Foundational together
+2. Once Foundational is done:
+   - Developer A: User Story 1 (zone styling)
+   - Developer B: User Story 2 (component styling)
+   - Developer C: Can start User Story 3 after US1 zones exist
+3. Stories integrate naturally through CSS cascade
 
 ---
 
-## Completion Criteria
+## Notes
 
-**Phase 1 (Setup)**:
-- [ ] All design token files created with correct CSS variables
-- [ ] Base styles applied globally
-- [ ] Web fonts loading with `font-display: swap`
-- [ ] Theme registered in VitePress
-
-**Phase 2 (US1 - Visual Identity)**:
-- [ ] Homepage displays electric color palette (cyan, magenta, yellow)
-- [ ] Typography uses Archivo (headings), Inter (body), Fira Code (code)
-- [ ] Spacing creates art-gallery feel (generous margins)
-- [ ] Site clearly distinguishable from standard blog/portfolio
-
-**Phase 3 (US2 - Content Readability)**:
-- [ ] Microblog posts readable with artistic styling
-- [ ] Notes content readable with artistic styling
-- [ ] Prose max-width prevents eye strain
-- [ ] Visual hierarchy clear in card layouts
-
-**Phase 4 (US3 - Visual Distinctiveness)**:
-- [ ] Vibrant zone (microblog, notes) has electric colors
-- [ ] Immersive zone (videos) has minimal black aesthetic
-- [ ] Zone transitions instant (no animation)
-- [ ] Both zones recognizably part of same artistic project
-
-**Phase 5 (Polish)**:
-- [ ] Responsive breakpoints work (mobile, tablet, desktop)
-- [ ] WCAG AA contrast ratios met
-- [ ] Lighthouse Performance 90+
-- [ ] Page load under 3 seconds
-
----
-
-**Status**: Tasks ready for implementation ✅
-
-**Next Step**: Run `/speckit.implement 006` to begin execution
+- All styling is CSS-only, no JavaScript required
+- Manual visual validation replaces automated tests for aesthetic evaluation
+- Zone styling applied via VitePress layout frontmatter
+- Design tokens enable consistent aesthetic across entire site
+- [P] tasks = different CSS files, can work simultaneously
+- Responsive behavior built into each component
+- Accessibility: best effort (contrast, focus states) without formal WCAG compliance
+- External media displays as-is per FR-005a (no filters or overlays)
