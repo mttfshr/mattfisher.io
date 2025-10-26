@@ -1,52 +1,25 @@
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# VitePress
+docs/.vitepress/cache
+docs/.vitepress/dist
 
-# Dependency directories
-node_modules/
+# Dependencies
+node_modules
 
-# Build output
-docs/.vitepress/dist/
-docs/.vitepress/.temp/
+# Environment
+.env
+.env.local
 
-# Vitepress specific
-docs/.vitepress/cache/
+# Database
+workspace.db
+workspace.db-journal
 
-# Media files - Keep repository media-free (CRITICAL POLICY)
-docs/public/media/thumbnails/
-docs/public/cache/images/
-docs/.vitepress/dist/cache/images/
-docs/.vitepress/dist/media/
-docs/public/media/collections/
-*.jpg
-*.jpeg
-*.png
-*.gif
-*.webp
-*.svg
-# Exception: Allow essential theme assets and favicons only
-!docs/public/icons/
-!docs/public/manifest.json
-!docs/.vitepress/theme/assets/
-!**/favicon.*
-# Exception: Allow video placeholder
-!docs/public/video-placeholder.svg
-!docs/public/media/video-placeholder.svg
-
-# Editor directories and files
-.vscode/
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# OS generated files
+# OS
 .DS_Store
 Thumbs.db
 
-docs/.obsidian
-.env
+# IDE
+.vscode/
+.idea/
+
+# Archives (kept in repo for reference)
+# archive/

@@ -1,0 +1,11 @@
+{
+  "promptDelete": false,
+  "propertiesInDocument": "source",
+  "showLineNumber": true,
+  "autoConvertHtml": false,
+  "showUnsupportedFiles": true,
+  "newFileLocation": "current",
+  "strictLineBreaks": true,
+  "useMarkdownLinks": true,
+  "attachmentFolderPath": "_media"
+}
