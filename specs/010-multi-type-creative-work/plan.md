@@ -1,37 +1,54 @@
-# Implementation Plan: [FEATURE]
+# Implementation Plan: Multi-Type Creative Work
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+**Branch**: `010-multi-type-creative-work` | **Date**: 2025-10-26 | **Spec**: [spec.md](./spec.md)
+**Input**: Feature specification from `/specs/010-multi-type-creative-work/spec.md`
 
 **Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+Extend the existing items/videos system to support six types of creative work: videos, images, sound clips, interactives, posts, and notes. All types share common metadata (title, tags, public/private, created_at) but have type-specific fields stored in JSON data column. Collections support mixed work types. Create mode provides type-specific forms. Show mode displays all types with type-appropriate presentation (video embeds, image lightbox, audio players, iframe interactives, markdown rendering). Related work links traverse across types.
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: Node.js 18+, Vue.js 3, VitePress 1.x
+**Primary Dependencies**: VitePress (static site generator), Vue 3 (UI components), better-sqlite3 (database), marked (markdown renderer), photoswipe (image lightbox), howler.js (audio player), dompurify (markdown sanitization)
+**Storage**: SQLite database (existing workspace.db) with extended items table
+**Testing**: Vitest (Vue/JS testing), Playwright (E2E tests for multi-type rendering with visual regression)
+**Target Platform**: Web (static HTML/CSS/JS deployed to Cloudflare Pages)
+**Project Type**: Web application (VitePress-based static site with Create mode local dev server)
+**Performance Goals**: <3s page load for 100+ mixed-type items, <500ms search across 500+ items, 60fps canvas interactions (existing from spec 001)
+**Constraints**: Static output only (no server-side rendering), external media hosting (no file uploads), build-time type rendering (no client-side type switching)
+**Scale/Scope**: 500-1000 creative work items across all types, 50-100 collections, 6 distinct type templates
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**Constitution Version**: 1.1.0
+
+### Principle I: Portability First
+✅ **PASS** - All creative work types exportable in JSON format with type-specific metadata preserved. Import reconstructs exact state for all types.
+
+### Principle II: Exploration Over Automation
+✅ **PASS** - No automated organization, clustering, or type suggestions. Users manually create and tag all creative work items. Collections use manual tag rules (same as existing system).
+
+### Principle III: Public/Private Boundary is Explicit
+✅ **PASS** - All creative work types respect public/private flag. Create mode shows all items, Show mode filters to public only. Boundary enforced at build time for all types uniformly.
+
+### Principle IV: Simple Data Model, Extensible Structure
+✅ **PASS** - Extends existing items table with type field and JSON data column. No new tables required. Type-specific metadata stored in data JSON (same pattern as videos). Solves concrete need: showcasing diverse creative output beyond videos.
+
+### Principle V: Spatial Metaphor Over Technical Model
+✅ **PASS** - Type terminology matches creative work language (images, sound clips, posts, notes—not "media assets" or "content objects"). Spatial canvas from spec 001 works with all types. No technical abstractions exposed to users.
+
+### Principle VI: Minimal Viable Complexity
+✅ **PASS** - Leverages existing infrastructure (items table, collections, tags, VitePress build). Adds type field and 5 new type-specific templates. Complexity justified: supporting diverse creative work is core value proposition. Alternative (separate table per type) rejected as more complex.
+
+### Principle VII: Test Coverage
+✅ **PASS** - Core scenarios testable: create/edit all 6 types, render all types in Show mode, mixed-type collections, related work across types, export/import all types. Integration tests verify type-specific presentation.
+
+**Overall**: ✅ **PASS** (no violations)
 
 ## Project Structure
 
@@ -48,58 +65,49 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+docs/.vitepress/
+├── theme/
+│   ├── components/
+│   │   ├── ItemEditor.vue           # Type-specific forms (existing, extend with new types)
+│   │   ├── ItemGrid.vue             # Mixed-type grid display (existing, extend)
+│   │   ├── ImageViewer.vue          # New: image lightbox
+│   │   ├── AudioPlayer.vue          # New: audio player with controls
+│   │   ├── InteractiveEmbed.vue     # New: iframe embed for interactives
+│   │   └── MarkdownRenderer.vue     # New: markdown to HTML for posts/notes
+│   ├── pages/
+│   │   ├── items/
+│   │   │   ├── [id].md              # Existing: type-specific page template
+│   │   │   └── [id].paths.js        # Existing: generates paths for all types
+│   │   └── collections/
+│   │       └── [slug].md            # Existing: mixed-type collection view
+│   └── services/
+│       ├── itemService.js           # Existing: extend CRUD for new types
+│       ├── typeRegistry.js          # New: type metadata and validation
+│       └── renderService.js         # New: type-specific rendering logic
+└── config.js                        # Existing: VitePress config
+
 src/
-├── models/
-├── services/
-├── cli/
+├── db/
+│   ├── schema.sql                   # Existing: items table (add type field)
+│   └── migrations/                  # New: migration for type field + data
 └── lib/
+    ├── exportService.js             # Existing: extend for all types
+    └── importService.js             # Existing: extend for all types
 
 tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+├── unit/
+│   ├── typeRegistry.test.js         # New: type validation logic
+│   └── renderService.test.js       # New: type-specific rendering
+└── integration/
+    ├── multiTypeCollection.test.js  # New: mixed-type collections
+    └── crossTypeRelated.test.js     # New: related work across types
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: Web application structure with VitePress frontend. Existing items infrastructure extended with type field and new Vue components for type-specific presentation. Database schema extended (not replaced). New services handle type registry and rendering logic.
 
 ## Complexity Tracking
 
-*Fill ONLY if Constitution Check has violations that must be justified*
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+*No constitution violations requiring justification.*
 
