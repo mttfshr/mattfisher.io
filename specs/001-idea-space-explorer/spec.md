@@ -2,8 +2,39 @@
 
 **Feature Branch**: `001-idea-space-explorer`
 **Created**: 2025-10-23
+**Updated**: 2025-10-26
 **Status**: Draft
 **Input**: User description: "A spatial canvas tool for exploration with dual interfaces for tagged content, which we'll call 'ideas': 1. Create mode (private) for infinite canvas spatial organization where I can arrange thumbnails representing any/all ideas from the site. 2. Show mode (public) for showcasing select collections and their spatial relationships. Ideas includes: pins (bookmarks), workbook items (my digital creations), log items (microblog entires), and notes (longer form writing). Given the high number of ideas and their ability to be organized spatially in different ways relative to membership in multiple collections, it's impractical to apply the idea-space explorer to the entire global set of ideas in the same view. The idea-space explorer is intended as a way to organize ideas spatially WITHIN a tag set or collection only. In the idea-space creator ideas are represented by thumbnails and/or icons. No playable video or media embeds in this view. Thumbnails act as links that open a lightbox-style viewer/player or item preview. The idea-space explorer is not where items are created. From within the explorer there is an admin overlay button in Create mode that allows for redirect to item creation. In the idea-space explorer view, the visual distinction between my work and the work of others (eg pins) should be subtle but clear. Private collections do not appear in Show mode. They are excluded at build time and are not built into the static site at all."
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+- Implementation Roadmap: [/IMPLEMENTATION-ROADMAP.md](../../IMPLEMENTATION-ROADMAP.md)
+
+**Tables Created**: 
+- `collection_positions` (creates/owns) - Spatial X/Y coordinates per item per collection
+- `items_fts` (creates/owns) - Full-text search index
+
+**Depends On**: 
+- Spec 010 (Multi-Type Creative Work) - uses items table for all content types
+- Spec 007 (Collection Visibility Model) - uses collections table for groupings
+
+**Depended On By**:
+- None - This is the top of the spatial layer (other specs don't depend on positioning)
+
+**Architectural Pattern**: 
+- Spatial metaphor (X/Y positioning on infinite canvas)
+- Admin overlay (conditional UI in Create mode)
+
+**Related ADRs**: 
+- ADR-006 (Storage Architecture - SQLite for positions)
+- ADR-007 (Foundation Architecture - Tier 1 spatial layer)
+
+---
 
 ## User Scenarios & Testing *(mandatory)*
 

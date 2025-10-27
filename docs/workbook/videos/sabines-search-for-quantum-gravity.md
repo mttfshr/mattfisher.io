@@ -16,9 +16,6 @@ media:
     https://imagedelivery.net/S8BTb48LSulaEJtfMH0J6Q/64e33b81-a615-4fb2-9618-c8e3f0c82300/public
 ---
 
-<ClientOnly>
-  <WorkbookViewer />
-</ClientOnly>
 
 From ABSTRACT HYMNS FOR THEORETICAL PHYSICS VOL. 1
 
@@ -28,6 +25,3 @@ Released June 1, 2021
 
 Video by me. Video synth performed live and recorded in one take with no edits.
 
-<script setup>
-import WorkbookViewer from "../../.vitepress/theme/components/workbook/WorkbookViewer.vue";
-</script>

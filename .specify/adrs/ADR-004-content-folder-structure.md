@@ -1,8 +1,11 @@
 # ADR-004: Content Folder Structure & Mapping
 
 **Date**: October 20, 2025  
-**Status**: Accepted  
-**Context**: mattfisher.io organizes content in VitePress folders by type (log/, notes/, pins/, workbook/). Question: How does this map to the idea-space explorer and public presentation?
+**Status**: Superseded by ADR-009  
+**Superseded Date**: October 26, 2025  
+**Context**: mattfisher.io organizes content in VitePress folders by type (log/, notes/, pins/, workbook/).
+
+> ⚠️ **SUPERSEDED**: This ADR described folder-based content organization. With the adoption of SQLite database architecture (ADR-006, ADR-007), content is now organized in database tables with type-driven polymorphism. See **ADR-009** for current content organization approach.
 
 ## Decision
 

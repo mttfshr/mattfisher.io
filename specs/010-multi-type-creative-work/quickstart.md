@@ -4,7 +4,6 @@
 
 ## Prerequisites
 
-- Spec 001 (Idea-Space Explorer) implemented (items table, collections, tags, VitePress)
 - Node.js 18+
 - SQLite database (workspace.db)
 - VitePress 1.x running

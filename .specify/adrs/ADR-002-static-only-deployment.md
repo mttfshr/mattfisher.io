@@ -32,3 +32,5 @@ Production deployment is **pure static HTML/CSS/JS** with no server-side logic, 
 ## Related ADRs
 
 - ADR-001-single-user-architecture (supports single-user local editing model)
+- ADR-006-storage-architecture (SQLite database, JSON exports for version control)
+- ADR-007-foundation-architecture (build-time processing aligns with foundation approach)

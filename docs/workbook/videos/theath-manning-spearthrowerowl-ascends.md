@@ -25,10 +25,4 @@ Video by me. Video synth performed live and recorded in one take with no edits.
 <!-- Duration: 4:22 -->
 <!-- Created: 2022-03-04 -->
 
-<ClientOnly>
-  <WorkbookViewer />
-</ClientOnly>
 
-<script setup>
-import WorkbookViewer from "../../.vitepress/theme/components/workbook/WorkbookViewer.vue";
-</script>

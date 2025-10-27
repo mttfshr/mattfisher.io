@@ -27,3 +27,7 @@ The system is designed exclusively for **single-user operation**. The site owner
 - 001-idea-space-explorer (explicit single-user assumption)
 - 002-social-bookmark-sync (single developer manages syncs)
 - 004-nas-media-workflow (single developer uploads media)
+
+## Related ADRs
+
+- ADR-007-foundation-architecture (single-user aligns with Create/Show mode separation)

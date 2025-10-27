@@ -2,8 +2,32 @@
 
 **Feature Branch**: `003-external-media-strategy`
 **Created**: 2025-10-20
+**Updated**: 2025-10-26
 **Status**: Draft
 **Input**: User description: "the site will be deployed via github action to cloudflare as a static site. avoid repo bloat. do not store unnecessary media files in the dist build. Do not store thumbnails for pins -- use publicly available images for all pins."
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+
+**Tables Used**: 
+- `items` (stores external media URLs in JSON data field)
+
+**Depends On**: 
+- Spec 010 (Multi-Type Creative Work) - uses items table for media URL storage
+
+**Architectural Pattern**: 
+- JSON data fields (store URLs, not binary data)
+
+**Related ADRs**: 
+- ADR-002 (Static-Only Deployment)
+- ADR-006 (Storage Architecture)
+
+---
 
 ## User Scenarios & Testing *(mandatory)*
 

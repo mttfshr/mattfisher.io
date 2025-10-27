@@ -34,3 +34,4 @@ Private/dynamic features (Studio, editing, management) run **only in local devel
 
 - ADR-001-single-user-architecture (supports local-only editing)
 - ADR-002-static-only-deployment (public site is static, no runtime features)
+- ADR-007-foundation-architecture (establishes Create mode/Show mode terminology)

@@ -2,8 +2,31 @@
 
 **Feature Branch**: `004-nas-media-workflow`  
 **Created**: October 20, 2025  
+**Updated**: October 26, 2025
 **Status**: Draft  
 **Input**: User requirement for uploading digital files from NAS directly to Cloudflare, bypassing git repository
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+
+**Tables Used**: 
+- `items` (stores Cloudflare R2 URLs for uploaded media)
+
+**Depends On**: 
+- Spec 010 (Multi-Type Creative Work) - uses items table, especially video/image types
+
+**Architectural Pattern**: 
+- Type-driven polymorphism (video/image types with external URLs)
+
+**Related ADRs**: 
+- ADR-002 (Static-Only Deployment)
+- ADR-003 (Local Dev Only Private Features - uploads from local dev)
+- ADR-006 (Storage Architecture)
 
 ---
 

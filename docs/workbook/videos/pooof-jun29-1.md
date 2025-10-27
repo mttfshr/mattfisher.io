@@ -16,10 +16,4 @@ public: true
 <!-- Duration: 0:29 -->
 <!-- Created: 2025-03-27 -->
 
-<ClientOnly>
-  <WorkbookViewer />
-</ClientOnly>
 
-<script setup>
-import WorkbookViewer from "../../.vitepress/theme/components/workbook/WorkbookViewer.vue";
-</script>

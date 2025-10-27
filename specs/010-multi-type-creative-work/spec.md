@@ -2,8 +2,48 @@
 
 **Feature Branch**: `010-multi-type-creative-work`
 **Created**: 2025-10-22
+**Updated**: 2025-10-26
 **Status**: Draft
 **Input**: User description: "we've been talking like I am only posting videos, but I also plan to post other types of digital work I made, including posts, notes, images, sound clips and interactives, and those should all be taggable and presentable in collections"
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+- Implementation Roadmap: [/IMPLEMENTATION-ROADMAP.md](../../IMPLEMENTATION-ROADMAP.md)
+
+**Tables Created**: 
+- `items` (creates/owns) - Core table with 8 content types
+
+**Depends On**: 
+- None - This is a Tier 0 foundational spec
+
+**Depended On By**:
+- Spec 007 (Collection Visibility Model) - uses items table
+- Spec 001 (Idea-Space Explorer) - positions items spatially
+- Spec 002 (Bookmark Sync) - creates pin-type items
+- Spec 005 (Microblog View) - displays log-type items
+- Spec 011 (Notes) - creates note-type items
+- Spec 008 (Item Sharing) - shares items
+- Spec 012 (Workbook View) - displays items
+- Spec 013 (Collection Navigation) - navigates items
+
+**Architectural Pattern**: Type-driven polymorphism (single table, type enum, JSON metadata)
+
+**Related ADRs**: 
+- ADR-006 (Storage Architecture - SQLite + JSON)
+- ADR-007 (Foundation Architecture - establishes Tier 0)
+- ADR-009 (Content Organization - database-first approach)
+
+**Content Types Owned**:
+- This spec defines 6 "creative work" types: video, image, sound, interactive, post, note
+- The `items` table supports 8 total types (includes `pin` from Spec 002, `log` from Spec 005)
+- All types share the same table structure with type-specific JSON metadata
+
+---
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -109,15 +149,15 @@ As a creator, I need to store and display type-specific metadata for each work t
 
 #### Creative Work Types
 
-- **FR-001**: System MUST support six types of creative work: videos, images, sound clips, interactives, posts, and notes
+- **FR-001**: System MUST support eight types of content in the items table: videos, images, sound clips, interactives, posts, notes, pins (Spec 002), and logs (Spec 005). This spec owns the creative work types (video, image, sound, interactive, post, note); other specs extend with additional types.
 - **FR-002**: Each creative work item MUST have a type field that determines presentation and metadata schema
-- **FR-003**: System MUST allow users to create new creative work items of any supported type in Studio
+- **FR-003**: System MUST allow users to create new creative work items of any supported type in Studio (Create mode)
 - **FR-004**: System MUST allow users to edit existing creative work items, including type-specific metadata
 - **FR-005**: System MUST allow users to delete creative work items with cascade deletion (remove from collections and related work links)
 
 #### Common Metadata (All Work Types)
 
-- **FR-006**: All creative work items MUST have common fields: id, title, type, public/private flag, created_at, updated_at
+- **FR-006**: All creative work items MUST have common fields: id, type, title, slug (URL-friendly identifier), public/private flag, created_at, updated_at
 - **FR-007**: All creative work items MUST support tags (stored as array in JSON data column)
 - **FR-008**: All creative work items MUST support notes/description (markdown text in JSON data column)
 - **FR-009**: All creative work items MUST support thumbnail/preview image URL (stored in JSON data column)
@@ -237,36 +277,49 @@ As a creator, I need to store and display type-specific metadata for each work t
 
 - **Interactive Embeds via iframe**: Interactives (WebGL sketches, p5.js projects, interactive SVGs) are embedded via iframe from external hosting (CodePen, Glitch, personal hosting). System does not execute or sandbox JavaScript directly.
 
-- **SQLite Storage Extension**: This feature extends the existing SQLite database schema from spec 001. Creative work items stored in a unified table (or extend existing tables) with type field.
+- **SQLite Storage Foundation**: This spec creates the foundational items table in SQLite database. Other specs (001, 007, etc.) extend or reference this table.
 
 - **Build-Time Type Rendering**: Different work types use different Vue/VitePress templates generated at build time. No client-side type switching logic required.
 
-- **Tag-Based Organization**: Collections use the same tag-based filtering from spec 001. All creative work types support tagging uniformly.
+- **Tag-Based Organization**: Collections (defined in Spec 007) use tag-based filtering. All creative work types support tagging uniformly.
 
-- **Privacy Enforcement**: Public/private flag controls visibility at build time (same mechanism as spec 001). No authentication required for Gallery.
+- **Privacy Enforcement**: Public/private flag controls visibility at build time. No authentication required for Show mode (Gallery).
 
 ## Dependencies
 
-- **Spec 001 (Idea-Space Explorer)**: This feature extends the data model and Gallery presentation from spec 001. Requires SQLite database, VitePress build system, and collection/tag infrastructure.
+**This spec has NO dependencies** - it is a Tier 0 foundational spec per SYSTEM-ARCHITECTURE.md.
 
+**This spec is depended on by**:
+- **Spec 007 (Collection Visibility Model)**: Uses items table to organize content into collections
+- **Spec 001 (Idea-Space Explorer)**: Adds spatial positioning to items via collection_positions table
+- **Spec 002 (Social Bookmark Sync)**: Creates pin-type items
+- **Spec 005 (Microblog Chronological View)**: Displays log-type items
+- **Spec 011 (Notes)**: Creates and manages note-type items
+- **Spec 008 (Item Sharing)**: Shares items via URLs
+- **Spec 012 (Workbook View)**: Presents items in portfolio format
+- **Spec 013 (Collection-Based Navigation)**: Navigates between items
+
+**External Dependencies**:
 - **External Media Hosting**: Assumes external platforms (Vimeo, SoundCloud, CDN) for hosting media files. System relies on external URLs being stable and accessible.
-
 - **VitePress**: Static site generator (existing project foundation). Needs template extensions for new work types.
-
 - **Vue.js 3**: Frontend framework for type-specific components (audio player, image lightbox, interactive embed, markdown renderer).
+- **SQLite (better-sqlite3)**: Database engine for items table storage.
 
 ## Scope Boundaries
 
 ### In Scope for MVP
 
-- Six work types: videos, images, sound clips, interactives, posts, notes
-- Unified Studio interface for creating/editing all types
-- Type-specific metadata and presentation
-- Collections with mixed work types
+- Eight content types in items table: videos, images, sound clips, interactives, posts, notes (owned by this spec), plus pins (Spec 002), logs (Spec 005)
+- Create items table with type field and JSON metadata column
+- Unified Create mode (Studio) interface for creating/editing all creative work types
+- Type-specific metadata schemas and validation
+- Type-specific presentation components
+- Collections with mixed work types (requires Spec 007)
 - Tag-based filtering across all types
 - Related work links across types
-- Gallery presentation for all types
+- Show mode (Gallery) presentation for all types
 - Export/import for all types
+- Slug generation for SEO-friendly URLs
 
 ### Explicitly Out of Scope
 

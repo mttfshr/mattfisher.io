@@ -23,9 +23,6 @@ media:
     https://imagedelivery.net/S8BTb48LSulaEJtfMH0J6Q/75ee441f-c35c-431d-11c8-3e5030760d00/public
 ---
 
-<ClientOnly>
-  <WorkbookViewer />
-</ClientOnly>
 
 From Abstract Hymns for Teotihuacan
 
@@ -37,6 +34,4 @@ Released Dec 1, 2021
 
 Video by me. Video synth performed live and recorded in one take with no edits.
 
-<script setup>
-import WorkbookViewer from "../../.vitepress/theme/components/workbook/WorkbookViewer.vue";
-</script>
+

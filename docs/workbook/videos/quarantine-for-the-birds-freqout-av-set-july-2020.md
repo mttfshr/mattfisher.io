@@ -18,10 +18,4 @@ This is a performance I did for a Zoom fundraiser in July 2020 for the SF Queer 
 <!-- Duration: 58:41 -->
 <!-- Created: 2021-06-08 -->
 
-<ClientOnly>
-  <WorkbookViewer />
-</ClientOnly>
 
-<script setup>
-import WorkbookViewer from "../../.vitepress/theme/components/workbook/WorkbookViewer.vue";
-</script>

@@ -2,8 +2,31 @@
 
 **Feature Branch**: `006-new-media-styling`
 **Created**: 2025-10-21
+**Updated**: 2025-10-26
 **Status**: Draft
 **Input**: User description: "The visitor facing site should have a contemporary art 'new-media' feel and styling that fits an art project site"
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+- Visual Reference: [/VISUAL-ARCHITECTURE.md](../../VISUAL-ARCHITECTURE.md)
+
+**Tables Used**: None (pure CSS/presentation layer)
+
+**Depends On**: 
+- Spec 010 (Multi-Type Creative Work) - styles media types
+
+**Depended On By**: All specs that render UI
+
+**Architectural Pattern**: None (presentation only)
+
+**Related ADRs**: None (styling decisions)
+
+---
 
 ## Clarifications
 

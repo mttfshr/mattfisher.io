@@ -2,9 +2,40 @@
 
 **Feature Branch**: `007-collection-visibility-model`
 **Created**: 2025-10-21
-**Updated**: 2025-10-22
+**Updated**: 2025-10-26
 **Status**: Draft
 **Input**: User description: "I want to clarify context for 001. the idea space explorer is intended as a visual device for both me and the site visitor. The spatialized presentation of ideas is an important one. The boundary between public and private isn't about presentation style, it's probably more about items that have been tagged/organized into themes or collections that have been made public, like pinterest board visibility. I think let's not call the spaces Studio and Gallery, since that implies Gallery items are more finished and Studio ones are less interesting. I think it's more about presenting collections of items. The idea space explorer and some other type of collection presentation should both be available whether I am working in dev mode to assemble, think, and write or whether it is a read only presentation in the built website"
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+- Implementation Roadmap: [/IMPLEMENTATION-ROADMAP.md](../../IMPLEMENTATION-ROADMAP.md)
+
+**Tables Created**: 
+- `collections` (creates/owns) - Tag-based groupings with visibility control
+
+**Depends On**: 
+- Spec 010 (Multi-Type Creative Work) - uses items table for collection membership
+
+**Depended On By**:
+- Spec 001 (Idea-Space Explorer) - positions items within collections
+- Spec 012 (Workbook View) - displays collections
+- Spec 013 (Collection-Based Navigation) - navigates between collections
+
+**Architectural Pattern**: 
+- Tag-based collections (saved searches with boolean tag queries)
+- Build-time privacy (filter WHERE public = 1 at build time)
+
+**Related ADRs**: 
+- ADR-006 (Storage Architecture - SQLite + JSON)
+- ADR-007 (Foundation Architecture - establishes Tier 0)
+- ADR-009 (Content Organization - database-first approach)
+
+---
 
 ## Clarifications
 

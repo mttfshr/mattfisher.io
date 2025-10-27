@@ -3,12 +3,33 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:debug": "playwright test --debug",
+    "migrate:up": "node migrations/run.js",
+    "db:reset": "rm -f data/mattfisher.db && npm run migrate:up",
+    "db:seed": "node scripts/seed.js"
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@testing-library/vue": "^8.1.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "jsdom": "^27.0.1",
     "vitepress": "^1.6.4",
+    "vitest": "^3.2.4",
     "vue": "^3.5.22"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "dompurify": "^3.3.0",
+    "howler": "^2.2.4",
+    "marked": "^16.4.1",
+    "photoswipe": "^5.4.4"
   }
 }

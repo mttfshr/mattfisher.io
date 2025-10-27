@@ -18,10 +18,4 @@ floating world cloud flame waterfall
 <!-- Duration: 6:57 -->
 <!-- Created: 2021-09-26 -->
 
-<ClientOnly>
-  <WorkbookViewer />
-</ClientOnly>
 
-<script setup>
-import WorkbookViewer from "../../.vitepress/theme/components/workbook/WorkbookViewer.vue";
-</script>

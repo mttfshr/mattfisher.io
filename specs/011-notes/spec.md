@@ -4,7 +4,33 @@
 **Feature Name**: Notes
 **Status**: Design Phase
 **Created**: 2025-10-25
-**Last Updated**: 2025-10-25
+**Last Updated**: 2025-10-26
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+- Implementation Roadmap: [/IMPLEMENTATION-ROADMAP.md](../../IMPLEMENTATION-ROADMAP.md)
+
+**Tables Used**: 
+- `items` (uses) - Filters by type='note' for knowledge base entries
+
+**Depends On**: 
+- Spec 010 (Multi-Type Creative Work) - provides items table and note type
+
+**Depended On By**: None (presentation layer for note entries)
+
+**Architectural Pattern**: 
+- Type-driven polymorphism (displays note-type items)
+- Hierarchical organization (via tags or JSON metadata)
+- Modification-date sorting (updated_at DESC)
+
+**Related ADRs**: 
+- ADR-006 (Storage Architecture - notes stored as items)
+- ADR-009 (Content Organization - note type in database)
 
 ---
 

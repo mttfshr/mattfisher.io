@@ -2,8 +2,36 @@
 
 **Feature Branch**: `002-social-bookmark-sync`
 **Created**: 2025-10-20
+**Updated**: 2025-10-26
 **Status**: Draft
 **Input**: User description: "Create mode should be able to query and pull existing social media accounts to retrieve bookmarks and saved items to use as pins. This activity is a Create mode functionality and happens based on a manual trigger. It doesn't need to be scheduled or automated. All pins have thumbnails pulled from source platform. There should be a secondary way to attempt to get thumbnails for pins."
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+- Implementation Roadmap: [/IMPLEMENTATION-ROADMAP.md](../../IMPLEMENTATION-ROADMAP.md)
+
+**Tables Used**: 
+- `items` (uses/inserts) - Creates pin-type items from synced bookmarks
+
+**Depends On**: 
+- Spec 010 (Multi-Type Creative Work) - provides items table and pin type
+
+**Depended On By**: None (extends content population)
+
+**Architectural Pattern**: 
+- Type-driven polymorphism (creates pin-type items)
+- External API integration (OAuth flows for platform access)
+
+**Related ADRs**: 
+- ADR-006 (Storage Architecture - pins stored as items)
+- ADR-009 (Content Organization - pin type in database)
+
+---
 
 ## User Scenarios & Testing *(mandatory)*
 

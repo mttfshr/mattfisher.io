@@ -2,10 +2,35 @@
 
 **Feature Branch**: `005-log-chronological-view`
 **Created**: 2025-10-20
-**Updated**: 2025-10-24
+**Updated**: 2025-10-26
 **Status**: Draft
 **Architecture**: SQLite + JSON columns (see ADR-006), Create mode (dev-only) per ADR-003
 **Input**: User requirement for chronological microblog feed (Tumblr-style) for short log entries
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+- Implementation Roadmap: [/IMPLEMENTATION-ROADMAP.md](../../IMPLEMENTATION-ROADMAP.md)
+
+**Tables Used**: 
+- `items` (uses) - Filters by type='log' for microblog entries
+
+**Depends On**: 
+- Spec 010 (Multi-Type Creative Work) - provides items table and log type
+
+**Depended On By**: None (presentation layer for log entries)
+
+**Architectural Pattern**: 
+- Type-driven polymorphism (displays log-type items)
+- Build-time static generation (chronological feed)
+
+**Related ADRs**: 
+- ADR-006 (Storage Architecture - logs stored as items)
+- ADR-009 (Content Organization - log type in database)
 
 ---
 

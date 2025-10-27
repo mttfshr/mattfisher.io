@@ -2,8 +2,33 @@
 
 **Feature Branch**: `009-artist-support-links`
 **Created**: 2025-10-21
+**Updated**: 2025-10-26
 **Status**: Draft
 **Input**: User description: "The pins section will include mostly creative works of others from various sources. I'd like to provide links to help support those people if possible. For example, when posting an album link from my Spotify favorites, I would like to be able to include a link to buy the album on Bandcamp. This will require backend tooling for searching for items on a list of sites that will need definition"
+
+---
+
+## System Context
+
+**Foundation Documents**:
+- Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
+- System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
+
+**Tables Used**: 
+- `items` (uses, adds supportLinks to JSON data field)
+
+**Depends On**: 
+- Spec 010 (Multi-Type Creative Work) - extends items with support link metadata
+
+**Depended On By**: None
+
+**Architectural Pattern**: JSON data fields (supportLinks array in items.data)
+
+**Related ADRs**: 
+- ADR-006 (Storage Architecture - JSON metadata)
+- ADR-009 (Content Organization - database-first)
+
+---
 
 ## Clarifications
 
