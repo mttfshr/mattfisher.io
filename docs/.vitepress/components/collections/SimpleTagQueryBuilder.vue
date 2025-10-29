@@ -30,7 +30,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue';
-import { collectionService } from '../../services/collectionService.js';
+import { collectionAPI } from '../../api/collectionAPI.js';
 
 const props = defineProps({
   modelValue: {
@@ -54,9 +54,9 @@ function updateQuery() {
   updatePreview();
 }
 
-function updatePreview() {
+async function updatePreview() {
   try {
-    const items = collectionService.getItemsByTagQuery(currentQuery.value);
+    const items = await collectionAPI.getItemsByTagQuery(currentQuery.value);
     matchingCount.value = items.length;
   } catch (error) {
     console.error('Error evaluating query:', error);

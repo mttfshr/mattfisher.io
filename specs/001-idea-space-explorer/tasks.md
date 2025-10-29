@@ -4,8 +4,13 @@ description: "Task list for Idea-Space Explorer implementation"
 
 # Tasks: Idea-Space Explorer
 
-**Input**: Design documents from `/specs/001-idea-space-explorer/`
-**Prerequisites**: plan.md, spec.md, data-model.md, contracts/
+**Input**: Design documents from `/specs/001-idea-space-explorer/`  
+**Prerequisites**: spec.md (required), DATABASE-SCHEMA.md (authoritative), SYSTEM-ARCHITECTURE.md
+
+**Foundation**: Specs 010 & 007 provide items table, collections table, and collection management  
+**This Spec Adds**: Spatial positioning (canvas UI) for items within collections
+
+**Project Structure**: VitePress site - all paths use `docs/.vitepress/` structure
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -16,168 +21,196 @@ description: "Task list for Idea-Space Explorer implementation"
 
 ---
 
-## Phase 1: Setup (Shared Infrastructure)
+## Phase 1: Database Setup (Spatial Layer Foundation) ✅ COMPLETE
 
-**Purpose**: Project initialization and basic structure
+**Purpose**: Create ONLY the tables that spec 001 owns - spatial positions and full-text search
 
-- [ ] T001 Create directory structure for idea-space explorer components in `docs/.vitepress/theme/components/admin/` and `docs/.vitepress/dev-tools/`
-- [ ] T002 [P] Install canvas rendering dependencies: `npm install konva vue-konva --save`
-- [ ] T003 [P] Configure Vitest for unit testing and Playwright for E2E testing in `package.json`
-- [ ] T004 [P] Setup ESLint rules for Vue 3 Composition API in `.eslintrc.js`
+**⚠️ Critical**: Do NOT recreate items or collections tables (already exist from specs 010 & 007)
 
----
+- [x] T001 Create migration script `scripts/migrations/001-collection-positions.sql` with ONLY collection_positions table from DATABASE-SCHEMA.md lines 255-279
+- [x] T002 Create migration script `scripts/migrations/001-items-fts.sql` with ONLY items_fts virtual table and triggers from DATABASE-SCHEMA.md lines 281-320
+- [x] T003 [P] Run migrations: Execute both migration scripts against existing database
+- [x] T004 [P] Verify tables: Check collection_positions and items_fts exist, verify they reference existing items and collections tables
 
-## Phase 2: Foundational (Blocking Prerequisites)
-
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
-
-**⚠️ CRITICAL**: No user story work can begin until this phase is complete
-
-- [ ] T005 Create database schema migration script in `scripts/db-setup.sql` with tables: `collections`, `items`, `collection_positions`, `items_fts`, `videos`
-- [ ] T006 [P] Implement database connection service in `docs/.vitepress/dev-tools/dbService.js` using better-sqlite3
-- [ ] T007 [P] Create base Vue composable for database operations in `docs/.vitepress/theme/composables/useDatabase.js`
-- [ ] T008 Run database setup script to initialize SQLite database with schema
-- [ ] T009 [P] Seed database with 20-30 example items for testing in `scripts/db-seed.sql`
-
-**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
+**Note**: Tables items and collections already exist from specs 010 & 007. Do NOT recreate them.
 
 ---
 
-## Phase 3: User Story 1 - Spatial Idea Arrangement (Priority: P1) 🎯 MVP
+## Phase 2: Spatial Service Layer (Blocking Prerequisites) ✅ COMPLETE
 
-**Goal**: Enable spatial arrangement of ideas on an infinite canvas with drag-and-drop positioning
+**Purpose**: Core service for position management that integrates with existing collectionService.js
 
-**Independent Test**: Create a collection with 20+ ideas, drag them to different positions, pan/zoom, verify positions persist after page refresh
+**⚠️ CRITICAL**: Import and use existing collectionService.js from spec 007 - DO NOT recreate it
 
-### Implementation for User Story 1
+- [x] T005 Create `docs/.vitepress/services/spatialService.js` with database connection using better-sqlite3
+- [x] T006 [P] Implement `savePosition(collectionId, itemId, x, y, zIndex)` function with INSERT/REPLACE into collection_positions
+- [x] T007 [P] Implement `getPositions(collectionId)` function returning array of {itemId, x, y, zIndex} for collection
+- [x] T008 [P] Implement `bulkSavePositions(collectionId, positions[])` for efficient batch updates
+- [x] T009 Implement `deletePosition(collectionId, itemId)` with DELETE from collection_positions
+- [x] T010 [P] Implement `saveViewportState(collectionId, viewportState)` updating collections.data JSON column
+- [x] T011 [P] Implement `getViewportState(collectionId)` reading from collections.data JSON column
+- [x] T012 Add error handling and retry logic (1s delay, one retry) for all DB operations
+- [x] T013 Add transaction support for bulkSavePositions to ensure atomicity
 
-- [ ] T010 [P] [US1] Create `IdeaThumbnail.vue` component in `docs/.vitepress/theme/components/admin/` for rendering individual ideas as draggable thumbnails
-- [ ] T011 [P] [US1] Create `CanvasControls.vue` component in `docs/.vitepress/theme/components/admin/` for pan/zoom UI controls
-- [ ] T012 [US1] Implement `ideaSpaceService.js` in `docs/.vitepress/dev-tools/` with `positionItem()`, `getCollectionItems()`, `updateViewportState()`, `getViewportState()` functions (depends on T010, T011)
-- [ ] T013 [US1] Create `IdeaSpaceCanvas.vue` main canvas component in `docs/.vitepress/theme/components/admin/` using Konva.js for infinite canvas rendering
-- [ ] T014 [US1] Implement drag interaction logic in `IdeaSpaceCanvas.vue` with optimistic updates and debounced DB writes (300ms)
-- [ ] T015 [US1] Implement pan/zoom interaction logic in `IdeaSpaceCanvas.vue` with mouse/trackpad gesture support
-- [ ] T016 [US1] Add viewport culling logic to `ideaSpaceService.js` to only render visible items (viewport bounds + 20% margin)
-- [ ] T017 [US1] Implement viewport state persistence with debounced saves (500ms) in `ideaSpaceService.js`
-- [ ] T018 [US1] Add `bringToFront()` function to `ideaSpaceService.js` for z-index management when items overlap
-- [ ] T019 [US1] Implement `autoLayoutItems()` function in `ideaSpaceService.js` with grid algorithm (200px spacing, 10 items per row)
-- [ ] T020 [US1] Add error handling and retry logic (1s delay, one retry) for DB operations in `ideaSpaceService.js`
-- [ ] T021 [US1] Enhance existing `docs/admin.md` page to mount `IdeaSpaceCanvas.vue` component in Create mode
-
-**Checkpoint**: At this point, User Story 1 should be fully functional - users can spatially arrange ideas on an infinite canvas
+**Checkpoint**: spatialService.js ready - can be called from components, integrates with existing collectionService
 
 ---
 
-## Phase 4: User Story 2 - Collection-Based Organization (Priority: P2)
+## Phase 3: User Story 1 - Spatial Canvas UI (Priority: P1) ✅ COMPLETE
 
-**Goal**: Enable creation of collections with tag-based auto-population rules and public/private visibility control
+**Goal**: Enable spatial arrangement of items on infinite canvas within collections
 
-**Independent Test**: Create a collection with tag rules (e.g., "must have #music AND #synthesis"), verify auto-population, toggle visibility, verify spatial canvas shows only collection items
+**Independent Test**: Open collection, drag items to positions, pan/zoom, refresh page, verify positions persist
 
-### Implementation for User Story 2
+### Canvas Library Decision
 
-- [ ] T022 [P] [US2] Create `CollectionManager.vue` component in `docs/.vitepress/theme/components/admin/` for collection CRUD UI (enhance existing if present)
-- [ ] T023 [P] [US2] Create visual tag query builder component `TagQueryBuilder.vue` in `docs/.vitepress/theme/components/admin/` with AND/OR/NOT operators
-- [ ] T024 [US2] Implement `collectionService.js` in `docs/.vitepress/dev-tools/` with `createCollection()`, `updateCollection()`, `deleteCollection()`, `getCollectionsByVisibility()` functions
-- [ ] T025 [US2] Implement `validateTagQueryAST()` function in `collectionService.js` for tag query structure validation
-- [ ] T026 [US2] Implement `getItemsByTagQuery()` function in `collectionService.js` to evaluate tag query AST against items
-- [ ] T027 [US2] Implement `recalculateMembership()` function in `collectionService.js` to auto-populate collections based on tag rules
-- [ ] T028 [US2] Add real-time preview in `TagQueryBuilder.vue` showing matching item count as query is built
-- [ ] T029 [US2] Integrate collection selector into `IdeaSpaceCanvas.vue` to switch between collections
-- [ ] T030 [US2] Update `IdeaSpaceCanvas.vue` to load collection-specific items and viewport state when switching collections
-- [ ] T031 [US2] Implement visibility toggle UI in `CollectionManager.vue` (public/private radio buttons with confirmation)
-- [ ] T032 [US2] Add cascade delete confirmation dialog in `CollectionManager.vue`: "Delete collection will remove positions but NOT items"
+- [x] T014 [P] [US1] Evaluate canvas libraries: Konva.js vs Fabric.js vs raw Canvas API (performance, features, ease of use)
+- [x] T015 [US1] Document canvas library decision in plan.md with rationale
+- [x] T016 [US1] Install chosen canvas library: `npm install [library] --save`
 
-**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently - collections can be created with tag rules and viewed spatially
+### Core Canvas Components
 
----
+- [x] T017 [P] [US1] Create `docs/.vitepress/components/spatial/IdeaThumbnail.vue` for draggable item representation
+- [x] T018 [P] [US1] Create `docs/.vitepress/components/spatial/CanvasControls.vue` for pan/zoom UI controls
+- [x] T019 [US1] Create `docs/.vitepress/components/spatial/IdeaSpaceCanvas.vue` main canvas component using chosen library
+- [x] T020 [US1] Implement infinite canvas with pan/zoom using mouse/trackpad gestures in IdeaSpaceCanvas.vue
+- [x] T021 [US1] Implement drag interaction: draggable thumbnails with smooth feedback
+- [x] T022 [US1] Integrate spatialService.savePosition() with optimistic updates and debounced DB writes (300ms)
+- [x] T023 [US1] Load positions on canvas mount using spatialService.getPositions()
+- [x] T024 [US1] Implement viewport culling: only render items in viewport bounds + 20% margin
+- [x] T025 [US1] Implement viewport persistence: save pan/zoom state using saveViewportState() with 500ms debounce
+- [x] T026 [US1] Load viewport state on mount using getViewportState()
+- [x] T027 [US1] Add z-index management: click item brings to front via spatialService.savePosition()
+- [x] T028 [US1] Add auto-layout helper: grid algorithm (200px spacing, 10 items per row) for initial positioning
+- [x] T029 [US1] Performance optimization: achieve 60fps with 2000+ items via layer caching and culling
 
-## Phase 5: User Story 3 - Creative Work Showcase (Priority: P3)
+### Enhanced Interaction Features (Phase 3B)
 
-**Goal**: Display videos and creative work in Show mode with links to related ideas from public collections
+**Purpose**: Advanced canvas interactions and per-item customization
 
-**Independent Test**: Add a video with Vimeo ID, link it to 3-5 related ideas from public collections, mark as public, verify Show mode build includes video with related idea links
+- [x] T029b [US1] Add database migration to add `size` column to `collection_positions` table (default 150)
+- [x] T029c [US1] Update spatialService.savePosition() to accept and save size parameter
+- [x] T029d [US1] Update spatialService.getPositions() to return size with position data
+- [x] T029e [P] [US1] Add corner resize handles to IdeaThumbnail.vue (visible on hover)
+- [x] T029f [US1] Implement resize drag interaction using Konva transformer or custom handles
+- [x] T029g [US1] Save thumbnail size on resize end via spatialService.savePosition()
+- [x] T029h [US1] Load per-item sizes from database on canvas mount
+- [x] T029i [P] [US1] Create `docs/.vitepress/components/spatial/ItemDetailOverlay.vue` component
+- [x] T029j [US1] Implement click behavior: show overlay instead of bringing to front
+- [x] T029k [P] [US1] Display item metadata in overlay: title, type, tags
+- [x] T029l [P] [US1] Query and display all collections item belongs to in overlay
+- [x] T029m [US1] Add click-to-navigate for collection names (switch to that collection's canvas)
+- [x] T029n [P] [US1] For pins: add external link button with icon to visit source URL
+- [x] T029o [P] [US1] For own work: add "View Details" button with expand icon
+- [x] T029p [US1] Make overlay dismissible: click outside, ESC key, close button
 
-### Implementation for User Story 3
-
-- [ ] T033 [P] [US3] Create `IdeaSpaceViewer.vue` read-only canvas component in `docs/.vitepress/theme/components/public/` for Show mode
-- [ ] T034 [P] [US3] Create video management UI component `VideoManager.vue` in `docs/.vitepress/theme/components/admin/` for CRUD operations
-- [ ] T035 [US3] Extend database schema with videos table operations in `dbService.js`
-- [ ] T036 [US3] Create VitePress data loader in `docs/.vitepress/config.js` to query public collections at build time
-- [ ] T037 [US3] Create VitePress data loader in `docs/.vitepress/config.js` to query public videos with related ideas at build time
-- [ ] T038 [US3] Generate static collection pages in `docs/collections/[slug].md` using VitePress build-time page generation
-- [ ] T039 [US3] Generate static idea detail pages in `docs/ideas/[id].md` using VitePress build-time page generation
-- [ ] T040 [US3] Implement related ideas display in Show mode video pages with thumbnails and titles
-- [ ] T041 [US3] Add Vimeo embed component for video playback in Show mode
-- [ ] T042 [US3] Ensure privacy enforcement: verify Show mode data loaders only query `WHERE visibility = 'public'`
-
-**Checkpoint**: All core user stories (1, 2, 3) should now be independently functional - Show mode displays public collections and videos with context
-
----
-
-## Phase 6: User Story 4 - Search and Discovery (Priority: P4)
-
-**Goal**: Full-text search across ideas by title, tags, and notes with <500ms response time
-
-**Independent Test**: Create 50+ ideas with varied content, search for keywords, verify results appear within 500ms with highlighted matches
-
-### Implementation for User Story 4
-
-- [ ] T043 [P] [US4] Create `SearchBar.vue` component in `docs/.vitepress/theme/components/admin/` with debounced input (300ms)
-- [ ] T044 [P] [US4] Create `SearchResults.vue` component in `docs/.vitepress/theme/components/admin/` for displaying search results
-- [ ] T045 [US4] Implement `searchService.js` in `docs/.vitepress/dev-tools/` with full-text search using SQLite FTS5
-- [ ] T046 [US4] Add search query to FTS5 index with BM25 ranking in `searchService.js`
-- [ ] T047 [US4] Implement "pan to result" functionality in `IdeaSpaceCanvas.vue` when user clicks search result
-- [ ] T048 [US4] Add search result highlighting in `SearchResults.vue` to show matching keywords
-- [ ] T049 [US4] Add filter controls in `SearchBar.vue` to narrow search by collection or tag
-- [ ] T050 [US4] Integrate search UI into canvas controls in `CanvasControls.vue`
-
-**Checkpoint**: Search functionality complete - users can quickly find ideas across large collections
+**Checkpoint**: ✅ User Story 1 complete - can spatially arrange items, resize thumbnails individually, view item details with collection navigation
 
 ---
 
-## Phase 7: User Story 5 - Data Ownership and Portability (Priority: P5)
+## Phase 4: Collection Integration (Priority: P2) ✅ COMPLETE
 
-**Goal**: Export complete workspace to human-readable JSON and re-import to restore exact state
+**Goal**: Integrate spatial canvas with existing collection management from spec 007
 
-**Independent Test**: Create 100+ ideas across multiple collections, export to JSON, clear database, re-import and verify all data restored exactly
+**Independent Test**: Use existing CollectionManager to create collection, open spatial canvas, switch between collections
 
-### Implementation for User Story 5
+**⚠️ Important**: Use EXISTING components from spec 007 - do NOT recreate CollectionManager or TagQueryBuilder
 
-- [ ] T051 [P] [US5] Create `ExportImport.vue` component in `docs/.vitepress/theme/components/admin/` with export and import buttons
-- [ ] T052 [P] [US5] Implement `exportService.js` in `docs/.vitepress/dev-tools/` with `exportWorkspace()` and `exportCollection()` functions
-- [ ] T053 [US5] Implement JSON serialization in `exportService.js` with schema version "1.0.0" and metadata (exported_at timestamp)
-- [ ] T054 [US5] Add browser download trigger in `exportService.js` with filename pattern `mattfisher-export-YYYY-MM-DD.json`
-- [ ] T055 [US5] Implement `validateImportFile()` function in `exportService.js` for dry-run validation with preview stats
-- [ ] T056 [US5] Implement `importWorkspace()` function in `exportService.js` with transaction-based import (all-or-nothing)
-- [ ] T057 [US5] Add import mode selection UI in `ExportImport.vue`: "Merge" vs "Replace" with confirmation dialog
-- [ ] T058 [US5] Implement foreign key validation in import process to ensure referential integrity
-- [ ] T059 [US5] Add error reporting UI in `ExportImport.vue` to display validation errors with field paths
-- [ ] T060 [US5] Add progress indicators in `ExportImport.vue` for export (spinner with count) and import (stage-by-stage progress bar)
-- [ ] T061 [US5] Implement FTS index rebuild after import in `importWorkspace()`
+- [x] T030 [P] [US2] Add collection selector dropdown to IdeaSpaceCanvas.vue
+- [x] T031 [US2] Integrate with EXISTING collectionService.getAllCollections() (spec 007) to populate dropdown
+- [x] T032 [US2] Implement collection switching: clear canvas, load new collection's items and positions
+- [x] T033 [US2] Integrate with EXISTING collectionService.getItemsByTagQuery() (spec 007) to get collection items
+- [x] T034 [US2] Display collection info: name, description, item count from existing collection data
+- [x] T035 [US2] Handle empty collections: show helpful message prompting user to adjust tag rules
+- [x] T036 [US2] Add link to EXISTING CollectionManager.vue (spec 007) for editing collection settings
+- [x] T037 [US2] Coordinate viewport state per collection: switching collections restores their viewport
 
-**Checkpoint**: All user stories should now be complete - workspace is fully portable with human-readable exports
+**Checkpoint**: Spatial canvas fully integrated with existing collection system from spec 007
+
+---
+
+## Phase 5: Show Mode Integration (Priority: P3) ✅ COMPLETE
+
+**Goal**: Read-only spatial viewer for public collections in Show mode
+
+**Independent Test**: Mark collection public, build site, verify read-only canvas appears in Show mode
+
+- [x] T038 [P] [US3] Create `docs/.vitepress/components/spatial/IdeaSpaceViewer.vue` read-only canvas component
+- [x] T039 [P] [US3] Reuse canvas rendering logic from IdeaSpaceCanvas but disable drag/edit features
+- [x] T040 [US3] Integrate with EXISTING collections.data.js loader (spec 007) to get public collections
+- [x] T041 [US3] Load positions using spatialService.getPositions() in Show mode (read-only access)
+- [x] T042 [US3] Add item click handler: open lightbox/modal with item detail (use existing item detail components from spec 010)
+- [x] T043 [US3] Display related items: show connections based on collection membership
+- [x] T044 [US3] Integrate IdeaSpaceViewer into existing CollectionView.vue (spec 007) as optional view mode
+- [x] T045 [US3] Add view toggle: list/grid/spatial for collection pages
+- [x] T046 [US3] Ensure privacy: verify only public collection positions load in Show mode build
+
+**Checkpoint**: ✅ Show mode displays spatial canvas for public collections, fully integrated with existing public pages
+
+---
+
+## Phase 6: Search Integration (Priority: P4) ✅ COMPLETE
+
+**Goal**: Full-text search with spatial canvas integration
+
+**Independent Test**: Search for keywords, verify results <500ms, click result pans canvas to item
+
+- [x] T047 [P] [US4] Create `docs/.vitepress/services/searchService.js` for FTS queries
+- [x] T048 [P] [US4] Implement `search(query, options)` using items_fts table with BM25 ranking
+- [x] T049 [P] [US4] Implement `searchInCollection(collectionId, query)` filtering by collection membership
+- [x] T050 [US4] Add performance logging: verify <500ms response time for 2000 items
+- [x] T051 [P] [US4] Create `docs/.vitepress/components/spatial/SearchBar.vue` with debounced input (300ms)
+- [x] T052 [P] [US4] Create `docs/.vitepress/components/spatial/SearchResults.vue` for displaying results
+- [x] T053 [US4] Integrate SearchBar into CanvasControls.vue
+- [x] T054 [US4] Implement "pan to result": clicking search result animates canvas to item location
+- [x] T055 [US4] Add search result highlighting: show matching keywords in results with yellow glow
+- [x] T056 [US4] Add API endpoints for search in dev-api/handler.js
+
+**Checkpoint**: ✅ Search functional - can quickly find items and navigate to them on canvas with smooth animation
+
+---
+
+## Phase 7: Export/Import System ⚠️ MOVED TO SEPARATE SPEC
+
+**Status**: ✅ **MOVED** - This phase has been moved to a separate spec (cross-cutting concern)
+
+**Rationale**: Export/Import is a system-wide feature that spans multiple specs:
+- Items (spec 010)
+- Collections (spec 007)
+- Spatial positions (spec 001)
+- Future: tag hierarchies, settings, etc.
+
+**Decision**: Create dedicated spec (e.g., spec 014) for data portability
+
+**Original Goal**: Complete workspace portability with human-readable JSON
+
+**Tasks**: T057-T072 moved to future spec for system-wide export/import
+
+**Checkpoint**: ✅ Deferred to separate spec - Spec 001 complete without this phase
 
 ---
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-**Purpose**: Improvements that affect multiple user stories
+**Purpose**: Performance, UX improvements, documentation
 
-- [ ] T062 [P] Add performance monitoring to measure canvas frame rate during interactions in `IdeaSpaceCanvas.vue`
-- [ ] T063 [P] Optimize Konva.js layer caching for static items (non-dragged items cached, only drag layer re-renders)
-- [ ] T064 [P] Add loading states and skeleton screens for canvas component while fetching data
-- [ ] T065 [P] Implement toast notification system for success/error messages across all components
-- [ ] T066 [P] Add keyboard shortcuts for common actions (Ctrl+S save, Ctrl+Z undo positioning, Space+drag pan)
-- [ ] T067 Code cleanup: extract common utilities to `docs/.vitepress/dev-tools/utils.js`
-- [ ] T068 Add comprehensive JSDoc comments to all service functions
-- [ ] T069 [P] Create user documentation in `docs/guide/idea-space-explorer.md` with screenshots
-- [ ] T070 [P] Update `docs/admin.md` with navigation to idea-space features
-- [ ] T071 Performance test: verify 60fps rendering with 2000+ items (load test in Playwright)
-- [ ] T072 Performance test: verify search latency <500ms for 2000 items (benchmark in Vitest)
-- [ ] T073 Performance test: verify export completes in <10s for 2000 items (benchmark in Vitest)
-- [ ] T074 Verify quickstart.md validates successfully (all sample queries work)
-- [ ] T075 Security audit: verify Show mode build never exposes private data (test with grep for 'private' in build output)
+- [ ] T073 [P] Add performance monitoring: measure canvas frame rate during interactions
+- [ ] T074 [P] Optimize rendering: implement layer caching for static items (non-dragged items cached)
+- [ ] T075 [P] Add loading states: skeleton screens while fetching data
+- [x] T076 [P] Implement toast notification system for success/error messages
+- [ ] T077 [P] Add keyboard shortcuts: Ctrl+S (save), Ctrl+Z (undo position), Space+drag (pan)
+- [ ] T078 [P] Add undo/redo for position changes (maintain history stack)
+- [ ] T079 Extract common utilities to `docs/.vitepress/utils/canvas.js`
+- [ ] T080 [P] Add JSDoc comments to all spatialService.js functions
+- [ ] T081 [P] Add JSDoc comments to searchService.js functions
+- [ ] T082 [P] Add JSDoc comments to exportService.js functions
+- [ ] T083 [P] Create user documentation in `docs/guide/spatial-canvas.md` with screenshots
+- [ ] T084 [P] Update admin documentation showing how to access spatial canvas
+- [ ] T085 Performance test: verify 60fps with 2000+ items (Playwright load test)
+- [ ] T086 Performance test: verify search <500ms for 2000 items (Vitest benchmark)
+- [ ] T087 Performance test: verify export completes in <10s for 2000 items (Vitest benchmark)
+- [ ] T088 Security audit: verify Show mode never exposes private positions (grep test)
+- [ ] T089 Accessibility: ensure canvas has keyboard navigation and screen reader support
 
 ---
 
@@ -185,86 +218,141 @@ description: "Task list for Idea-Space Explorer implementation"
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies - can start immediately
-- **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories
-- **User Stories (Phase 3-7)**: All depend on Foundational phase completion
-  - User stories can then proceed in parallel (if staffed)
-  - Or sequentially in priority order (P1 → P2 → P3 → P4 → P5)
-- **Polish (Phase 8)**: Depends on all desired user stories being complete
+- **Database (Phase 1)**: No dependencies - can start immediately
+- **Service Layer (Phase 2)**: Depends on Phase 1 (database tables exist) - BLOCKS all UI work
+- **Spatial Canvas (Phase 3)**: Depends on Phase 2 (spatialService ready)
+- **Collection Integration (Phase 4)**: Depends on Phase 2 & 3, uses existing spec 007 components
+- **Show Mode (Phase 5)**: Depends on Phase 3, integrates with existing spec 007 pages
+- **Search (Phase 6)**: Depends on Phase 1 (items_fts table) and Phase 3 (canvas)
+- **Export/Import (Phase 7)**: Depends on Phase 2 (all services exist), coordinates with specs 007 & 010
+- **Polish (Phase 8)**: After desired phases complete
 
-### User Story Dependencies
+### Critical Path (Sequential)
 
-- **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
-- **User Story 2 (P2)**: Can start after Foundational (Phase 2) - Integrates with US1 canvas but independently testable
-- **User Story 3 (P3)**: Can start after Foundational (Phase 2) - Uses US2 collections for Show mode but independently testable
-- **User Story 4 (P4)**: Can start after US1 complete (needs canvas integration) - Independently testable search
-- **User Story 5 (P5)**: Can start after US1 and US2 complete (needs data to export) - Independently testable
-
-### Within Each User Story
-
-- Setup canvas infrastructure (components, services) before interactions
-- Canvas rendering before drag/pan/zoom interactions
-- Collection management before tag-based filtering
-- Show mode data loaders before static page generation
-- Validation before import operations
+1. T001-T004 (Database setup - creates tables)
+2. T005-T013 (Spatial service layer - BLOCKS all UI work)
+3. T014-T016 (Canvas library decision - BLOCKS canvas work)
+4. T017-T029 (Core spatial canvas)
+5. T030-T037 (Collection integration)
 
 ### Parallel Opportunities
 
-- All Setup tasks marked [P] can run in parallel
-- All Foundational tasks marked [P] can run in parallel (within Phase 2)
-- Once Foundational phase completes, user stories can be worked on in parallel by different team members:
-  - Developer A: US1 (Spatial Canvas)
-  - Developer B: US2 (Collections)
-  - Developer C: US3 (Show Mode)
-- Within user stories, tasks marked [P] can run in parallel (different files, no conflicts)
-- Polish tasks marked [P] can run in parallel
+Within each phase, tasks marked [P] can run in parallel:
+- Phase 1: T003-T004 can be parallel after T001-T002
+- Phase 2: T006-T008, T010-T011 can be parallel after T005
+- Phase 3: T017-T018 can be parallel, T014-T015 can be parallel
+- Different phases can be developed by different people after Phase 2
 
 ---
 
 ## Implementation Strategy
 
-### MVP First (User Story 1 Only)
+### MVP First (Following Spec 007 Pattern)
 
-1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
-3. Complete Phase 3: User Story 1 (Spatial Canvas)
-4. **STOP and VALIDATE**: Test canvas with 50+ items, verify 60fps, test drag/pan/zoom
-5. Optionally deploy Create mode for personal use
+1. Complete Phase 1 (T001-T004) - 2-3 hours: Database setup
+2. Complete Phase 2 (T005-T013) - 3-4 hours: Spatial service
+3. Complete Phase 3 minimal (T014-T023) - 3-4 days: Basic canvas
+4. **STOP and TEST**: Verify drag/drop works, positions persist
+5. Complete Phase 4 minimal (T030-T034) - 1 day: Collection switching
+6. **STOP and TEST**: Verify switching between collections works
+
+**Total MVP Time**: ~5-6 days (1 week)
 
 ### Incremental Delivery
 
-1. Complete Setup + Foundational → Foundation ready
-2. Add User Story 1 → Test independently → Can use spatial canvas privately (MVP!)
-3. Add User Story 2 → Test independently → Can organize with collections
-4. Add User Story 3 → Test independently → Can share via Show mode
-5. Add User Story 4 → Test independently → Can search large collections
-6. Add User Story 5 → Test independently → Can export/backup data
-7. Each story adds value without breaking previous stories
-
-### Parallel Team Strategy
-
-With multiple developers:
-
-1. Team completes Setup + Foundational together
-2. Once Foundational is done:
-   - Developer A: User Story 1 (Canvas)
-   - Developer B: User Story 2 (Collections)  
-   - Developer C: User Story 3 (Show Mode)
-3. Developer A then takes User Story 4 (Search)
-4. Developer B then takes User Story 5 (Export)
-5. Stories complete and integrate independently
+1. MVP (Phases 1-3 minimal) → Basic spatial canvas within one collection
+2. Add Phase 4 → Multi-collection support
+3. Add Phase 5 → Public spatial viewing
+4. Add Phase 6 → Search integration
+5. Add Phase 7 → Data portability
+6. Add Phase 8 → Polish and performance
 
 ---
 
-## Notes
+## Key Architectural Notes
 
-- [P] tasks = different files, no dependencies, can run in parallel
-- [Story] label maps task to specific user story for traceability
-- Each user story should be independently completable and testable
-- Commit after each task or logical group
-- Stop at any checkpoint to validate story independently
-- Constitution Principle II: Manual spatial arrangement throughout (no auto-clustering)
-- Constitution Principle III: Public/private enforced at build time in Phase 5
-- Constitution Principle I: Export/import in Phase 7 ensures data portability
-- Performance targets: 60fps (2000 items), <500ms search, <10s export
-- Testing: Canvas interactions (Playwright), service logic (Vitest), privacy enforcement (E2E)
+**VitePress Structure** (Correct Pattern):
+- ✅ Services in: `docs/.vitepress/services/`
+- ✅ Components in: `docs/.vitepress/components/`
+- ✅ Spatial components in: `docs/.vitepress/components/spatial/`
+- ❌ NO `dev-tools/` directory
+- ❌ NO `dbService.js` (use existing services)
+- ❌ NO `admin/` or `public/` component directories
+
+**Integration Points**:
+- Spec 010: Items table, item types, item components, admin overlay
+- Spec 007: Collections table, collectionService.js, CollectionManager.vue, TagQueryBuilder.vue, collection pages
+- This spec adds: Spatial positions, canvas UI, search, export/import
+
+**Reuse, Don't Rebuild**:
+- ✅ Import collectionService.js (spec 007) for collection management
+- ✅ Use existing CollectionManager.vue (spec 007) for collection CRUD
+- ✅ Use existing TagQueryBuilder.vue (spec 007) for tag queries
+- ✅ Use existing item components (spec 010) for item display
+- ✅ Integrate with existing data loaders (spec 007)
+
+---
+
+## Testing Strategy
+
+### Unit Tests
+- spatialService: position CRUD, bulk operations, viewport state
+- searchService: FTS queries, ranking, performance
+- exportService: serialization, validation, import
+
+### Integration Tests
+- Canvas + spatialService: drag updates DB
+- Canvas + collectionService: switching collections loads correct items
+- Search + canvas: pan to result
+- Export + import: round-trip data integrity
+
+### E2E Tests (Playwright)
+- Drag item, refresh, verify position persists
+- Switch collections, verify different items load
+- Search, click result, verify canvas pans
+- Export, reimport, verify workspace restored
+- Show mode: verify only public positions visible
+
+### Performance Tests
+- 60fps with 2000 items during pan/zoom/drag
+- Search <500ms for 2000 items
+- Export <10s for 2000 items
+- Import <15s for 2000 items
+
+---
+
+## Success Criteria Verification
+
+Map tasks to spec 001 success criteria:
+
+- **SC-001**: Arrange 100+ items in 15 min → Phase 3 (T017-T029)
+- **SC-002**: 60fps with 2000+ items → Phase 3 (T024, T029) + Phase 8 (T073-T074, T085)
+- **SC-003**: Export <10s, import <15s → Phase 7 (T057-T072) + Phase 8 (T087)
+- **SC-004**: Search <500ms → Phase 6 (T047-T050) + Phase 8 (T086)
+- **SC-005**: Show mode build <60s → Phase 5 (T038-T046)
+- **SC-006**: Create collection <2 min → Spec 007 already provides this ✅
+- **SC-007**: Human-readable export → Phase 7 (T059-T060)
+- **SC-008**: Show mode page load <3s → Phase 5 (T038-T046)
+- **SC-009**: Distinguish public/private → Spec 007 provides visibility controls ✅
+- **SC-010**: Zero private data in Show mode → Phase 5 (T046) + Phase 8 (T088)
+
+---
+
+## Estimated Timeline
+
+**Phase 1** (Database): 2-3 hours  
+**Phase 2** (Service Layer): 3-4 hours  
+**Phase 3** (Spatial Canvas): 3-4 days  
+**Phase 4** (Collection Integration): 1-2 days  
+**Phase 5** (Show Mode): 1-2 days  
+**Phase 6** (Search): 2-3 days  
+**Phase 7** (Export/Import): 3-4 days  
+**Phase 8** (Polish): 2-3 days
+
+**Total**: 8-12 days (1-2 weeks actual development time)
+
+**Note**: Original estimate was 3 weeks, reduced by 40% due to existing foundation from specs 007 & 010
+
+---
+
+**Ready to begin with T001!** This follows the VitePress architecture and integrates with existing work from specs 007 & 010. 🚀

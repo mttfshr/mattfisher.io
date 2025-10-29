@@ -29,7 +29,9 @@
     "better-sqlite3": "^12.4.1",
     "dompurify": "^3.3.0",
     "howler": "^2.2.4",
+    "konva": "^10.0.8",
     "marked": "^16.4.1",
-    "photoswipe": "^5.4.4"
+    "photoswipe": "^5.4.4",
+    "vue-konva": "^3.2.6"
   }
 }

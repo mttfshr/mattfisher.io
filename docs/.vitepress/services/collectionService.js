@@ -1,270 +1,415 @@
+/**
+ * Collection Service
+ * Spec: 007-collection-visibility-model
+ * 
+ * Core service for managing collections and evaluating tag-based membership.
+ * Collections are stored in SQLite and use boolean tag query ASTs to define
+ * which items belong to them.
+ */
+
 import Database from 'better-sqlite3';
 
-const db = new Database('./data/mattfisher.db');
+// Use relative path that works from project root
+const DB_PATH = './data/mattfisher.db';
 
-export const collectionService = {
-  /**
-   * Evaluate tag query AST against item tags
-   * @param {string[]} itemTags - Array of tags from item (e.g., ['music', 'jazz'])
-   * @param {Object} ast - Tag query AST node
-   * @returns {boolean} True if item matches query
-   */
-  evaluateTagQuery(itemTags, ast) {
-    // Base case: tag node
-    if (ast.type === 'tag') {
-      // Tag values in AST may or may not have # prefix
-      const tagValue = ast.value.startsWith('#') ? ast.value.slice(1) : ast.value;
-      return itemTags.includes(tagValue);
-    }
+/**
+ * Get database connection
+ * @returns {Database.Database}
+ */
+function getDb() {
+  return new Database(DB_PATH, { readonly: false });
+}
 
-    // AND: all operands must match
-    if (ast.operator === 'AND') {
-      return ast.operands.every(operand => this.evaluateTagQuery(itemTags, operand));
-    }
-
-    // OR: any operand must match
-    if (ast.operator === 'OR') {
-      return ast.operands.some(operand => this.evaluateTagQuery(itemTags, operand));
-    }
-
-    // NOT: operand must not match
-    if (ast.operator === 'NOT') {
-      return !this.evaluateTagQuery(itemTags, ast.operand);
-    }
-
-    // Invalid AST node
+/**
+ * Evaluate a tag query AST against an array of item tags
+ * 
+ * @param {string[]} itemTags - Array of tags from item (e.g., ["music", "live", "performance"])
+ * @param {Object} queryAST - Tag query abstract syntax tree
+ * @returns {boolean} - True if item matches the query
+ * 
+ * @example
+ * // Simple tag
+ * evaluateTagQuery(["music", "jazz"], {type: "tag", value: "music"}) // true
+ * 
+ * @example
+ * // AND operator
+ * evaluateTagQuery(
+ *   ["music", "jazz", "live"],
+ *   {
+ *     operator: "AND",
+ *     operands: [
+ *       {type: "tag", value: "music"},
+ *       {type: "tag", value: "jazz"}
+ *     ]
+ *   }
+ * ) // true
+ * 
+ * @example
+ * // OR operator
+ * evaluateTagQuery(
+ *   ["music", "rock"],
+ *   {
+ *     operator: "OR",
+ *     operands: [
+ *       {type: "tag", value: "jazz"},
+ *       {type: "tag", value: "rock"}
+ *     ]
+ *   }
+ * ) // true
+ * 
+ * @example
+ * // NOT operator
+ * evaluateTagQuery(
+ *   ["music", "rock"],
+ *   {
+ *     operator: "NOT",
+ *     operand: {type: "tag", value: "jazz"}
+ *   }
+ * ) // true (doesn't have jazz)
+ */
+export function evaluateTagQuery(itemTags, queryAST) {
+  // Validate inputs
+  if (!Array.isArray(itemTags)) {
+    console.warn('evaluateTagQuery: itemTags must be an array, got:', typeof itemTags);
     return false;
-  },
-
-  /**
-   * Validate tag query AST structure
-   * @param {Object} ast - Tag query AST to validate
-   * @returns {{valid: boolean, error?: string}} Validation result
-   */
-  validateTagQueryAST(ast) {
-    if (typeof ast !== 'object' || ast === null) {
-      return { valid: false, error: 'Query must be an object' };
-    }
-
-    // Tag node
-    if (ast.type === 'tag') {
-      if (!ast.value || typeof ast.value !== 'string') {
-        return { valid: false, error: 'Tag value must be a non-empty string' };
-      }
-      return { valid: true };
-    }
-
-    // AND/OR nodes
-    if (ast.operator === 'AND' || ast.operator === 'OR') {
-      if (!Array.isArray(ast.operands) || ast.operands.length === 0) {
-        return { valid: false, error: `${ast.operator} requires non-empty operands array` };
-      }
-      for (const operand of ast.operands) {
-        const result = this.validateTagQueryAST(operand);
-        if (!result.valid) return result;
-      }
-      return { valid: true };
-    }
-
-    // NOT node
-    if (ast.operator === 'NOT') {
-      if (!ast.operand) {
-        return { valid: false, error: 'NOT requires operand field' };
-      }
-      return this.validateTagQueryAST(ast.operand);
-    }
-
-    return { valid: false, error: `Unknown operator or type: ${JSON.stringify(ast)}` };
-  },
-
-  /**
-   * Create new collection
-   * @param {Object} params - Collection parameters
-   * @param {string} params.name - Collection name
-   * @param {string} params.slug - URL-safe slug
-   * @param {string} [params.description] - Description
-   * @param {Object} params.tagQuery - Tag query AST
-   * @param {string} [params.visibility='private'] - 'public' or 'private' (will convert to boolean)
-   * @returns {Object} Created collection or error
-   */
-  createCollection({ name, slug, description, tagQuery, visibility = 'private' }) {
-    // Validate tag query AST
-    const validation = this.validateTagQueryAST(tagQuery);
-    if (!validation.valid) {
-      return { success: false, error: validation.error };
-    }
-
-    // Check slug uniqueness
-    const existing = db.prepare('SELECT id FROM collections WHERE slug = ?').get(slug);
-    if (existing) {
-      return { success: false, error: 'Slug must be unique' };
-    }
-
-    // Convert visibility string to boolean (matching items table pattern)
-    const isPublic = visibility === 'public' ? 1 : 0;
-
-    try {
-      const result = db.prepare(`
-        INSERT INTO collections (name, slug, description, tag_query, public)
-        VALUES (?, ?, ?, ?, ?)
-      `).run(
-        name,
-        slug,
-        description || null,
-        JSON.stringify(tagQuery),
-        isPublic
-      );
-
-      // Fetch and return created collection
-      const collection = db.prepare('SELECT * FROM collections WHERE id = ?').get(result.lastInsertRowid);
-      return {
-        success: true,
-        collection: {
-          ...collection,
-          tag_query: JSON.parse(collection.tag_query),
-          data: collection.data ? JSON.parse(collection.data) : {},
-          public: Boolean(collection.public)
-        }
-      };
-    } catch (error) {
-      return { success: false, error: error.message };
-    }
-  },
-
-  /**
-   * Get all items matching a tag query
-   * @param {Object} tagQuery - Tag query AST
-   * @returns {Array} Matching items
-   */
-  getItemsByTagQuery(tagQuery) {
-    // Get all items from database
-    const allItems = db.prepare('SELECT * FROM items').all();
-
-    // Filter by tag query
-    return allItems.filter(item => {
-      const itemData = JSON.parse(item.data || '{}');
-      const itemTags = itemData.tags || [];
-      return this.evaluateTagQuery(itemTags, tagQuery);
-    }).map(item => ({
-      ...item,
-      data: JSON.parse(item.data),
-      public: Boolean(item.public)
-    }));
-  },
-
-  /**
-   * Get public collections only (for Show mode/build)
-   * @returns {Array} Public collections
-   */
-  getPublicCollections() {
-    const collections = db.prepare('SELECT * FROM collections WHERE public = 1').all();
-    return collections.map(c => ({
-      ...c,
-      tag_query: JSON.parse(c.tag_query),
-      data: c.data ? JSON.parse(c.data) : {},
-      public: Boolean(c.public)
-    }));
-  },
-
-  /**
-   * Get all collections (for dev mode)
-   * @returns {Array} All collections
-   */
-  getAllCollections() {
-    const collections = db.prepare('SELECT * FROM collections ORDER BY created_at DESC').all();
-    return collections.map(c => ({
-      ...c,
-      tag_query: JSON.parse(c.tag_query),
-      data: c.data ? JSON.parse(c.data) : {},
-      public: Boolean(c.public)
-    }));
-  },
-
-  /**
-   * Update collection
-   * @param {number} id - Collection ID
-   * @param {Object} updates - Fields to update
-   * @returns {Object} Updated collection or error
-   */
-  updateCollection(id, updates) {
-    const fields = [];
-    const params = [];
-
-    if (updates.name !== undefined) {
-      fields.push('name = ?');
-      params.push(updates.name);
-    }
-
-    if (updates.slug !== undefined) {
-      // Check slug uniqueness if changing
-      const existing = db.prepare('SELECT id FROM collections WHERE slug = ? AND id != ?').get(updates.slug, id);
-      if (existing) {
-        return { success: false, error: 'Slug must be unique' };
-      }
-      fields.push('slug = ?');
-      params.push(updates.slug);
-    }
-
-    if (updates.description !== undefined) {
-      fields.push('description = ?');
-      params.push(updates.description);
-    }
-
-    if (updates.tagQuery !== undefined) {
-      // Validate new tag query
-      const validation = this.validateTagQueryAST(updates.tagQuery);
-      if (!validation.valid) {
-        return { success: false, error: validation.error };
-      }
-      fields.push('tag_query = ?');
-      params.push(JSON.stringify(updates.tagQuery));
-    }
-
-    if (updates.visibility !== undefined) {
-      const isPublic = updates.visibility === 'public' ? 1 : 0;
-      fields.push('public = ?');
-      params.push(isPublic);
-    }
-
-    if (fields.length === 0) {
-      return { success: false, error: 'No fields to update' };
-    }
-
-    fields.push('updated_at = datetime("now")');
-    params.push(id);
-
-    try {
-      db.prepare(`
-        UPDATE collections
-        SET ${fields.join(', ')}
-        WHERE id = ?
-      `).run(...params);
-
-      const collection = db.prepare('SELECT * FROM collections WHERE id = ?').get(id);
-      return {
-        success: true,
-        collection: {
-          ...collection,
-          tag_query: JSON.parse(collection.tag_query),
-          data: collection.data ? JSON.parse(collection.data) : {},
-          public: Boolean(collection.public)
-        }
-      };
-    } catch (error) {
-      return { success: false, error: error.message };
-    }
-  },
-
-  /**
-   * Get collection items (convenience method)
-   * @param {number} collectionId - Collection ID
-   * @returns {Array} Items matching collection's tag query
-   */
-  getCollectionItems(collectionId) {
-    const collection = db.prepare('SELECT * FROM collections WHERE id = ?').get(collectionId);
-    if (!collection) return [];
-
-    const tagQuery = JSON.parse(collection.tag_query);
-    return this.getItemsByTagQuery(tagQuery);
   }
-};
+  
+  if (!queryAST || typeof queryAST !== 'object') {
+    console.warn('evaluateTagQuery: queryAST must be an object, got:', typeof queryAST);
+    return false;
+  }
+
+  // Normalize tags to lowercase for case-insensitive matching
+  const normalizedTags = itemTags.map(tag => 
+    typeof tag === 'string' ? tag.toLowerCase() : String(tag).toLowerCase()
+  );
+
+  // Handle simple tag match
+  if (queryAST.type === 'tag') {
+    if (!queryAST.value) {
+      console.warn('evaluateTagQuery: tag query missing value');
+      return false;
+    }
+    const normalizedQueryTag = queryAST.value.toLowerCase();
+    return normalizedTags.includes(normalizedQueryTag);
+  }
+
+  // Handle AND operator - all operands must match
+  if (queryAST.operator === 'AND') {
+    if (!Array.isArray(queryAST.operands)) {
+      console.warn('evaluateTagQuery: AND operator requires operands array');
+      return false;
+    }
+    return queryAST.operands.every(operand => 
+      evaluateTagQuery(itemTags, operand)
+    );
+  }
+
+  // Handle OR operator - at least one operand must match
+  if (queryAST.operator === 'OR') {
+    if (!Array.isArray(queryAST.operands)) {
+      console.warn('evaluateTagQuery: OR operator requires operands array');
+      return false;
+    }
+    return queryAST.operands.some(operand => 
+      evaluateTagQuery(itemTags, operand)
+    );
+  }
+
+  // Handle NOT operator - operand must NOT match
+  if (queryAST.operator === 'NOT') {
+    if (!queryAST.operand) {
+      console.warn('evaluateTagQuery: NOT operator requires operand');
+      return false;
+    }
+    return !evaluateTagQuery(itemTags, queryAST.operand);
+  }
+
+  // Unknown operator or malformed AST
+  console.warn('evaluateTagQuery: unknown operator or malformed AST:', queryAST);
+  return false;
+}
+
+/**
+ * Validate a tag query AST structure
+ * 
+ * @param {Object} ast - Tag query AST to validate
+ * @returns {{valid: boolean, error?: string}} - Validation result
+ * 
+ * @example
+ * validateTagQueryAST({type: "tag", value: "music"}) 
+ * // {valid: true}
+ * 
+ * @example
+ * validateTagQueryAST({type: "tag"}) 
+ * // {valid: false, error: "Tag query missing value"}
+ */
+export function validateTagQueryAST(ast) {
+  // Check for null/undefined
+  if (!ast) {
+    return { valid: false, error: 'AST is null or undefined' };
+  }
+
+  // Must be an object
+  if (typeof ast !== 'object') {
+    return { valid: false, error: 'AST must be an object' };
+  }
+
+  // Simple tag query
+  if (ast.type === 'tag') {
+    if (!ast.value || typeof ast.value !== 'string') {
+      return { valid: false, error: 'Tag query missing or invalid value' };
+    }
+    if (ast.value.trim() === '') {
+      return { valid: false, error: 'Tag value cannot be empty' };
+    }
+    return { valid: true };
+  }
+
+  // AND operator
+  if (ast.operator === 'AND') {
+    if (!Array.isArray(ast.operands)) {
+      return { valid: false, error: 'AND operator requires operands array' };
+    }
+    if (ast.operands.length === 0) {
+      return { valid: false, error: 'AND operator requires at least one operand' };
+    }
+    
+    // Recursively validate each operand
+    for (let i = 0; i < ast.operands.length; i++) {
+      const result = validateTagQueryAST(ast.operands[i]);
+      if (!result.valid) {
+        return { valid: false, error: `AND operand ${i}: ${result.error}` };
+      }
+    }
+    return { valid: true };
+  }
+
+  // OR operator
+  if (ast.operator === 'OR') {
+    if (!Array.isArray(ast.operands)) {
+      return { valid: false, error: 'OR operator requires operands array' };
+    }
+    if (ast.operands.length === 0) {
+      return { valid: false, error: 'OR operator requires at least one operand' };
+    }
+    
+    // Recursively validate each operand
+    for (let i = 0; i < ast.operands.length; i++) {
+      const result = validateTagQueryAST(ast.operands[i]);
+      if (!result.valid) {
+        return { valid: false, error: `OR operand ${i}: ${result.error}` };
+      }
+    }
+    return { valid: true };
+  }
+
+  // NOT operator
+  if (ast.operator === 'NOT') {
+    if (!ast.operand) {
+      return { valid: false, error: 'NOT operator requires operand' };
+    }
+    
+    // Recursively validate the operand
+    const result = validateTagQueryAST(ast.operand);
+    if (!result.valid) {
+      return { valid: false, error: `NOT operand: ${result.error}` };
+    }
+    return { valid: true };
+  }
+
+  // Unknown structure
+  return { 
+    valid: false, 
+    error: 'Unknown AST structure - must have type="tag" or operator in [AND, OR, NOT]' 
+  };
+}
+
+/**
+ * Get items that match a tag query
+ * 
+ * @param {Object} tagQuery - Tag query AST
+ * @param {Object} options - Query options
+ * @param {boolean} options.publicOnly - Only return public items (default: true)
+ * @returns {Array} - Array of matching items
+ * 
+ * @example
+ * const items = getItemsByTagQuery({type: "tag", value: "music"})
+ */
+export function getItemsByTagQuery(tagQuery, options = {}) {
+  const { publicOnly = true } = options;
+
+  // Validate the query first
+  const validation = validateTagQueryAST(tagQuery);
+  if (!validation.valid) {
+    console.error('Invalid tag query:', validation.error);
+    return [];
+  }
+
+  const db = getDb();
+  
+  try {
+    // Build SQL query
+    let sql = 'SELECT * FROM items';
+    if (publicOnly) {
+      sql += ' WHERE public = 1';
+    }
+    
+    // Get all items (we'll filter in JavaScript for flexibility with complex queries)
+    const items = db.prepare(sql).all();
+    
+    // Filter items by evaluating tag query against each item's tags
+    const matchingItems = items.filter(item => {
+      // Parse item data JSON
+      let itemData;
+      try {
+        itemData = JSON.parse(item.data || '{}');
+      } catch (error) {
+        console.warn(`Failed to parse data for item ${item.id}:`, error);
+        return false;
+      }
+      
+      // Get tags array (default to empty array if not present)
+      const itemTags = itemData.tags || [];
+      
+      // Evaluate tag query
+      return evaluateTagQuery(itemTags, tagQuery);
+    });
+    
+    return matchingItems;
+  } catch (error) {
+    console.error('Error getting items by tag query:', error);
+    return [];
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Get all public collections (for production/visitor view)
+ * 
+ * @returns {Array} - Array of public collections
+ */
+export function getPublicCollections() {
+  const db = getDb();
+  
+  try {
+    const collections = db.prepare(`
+      SELECT * FROM collections 
+      WHERE public = 1 
+      ORDER BY created_at DESC
+    `).all();
+    
+    // Parse JSON fields
+    return collections.map(collection => ({
+      ...collection,
+      tag_query: JSON.parse(collection.tag_query),
+      data: collection.data ? JSON.parse(collection.data) : {},
+      public: Boolean(collection.public)
+    }));
+  } catch (error) {
+    console.error('Error getting public collections:', error);
+    return [];
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Get all collections (for dev mode/author view)
+ * 
+ * @returns {Array} - Array of all collections
+ */
+export function getAllCollections() {
+  const db = getDb();
+  
+  try {
+    const collections = db.prepare(`
+      SELECT * FROM collections 
+      ORDER BY created_at DESC
+    `).all();
+    
+    // Parse JSON fields
+    return collections.map(collection => ({
+      ...collection,
+      tag_query: JSON.parse(collection.tag_query),
+      data: collection.data ? JSON.parse(collection.data) : {},
+      public: Boolean(collection.public)
+    }));
+  } catch (error) {
+    console.error('Error getting all collections:', error);
+    return [];
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Get a single collection by slug
+ * 
+ * @param {string} slug - Collection slug
+ * @param {Object} options - Query options
+ * @param {boolean} options.publicOnly - Only return if public (default: true)
+ * @returns {Object|null} - Collection or null if not found
+ */
+export function getCollectionBySlug(slug, options = {}) {
+  const { publicOnly = true } = options;
+  const db = getDb();
+  
+  try {
+    let sql = 'SELECT * FROM collections WHERE slug = ?';
+    if (publicOnly) {
+      sql += ' AND public = 1';
+    }
+    
+    const collection = db.prepare(sql).get(slug);
+    
+    if (!collection) {
+      return null;
+    }
+    
+    // Parse JSON fields
+    return {
+      ...collection,
+      tag_query: JSON.parse(collection.tag_query),
+      data: collection.data ? JSON.parse(collection.data) : {},
+      public: Boolean(collection.public)
+    };
+  } catch (error) {
+    console.error('Error getting collection by slug:', error);
+    return null;
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Get all items that belong to a collection (by evaluating its tag query)
+ *
+ * @param {number} collectionId - Collection ID
+ * @param {Object} options - Query options
+ * @returns {Array} - Array of items matching the collection's tag query
+ */
+export function getCollectionItems(collectionId, options = {}) {
+  const db = getDb();
+
+  try {
+    // Get the collection
+    const collection = db.prepare('SELECT * FROM collections WHERE id = ?').get(collectionId);
+
+    if (!collection) {
+      return [];
+    }
+
+    // Parse tag query
+    const tagQuery = JSON.parse(collection.tag_query);
+
+    // Use existing function to get items by tag query
+    return getItemsByTagQuery(tagQuery, options);
+  } catch (error) {
+    console.error('Error getting collection items:', error);
+    return [];
+  } finally {
+    db.close();
+  }
+}

@@ -42,7 +42,8 @@
         </div>
 
         <div class="form-group">
-          <SimpleTagQueryBuilder v-model="newCollection.tagQuery" />
+          <label>Tag Query</label>
+          <TagQueryBuilder v-model="newCollection.tagQuery" />
         </div>
 
         <div class="form-group">
@@ -107,16 +108,16 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import { collectionService } from '../../services/collectionService.js';
-import SimpleTagQueryBuilder from './SimpleTagQueryBuilder.vue';
+import { ref, onMounted, watch } from 'vue';
+import { collectionAPI } from '../../api/collectionAPI.js';
+import TagQueryBuilder from './TagQueryBuilder.vue';
 
 const collections = ref([]);
 const newCollection = ref({
   name: '',
   slug: '',
   description: '',
-  tagQuery: { type: 'tag', value: 'music' }
+  tagQuery: { type: 'tag', value: '' }
 });
 const isPublic = ref(false);
 const statusMessage = ref('');
@@ -126,17 +127,18 @@ onMounted(() => {
   loadCollections();
 });
 
-function loadCollections() {
+async function loadCollections() {
   try {
-    collections.value = collectionService.getAllCollections();
+    collections.value = await collectionAPI.getAllCollections();
   } catch (error) {
     console.error('Error loading collections:', error);
     showStatus('Failed to load collections', 'error');
+    collections.value = [];
   }
 }
 
-function saveCollection() {
-  const result = collectionService.createCollection({
+async function saveCollection() {
+  const result = await collectionAPI.createCollection({
     name: newCollection.value.name,
     slug: newCollection.value.slug,
     description: newCollection.value.description,
@@ -158,7 +160,7 @@ function resetForm() {
     name: '',
     slug: '',
     description: '',
-    tagQuery: { type: 'tag', value: 'music' }
+    tagQuery: { type: 'tag', value: '' }
   };
   isPublic.value = false;
 }
@@ -193,7 +195,6 @@ function generateSlug(name) {
 }
 
 // Watch name and auto-generate slug if slug is empty
-import { watch } from 'vue';
 watch(() => newCollection.value.name, (newName) => {
   if (!newCollection.value.slug || newCollection.value.slug === generateSlug(newCollection.value.name)) {
     newCollection.value.slug = generateSlug(newName);

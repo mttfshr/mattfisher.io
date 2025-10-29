@@ -2,33 +2,57 @@
 
 **Feature Branch**: `001-idea-space-explorer`
 **Created**: 2025-10-23
-**Updated**: 2025-10-26
-**Status**: Draft
+**Updated**: 2025-10-26 (Foundation Alignment)
+**Status**: Ready for Implementation
 **Input**: User description: "A spatial canvas tool for exploration with dual interfaces for tagged content, which we'll call 'ideas': 1. Create mode (private) for infinite canvas spatial organization where I can arrange thumbnails representing any/all ideas from the site. 2. Show mode (public) for showcasing select collections and their spatial relationships. Ideas includes: pins (bookmarks), workbook items (my digital creations), log items (microblog entires), and notes (longer form writing). Given the high number of ideas and their ability to be organized spatially in different ways relative to membership in multiple collections, it's impractical to apply the idea-space explorer to the entire global set of ideas in the same view. The idea-space explorer is intended as a way to organize ideas spatially WITHIN a tag set or collection only. In the idea-space creator ideas are represented by thumbnails and/or icons. No playable video or media embeds in this view. Thumbnails act as links that open a lightbox-style viewer/player or item preview. The idea-space explorer is not where items are created. From within the explorer there is an admin overlay button in Create mode that allows for redirect to item creation. In the idea-space explorer view, the visual distinction between my work and the work of others (eg pins) should be subtle but clear. Private collections do not appear in Show mode. They are excluded at build time and are not built into the static site at all."
 
 ---
 
 ## System Context
 
-**Foundation Documents**:
+**Foundation Documents** (Authoritative):
 - Database Schema: [/DATABASE-SCHEMA.md](../../DATABASE-SCHEMA.md)
 - System Architecture: [/SYSTEM-ARCHITECTURE.md](../../SYSTEM-ARCHITECTURE.md)
 - Implementation Roadmap: [/IMPLEMENTATION-ROADMAP.md](../../IMPLEMENTATION-ROADMAP.md)
 
-**Tables Created**: 
-- `collection_positions` (creates/owns) - Spatial X/Y coordinates per item per collection
-- `items_fts` (creates/owns) - Full-text search index
+**Tables This Spec Creates/Owns**: 
+- `collection_positions` - Spatial X/Y coordinates per item per collection
+- `items_fts` - Full-text search index for items
 
-**Depends On**: 
-- Spec 010 (Multi-Type Creative Work) - uses items table for all content types
-- Spec 007 (Collection Visibility Model) - uses collections table for groupings
+**Tables This Spec Uses** (Already Exist):
+- `items` - Created/owned by Spec 010 (all content types)
+- `collections` - Created/owned by Spec 007 (tag-based groupings)
+
+**Dependencies** (✅ = Complete): 
+- ✅ Spec 010 (Multi-Type Creative Work) - Provides items table, all item types, admin overlay pattern
+- ✅ Spec 007 (Collection Visibility Model) - Provides collections table, collectionService.js, tag query engine, collection management UI, public/private filtering
+
+**What's Already Built**:
+- ✅ Items table with 8 content types (video, image, sound, interactive, post, note, pin, log)
+- ✅ Collections table with tag queries (JSON AST format)
+- ✅ collectionService.js with evaluateTagQuery(), validateTagQueryAST(), getItemsByTagQuery()
+- ✅ CollectionManager.vue component (create/edit collections UI)
+- ✅ TagQueryBuilder.vue component (visual boolean query builder)
+- ✅ Collection data loaders and dynamic routes (/collections/[slug])
+- ✅ Public/private visibility filtering at build time
+
+**What This Spec Adds**:
+- 🆕 Spatial positioning (collection_positions table)
+- 🆕 Full-text search (items_fts table)
+- 🆕 Infinite canvas UI (IdeaSpaceCanvas.vue)
+- 🆕 Spatial service layer (spatialService.js)
+- 🆕 Search service layer (searchService.js)
+- 🆕 Read-only spatial viewer for Show mode (IdeaSpaceViewer.vue)
+- 🆕 Export/import system (exportService.js)
 
 **Depended On By**:
-- None - This is the top of the spatial layer (other specs don't depend on positioning)
+- None - This adds spatial capabilities to existing collection system
 
 **Architectural Pattern**: 
+- VitePress structure: `docs/.vitepress/services/` and `docs/.vitepress/components/`
 - Spatial metaphor (X/Y positioning on infinite canvas)
-- Admin overlay (conditional UI in Create mode)
+- Admin overlay (conditional UI in Create mode from Spec 010)
+- Integration with existing collectionService (from Spec 007)
 
 **Related ADRs**: 
 - ADR-006 (Storage Architecture - SQLite for positions)
@@ -140,8 +164,17 @@ As a user concerned about data ownership, I need to export my entire idea space 
 - **FR-001**: System MUST provide an infinite canvas interface where users can freely position ideas anywhere in 2D space
 - **FR-002**: System MUST allow users to drag ideas to reposition them with smooth visual feedback
 - **FR-003**: System MUST persist idea positions so spatial arrangements survive page refresh and app restart
-- **FR-004**: System MUST support pan and zoom navigation on the canvas with mouse/trackpad gestures
+- **FR-004**: System MUST support pan and zoom navigation on the canvas with mouse/trackpad gestures (click-and-drag background)
 - **FR-005**: System MUST maintain 60fps rendering performance with 2000+ ideas visible simultaneously
+- **FR-006**: System MUST allow users to resize individual idea thumbnails by dragging corner handles
+- **FR-007**: System MUST persist thumbnail size per item per collection (same item can have different sizes in different collections)
+- **FR-008**: System MUST provide a re-center button that centers viewport on all items in the current collection
+- **FR-009**: When user clicks on a thumbnail, system MUST expand it to show:
+  - List of all collections the item belongs to (with click-to-navigate)
+  - For pins: External link icon to visit source URL
+  - For own work/writing: Expand icon to open item detail page
+- **FR-010**: Thumbnail detail overlay MUST be dismissible (click outside, ESC key, or close button)
+- **FR-011**: Clicking a collection name in the detail overlay MUST navigate to that collection's canvas view
 #### Theme/Collection Management (User Story 2)
 
 - **FR-012**: Users MUST be able to create collections with tag-based rules
@@ -215,10 +248,19 @@ As a user concerned about data ownership, I need to export my entire idea space 
 
 ## Dependencies
 
-- Existing VitePress static site generator setup (already in use per project context)
-- SQLite database with JSON column support (already in use per ADR-006)
-- Vimeo account for video hosting (user already hosts videos on Vimeo)
-- Local Node.js development environment (assumed available for Create mode dev)
+**Foundation (Already Complete)**:
+- ✅ Spec 010: Items table, all content types, item components, admin overlay pattern
+- ✅ Spec 007: Collections table, collectionService.js, collection management UI, tag query engine
+- ✅ VitePress static site generator (configured with proper directory structure)
+- ✅ SQLite database with JSON column support (better-sqlite3)
+- ✅ Node.js development environment
+
+**External Services**:
+- Vimeo account for video hosting (videos stored as items with type='video')
+
+**New Dependencies for This Spec**:
+- Canvas rendering library (Konva.js, Fabric.js, or Canvas API - TBD)
+- No additional external dependencies required
 
 ## Scope Boundaries
 

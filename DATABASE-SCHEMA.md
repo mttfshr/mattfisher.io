@@ -254,14 +254,17 @@ CREATE TABLE collection_positions (
   -- Composite primary key
   collection_id INTEGER NOT NULL,
   item_id INTEGER NOT NULL,
-  
+
   -- Spatial coordinates
   x REAL NOT NULL,
   y REAL NOT NULL,
   z_index INTEGER NOT NULL DEFAULT 0,
-  
+
+  -- Thumbnail size (per item per collection)
+  size INTEGER DEFAULT 150, -- Size in pixels (100-300 range)
+
   PRIMARY KEY (collection_id, item_id),
-  
+
   -- Foreign keys with CASCADE delete
   FOREIGN KEY (collection_id) REFERENCES collections(id) ON DELETE CASCADE,
   FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
@@ -274,8 +277,10 @@ CREATE INDEX idx_collection_positions_item ON collection_positions(item_id);
 
 **Notes**:
 - Same item can have different positions in different collections
+- Same item can have different sizes in different collections
 - `x`, `y` can be any real number (infinite canvas)
 - `z_index` determines stacking order (higher = on top)
+- `size` is thumbnail dimension in pixels (defaults to 150px)
 
 ---
 

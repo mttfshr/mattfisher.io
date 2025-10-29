@@ -15,24 +15,24 @@ const types = Object.keys(itemsByType).sort();
 </script>
 
 <div class="items-gallery">
-  <!-- Admin FAB: Only visible in Create mode (dev) -->
-  <AdminFab />
-  
-  <div v-for="type in types" :key="type" class="items-gallery__section">
-    <h2 class="items-gallery__type-heading">
-      {{ type.charAt(0).toUpperCase() + type.slice(1) }}s
-      <span class="items-gallery__count">({{ itemsByType[type].length }})</span>
-    </h2>
-    
-    <div class="items-gallery__grid">
-      <ItemCard 
-        v-for="item in itemsByType[type]" 
-        :key="item.id"
-        :item="item"
-        @click="navigateToItem(item)"
-      />
-    </div>
-  </div>
+<!-- Admin FAB: Only visible in Create mode (dev) -->
+<AdminFab />
+
+<div v-for="type in types" :key="type" class="items-gallery__section">
+<h2 class="items-gallery__type-heading">
+{{ type.charAt(0).toUpperCase() + type.slice(1) }}s
+<span class="items-gallery__count">({{ itemsByType[type].length }})</span>
+</h2>
+
+<div class="items-gallery__grid">
+<ItemCard 
+v-for="item in itemsByType[type]" 
+:key="item.id"
+:item="item"
+@click="navigateToItem(item)"
+/>
+</div>
+</div>
 </div>
 
 <script>
