@@ -2,9 +2,185 @@
 
 **Feature Branch**: `002-social-bookmark-sync`
 **Created**: 2025-10-20
-**Updated**: 2025-10-26
-**Status**: Draft
+**Updated**: 2025-10-31
+**Status**: Phase 3 Complete + Extended with Quick Pin Creator
 **Input**: User description: "Create mode should be able to query and pull existing social media accounts to retrieve bookmarks and saved items to use as pins. This activity is a Create mode functionality and happens based on a manual trigger. It doesn't need to be scheduled or automated. All pins have thumbnails pulled from source platform. There should be a secondary way to attempt to get thumbnails for pins."
+
+---
+
+## ✨ Quick Pin Creator Extension (2025-10-31)
+
+**Major Feature Addition**: Universal Quick Pin Creator with automatic identifier detection
+
+The feature was extended beyond social bookmark syncing to include a **universal pin creation system** that dramatically simplifies manual pin creation. Instead of complex forms and multi-step workflows, users can now paste any identifier (ISBN, IMDb ID, URL, etc.) and instantly create a pin with auto-fetched metadata.
+
+### Key Components
+
+**1. Input Parser Service** (`scripts/services/input-parser-service.js`)
+- Universal identifier detection supporting: ISBN, IMDb ID, TMDB ID, GitHub repos, YouTube URLs, generic URLs
+- Pattern matching with regex for each identifier type
+- Extensible architecture for adding new identifier types
+
+**2. Movie Metadata Service** (`scripts/services/movie-service.js`)
+- TMDB API integration for comprehensive movie metadata
+- Supports both IMDb IDs and TMDB IDs
+- Fetches: title, director, cast, genres, runtime, ratings, poster/backdrop images
+- Transforms to pin format with auto-tagging
+
+**3. QuickPinCreator Component** (`docs/.vitepress/components/admin/QuickPinCreator.vue`)
+- Single input field for universal identifier
+- Real-time type detection with visual feedback
+- Color-coded platform badges
+- Recent pins display
+- Example cards for supported formats
+
+**4. Universal API Endpoint** (`/api/pins/quick-create`)
+- Smart routing to appropriate service based on detected type
+- ISBN → BookService → Open Library API
+- IMDb/TMDB → MovieService → TMDB API
+- Duplicate detection
+- Comprehensive error handling
+
+**5. Admin Page** (`docs/admin/quick-pins.md`)
+- User interface at `/admin/quick-pins`
+- Documentation with examples
+- Setup instructions
+
+### Supported Identifier Types
+
+| Type | Format | Example | Status |
+|------|--------|---------|--------|
+| ISBN (Books) | 10 or 13 digits | `9780142437247` | ✅ Implemented |
+| IMDb ID (Movies) | tt + 7+ digits | `tt0111161` | ✅ Implemented |
+| TMDB ID (Movies) | tmdb: + number | `tmdb:278` | ✅ Implemented |
+| GitHub Repo | owner/repo | `facebook/react` | 🔍 Detected only |
+| YouTube URL | youtube.com URL | `youtube.com/watch?v=...` | 🔍 Detected only |
+| Generic URL | Any HTTP/HTTPS | `https://example.com` | 🔍 Detected only |
+
+### User Experience
+
+**Before (ManualPinCreator):**
+1. Choose search mode (ISBN vs Title)
+2. Enter search query
+3. Review search results
+4. Select the correct item
+5. Fill out form (status, rating, notes)
+6. Submit
+
+**After (QuickPinCreator):**
+1. Paste identifier (ISBN, IMDb ID, URL, etc.)
+2. System auto-detects type and creates pin
+3. Done!
+
+### Setup Requirements
+
+**Books (Open Library)**: No setup required - completely free and open
+
+**Movies (TMDB)**: Add to `.env`:
+```bash
+TMDB_API_KEY=your_api_key_here
+```
+Get free API key from: https://www.themoviedb.org/settings/api
+
+### Data Structures
+
+**Book Pin** (via ISBN):
+```json
+{
+  "type": "pin",
+  "source_platform": "book",
+  "data": {
+    "thumbnail": "https://covers.openlibrary.org/...",
+    "tags": ["book", "read", "subject", "author-name"],
+    "book": {
+      "isbn": "9780142437247",
+      "authors": ["Author Name"],
+      "publisher": "Publisher",
+      "publishDate": "2000"
+    }
+  }
+}
+```
+
+**Movie Pin** (via IMDb ID):
+```json
+{
+  "type": "pin",
+  "source_platform": "movie",
+  "data": {
+    "thumbnail": "https://image.tmdb.org/t/p/w500/...",
+    "tags": ["movie", "watched", "drama", "director-name"],
+    "movie": {
+      "tmdbId": 278,
+      "imdbId": "tt0111161",
+      "director": "Director Name",
+      "cast": ["Actor 1", "Actor 2"],
+      "genres": ["Drama"],
+      "runtime": 142,
+      "releaseDate": "1994-09-23"
+    }
+  }
+}
+```
+
+### Extensibility
+
+The universal input pattern can easily be extended to support:
+- Spotify URLs (tracks, albums, playlists)
+- Podcast RSS feeds
+- Article URLs (Open Graph metadata)
+- Twitter/X URLs
+- Place names (Maps integration)
+- Recipe URLs
+- TV shows (TMDB TV API)
+
+All follow the same pattern: add detection → create service → add route → works automatically in UI
+
+### Files Created
+
+1. `scripts/services/input-parser-service.js` (221 lines)
+2. `scripts/services/movie-service.js` (267 lines)
+3. `docs/.vitepress/components/admin/QuickPinCreator.vue` (373 lines)
+4. `docs/admin/quick-pins.md` (155 lines)
+5. `scripts/test-input-parser.js` (50 lines)
+
+### Files Modified
+
+- `docs/.vitepress/dev-api/handler.js` - Added MovieService, InputParserService imports and `/api/pins/quick-create` endpoint
+
+### Testing
+
+All input parser tests passing ✅
+- ISBN formats (with/without hyphens)
+- IMDb IDs (standalone and in URLs)
+- TMDB IDs (various formats)
+- GitHub repos (owner/repo and URLs)
+- YouTube URLs
+- Generic URLs
+- Unknown inputs (graceful fallback)
+
+### Documentation
+
+Full session documentation: [SESSION-2025-10-31-QUICK-PIN-CREATOR.md](./SESSION-2025-10-31-QUICK-PIN-CREATOR.md)
+
+---
+
+## 🔄 Implementation Simplifications (2025-10-29)
+
+**Foundation work completed since original spec**:
+- ✅ Items table with `type='pin'` support (Spec 010)
+- ✅ CRUD patterns from Log (005) and Notes (011)
+- ✅ Dev mode API infrastructure (ADR-010)
+- ✅ OAuth tokens already in .env (skip OAuth flow implementation!)
+
+**Simplified MVP scope** (see [tasks.md](./tasks.md)):
+- **Skip**: OAuth flow implementation (we have refresh tokens)
+- **Skip**: Token encryption (local .env sufficient for dev)
+- **Skip**: Complex sync state tracking (simple last-sync timestamp)
+- **Focus**: Platform API services → create pins with source metadata
+- **Estimated**: 5-8 hours vs original 20-40 hours
+
+**Original spec below preserved for requirements reference**
 
 ---
 
@@ -271,6 +447,7 @@ As site owner in Create mode, I need to see when my accounts were last synced an
 
 ### In Scope for MVP
 
+**Social Bookmark Sync (Original Scope):**
 - Connecting content platforms via OAuth 2.0 (YouTube, Vimeo, Spotify, Bandcamp, Pinterest) and file-based import (browser bookmarks)
 - Manual "Sync Now" trigger for each connected platform
 - Creating pins from saved items with source attribution
@@ -279,6 +456,17 @@ As site owner in Create mode, I need to see when my accounts were last synced an
 - Sync history and status tracking
 - Error handling for API failures and expired credentials
 - Secure local OAuth token storage
+
+**Quick Pin Creator (Extension - 2025-10-31):**
+- ✅ **Universal input detection** - Automatic identifier type recognition (ISBN, IMDb ID, TMDB ID, URLs, GitHub repos)
+- ✅ **Book pins** - Create pins from ISBN with Open Library API (free, no auth)
+- ✅ **Movie pins** - Create pins from IMDb ID or TMDB ID with TMDB API
+- ✅ **Single-input workflow** - Paste identifier and create pin in one step
+- ✅ **Auto-metadata fetching** - Automatic retrieval of titles, authors, directors, cover art, posters
+- ✅ **Extensible architecture** - Easy to add new identifier types (Spotify, podcasts, articles, etc.)
+- 🔍 **GitHub repo detection** - Detected but not yet implemented
+- 🔍 **YouTube URL detection** - Detected but not yet implemented
+- 🔍 **Generic URL detection** - Detected but not yet implemented
 
 ### Explicitly Out of Scope
 

@@ -5,9 +5,52 @@ import Database from 'better-sqlite3'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
+// Helper function to extract description from item
+function getDescription(item) {
+  if (item.description) return item.description
+
+  // Extract from content for markdown types
+  if (item.data.content) {
+    const plainText = item.data.content
+      .replace(/^#+\s+/gm, '') // Remove headers
+      .replace(/\*\*(.+?)\*\*/g, '$1') // Remove bold
+      .replace(/\*(.+?)\*/g, '$1') // Remove italic
+      .replace(/\[(.+?)\]\(.+?\)/g, '$1') // Remove links
+      .replace(/`(.+?)`/g, '$1') // Remove inline code
+      .trim()
+
+    return plainText.length > 200
+      ? plainText.substring(0, 200) + '...'
+      : plainText
+  }
+
+  return ''
+}
+
+// Helper function to get thumbnail URL with fallback
+function getThumbnailUrl(item) {
+  // Type-specific thumbnail logic
+  if (item.data.thumbnail_url) return item.data.thumbnail_url
+  if (item.data.image_url) return item.data.image_url
+  if (item.data.cover_image) return item.data.cover_image
+
+  // Fallback to site default (you can customize this)
+  return 'https://mattfisher.io/og-image.png' // Default OG image
+}
+
 export default defineConfig({
   title: 'Matt Fisher',
   description: 'Personal website and creative portfolio',
+
+  // Web fonts for contemporary art aesthetic
+  head: [
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    ['link', {
+      href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap',
+      rel: 'stylesheet'
+    }]
+  ],
 
   // Ignore dead links during build (these pages don't exist yet)
   ignoreDeadLinks: [
@@ -16,6 +59,12 @@ export default defineConfig({
     '/notes/',
     '/pins/'
   ],
+
+  // Transform head for SEO meta tags
+  // Note: Item detail pages handle their own SEO metadata via data loader approach
+  transformHead({ pageData }) {
+    return []
+  },
 
   themeConfig: {
     nav: [

@@ -26,12 +26,16 @@
     "vue": "^3.5.22"
   },
   "dependencies": {
+    "@vimeo/vimeo": "^3.0.3",
     "better-sqlite3": "^12.4.1",
     "dompurify": "^3.3.0",
+    "dotenv": "^17.2.3",
+    "googleapis": "^164.1.0",
     "howler": "^2.2.4",
     "konva": "^10.0.8",
     "marked": "^16.4.1",
     "photoswipe": "^5.4.4",
+    "spotify-web-api-node": "^5.0.2",
     "vue-konva": "^3.2.6"
   }
 }

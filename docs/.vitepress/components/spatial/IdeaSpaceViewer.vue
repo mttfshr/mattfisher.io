@@ -89,6 +89,8 @@ const props = defineProps({
   }
 })
 
+// Exit handled by ViewSwitcherFAB in parent component
+
 // API helper functions
 async function fetchJSON(url, options = {}) {
   const response = await fetch(url, options)

@@ -52,3 +52,85 @@ export function validateTagQueryAST(ast) {
 
   return { valid: false, error: `Unknown operator or type: ${ast.operator || ast.type}` };
 }
+
+/**
+ * Evaluate a tag query AST against an array of item tags
+ *
+ * @param {string[]} itemTags - Array of tags from item (e.g., ["music", "live", "performance"])
+ * @param {Object} queryAST - Tag query abstract syntax tree
+ * @returns {boolean} - True if item matches the query
+ *
+ * @example
+ * // Simple tag
+ * evaluateTagQuery(["music", "jazz"], {type: "tag", value: "music"}) // true
+ *
+ * @example
+ * // AND operator
+ * evaluateTagQuery(
+ *   ["music", "jazz", "live"],
+ *   {
+ *     operator: "AND",
+ *     operands: [
+ *       {type: "tag", value: "music"},
+ *       {type: "tag", value: "jazz"}
+ *     ]
+ *   }
+ * ) // true
+ */
+export function evaluateTagQuery(itemTags, queryAST) {
+  // Validate inputs
+  if (!Array.isArray(itemTags)) {
+    console.warn('evaluateTagQuery: itemTags must be an array');
+    return false;
+  }
+
+  if (!queryAST || typeof queryAST !== 'object') {
+    console.warn('evaluateTagQuery: queryAST must be an object');
+    return false;
+  }
+
+  // Normalize tags to lowercase for case-insensitive matching
+  const normalizedTags = itemTags.map(tag =>
+    typeof tag === 'string' ? tag.toLowerCase() : String(tag).toLowerCase()
+  );
+
+  // Handle simple tag match
+  if (queryAST.type === 'tag') {
+    if (!queryAST.value) {
+      return false;
+    }
+    const normalizedQueryTag = queryAST.value.toLowerCase();
+    return normalizedTags.includes(normalizedQueryTag);
+  }
+
+  // Handle AND operator - all operands must match
+  if (queryAST.operator === 'AND') {
+    if (!Array.isArray(queryAST.operands)) {
+      return false;
+    }
+    return queryAST.operands.every(operand =>
+      evaluateTagQuery(itemTags, operand)
+    );
+  }
+
+  // Handle OR operator - at least one operand must match
+  if (queryAST.operator === 'OR') {
+    if (!Array.isArray(queryAST.operands)) {
+      return false;
+    }
+    return queryAST.operands.some(operand =>
+      evaluateTagQuery(itemTags, operand)
+    );
+  }
+
+  // Handle NOT operator - operand must NOT match
+  if (queryAST.operator === 'NOT') {
+    if (!queryAST.operand) {
+      return false;
+    }
+    return !evaluateTagQuery(itemTags, queryAST.operand);
+  }
+
+  // Unknown operator or malformed AST
+  return false;
+}

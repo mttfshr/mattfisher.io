@@ -154,6 +154,49 @@
         }"
       />
     </v-group>
+
+    <!-- Public/Private Badge (bottom-left corner, dev mode only) -->
+    <v-group
+      v-if="devMode"
+      :config="{
+        x: 10,
+        y: size - 25
+      }"
+    >
+      <!-- Badge background -->
+      <v-rect
+        :config="{
+          x: 0,
+          y: 0,
+          width: 60,
+          height: 20,
+          fill: item.public ? '#e3f2fd' : '#f5f5f5',
+          cornerRadius: 10,
+          opacity: 0.95
+        }"
+      />
+
+      <!-- Badge icon and text -->
+      <v-text
+        :config="{
+          x: 5,
+          y: 3,
+          text: item.public ? '🌐' : '🔒',
+          fontSize: 12,
+          fill: item.public ? '#1976d2' : '#666'
+        }"
+      />
+      <v-text
+        :config="{
+          x: 20,
+          y: 4,
+          text: item.public ? 'Public' : 'Private',
+          fontSize: 10,
+          fontStyle: 'bold',
+          fill: item.public ? '#1976d2' : '#666'
+        }"
+      />
+    </v-group>
   </v-group>
 </template>
 
@@ -190,6 +233,10 @@ const props = defineProps({
     default: false
   },
   readonly: {
+    type: Boolean,
+    default: false
+  },
+  devMode: {
     type: Boolean,
     default: false
   }
@@ -251,7 +298,10 @@ function handleClick(e) {
   console.log('Click on thumbnail:', props.item.id, 'isResizing:', isResizing.value)
   // Don't emit click if we just finished resizing
   if (!isResizing.value) {
-    emit('click', props.item.id)
+    emit('click', {
+      itemId: props.item.id,
+      evt: e.evt  // Pass the native event for multi-select detection
+    })
   }
 }
 

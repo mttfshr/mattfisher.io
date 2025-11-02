@@ -121,27 +121,27 @@ export function getPositions(collectionId) {
 
 /**
  * Save multiple positions efficiently in a single transaction
- * 
+ *
  * @param {number} collectionId - Collection ID
- * @param {Array<Object>} positions - Array of {itemId, x, y, zIndex}
+ * @param {Array<Object>} positions - Array of {itemId, x, y, zIndex, size}
  * @returns {Object} - {success: boolean, count: number}
- * 
+ *
  * @example
  * bulkSavePositions(1, [
- *   {itemId: 42, x: 100, y: 200, zIndex: 0},
- *   {itemId: 43, x: 300, y: 400, zIndex: 1}
+ *   {itemId: 42, x: 100, y: 200, zIndex: 0, size: 150},
+ *   {itemId: 43, x: 300, y: 400, zIndex: 1, size: 200}
  * ])
  * // Returns: {success: true, count: 2}
  */
 export function bulkSavePositions(collectionId, positions) {
   const db = getDb();
-  
+
   try {
     const stmt = db.prepare(`
-      REPLACE INTO collection_positions (collection_id, item_id, x, y, z_index)
-      VALUES (?, ?, ?, ?, ?)
+      REPLACE INTO collection_positions (collection_id, item_id, x, y, z_index, size)
+      VALUES (?, ?, ?, ?, ?, ?)
     `);
-    
+
     const transaction = db.transaction((positions) => {
       for (const pos of positions) {
         stmt.run(
@@ -149,13 +149,14 @@ export function bulkSavePositions(collectionId, positions) {
           pos.itemId,
           pos.x,
           pos.y,
-          pos.zIndex ?? 0
+          pos.zIndex ?? 0,
+          pos.size ?? 150
         );
       }
     });
-    
+
     transaction(positions);
-    
+
     return {
       success: true,
       count: positions.length

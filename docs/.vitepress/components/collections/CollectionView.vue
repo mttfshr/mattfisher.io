@@ -13,11 +13,10 @@
 
     <!-- Collection Content (conditionally shown) -->
     <div v-if="shouldShowCollection">
-      <!-- Header -->
-      <header class="collection-header">
+      <!-- Header (hidden for full-screen views) -->
+      <header v-if="!isFullscreenView" class="collection-header">
         <div class="header-main">
           <h1>{{ collection.name }}</h1>
-          <ViewToggle v-model="viewMode" />
         </div>
         <p v-if="collection.description" class="collection-description">
           {{ collection.description }}
@@ -29,22 +28,32 @@
         </div>
       </header>
 
-      <!-- Items Display -->
-      <div v-if="items.length > 0">
+      <!-- Items Display (with conditional full-screen wrapper) -->
+      <div
+        v-if="items.length > 0"
+        :class="['items-container', { 'fullscreen': isFullscreenView }]"
+      >
         <!-- Spatial View -->
-        <div v-if="viewMode === 'spatial'" class="spatial-view-container">
-          <IdeaSpaceViewer
-            :collection-id="collection.id"
-            :items="items"
-            :positions="spatialPositions"
-          />
-        </div>
+        <IdeaSpaceViewer
+          v-if="viewMode === 'spatial'"
+          :collection-id="collection.id"
+          :items="items"
+          :positions="spatialPositions"
+        />
 
         <!-- List/Grid Views -->
         <CollectionListView
-          v-else
+          v-else-if="viewMode === 'grid' || viewMode === 'list'"
           :items="items"
           :view-mode="viewMode"
+        />
+
+        <!-- Workbook View -->
+        <WorkbookViewer
+          v-else-if="viewMode === 'workbook'"
+          :collection="collection"
+          :items="items"
+          v-model:metadata-visible="workbookMetadataVisible"
         />
       </div>
 
@@ -67,11 +76,11 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
-import { useDevMode } from '../../composables/useDevMode.js';
-import ViewToggle from './ViewToggle.vue';
+import { ref, computed, onMounted, inject } from 'vue';
+import { useDevMode } from '@composables/useDevMode.js';
 import CollectionListView from './CollectionListView.vue';
 import IdeaSpaceViewer from '../spatial/IdeaSpaceViewer.vue';
+import WorkbookViewer from '../workbook/WorkbookViewer.vue';
 
 const props = defineProps({
   collection: {
@@ -84,8 +93,16 @@ const props = defineProps({
   }
 });
 
-// View mode state (default to grid)
-const viewMode = ref('grid');
+// View mode state - injected from global Layout
+const viewMode = inject('globalViewMode', ref('grid'));
+
+// Workbook metadata visibility - injected from global Layout
+const workbookMetadataVisible = inject('globalMetadataVisible', ref(false));
+
+// Check if current view should be full-screen
+const isFullscreenView = computed(() =>
+  viewMode.value === 'spatial' || viewMode.value === 'workbook'
+);
 
 // Spatial positions state
 const spatialPositions = ref([]);
@@ -280,15 +297,17 @@ onMounted(() => {
   margin-top: 1rem;
 }
 
-/* Spatial View Container */
-.spatial-view-container {
-  width: 100%;
-  height: 70vh;
-  min-height: 600px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  overflow: hidden;
-  background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+/* Shared full-screen container for spatial and workbook views */
+.items-container.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  background: var(--vp-c-bg);
+  margin: 0;
+  padding: 0;
 }
 
 /* Responsive */
@@ -300,11 +319,6 @@ onMounted(() => {
 
   .dev-tools {
     margin: -2rem -1rem 1rem -1rem;
-  }
-
-  .spatial-view-container {
-    height: 60vh;
-    min-height: 400px;
   }
 }
 </style>

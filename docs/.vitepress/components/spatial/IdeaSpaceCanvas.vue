@@ -82,10 +82,12 @@
             :y="getItemPosition(item.id).y"
             :z-index="getItemPosition(item.id).zIndex"
             :size="getItemSize(item.id)"
-            :selected="selectedItemId === item.id"
+            :selected="selectedItemId === item.id || selectedItems.has(item.id)"
             :highlighted="highlightedItemId === item.id"
+            :dev-mode="devMode"
             @dragend="handleDragEnd"
             @info-click="handleItemClick"
+            @click="handleThumbnailClick"
             @resize="handleResize"
           />
         </v-layer>
@@ -141,8 +143,45 @@
       @view-details="handleViewDetails"
     />
 
+    <!-- Bulk Tag Modal -->
+    <BulkTagModal
+      :visible="showBulkTagModal"
+      :mode="bulkTagMode"
+      :selected-items="selectedItems"
+      :items="items"
+      :available-tags="availableTags"
+      @close="showBulkTagModal = false"
+      @apply="handleBulkTagApply"
+    />
+
+    <!-- Selection Toolbar -->
+    <SelectionToolbar
+      :selected-items="selectedItems"
+      @add-tags="openBulkTagModal('add')"
+      @remove-tags="openBulkTagModal('remove')"
+      @make-public="bulkSetPublic(true)"
+      @make-private="bulkSetPublic(false)"
+      @clear="clearSelection"
+    />
+
     <!-- Toast Notifications -->
     <ToastContainer />
+
+    <!-- Keyboard Shortcuts Help -->
+    <KeyboardShortcutsHelp
+      :visible="showKeyboardHelp"
+      @close="showKeyboardHelp = false"
+    />
+
+    <!-- Help Button -->
+    <button
+      class="help-button"
+      @click="showKeyboardHelp = !showKeyboardHelp"
+      title="Keyboard shortcuts (?)"
+      aria-label="Show keyboard shortcuts"
+    >
+      ?
+    </button>
   </div>
 </template>
 
@@ -152,10 +191,15 @@ import CanvasControls from './CanvasControls.vue'
 import IdeaThumbnail from './IdeaThumbnail.vue'
 import ItemDetailOverlay from './ItemDetailOverlay.vue'
 import SearchResults from './SearchResults.vue'
+import SelectionToolbar from './SelectionToolbar.vue'
+import BulkTagModal from './BulkTagModal.vue'
 import ToastContainer from '../ToastContainer.vue'
+import KeyboardShortcutsHelp from './KeyboardShortcutsHelp.vue'
 import { useToast } from '../../composables/useToast.js'
+import { isDevMode } from '../../composables/useDevMode.js'
 
 const { success, error, info } = useToast()
+const devMode = isDevMode()
 
 const props = defineProps({
   collectionId: {
@@ -195,6 +239,7 @@ const currentCollection = ref(null)
 const items = ref([])
 const positions = ref(new Map()) // itemId -> {x, y, zIndex, size}
 const selectedItemId = ref(null)
+const selectedItems = ref(new Set()) // Multi-select state (Spec 015 Phase 2)
 const thumbnailSize = ref(150) // Default size for thumbnails (now per-item)
 
 // Detail overlay state
@@ -213,6 +258,20 @@ const stageX = ref(0)
 const stageY = ref(0)
 const scale = ref(1)
 const isPanMode = ref(false) // Track if space bar is held for panning
+const isSpacePressed = ref(false) // Track space bar state
+
+// History state for undo/redo
+const positionHistory = ref([]) // Array of position snapshots
+const historyIndex = ref(-1) // Current position in history
+const MAX_HISTORY = 50 // Maximum undo steps
+
+// Help overlay state
+const showKeyboardHelp = ref(false)
+
+// Bulk tag modal state (Spec 015 Phase 2)
+const showBulkTagModal = ref(false)
+const bulkTagMode = ref('add') // 'add' or 'remove'
+const availableTags = ref([]) // All available tags for autocomplete
 
 // Stage config
 const stageConfig = reactive({
@@ -307,6 +366,7 @@ async function loadCollections() {
  */
 async function handleCollectionChange() {
   if (selectedCollectionId.value) {
+    clearSelection() // Clear selection when switching collections
     await loadCollection()
   }
 }
@@ -362,6 +422,10 @@ async function loadCollection() {
 
     positions.value = posMap
 
+    // Initialize history with loaded positions
+    positionHistory.value = [new Map(posMap)]
+    historyIndex.value = 0
+
     // Load viewport state (T037 - per-collection viewport)
     const viewportState = await fetchJSON(
       `/api/collections/${selectedCollectionId.value}/viewport`
@@ -374,6 +438,12 @@ async function loadCollection() {
     } else {
       // Reset to default viewport for this collection
       resetView()
+    }
+
+    // Load available tags for autocomplete (Spec 015 Phase 2)
+    const tagsData = await fetchJSON('/api/tags/stats')
+    if (tagsData.success) {
+      availableTags.value = tagsData.tags.map(t => t.name)
     }
 
   } catch (err) {
@@ -447,12 +517,16 @@ function getGridPosition(slotIndex) {
 function handleDragEnd(event) {
   const { itemId, x, y } = event
 
+  // Save to history for undo/redo
+  saveToHistory()
+
   // Optimistic update - immediately update UI
   const currentPos = positions.value.get(itemId) || { zIndex: 0 }
   positions.value.set(itemId, {
     x,
     y,
-    zIndex: currentPos.zIndex
+    zIndex: currentPos.zIndex,
+    size: currentPos.size || 150
   })
 
   // Debounced DB save (300ms)
@@ -483,6 +557,9 @@ function handleResize(event) {
   const { itemId, size } = event
 
   console.log('IdeaSpaceCanvas handleResize:', itemId, size)
+
+  // Save to history for undo/redo
+  saveToHistory()
 
   // Optimistic update - immediately update UI
   const currentPos = positions.value.get(itemId) || { x: 0, y: 0, zIndex: 0 }
@@ -521,11 +598,39 @@ function handleResize(event) {
 }
 
 /**
+ * Handle thumbnail click for multi-select (Spec 015 Phase 2, T2.1)
+ */
+function handleThumbnailClick(event) {
+  const itemId = event.itemId
+
+  // Check if Cmd (Mac) or Ctrl (Windows/Linux) is pressed
+  const isMultiSelect = event.evt?.metaKey || event.evt?.ctrlKey
+
+  if (isMultiSelect) {
+    // Multi-select mode: toggle selection
+    const newSelection = new Set(selectedItems.value)
+    if (newSelection.has(itemId)) {
+      newSelection.delete(itemId)
+    } else {
+      newSelection.add(itemId)
+    }
+    selectedItems.value = newSelection
+  } else {
+    // Single select mode: clear multi-select and set single item
+    selectedItems.value = new Set()
+    selectedItemId.value = itemId
+  }
+}
+
+/**
  * Handle item click - show detail overlay
  */
 async function handleItemClick(itemId) {
   console.log('IdeaSpaceCanvas handleItemClick called:', itemId)
   selectedItemId.value = itemId
+
+  // Clear multi-select when opening overlay
+  selectedItems.value = new Set()
 
   // Find the clicked item
   const item = items.value.find(i => i.id === itemId)
@@ -561,6 +666,129 @@ function closeOverlay() {
   overlayItem.value = null
   overlayCollections.value = []
   selectedItemId.value = null
+  selectedItems.value = new Set() // Clear multi-select when closing overlay
+}
+
+/**
+ * Clear all selections (Spec 015 Phase 2)
+ */
+function clearSelection() {
+  selectedItemId.value = null
+  selectedItems.value = new Set()
+}
+
+/**
+ * Open bulk tag modal (Spec 015 Phase 2, T2.3)
+ */
+function openBulkTagModal(mode) {
+  if (selectedItems.value.size === 0) {
+    info('Please select items first')
+    return
+  }
+  bulkTagMode.value = mode
+  showBulkTagModal.value = true
+}
+
+/**
+ * Handle bulk tag apply (Spec 015 Phase 2, T2.4, T2.5)
+ */
+async function handleBulkTagApply(payload) {
+  const { mode, tags } = payload
+  const itemIds = Array.from(selectedItems.value)
+
+  try {
+    // Prepare API payload
+    const apiPayload = {
+      itemIds,
+      add: mode === 'add' ? tags : [],
+      remove: mode === 'remove' ? tags : []
+    }
+
+    // Call bulk tag API endpoint
+    const result = await postJSON('/api/items/bulk/tags', apiPayload)
+
+    if (result.success) {
+      // Update local items data
+      items.value.forEach(item => {
+        if (itemIds.includes(item.id)) {
+          // Parse data if it's a string
+          const data = typeof item.data === 'string' ? JSON.parse(item.data) : item.data
+          const itemTags = new Set(data.tags || [])
+
+          if (mode === 'add') {
+            tags.forEach(tag => itemTags.add(tag))
+          } else {
+            tags.forEach(tag => itemTags.delete(tag))
+          }
+
+          data.tags = Array.from(itemTags)
+
+          // Update item with modified data
+          item.data = data
+        }
+      })
+
+      // Refresh available tags
+      const tagsData = await fetchJSON('/api/tags/stats')
+      if (tagsData.success) {
+        availableTags.value = tagsData.tags.map(t => t.name)
+      }
+
+      // Show success message
+      const action = mode === 'add' ? 'added to' : 'removed from'
+      success(`${tags.length} tag${tags.length === 1 ? '' : 's'} ${action} ${itemIds.length} item${itemIds.length === 1 ? '' : 's'}`)
+
+      // Close modal and clear selection
+      showBulkTagModal.value = false
+      clearSelection()
+    } else {
+      error('Failed to update tags: ' + (result.error || 'Unknown error'))
+    }
+  } catch (err) {
+    console.error('Error applying bulk tags:', err)
+    error('Failed to update tags. Please try again.')
+  }
+}
+
+/**
+ * Bulk set public/private state (Spec 015 Phase 3)
+ */
+async function bulkSetPublic(isPublic) {
+  if (selectedItems.value.size === 0) {
+    info('Please select items first')
+    return
+  }
+
+  const itemIds = Array.from(selectedItems.value)
+
+  try {
+    // Call bulk public API endpoint
+    const result = await postJSON('/api/items/bulk/public', {
+      itemIds,
+      public: isPublic
+    })
+
+    if (result.success) {
+      // Update local items data
+      items.value.forEach(item => {
+        if (itemIds.includes(item.id)) {
+          item.public = isPublic
+        }
+      })
+
+      // Show success message
+      const state = isPublic ? 'public' : 'private'
+      success(`${itemIds.length} item${itemIds.length === 1 ? '' : 's'} marked as ${state}`)
+
+      // Clear selection
+      clearSelection()
+    } else {
+      error('Failed to update items: ' + (result.error || 'Unknown error'))
+    }
+  } catch (err) {
+    console.error('Error setting public state:', err)
+    error('Failed to update items. Please try again.')
+  }
 }
 
 /**
@@ -684,17 +912,22 @@ function handleWheel(e) {
 }
 
 /**
- * Handle mouse down on stage - start panning if clicking empty space
+ * Handle mouse down on stage - start panning if clicking empty space or space bar is held
  */
 function handleStageMouseDown(e) {
-  // Only start panning if clicking on the stage/layer (not on an item)
+  // Only start panning if clicking on the stage/layer (not on an item) OR if space bar is held
   const clickedOnEmpty = e.target === e.target.getStage() || e.target === e.target.getLayer()
 
-  if (clickedOnEmpty) {
+  if (clickedOnEmpty || isSpacePressed.value) {
     isPanning.value = true
     const stage = e.target.getStage()
     const pointerPos = stage.getPointerPosition()
     lastMousePos.value = { x: pointerPos.x, y: pointerPos.y }
+
+    // Change cursor when panning with space
+    if (isSpacePressed.value) {
+      e.target.getStage().container().style.cursor = 'grabbing'
+    }
   }
 }
 
@@ -908,16 +1141,194 @@ function panToItem(itemId) {
   requestAnimationFrame(animate)
 }
 
+/**
+ * Save current positions to history for undo/redo (T078)
+ */
+function saveToHistory() {
+  // Create a snapshot of current positions
+  const snapshot = new Map(positions.value)
+
+  // Remove any history after current index (when undoing then making new changes)
+  positionHistory.value = positionHistory.value.slice(0, historyIndex.value + 1)
+
+  // Add new snapshot
+  positionHistory.value.push(snapshot)
+
+  // Limit history size
+  if (positionHistory.value.length > MAX_HISTORY) {
+    positionHistory.value.shift()
+  } else {
+    historyIndex.value++
+  }
+}
+
+/**
+ * Undo last position change (T078)
+ */
+function undo() {
+  if (historyIndex.value <= 0) {
+    info('Nothing to undo')
+    return
+  }
+
+  historyIndex.value--
+  positions.value = new Map(positionHistory.value[historyIndex.value])
+
+  // Save to database
+  bulkSavePositions()
+  info('Undo successful')
+}
+
+/**
+ * Redo last undone change (T078)
+ */
+function redo() {
+  if (historyIndex.value >= positionHistory.value.length - 1) {
+    info('Nothing to redo')
+    return
+  }
+
+  historyIndex.value++
+  positions.value = new Map(positionHistory.value[historyIndex.value])
+
+  // Save to database
+  bulkSavePositions()
+  info('Redo successful')
+}
+
+/**
+ * Bulk save all positions to database
+ */
+async function bulkSavePositions() {
+  if (!selectedCollectionId.value) return
+
+  try {
+    const positionsArray = Array.from(positions.value.entries()).map(([itemId, pos]) => ({
+      itemId,
+      x: pos.x,
+      y: pos.y,
+      zIndex: pos.zIndex,
+      size: pos.size || 150
+    }))
+
+    await postJSON('/api/positions/bulk', {
+      collectionId: parseInt(selectedCollectionId.value),
+      positions: positionsArray
+    })
+  } catch (error) {
+    console.error('Error bulk saving positions:', error)
+  }
+}
+
+/**
+ * Manual save trigger (T077)
+ */
+async function manualSave() {
+  if (!selectedCollectionId.value) {
+    info('No collection selected')
+    return
+  }
+
+  info('Saving...')
+  await bulkSavePositions()
+  success('All changes saved!')
+}
+
+/**
+ * Handle keyboard shortcuts (T077)
+ */
+function handleKeyDown(e) {
+  // Space bar - enable pan mode
+  if (e.code === 'Space' && !e.repeat && !isInputFocused()) {
+    e.preventDefault()
+    isSpacePressed.value = true
+    isPanMode.value = true
+    return
+  }
+
+  // Escape - Clear selection (Spec 015 Phase 2)
+  if (e.key === 'Escape' && !isInputFocused()) {
+    e.preventDefault()
+    clearSelection()
+    return
+  }
+
+  // Ctrl/Cmd + Z - Undo
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) {
+    e.preventDefault()
+    undo()
+    return
+  }
+
+  // Ctrl/Cmd + Shift + Z - Redo
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z' && e.shiftKey) {
+    e.preventDefault()
+    redo()
+    return
+  }
+
+  // Ctrl/Cmd + S - Save
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    e.preventDefault()
+    manualSave()
+    return
+  }
+
+  // ? - Show keyboard shortcuts help
+  if (e.key === '?' && !isInputFocused()) {
+    e.preventDefault()
+    showKeyboardHelp.value = !showKeyboardHelp.value
+    return
+  }
+}
+
+/**
+ * Handle keyboard shortcuts release
+ */
+function handleKeyUp(e) {
+  // Space bar - disable pan mode
+  if (e.code === 'Space') {
+    e.preventDefault()
+    isSpacePressed.value = false
+    isPanMode.value = false
+
+    // If was panning, save viewport
+    if (isPanning.value) {
+      isPanning.value = false
+      saveViewportDebounced()
+    }
+  }
+}
+
+/**
+ * Check if an input element is focused (to avoid capturing shortcuts when typing)
+ */
+function isInputFocused() {
+  const activeElement = document.activeElement
+  return (
+    activeElement &&
+    (activeElement.tagName === 'INPUT' ||
+     activeElement.tagName === 'TEXTAREA' ||
+     activeElement.tagName === 'SELECT' ||
+     activeElement.isContentEditable)
+  )
+}
+
 // Lifecycle
 onMounted(() => {
   loadCollections() // Load all collections first
   resizeCanvas()
 
+  // Add event listeners
   window.addEventListener('resize', resizeCanvas)
+  window.addEventListener('keydown', handleKeyDown)
+  window.addEventListener('keyup', handleKeyUp)
 
   // Cleanup
   return () => {
     window.removeEventListener('resize', resizeCanvas)
+    window.removeEventListener('keydown', handleKeyDown)
+    window.removeEventListener('keyup', handleKeyUp)
     if (savePositionTimer) clearTimeout(savePositionTimer)
     if (saveViewportTimer) clearTimeout(saveViewportTimer)
   }
@@ -1082,5 +1493,37 @@ watch(() => props.collectionId, (newId) => {
 .collection-info .edit-link:hover {
   color: #357abd;
   text-decoration: underline;
+}
+
+/* Help Button */
+.help-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+  transition: all 0.2s;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.help-button:hover {
+  background: #357abd;
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(74, 144, 226, 0.5);
+}
+
+.help-button:active {
+  transform: scale(0.95);
 }
 </style>

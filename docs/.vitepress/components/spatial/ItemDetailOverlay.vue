@@ -21,6 +21,25 @@
             </span>
           </div>
 
+          <!-- Public/Private Toggle (Create Mode Only) -->
+          <div v-if="isDevMode" class="public-toggle">
+            <label class="toggle-label">
+              <input
+                type="checkbox"
+                :checked="isPublic"
+                @change="togglePublic"
+                class="toggle-checkbox"
+              />
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">
+                {{ isPublic ? '🌐 Public' : '🔒 Private' }}
+              </span>
+            </label>
+            <span class="toggle-hint">
+              {{ isPublic ? 'Visible on /items page' : 'Only visible in dev mode' }}
+            </span>
+          </div>
+
           <!-- Collection Membership -->
           <div v-if="collections.length > 0" class="collections-section">
             <h3>In Collections</h3>
@@ -72,7 +91,8 @@
 </template>
 
 <script setup>
-import { computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { isDevMode } from '../../composables/useDevMode.js'
 
 const props = defineProps({
   item: {
@@ -94,6 +114,37 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close', 'navigate-to-collection', 'view-details'])
+
+// Public/private state
+const isPublic = ref(Boolean(props.item.public))
+
+// Watch for item changes
+watch(() => props.item, (newItem) => {
+  isPublic.value = Boolean(newItem.public)
+}, { immediate: true })
+
+// Toggle public state
+async function togglePublic() {
+  const newState = !isPublic.value
+
+  try {
+    const response = await fetch(`/api/items/${props.item.id}/public`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ public: newState })
+    })
+
+    if (response.ok) {
+      isPublic.value = newState
+      // Update the item object
+      props.item.public = newState
+    } else {
+      console.error('Failed to toggle public state')
+    }
+  } catch (error) {
+    console.error('Error toggling public state:', error)
+  }
+}
 
 const typeIcon = computed(() => {
   const iconMap = {
@@ -233,6 +284,70 @@ watch(() => props.visible, (newVal) => {
   border-radius: 16px;
   font-size: 13px;
   color: #666;
+}
+
+/* Public/Private Toggle */
+.public-toggle {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #4a90e2;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-checkbox {
+  display: none;
+}
+
+.toggle-slider {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  background: #ccc;
+  border-radius: 24px;
+  transition: background 0.3s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 2px;
+  top: 2px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.toggle-checkbox:checked + .toggle-slider {
+  background: #4a90e2;
+}
+
+.toggle-checkbox:checked + .toggle-slider::before {
+  transform: translateX(24px);
+}
+
+.toggle-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.toggle-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
 }
 
 .collections-section {

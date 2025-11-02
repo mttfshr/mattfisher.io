@@ -198,12 +198,12 @@ description: "Task list for Idea-Space Explorer implementation"
 - [ ] T074 [P] Optimize rendering: implement layer caching for static items (non-dragged items cached)
 - [ ] T075 [P] Add loading states: skeleton screens while fetching data
 - [x] T076 [P] Implement toast notification system for success/error messages
-- [ ] T077 [P] Add keyboard shortcuts: Ctrl+S (save), Ctrl+Z (undo position), Space+drag (pan)
-- [ ] T078 [P] Add undo/redo for position changes (maintain history stack)
+- [x] T077 [P] Add keyboard shortcuts: Ctrl+S (save), Ctrl+Z (undo position), Space+drag (pan), ? (help)
+- [x] T078 [P] Add undo/redo for position changes (maintain history stack)
 - [ ] T079 Extract common utilities to `docs/.vitepress/utils/canvas.js`
-- [ ] T080 [P] Add JSDoc comments to all spatialService.js functions
-- [ ] T081 [P] Add JSDoc comments to searchService.js functions
-- [ ] T082 [P] Add JSDoc comments to exportService.js functions
+- [x] T080 [P] Add JSDoc comments to all spatialService.js functions
+- [x] T081 [P] Add JSDoc comments to searchService.js functions
+- [ ] T082 [P] Add JSDoc comments to exportService.js functions (N/A - export deferred to spec 014)
 - [ ] T083 [P] Create user documentation in `docs/guide/spatial-canvas.md` with screenshots
 - [ ] T084 [P] Update admin documentation showing how to access spatial canvas
 - [ ] T085 Performance test: verify 60fps with 2000+ items (Playwright load test)

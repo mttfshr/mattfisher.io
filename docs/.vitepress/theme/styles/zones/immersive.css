@@ -1,0 +1,163 @@
+/**
+ * Immersive Zone Styling
+ * For focused viewing contexts: videos, media presentations
+ * Minimal black aesthetic with subtle UI chrome
+ */
+
+.zone-immersive {
+  background: var(--immersive-bg-base);
+  color: var(--immersive-text-primary);
+  min-height: 100vh;
+}
+
+/* Links in immersive zone - very subtle */
+.zone-immersive a {
+  color: var(--immersive-text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: opacity var(--transition-fast);
+}
+
+.zone-immersive a:hover {
+  opacity: 0.7;
+}
+
+/* Headings in immersive zone - minimal */
+.zone-immersive h1,
+.zone-immersive h2,
+.zone-immersive h3,
+.zone-immersive h4,
+.zone-immersive h5,
+.zone-immersive h6 {
+  font-family: var(--font-display);
+  color: var(--immersive-text-primary);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-normal);
+}
+
+.zone-immersive h1 {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--space-6);
+}
+
+.zone-immersive h2 {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--immersive-border);
+  padding-bottom: var(--space-2);
+}
+
+.zone-immersive h3 {
+  font-size: var(--text-xl);
+  line-height: var(--leading-normal);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+
+/* Paragraphs and body text */
+.zone-immersive p {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--immersive-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+/* Code elements - minimal */
+.zone-immersive code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--immersive-bg-elevated);
+  color: var(--immersive-text-primary);
+  padding: 0.2em 0.4em;
+  border-radius: var(--radius-sm);
+}
+
+.zone-immersive pre {
+  background: var(--immersive-bg-elevated);
+  padding: var(--space-6);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--immersive-border);
+  overflow-x: auto;
+  margin: var(--space-6) 0;
+}
+
+.zone-immersive pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Lists */
+.zone-immersive ul,
+.zone-immersive ol {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-6);
+  color: var(--immersive-text-secondary);
+}
+
+.zone-immersive li {
+  margin-bottom: var(--space-2);
+}
+
+/* Blockquotes */
+.zone-immersive blockquote {
+  border-left: 2px solid var(--immersive-border);
+  padding-left: var(--space-4);
+  margin: var(--space-6) 0;
+  color: var(--immersive-text-tertiary);
+}
+
+/* Horizontal rules */
+.zone-immersive hr {
+  border: none;
+  border-top: 1px solid var(--immersive-border);
+  margin: var(--space-8) 0;
+}
+
+/* Tables */
+.zone-immersive table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-6) 0;
+}
+
+.zone-immersive th,
+.zone-immersive td {
+  padding: var(--space-3);
+  border: 1px solid var(--immersive-border);
+  text-align: left;
+}
+
+.zone-immersive th {
+  background: var(--immersive-bg-elevated);
+  font-weight: var(--weight-medium);
+  color: var(--immersive-text-primary);
+}
+
+.zone-immersive td {
+  color: var(--immersive-text-secondary);
+}
+
+/* Utility classes for immersive zone */
+.zone-immersive .bg-elevated {
+  background: var(--immersive-bg-elevated);
+}
+
+.zone-immersive .border-subtle {
+  border-color: var(--immersive-border);
+}
+
+/* Cards in immersive zone - no shadows, minimal borders */
+.zone-immersive .card {
+  background: var(--immersive-bg-elevated);
+  border: 1px solid var(--immersive-border);
+}
+
+.zone-immersive .card:hover {
+  border-color: var(--immersive-accent);
+  box-shadow: none; /* No shadows in immersive */
+}

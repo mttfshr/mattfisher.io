@@ -3,16 +3,23 @@ title: Log
 description: Chronological feed of creative process notes and updates
 ---
 
-<script setup>
-import { data as logData } from '../.vitepress/loaders/log.data.js';
-import LogFeed from '../.vitepress/components/log/LogFeed.vue';
+<div class="zone-vibrant">
 
-// Pass log entries and metadata to the component
-const { entries, meta } = logData;
+<script setup>
+import { computed } from 'vue';
+import { data as logData } from '../.vitepress/loaders/log.data.js';
+import ContentGallery from '../.vitepress/components/gallery/ContentGallery.vue';
+
+// Add type field to log entries for ContentGallery
+const logEntries = computed(() => {
+  return logData.entries.map(entry => ({
+    ...entry,
+    type: 'log' // Add type for ContentGallery component mapping
+  }));
+});
 </script>
 
-# Log
+<!-- Unified Gallery -->
+<ContentGallery :items="logEntries" />
 
-A chronological feed of my creative process, studio notes, and project updates.
-
-<LogFeed :entries="entries" :meta="meta" />
+</div>

@@ -3,7 +3,14 @@
 **Feature Branch**: `010-multi-type-creative-work`
 **Created**: 2025-10-22
 **Updated**: 2025-10-26
-**Status**: Draft
+**Status**: ✅ Foundation Complete (Tier 0)
+**Implementation Status**:
+- ✅ Items table with 8 content types (video, image, sound, interactive, post, note, pin, log)
+- ✅ Type-driven polymorphism pattern
+- ✅ Public/private visibility model
+- ✅ Admin overlay pattern
+- ✅ Full-text search via items_fts
+- ✅ Being used by Specs 001, 002, 005, 007, 011, 015
 **Input**: User description: "we've been talking like I am only posting videos, but I also plan to post other types of digital work I made, including posts, notes, images, sound clips and interactives, and those should all be taggable and presentable in collections"
 
 ---

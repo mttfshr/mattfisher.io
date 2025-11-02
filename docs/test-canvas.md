@@ -6,6 +6,8 @@ title: Idea Space Canvas Test
 import IdeaSpaceCanvas from './.vitepress/components/spatial/IdeaSpaceCanvas.vue'
 </script>
 
+<div class="zone-vibrant">
+
 # Idea Space Canvas Test
 
 This page tests the spatial canvas component for arranging items in collections.
@@ -46,3 +48,5 @@ This page tests the spatial canvas component for arranging items in collections.
 - ✅ Integration with collectionService
 - ✅ Collection switching functionality
 - ✅ Display collection metadata
+
+</div>

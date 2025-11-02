@@ -1,0 +1,36 @@
+/**
+ * Vibrant Zone Colors
+ * Electric/digital aesthetic for browsing and exploration contexts
+ */
+
+:root {
+  /* Primary brand colors - electric/digital aesthetic */
+  --vibrant-cyan: #00ff9f;
+  --vibrant-magenta: #ff006e;
+  --vibrant-yellow: #ffed4e;
+  --vibrant-blue: #0096ff;
+
+  /* Background layers */
+  --vibrant-bg-base: #0a0a0f;         /* Deep dark with blue tint */
+  --vibrant-bg-elevated-1: #141419;   /* Slightly lighter (cards) */
+  --vibrant-bg-elevated-2: #1e1e26;   /* Card hover states */
+  --vibrant-bg-elevated-3: #28282f;   /* Interactive elements */
+
+  /* Text hierarchy */
+  --vibrant-text-primary: #ffffff;    /* Headings, important text */
+  --vibrant-text-secondary: #b8b8c0;  /* Body text, descriptions */
+  --vibrant-text-tertiary: #6e6e76;   /* Metadata, timestamps */
+
+  /* Interactive states */
+  --vibrant-link: var(--vibrant-cyan);
+  --vibrant-link-hover: var(--vibrant-magenta);
+  --vibrant-border: var(--vibrant-cyan);
+  --vibrant-border-hover: var(--vibrant-magenta);
+  --vibrant-focus: var(--vibrant-yellow);
+
+  /* Semantic colors */
+  --vibrant-success: #00ff9f;
+  --vibrant-warning: #ffed4e;
+  --vibrant-error: #ff006e;
+  --vibrant-info: #00d9ff;
+}

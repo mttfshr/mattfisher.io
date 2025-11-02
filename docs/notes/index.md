@@ -11,8 +11,8 @@ import NotesList from '../.vitepress/components/notes/NotesList.vue';
 const { notes, meta } = notesData;
 </script>
 
-# Notes
-
-A collection of living documents and knowledge base entries, sorted by last modified date.
+<div class="zone-vibrant">
 
 <NotesList :notes="notes" :meta="meta" />
+
+</div>

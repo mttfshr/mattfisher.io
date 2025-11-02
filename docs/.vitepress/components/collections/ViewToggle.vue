@@ -59,6 +59,19 @@
       </svg>
       <span class="label">Spatial</span>
     </button>
+
+    <button
+      :class="['toggle-btn', { active: modelValue === 'workbook' }]"
+      @click="$emit('update:modelValue', 'workbook')"
+      :aria-label="'Switch to workbook view'"
+      :aria-pressed="modelValue === 'workbook'"
+    >
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+      </svg>
+      <span class="label">Workbook</span>
+    </button>
   </div>
 </template>
 
@@ -69,7 +82,7 @@ defineProps({
   modelValue: {
     type: String,
     required: true,
-    validator: (value) => ['grid', 'list', 'spatial'].includes(value)
+    validator: (value) => ['grid', 'list', 'spatial', 'workbook'].includes(value)
   }
 });
 

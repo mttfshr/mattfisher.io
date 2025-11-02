@@ -1,0 +1,19 @@
+/**
+ * Immersive Zone Colors
+ * Minimal palette for focused viewing of video/media content
+ */
+
+:root {
+  /* Minimal palette for focused viewing */
+  --immersive-bg-base: #000000;       /* Pure black */
+  --immersive-bg-elevated: #0a0a0a;   /* Barely visible elevation */
+
+  /* Text (very subtle) */
+  --immersive-text-primary: #e0e0e0;  /* Soft white */
+  --immersive-text-secondary: #808080; /* Muted gray */
+  --immersive-text-tertiary: #404040;  /* Very subtle */
+
+  /* UI chrome (minimal) */
+  --immersive-border: #1a1a1a;        /* Barely visible dividers */
+  --immersive-accent: #2a2a2a;        /* Subtle interactive hint */
+}

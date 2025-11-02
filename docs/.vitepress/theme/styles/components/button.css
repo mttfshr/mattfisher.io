@@ -1,0 +1,197 @@
+/**
+ * Button Component
+ * Interactive button styles aligned with new-media aesthetic
+ */
+
+.btn {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: var(--tracking-normal);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--vibrant-focus);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary button - cyan */
+.btn--primary {
+  background: var(--vibrant-cyan);
+  color: var(--vibrant-bg-base);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--vibrant-magenta);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Secondary button - outlined */
+.btn--secondary {
+  background: transparent;
+  color: var(--vibrant-cyan);
+  border: 1px solid var(--vibrant-cyan);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--vibrant-cyan);
+  color: var(--vibrant-bg-base);
+}
+
+/* Ghost button - minimal */
+.btn--ghost {
+  background: transparent;
+  color: var(--vibrant-text-secondary);
+  border: 1px solid transparent;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--vibrant-bg-elevated-2);
+  color: var(--vibrant-text-primary);
+  border-color: var(--vibrant-bg-elevated-3);
+}
+
+/* Danger button - magenta */
+.btn--danger {
+  background: var(--vibrant-magenta);
+  color: var(--vibrant-bg-base);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: var(--vibrant-error);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Link button - looks like link */
+.btn--link {
+  background: transparent;
+  color: var(--vibrant-link);
+  padding: 0;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn--link:hover:not(:disabled) {
+  color: var(--vibrant-link-hover);
+}
+
+/* Button sizes */
+.btn--sm {
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-4);
+}
+
+.btn--lg {
+  font-size: var(--text-lg);
+  padding: var(--space-4) var(--space-8);
+}
+
+/* Button with icon */
+.btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+}
+
+.btn--icon-only {
+  padding: var(--space-3);
+  aspect-ratio: 1;
+}
+
+/* Button group */
+.btn-group {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.btn-group--compact {
+  gap: 0;
+}
+
+.btn-group--compact .btn {
+  border-radius: 0;
+}
+
+.btn-group--compact .btn:first-child {
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.btn-group--compact .btn:last-child {
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+/* Loading state */
+.btn--loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn--loading::after {
+  content: '';
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+  color: var(--vibrant-text-primary);
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btn {
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .btn--lg {
+    font-size: var(--text-base);
+    padding: var(--space-3) var(--space-6);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .btn--loading::after {
+    animation: none;
+  }
+}

@@ -6,9 +6,9 @@ title: Collection
 import { useRoute } from 'vitepress';
 import { computed } from 'vue';
 import { data as collectionsData } from '../.vitepress/loaders/collections.data.js';
-import { evaluateTagQuery } from '../.vitepress/services/collectionService.js';
+import { evaluateTagQuery } from '@utils/tagQueryUtils.js';
 import { data as items } from '../.vitepress/loaders/items.data.js';
-import CollectionView from '../.vitepress/components/collections/CollectionView.vue';
+import CollectionView from '@components/collections/CollectionView.vue';
 
 const route = useRoute();
 

@@ -2,20 +2,27 @@
  * Items Data Loader
  * Spec: 010-multi-type-creative-work
  * Task: T010-006
- * 
- * VitePress data loader that provides public items at build time.
- * This ensures only public items are included in the static site build.
- * 
+ *
+ * VitePress data loader that provides items at build time.
+ * In production: only public items
+ * In development: all items (for preview and management)
+ *
  * Usage in pages:
  * ```js
  * import { data as items } from '../.vitepress/loaders/items.data.js';
- * 
- * // All public items
+ *
+ * // All items (all in dev, public only in prod)
  * const allItems = items;
- * 
+ *
  * // Filter by type
  * const videos = items.filter(item => item.type === 'video');
  * const images = items.filter(item => item.type === 'image');
+ * ```
+ *
+ * For checking environment in components, use:
+ * ```js
+ * import { useDevMode } from '@composables/useDevMode';
+ * const { isDev } = useDevMode();
  * ```
  */
 
@@ -23,25 +30,45 @@ import Database from 'better-sqlite3';
 
 export default {
   /**
-   * Load all public items for Show mode
-   * This runs at build time and only includes public items
+   * Load items based on environment
+   * Dev mode: all items (for preview and management)
+   * Build/Production mode: only public items
+   *
+   * Note: Data loaders run in Node.js context, not browser.
+   * We use process.env.NODE_ENV which Vite sets appropriately.
+   * This is equivalent to import.meta.env.DEV in client code.
    */
   load() {
-    const db = new Database('data/mattfisher.db');
-    
-    const items = db.prepare(`
-      SELECT * FROM items
-      WHERE public = 1
-      ORDER BY created_at DESC
-    `).all();
-    
+    const db = new Database('data/mattfisher.db', { readonly: true });
+
+    // Detect environment: 'development' or 'production'
+    // In dev server: process.env.NODE_ENV === 'development'
+    // In build: process.env.NODE_ENV === 'production'
+    const isDev = process.env.NODE_ENV === 'development';
+
+    console.log(`[Items Loader] Mode: ${isDev ? 'DEVELOPMENT' : 'PRODUCTION'}`);
+
+    const query = isDev
+      ? 'SELECT * FROM items ORDER BY created_at DESC'
+      : 'SELECT * FROM items WHERE public = 1 ORDER BY created_at DESC';
+
+    const items = db.prepare(query).all();
+
+    console.log(`[Items Loader] Loaded ${items.length} items (${isDev ? 'all' : 'public only'})`);
+
     db.close();
-    
+
     // Parse JSON data field and convert public flag to boolean
     return items.map(item => ({
       ...item,
       data: JSON.parse(item.data),
       public: Boolean(item.public)
     }));
-  }
+  },
+
+  /**
+   * Watch for changes to items table
+   * Reload when database changes (useful in dev mode)
+   */
+  watch: ['data/mattfisher.db']
 };

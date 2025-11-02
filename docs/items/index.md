@@ -1,76 +1,120 @@
-# Items Gallery
+<div class="zone-vibrant">
 
 <script setup>
+import { ref, computed, onMounted } from 'vue';
 import { data as items } from '../.vitepress/loaders/items.data.js';
-import ItemCard from '../.vitepress/components/items/ItemCard.vue';
+import ContentGallery from '../.vitepress/components/gallery/ContentGallery.vue';
 import AdminFab from '../.vitepress/components/items/AdminFab.vue';
 
-const itemsByType = items.reduce((acc, item) => {
-  if (!acc[item.type]) acc[item.type] = [];
-  acc[item.type].push(item);
-  return acc;
-}, {});
+// Get tag filter from URL query parameter
+const filterTag = ref('');
 
-const types = Object.keys(itemsByType).sort();
+onMounted(() => {
+  const urlParams = new URLSearchParams(window.location.search);
+  filterTag.value = urlParams.get('tag') || '';
+});
+
+function clearFilter() {
+  filterTag.value = '';
+  window.history.pushState({}, '', '/items/');
+}
+
+// Filter items by tag if specified
+const filteredItems = computed(() => {
+  if (!filterTag.value) return items;
+
+  return items.filter(item => {
+    const data = typeof item.data === 'string' ? JSON.parse(item.data) : item.data;
+    const tags = data?.tags || [];
+    return tags.includes(filterTag.value);
+  });
+});
+
+function handleItemClick(item) {
+  window.location.href = `/items/${item.slug}`;
+}
 </script>
 
-<div class="items-gallery">
 <!-- Admin FAB: Only visible in Create mode (dev) -->
 <AdminFab />
 
-<div v-for="type in types" :key="type" class="items-gallery__section">
-<h2 class="items-gallery__type-heading">
-{{ type.charAt(0).toUpperCase() + type.slice(1) }}s
-<span class="items-gallery__count">({{ itemsByType[type].length }})</span>
-</h2>
-
-<div class="items-gallery__grid">
-<ItemCard 
-v-for="item in itemsByType[type]" 
-:key="item.id"
-:item="item"
-@click="navigateToItem(item)"
-/>
-</div>
-</div>
+<!-- Tag Filter Badge -->
+<div v-if="filterTag" class="filter-badge">
+  <span class="filter-text">Filtered by: <strong>#{{ filterTag }}</strong></span>
+  <button @click="clearFilter" class="clear-filter" title="Clear filter">✕</button>
 </div>
 
-<script>
-export default {
-  methods: {
-    navigateToItem(item) {
-      window.location.href = `/items/${item.slug}`;
-    }
-  }
-};
-</script>
+<!-- Unified Gallery -->
+<ContentGallery
+  :items="filteredItems"
+  @click="handleItemClick"
+>
+  <template #empty>
+    <div v-if="filterTag" class="empty-with-filter">
+      <p>No items found with tag #{{ filterTag }}</p>
+      <button @click="clearFilter" class="btn-clear">Show All Items</button>
+    </div>
+    <p v-else>No items to display</p>
+  </template>
+</ContentGallery>
 
 <style scoped>
-.items-gallery {
-  padding: 2rem 0;
-}
-
-.items-gallery__section {
-  margin-bottom: 4rem;
-}
-
-.items-gallery__type-heading {
-  font-size: 1.75rem;
-  margin-bottom: 1.5rem;
-  display: flex;
+.filter-badge {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #e3f2fd;
+  border: 2px solid #4a90e2;
+  border-radius: 24px;
+  margin-bottom: 2rem;
+  font-size: 14px;
+  color: #1976d2;
 }
 
-.items-gallery__count {
-  font-size: 1rem;
-  font-weight: normal;
-  color: var(--vp-c-text-3);
+.filter-text {
+  font-weight: 500;
 }
 
-.items-gallery__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
+.clear-filter {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #666;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.clear-filter:hover {
+  color: #c62828;
+}
+
+.empty-with-filter {
+  text-align: center;
+}
+
+.empty-with-filter p {
+  margin-bottom: 1.5rem;
+  font-size: 18px;
+}
+
+.btn-clear {
+  padding: 10px 20px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-clear:hover {
+  background: #357abd;
 }
 </style>
+
+</div>

@@ -10,15 +10,20 @@ export default {
     const db = new Database('./data/mattfisher.db', { readonly: true });
 
     try {
-      // Only generate pages for public collections in production build
-      const publicCollections = db.prepare(`
-        SELECT slug FROM collections WHERE public = 1
-      `).all();
+      // In dev mode: all collections (for preview and management)
+      // In build/production mode: only public collections
+      const isDev = process.env.NODE_ENV === 'development';
 
-      console.log(`[Collections Paths] Generating ${publicCollections.length} collection pages`);
+      const query = isDev
+        ? 'SELECT slug FROM collections'
+        : 'SELECT slug FROM collections WHERE public = 1';
+
+      const collections = db.prepare(query).all();
+
+      console.log(`[Collections Paths] Generating ${collections.length} collection pages (${isDev ? 'all' : 'public only'})`);
 
       // Return paths in format VitePress expects
-      return publicCollections.map(collection => ({
+      return collections.map(collection => ({
         params: {
           slug: collection.slug
         }
