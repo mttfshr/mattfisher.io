@@ -64,12 +64,27 @@
               rel="noopener noreferrer"
               class="source-link"
             >
-              <span class="link-icon">→</span>
+              <ExternalLink :size="16" class="link-icon" />
               Visit Original
             </a>
             <p v-if="item.data.domain" class="source-domain">
               {{ item.data.domain }}
             </p>
+          </div>
+
+          <!-- Collections -->
+          <div v-if="collections.length > 0" class="metadata-section">
+            <h3 class="section-label">Part of Collections</h3>
+            <div class="collections-container">
+              <a
+                v-for="collection in collections"
+                :key="collection.slug"
+                :href="`/collections/${collection.slug}`"
+                class="collection-chip"
+              >
+                {{ collection.name }}
+              </a>
+            </div>
           </div>
         </div>
     </div>
@@ -77,6 +92,8 @@
 </template>
 
 <script setup>
+import { ExternalLink } from 'lucide-vue-next';
+
 const props = defineProps({
   item: {
     type: Object,
@@ -85,6 +102,10 @@ const props = defineProps({
   isVisible: {
     type: Boolean,
     default: false
+  },
+  collections: {
+    type: Array,
+    default: () => []
   }
 });
 
@@ -103,7 +124,7 @@ function formatDate(dateStr) {
 }
 
 function getTagUrl(tag) {
-  return '/items/?tag=' + encodeURIComponent(tag);
+  return '/tags/' + encodeURIComponent(tag);
 }
 </script>
 
@@ -232,14 +253,39 @@ function getTagUrl(tag) {
 }
 
 .link-icon {
-  font-size: 1.25rem;
-  line-height: 1;
+  flex-shrink: 0;
 }
 
 .source-domain {
   margin-top: 0.5rem;
   font-size: 0.875rem;
   color: var(--vp-c-text-2);
+}
+
+.collections-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.collection-chip {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand);
+  border: 1px solid var(--vp-c-brand);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.collection-chip:hover {
+  background: var(--vp-c-brand);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* Expand animation */
