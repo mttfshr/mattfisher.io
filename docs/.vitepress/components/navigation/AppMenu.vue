@@ -176,15 +176,31 @@ const getAvailableViewsForContext = (section) => {
   }
 
   if (section === 'log') {
-    // Log has different view modes: Chronological (custom) and List
-    // For now, return empty - Log view switching handled separately
-    return []
+    // Log: Chronological (custom feed view) and List (grid)
+    if (props.isCreateMode) {
+      return [
+        { value: 'chronological', label: 'Chronological', icon: List },
+        { value: 'list', label: 'List', icon: Grid3x3 }
+      ]
+    } else {
+      return [
+        { value: 'chronological', label: 'Chronological', icon: List }
+      ]
+    }
   }
 
   if (section === 'notes') {
-    // Notes has different view modes: Filesystem (custom) and List
-    // For now, return empty - Notes view switching handled separately
-    return []
+    // Notes: Filesystem (custom finder-style list) and List (grid)
+    if (props.isCreateMode) {
+      return [
+        { value: 'filesystem', label: 'Filesystem', icon: List },
+        { value: 'list', label: 'List', icon: Grid3x3 }
+      ]
+    } else {
+      return [
+        { value: 'filesystem', label: 'Filesystem', icon: List }
+      ]
+    }
   }
 
   return []

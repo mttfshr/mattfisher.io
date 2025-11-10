@@ -6,20 +6,35 @@ description: Chronological feed of creative process notes and updates
 <div class="zone-vibrant">
 
 <script setup>
-import { computed } from 'vue';
+import { computed, inject, ref } from 'vue';
 import { data as logData } from '../.vitepress/loaders/log.data.js';
-import ContentGallery from '../.vitepress/components/gallery/ContentGallery.vue';
+import LogFeed from '../.vitepress/components/log/LogFeed.vue';
+import CollectionListView from '../.vitepress/components/collections/CollectionListView.vue';
 
-// Add type field to log entries for ContentGallery
+// View mode state - injected from global Layout
+const viewMode = inject('globalViewMode', ref('chronological'))
+
+// Add type field to log entries
 const logEntries = computed(() => {
   return logData.entries.map(entry => ({
     ...entry,
-    type: 'log' // Add type for ContentGallery component mapping
+    type: 'log' // Add type for component mapping
   }));
 });
 </script>
 
-<!-- Unified Gallery -->
-<ContentGallery :items="logEntries" />
+<!-- Chronological View (Feed) -->
+<LogFeed
+  v-if="viewMode === 'chronological'"
+  :entries="logData.entries"
+  :meta="logData.meta"
+/>
+
+<!-- List View (Grid) -->
+<CollectionListView
+  v-else-if="viewMode === 'list'"
+  :items="logEntries"
+  view-mode="grid"
+/>
 
 </div>
