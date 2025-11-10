@@ -30,11 +30,11 @@ const logEntries = computed(() => {
   :meta="logData.meta"
 />
 
-<!-- List View (Grid) -->
+<!-- List View -->
 <CollectionListView
   v-else
   :items="logEntries"
-  view-mode="grid"
+  view-mode="list"
 />
 
 </div>

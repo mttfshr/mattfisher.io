@@ -33,11 +33,11 @@ const notesWithType = computed(() => {
   :meta="meta"
 />
 
-<!-- List View (Grid) -->
+<!-- List View -->
 <CollectionListView
   v-else
   :items="notesWithType"
-  view-mode="grid"
+  view-mode="list"
 />
 
 </div>
