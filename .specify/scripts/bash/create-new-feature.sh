@@ -180,13 +180,9 @@ if [ ${#BRANCH_NAME} -gt $MAX_BRANCH_LENGTH ]; then
     >&2 echo "[specify] Truncated to: $BRANCH_NAME (${#BRANCH_NAME} bytes)"
 fi
 
-if [ "$HAS_GIT" = true ]; then
-    git checkout -b "$BRANCH_NAME"
-else
-    >&2 echo "[specify] Warning: Git repository not detected; skipped branch creation for $BRANCH_NAME"
-fi
-
 FEATURE_DIR="$SPECS_DIR/$BRANCH_NAME"
+>&2 echo "[specify] Creating spec directory: $FEATURE_DIR"
+>&2 echo "[specify] Note: Working on spec-kit branch (no feature branches created)"
 mkdir -p "$FEATURE_DIR"
 
 TEMPLATE="$REPO_ROOT/.specify/templates/spec-template.md"

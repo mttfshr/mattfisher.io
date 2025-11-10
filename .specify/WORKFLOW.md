@@ -2,10 +2,10 @@
 
 ## Branch Strategy
 
-This project uses a **design hub** approach where planning and implementation are separated:
+This project uses a **single working branch** approach:
 
-### `spec-kit` Branch - Design Hub (Planning Phase)
-**Purpose**: Central workspace for all design, planning, and specification work
+### `spec-kit` Branch - Design and Implementation Hub
+**Purpose**: Central workspace for all design, planning, specification, and implementation work
 
 **Contains**:
 - All feature specifications (`/specs/`)
@@ -13,64 +13,36 @@ This project uses a **design hub** approach where planning and implementation ar
 - Planning documents and design artifacts
 - SpecKit infrastructure (`/.specify/scripts/`, `/.specify/templates/`)
 - Project constitution and design principles (`/.specify/memory/`)
+- Working application code
+- Dependencies and configuration
 
 **When to use**:
 - Creating new feature specifications
 - Running clarification sessions
 - Writing ADRs for design decisions
 - Planning implementation approaches
-- Discussing and refining feature scope
-- Cross-referencing between features
+- Implementing features
+- All development work
 
 **Why this works**:
 - All context is visible at once
 - Easy cross-referencing between specs
 - ADRs and design docs inform all features
-- No branch-switching during thinking/writing phase
+- No branch-switching ever needed
 - Maintains design coherence across the project
+- Simpler workflow with fewer merge conflicts
 
-### Feature Branches - Implementation (Coding Phase)
-**Purpose**: Isolated workspaces for implementing specific features
+### `main` Branch - Production Deployments (Optional)
+**Purpose**: Stable, deployable releases
 
-**Naming**: `implement-XXX-feature-name` (e.g., `implement-001-idea-space-explorer`)
-
-**When to create**:
-- Only after the spec on `spec-kit` is complete and approved
-- When you're ready to write code
-
-**Workflow**:
-```bash
-# Start from spec-kit to get latest specs and context
-git checkout spec-kit
-git pull
-
-# Create implementation branch
-git checkout -b implement-001-idea-space-explorer
-
-# Do your implementation work
-# Commit code changes
-# When done, merge to main
-```
-
-### `main` Branch - Production Code
-**Purpose**: Stable, deployable codebase
-
-**Contains**:
-- Working application code
-- Dependencies and configuration
-- Deployment artifacts
-
-**Does NOT contain** (these live on `spec-kit`):
-- Unimplemented specs
-- Draft design documents
-- Experimental ADRs
+**Note**: This branch is optional and only used if you need to maintain stable production releases separate from active development. Most projects can work entirely on `spec-kit`.
 
 ## Typical Workflows
 
-### Creating a New Feature
+### Creating and Implementing a New Feature
 
 ```bash
-# 1. Switch to design hub
+# 1. Ensure you're on spec-kit (you should always be here)
 git checkout spec-kit
 
 # 2. Create spec using SpecKit commands
@@ -80,52 +52,45 @@ git checkout spec-kit
 /speckit.clarify
 /speckit.plan
 
-# 4. Commit completed spec to spec-kit
+# 4. Commit completed spec
 git add specs/XXX-feature-name/
 git commit -m "docs: add specification for XXX"
 
-# 5. When ready to implement, branch off spec-kit
-git checkout -b implement-XXX-feature-name spec-kit
+# 5. Generate tasks
+/speckit.tasks XXX
 
-# 6. Implement the feature
-# ... code work ...
+# 6. Implement the feature (on the same branch)
+/speckit.implement XXX
 
-# 7. Merge implementation to main
-git checkout main
-git merge implement-XXX-feature-name
+# 7. Commit implementation work
+git add .
+git commit -m "feat: implement XXX feature"
 ```
 
 ### Updating Existing Specs
 
 ```bash
-# Always work on spec-kit for spec updates
-git checkout spec-kit
-
+# You're already on spec-kit, just edit and commit
 # Update the spec directly or use SpecKit commands
-# Commit changes
 git commit -m "docs: clarify collection visibility model for 001"
 ```
 
-### Referencing Other Specs While Planning
+### Referencing Other Specs
 
 ```bash
-# Since you're on spec-kit, everything is visible:
+# Since everything is on spec-kit, all context is always visible:
 cat specs/001-idea-space-explorer/spec.md
 cat specs/006-new-media-styling/spec.md
 cat .specify/adrs/001-spatial-layout-philosophy.md
-
-# All specs inform each other without branch switching
 ```
 
 ### Creating an ADR
 
 ```bash
-# ADRs live on spec-kit
-git checkout spec-kit
-
 # Create ADR in .specify/adrs/
-# Format: NNN-decision-title.md
-# Commit to spec-kit
+# Format: ADR-NNN-decision-title.md
+git add .specify/adrs/ADR-NNN-decision-title.md
+git commit -m "docs: add ADR-NNN decision title"
 ```
 
 ## Why This Approach?
@@ -133,17 +98,17 @@ git checkout spec-kit
 ### Problems It Solves
 
 1. **Context Loss**: No more "I can't see spec 001 while working on spec 007"
-2. **Fragmentation**: All design artifacts in one place
-3. **Confusion**: Clear separation between "thinking" (spec-kit) and "building" (feature branches)
-4. **Merge Conflicts**: Specs don't conflict with code changes
+2. **Fragmentation**: All design artifacts and code in one place
+3. **Branch Confusion**: No need to switch between branches
+4. **Merge Conflicts**: Simpler workflow means fewer merge issues
 
 ### Benefits
 
-- **Single Source of Truth**: `spec-kit` is the authoritative source for all design decisions
-- **Easy Collaboration**: Team members can review/discuss specs without code noise
-- **Clean History**: Design evolution separate from implementation history
-- **Flexibility**: Can iterate on specs without touching code
-- **Reference**: Specs remain accessible even after features are implemented
+- **Single Source of Truth**: `spec-kit` contains everything
+- **Always in Context**: All specs, ADRs, and code visible at once
+- **Simpler Workflow**: One branch for all work
+- **Faster Development**: No branch switching overhead
+- **Reference**: Specs and code evolve together
 
 ## Current State
 
@@ -177,14 +142,15 @@ As of 2025-10-21, `spec-kit` branch contains:
 | Create new spec | `spec-kit` | `/speckit.specify "description"` |
 | Clarify spec | `spec-kit` | `/speckit.clarify` |
 | Plan implementation | `spec-kit` | `/speckit.plan` |
+| Generate tasks | `spec-kit` | `/speckit.tasks XXX` |
+| Implement feature | `spec-kit` | `/speckit.implement XXX` |
 | Write ADR | `spec-kit` | Create in `.specify/adrs/` |
-| Start coding | Create from `spec-kit` | `git checkout -b implement-XXX spec-kit` |
-| Deploy code | `main` | Merge from feature branch |
+| Commit work | `spec-kit` | `git commit -m "message"` |
 
 ## Tips
 
-- **Always start on `spec-kit`** when doing design work
-- **Commit specs frequently** - they evolve through discussion
-- **Reference other specs liberally** - cross-links help maintain coherence
-- **Use ADRs** for significant design decisions that affect multiple features
-- **Keep `spec-kit` clean** - it's your thinking space, but still needs organization
+- **Stay on `spec-kit`** - all work happens here
+- **Commit frequently** - specs and code evolve together
+- **Reference liberally** - all context is always available
+- **Use ADRs** for significant design decisions
+- **Keep organized** - specs and code both need good structure
