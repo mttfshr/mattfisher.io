@@ -59,7 +59,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { useRouter } from 'vitepress'
+import { useRouter, useRoute } from 'vitepress'
 import { useSpatialControls } from '../../composables/useSpatialControls.js'
 import { data as collectionsData } from '../../loaders/collections.data.js'
 import {
@@ -113,6 +113,7 @@ const props = defineProps({
 const emit = defineEmits(['update:viewMode', 'update:metadataVisible'])
 
 const router = useRouter()
+const route = useRoute()
 const spatialControls = useSpatialControls()
 
 const expandedSubmenu = ref(null)
@@ -120,21 +121,73 @@ const expandedSubmenu = ref(null)
 // Collections data
 const collections = computed(() => collectionsData?.collections || [])
 
-// View modes based on create/show mode
-const getAvailableViews = () => {
-  if (props.isCreateMode) {
+// Detect current section from route
+const currentSection = computed(() => {
+  const path = route.path
+  if (path.startsWith('/workbook')) return 'workbook'
+  if (path.startsWith('/log')) return 'log'
+  if (path.startsWith('/notes')) return 'notes'
+  if (path.startsWith('/pins')) return 'pins'
+  return null
+})
+
+// View modes based on section and create/show mode
+const getAvailableViewsForContext = (section) => {
+  // Collections
+  if (props.isCollectionPage) {
+    if (props.isCreateMode) {
+      return [
+        { value: 'grid', label: 'Grid', icon: Grid3x3 },
+        { value: 'list', label: 'List', icon: List },
+        { value: 'spatial', label: 'Spatial', icon: Network },
+        { value: 'folio', label: 'Folio', icon: BookOpen }
+      ]
+    } else {
+      return [
+        { value: 'spatial', label: 'Spatial', icon: Network },
+        { value: 'folio', label: 'Folio', icon: BookOpen }
+      ]
+    }
+  }
+
+  // Sections
+  if (section === 'workbook') {
+    if (props.isCreateMode) {
+      return [
+        { value: 'grid', label: 'Grid', icon: Grid3x3 },
+        { value: 'list', label: 'List', icon: List },
+        { value: 'spatial', label: 'Spatial', icon: Network },
+        { value: 'folio', label: 'Folio', icon: BookOpen }
+      ]
+    } else {
+      return [
+        { value: 'folio', label: 'Folio', icon: BookOpen }
+      ]
+    }
+  }
+
+  if (section === 'pins') {
+    // Pins: Grid, List, Folio (NO Spatial) - Create mode only
     return [
       { value: 'grid', label: 'Grid', icon: Grid3x3 },
       { value: 'list', label: 'List', icon: List },
-      { value: 'spatial', label: 'Spatial', icon: Network },
-      { value: 'folio', label: 'Folio', icon: BookOpen }
-    ]
-  } else {
-    return [
-      { value: 'spatial', label: 'Spatial', icon: Network },
       { value: 'folio', label: 'Folio', icon: BookOpen }
     ]
   }
+
+  if (section === 'log') {
+    // Log has different view modes: Chronological (custom) and List
+    // For now, return empty - Log view switching handled separately
+    return []
+  }
+
+  if (section === 'notes') {
+    // Notes has different view modes: Filesystem (custom) and List
+    // For now, return empty - Notes view switching handled separately
+    return []
+  }
+
+  return []
 }
 
 // Build menu structure based on context
@@ -223,9 +276,9 @@ const menuItems = computed(() => {
     })
   }
 
-  // 4. View mode switcher (only on collection pages)
-  if (props.isCollectionPage) {
-    const availableViews = getAvailableViews()
+  // 4. View mode switcher (on collection pages and applicable section pages)
+  const availableViews = getAvailableViewsForContext(currentSection.value)
+  if (availableViews.length > 0) {
     items.push({
       id: 'view',
       icon: availableViews.find(v => v.value === props.viewMode)?.icon || Grid3x3,
