@@ -26,16 +26,16 @@ const notesWithType = computed(() => {
 
 <div class="zone-vibrant">
 
-<!-- Filesystem View (Finder-style list) -->
+<!-- Filesystem View (Finder-style list) - Default -->
 <NotesList
-  v-if="viewMode === 'filesystem'"
+  v-if="viewMode === 'filesystem' || (viewMode !== 'list')"
   :notes="notes"
   :meta="meta"
 />
 
 <!-- List View (Grid) -->
 <CollectionListView
-  v-else-if="viewMode === 'list'"
+  v-else
   :items="notesWithType"
   view-mode="grid"
 />

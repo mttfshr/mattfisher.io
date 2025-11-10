@@ -23,16 +23,16 @@ const logEntries = computed(() => {
 });
 </script>
 
-<!-- Chronological View (Feed) -->
+<!-- Chronological View (Feed) - Default -->
 <LogFeed
-  v-if="viewMode === 'chronological'"
+  v-if="viewMode === 'chronological' || (viewMode !== 'list')"
   :entries="logData.entries"
   :meta="logData.meta"
 />
 
 <!-- List View (Grid) -->
 <CollectionListView
-  v-else-if="viewMode === 'list'"
+  v-else
   :items="logEntries"
   view-mode="grid"
 />
