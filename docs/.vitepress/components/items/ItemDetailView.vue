@@ -340,7 +340,7 @@ onUnmounted(() => {
 /* Metadata FAB */
 .metadata-fab {
   position: fixed;
-  bottom: 6.5rem;
+  bottom: 2rem;
   right: 2rem;
   width: 56px;
   height: 56px;
