@@ -47,28 +47,17 @@
       />
     </div>
 
-    <!-- Metadata toggle FAB -->
-    <button
-      class="metadata-fab"
-      @click="toggleMetadata"
-      :aria-label="showMetadata ? 'Hide metadata' : 'Show metadata'"
-      :class="{ active: showMetadata }"
-    >
-      <X v-if="showMetadata" :size="20" class="fab-icon" />
-      <Info v-else :size="20" class="fab-icon" />
-    </button>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, inject, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vitepress';
 import { useDevMode } from '../../composables/useDevMode.js';
 import { data as items } from '../../loaders/items.data.js';
 import { data as collectionsData } from '../../loaders/collections.data.js';
 import { evaluateTagQuery } from '@utils/tagQueryUtils.js';
 import { statusIcons, navigationIcons } from '@utils/iconRegistry.js';
-import { X, Info } from 'lucide-vue-next';
 import VideoDetail from './VideoDetail.vue';
 import ImageDetail from './ImageDetail.vue';
 import SoundDetail from './SoundDetail.vue';
@@ -90,13 +79,8 @@ const route = useRoute();
 const router = useRouter();
 const { isDev } = useDevMode();
 
-// Metadata visibility state
-const showMetadata = ref(false);
-
-// Toggle metadata panel
-function toggleMetadata() {
-  showMetadata.value = !showMetadata.value;
-}
+// Metadata visibility state - injected from global Layout
+const showMetadata = inject('globalMetadataVisible', ref(false));
 
 // Map item type to detail component
 const detailComponent = computed(() => {
@@ -337,54 +321,10 @@ onUnmounted(() => {
   margin: 0 auto;
 }
 
-/* Metadata FAB */
-.metadata-fab {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  width: 56px;
-  height: 56px;
-  background: var(--vp-c-brand);
-  color: white;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: all 0.2s ease;
-  z-index: 1000;
-}
-
-.metadata-fab:hover {
-  background: var(--vp-c-brand-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-}
-
-.metadata-fab.active {
-  background: var(--vp-c-text-1);
-}
-
-.fab-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* Responsive */
 @media (max-width: 768px) {
   .item-detail-view {
     padding: 1rem;
   }
-
-  .metadata-fab {
-    bottom: 1.5rem;
-    right: 1.5rem;
-    width: 48px;
-    height: 48px;
-  }
-
 }
 </style>

@@ -339,8 +339,10 @@ const menuItems = computed(() => {
     )
   }
 
-  // Folio view controls
-  if (props.isFolioView) {
+  // Metadata toggle for folio view and item detail pages
+  const isItemDetailPage = route.path.startsWith('/items/') && route.path !== '/items/' && route.path !== '/items/index'
+
+  if (props.isFolioView || isItemDetailPage) {
     items.push({
       id: 'metadata',
       icon: props.metadataVisible ? Eye : EyeOff,
