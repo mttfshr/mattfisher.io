@@ -33,9 +33,15 @@
         v-if="items.length > 0"
         :class="['items-container', { 'fullscreen': isFullscreenView }]"
       >
-        <!-- Spatial View -->
+        <!-- Spatial View - Editable Canvas (Dev Mode) -->
+        <IdeaSpaceCanvas
+          v-if="viewMode === 'spatial' && isDev"
+          :collection-id="collection.id"
+        />
+
+        <!-- Spatial View - Read-Only Viewer (Production) -->
         <IdeaSpaceViewer
-          v-if="viewMode === 'spatial'"
+          v-else-if="viewMode === 'spatial'"
           :collection-id="collection.id"
           :items="items"
           :positions="spatialPositions"
@@ -50,7 +56,7 @@
 
         <!-- Workbook View -->
         <WorkbookViewer
-          v-else-if="viewMode === 'workbook'"
+          v-else-if="viewMode === 'folio'"
           :collection="collection"
           :items="items"
           v-model:metadata-visible="workbookMetadataVisible"
@@ -80,6 +86,7 @@ import { ref, computed, onMounted, inject } from 'vue';
 import { useDevMode } from '@composables/useDevMode.js';
 import CollectionListView from './CollectionListView.vue';
 import IdeaSpaceViewer from '../spatial/IdeaSpaceViewer.vue';
+import IdeaSpaceCanvas from '../spatial/IdeaSpaceCanvas.vue';
 import WorkbookViewer from '../workbook/WorkbookViewer.vue';
 
 const props = defineProps({
@@ -101,7 +108,7 @@ const workbookMetadataVisible = inject('globalMetadataVisible', ref(false));
 
 // Check if current view should be full-screen
 const isFullscreenView = computed(() =>
-  viewMode.value === 'spatial' || viewMode.value === 'workbook'
+  viewMode.value === 'spatial' || viewMode.value === 'folio'
 );
 
 // Spatial positions state

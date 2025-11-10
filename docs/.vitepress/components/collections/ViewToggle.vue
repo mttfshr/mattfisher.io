@@ -61,10 +61,10 @@
     </button>
 
     <button
-      :class="['toggle-btn', { active: modelValue === 'workbook' }]"
-      @click="$emit('update:modelValue', 'workbook')"
+      :class="['toggle-btn', { active: modelValue === 'folio' }]"
+      @click="$emit('update:modelValue', 'folio')"
       :aria-label="'Switch to workbook view'"
-      :aria-pressed="modelValue === 'workbook'"
+      :aria-pressed="modelValue === 'folio'"
     >
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
         <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -82,7 +82,7 @@ defineProps({
   modelValue: {
     type: String,
     required: true,
-    validator: (value) => ['grid', 'list', 'spatial', 'workbook'].includes(value)
+    validator: (value) => ['grid', 'list', 'spatial', 'folio'].includes(value)
   }
 });
 

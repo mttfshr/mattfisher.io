@@ -15,8 +15,17 @@
       @click="toggleExpanded"
       :title="isExpanded ? 'Close' : 'Switch View'"
     >
-      <span class="fab-icon" v-if="!isExpanded">{{ currentViewIcon }}</span>
-      <span class="fab-icon fab-icon-close" v-else>✕</span>
+      <component
+        v-if="!isExpanded"
+        :is="currentViewIconComponent"
+        class="fab-icon"
+        :size="24"
+      />
+      <X
+        v-else
+        class="fab-icon fab-icon-close"
+        :size="24"
+      />
     </button>
 
     <!-- View Options (shown when expanded) -->
@@ -30,7 +39,11 @@
           @click="selectView(view.value)"
           :title="view.label"
         >
-          <span class="fab-option-icon">{{ view.icon }}</span>
+          <component
+            :is="viewModeIcons[view.value]"
+            class="fab-option-icon"
+            :size="20"
+          />
           <span class="fab-option-label">{{ view.label }}</span>
         </button>
       </div>
@@ -40,6 +53,8 @@
 
 <script setup>
 import { ref, computed } from 'vue';
+import { viewModeIcons } from '@utils/iconRegistry.js';
+import { X } from 'lucide-vue-next';
 
 const props = defineProps({
   modelValue: {
@@ -54,15 +69,14 @@ const emit = defineEmits(['update:modelValue']);
 const isExpanded = ref(false);
 
 const views = [
-  { value: 'grid', label: 'Grid', icon: '▦' },
-  { value: 'list', label: 'List', icon: '☰' },
-  { value: 'spatial', label: 'Spatial', icon: '◈' },
-  { value: 'workbook', label: 'Workbook', icon: '▤' }
+  { value: 'grid', label: 'Grid' },
+  { value: 'list', label: 'List' },
+  { value: 'spatial', label: 'Spatial' },
+  { value: 'workbook', label: 'Workbook' }
 ];
 
-const currentViewIcon = computed(() => {
-  const currentView = views.find(v => v.value === props.modelValue);
-  return currentView ? currentView.icon : '▦';
+const currentViewIconComponent = computed(() => {
+  return viewModeIcons[props.modelValue] || viewModeIcons.grid;
 });
 
 function toggleExpanded() {

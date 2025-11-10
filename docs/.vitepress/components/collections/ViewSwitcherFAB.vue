@@ -3,7 +3,7 @@
   Spec: 012-workbook-view / 013-collection-based-navigation
 
   Always-visible view switcher that works in both standard and full-screen modes.
-  Provides quick access to Grid, List, Spatial, and Workbook views.
+  Provides quick access to Grid, List, Spatial, and Folio views.
 -->
 
 <template>
@@ -15,8 +15,8 @@
       @click="toggleExpanded"
       :title="isExpanded ? 'Close' : 'Switch View'"
     >
-      <span class="fab-icon" v-if="!isExpanded">{{ currentViewIcon }}</span>
-      <span class="fab-icon fab-icon-close" v-else>✕</span>
+      <component v-if="!isExpanded" :is="currentViewIcon" class="fab-icon" />
+      <component v-else :is="closeIcon" class="fab-icon fab-icon-close" />
     </button>
 
     <!-- View Options (shown when expanded) -->
@@ -30,7 +30,7 @@
           @click="selectView(view.value)"
           :title="view.label"
         >
-          <span class="fab-option-icon">{{ view.icon }}</span>
+          <component :is="view.icon" class="fab-option-icon" />
           <span class="fab-option-label">{{ view.label }}</span>
         </button>
       </div>
@@ -40,12 +40,14 @@
 
 <script setup>
 import { ref, computed } from 'vue';
+import { viewModeIcons } from '../../utils/iconRegistry';
+import { X } from 'lucide-vue-next';
 
 const props = defineProps({
   modelValue: {
     type: String,
     required: true,
-    validator: (value) => ['grid', 'list', 'spatial', 'workbook'].includes(value)
+    validator: (value) => ['grid', 'list', 'spatial', 'folio'].includes(value)
   }
 });
 
@@ -54,16 +56,18 @@ const emit = defineEmits(['update:modelValue']);
 const isExpanded = ref(false);
 
 const views = [
-  { value: 'grid', label: 'Grid', icon: '▦' },
-  { value: 'list', label: 'List', icon: '☰' },
-  { value: 'spatial', label: 'Spatial', icon: '◈' },
-  { value: 'workbook', label: 'Workbook', icon: '▤' }
+  { value: 'grid', label: 'Grid', icon: viewModeIcons.grid },
+  { value: 'list', label: 'List', icon: viewModeIcons.list },
+  { value: 'spatial', label: 'Spatial', icon: viewModeIcons.spatial },
+  { value: 'folio', label: 'Folio', icon: viewModeIcons.folio }
 ];
 
 const currentViewIcon = computed(() => {
   const currentView = views.find(v => v.value === props.modelValue);
-  return currentView ? currentView.icon : '▦';
+  return currentView ? currentView.icon : viewModeIcons.grid;
 });
+
+const closeIcon = X;
 
 function toggleExpanded() {
   isExpanded.value = !isExpanded.value;

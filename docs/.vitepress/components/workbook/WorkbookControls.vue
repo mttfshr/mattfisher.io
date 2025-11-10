@@ -20,7 +20,7 @@
           aria-label="Previous item"
           title="Previous item (←)"
         >
-          ←
+          <ArrowLeft :size="20" />
         </button>
 
         <span class="item-counter">
@@ -34,7 +34,7 @@
           aria-label="Next item"
           title="Next item (→)"
         >
-          →
+          <ArrowRight :size="20" />
         </button>
       </div>
     </div>
@@ -44,6 +44,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vitepress'
+import { ArrowLeft, ArrowRight } from 'lucide-vue-next'
 
 const props = defineProps({
   current: {
@@ -71,7 +72,7 @@ const props = defineProps({
 defineEmits(['navigate-previous', 'navigate-next'])
 
 const route = useRoute()
-const currentView = computed(() => route.query?.view || 'workbook')
+const currentView = computed(() => route.query?.view || 'folio')
 
 // Auto-hide controls after inactivity
 const controlsVisible = ref(true)
@@ -178,7 +179,6 @@ onMounted(() => {
   background: rgba(255,255,255,0.15);
   border: 1px solid rgba(255,255,255,0.2);
   color: white;
-  font-size: 1.5rem;
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
@@ -278,7 +278,6 @@ onMounted(() => {
   .nav-btn {
     width: 2.5rem;
     height: 2.5rem;
-    font-size: 1.2rem;
   }
 
   .item-counter {

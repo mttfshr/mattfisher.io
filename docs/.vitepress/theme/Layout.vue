@@ -5,40 +5,25 @@
       <Content />
     </main>
 
-    <!-- Global FAB Navigation Stack -->
-    <FABStack>
-      <!-- Section Navigator (always visible) -->
-      <SectionNavigatorFAB />
-
-      <!-- Collection Switcher (only on collection pages) -->
-      <CollectionSwitcherFAB
-        v-if="isCollectionPage"
-        :current-collection-slug="currentCollectionSlug"
-      />
-
-      <!-- View Mode Switcher (only on collection pages) -->
-      <ViewSwitcherFAB
-        v-if="isCollectionPage"
-        v-model="viewMode"
-      />
-
-      <!-- Metadata FAB (only in workbook view) -->
-      <MetadataFAB
-        v-if="isWorkbookView"
-        v-model="metadataVisible"
-      />
-    </FABStack>
+    <!-- App Menu -->
+    <AppMenu
+      :is-collection-page="isCollectionPage"
+      :current-collection-slug="currentCollectionSlug"
+      :view-mode="viewMode"
+      :is-spatial-view="isSpatialView"
+      :is-folio-view="isFolioView"
+      :metadata-visible="metadataVisible"
+      :is-create-mode="true"
+      @update:view-mode="viewMode = $event"
+      @update:metadata-visible="metadataVisible = $event"
+    />
   </div>
 </template>
 
 <script setup>
-import { computed, provide, ref } from 'vue';
+import { computed, provide, ref, onMounted } from 'vue';
 import { useRoute, useData, Content } from 'vitepress';
-import FABStack from '../components/navigation/FABStack.vue';
-import SectionNavigatorFAB from '../components/navigation/SectionNavigatorFAB.vue';
-import CollectionSwitcherFAB from '../components/navigation/CollectionSwitcherFAB.vue';
-import ViewSwitcherFAB from '../components/navigation/ViewSwitcherFAB.vue';
-import MetadataFAB from '../components/navigation/MetadataFAB.vue';
+import AppMenu from '../components/navigation/AppMenu.vue';
 
 const route = useRoute();
 const { page } = useData();
@@ -62,8 +47,19 @@ const currentCollectionSlug = computed(() => {
   return match ? match[1].replace(/\.html$/, '') : null;
 });
 
-const isWorkbookView = computed(() => {
-  return isCollectionPage.value && viewMode.value === 'workbook';
+const isSpatialView = computed(() => {
+  return isCollectionPage.value && viewMode.value === 'spatial';
+});
+
+const isFolioView = computed(() => {
+  return isCollectionPage.value && viewMode.value === 'folio';
+});
+
+// Route guard: Block /pins/ access in Show mode (production)
+onMounted(() => {
+  if (route.path.startsWith('/pins/') && !import.meta.env.DEV) {
+    window.location.href = '/'
+  }
 });
 
 // Provide view state to child components
