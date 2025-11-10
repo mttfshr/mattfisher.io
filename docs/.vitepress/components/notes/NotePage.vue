@@ -3,7 +3,8 @@
     <!-- Back link -->
     <nav class="breadcrumb">
       <a href="/notes/" class="back-link">
-        ← Back to Notes
+        <ArrowLeft :size="16" />
+        Back to Notes
       </a>
     </nav>
 
@@ -81,6 +82,7 @@ import { ref, computed, onMounted } from 'vue';
 import { useData } from 'vitepress';
 import { useDevMode } from '../../composables/useDevMode.js';
 import { marked } from 'marked';
+import { ArrowLeft } from 'lucide-vue-next';
 import NoteEditor from './NoteEditor.vue';
 
 const props = defineProps({
@@ -222,7 +224,7 @@ function handleDeleted(id) {
   font-size: 0.9rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.5rem;
 }
 
 .back-link:hover {

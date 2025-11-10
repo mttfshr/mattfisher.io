@@ -124,14 +124,14 @@
 
 ### Implementation for User Story 3
 
-- [ ] T035 [US3] Implement navigation context detection from route query parameters in ItemDetailView.vue
-- [ ] T036 [US3] Add breadcrumb component to ItemDetailView.vue (displayed above content)
-- [ ] T037 [US3] Implement "back to collection" link when from=collection-slug exists
-- [ ] T038 [US3] Implement "back to items" link when no referrer context
-- [ ] T039 [US3] Fetch collection memberships for current item from collections data loader
-- [ ] T040 [US3] Add "Part of Collections" section to ItemMetadataPanel.vue
-- [ ] T041 [US3] Make collection links navigable to /collections/{slug}
-- [ ] T042 [US3] Preserve view mode in collection navigation (?view={mode})
+- [x] T035 [US3] Implement navigation context detection from route query parameters in ItemDetailView.vue
+- [x] T036 [US3] Add breadcrumb component to ItemDetailView.vue (displayed above content)
+- [x] T037 [US3] Implement "back to collection" link when from=collection-slug exists
+- [x] T038 [US3] Implement "back to items" link when no referrer context
+- [x] T039 [US3] Fetch collection memberships for current item from collections data loader
+- [x] T040 [US3] Add "Part of Collections" section to ItemMetadataPanel.vue
+- [x] T041 [US3] Make collection links navigable to /collections/{slug}
+- [x] T042 [US3] Preserve view mode in collection navigation (?view={mode})
 
 **Checkpoint**: At this point, context-aware navigation should work correctly and collection memberships should display in metadata
 
@@ -145,14 +145,14 @@
 
 ### Implementation for User Story 4
 
-- [ ] T043 [US4] Create sequential navigation calculation logic in ItemDetailView.vue
-- [ ] T044 [US4] Implement context-aware item sequence (collection items vs all items)
-- [ ] T045 [US4] Add next/previous navigation controls to ItemDetailView.vue
-- [ ] T046 [US4] Implement navigation to next item with context preservation (?from={context})
-- [ ] T047 [US4] Implement navigation to previous item with context preservation (?from={context})
-- [ ] T048 [US4] Disable/hide next button when at newest item
-- [ ] T049 [US4] Disable/hide previous button when at oldest item
-- [ ] T050 [US4] Add keyboard shortcuts (arrow keys for next/previous)
+- [x] T043 [US4] Create sequential navigation calculation logic in ItemDetailView.vue
+- [x] T044 [US4] Implement context-aware item sequence (collection items vs all items)
+- [x] T045 [US4] Add next/previous navigation controls to ItemDetailView.vue
+- [x] T046 [US4] Implement navigation to next item with context preservation (?from={context})
+- [x] T047 [US4] Implement navigation to previous item with context preservation (?from={context})
+- [x] T048 [US4] Disable/hide next button when at newest item
+- [x] T049 [US4] Disable/hide previous button when at oldest item
+- [x] T050 [US4] Add keyboard shortcuts (arrow keys for next/previous)
 
 **Checkpoint**: All user stories should now be independently functional
 

@@ -12,7 +12,7 @@
         @click="syncAll"
         :disabled="isSyncing"
       >
-        <span class="icon">🔄</span>
+        <RefreshCw :size="20" class="icon" />
         Sync All Platforms
       </button>
     </div>
@@ -23,15 +23,17 @@
       <div class="platform-card">
         <div class="platform-header">
           <div class="platform-info">
-            <span class="platform-icon youtube">▶️</span>
+            <div class="platform-icon youtube">
+              <Play :size="24" />
+            </div>
             <div>
               <h3>YouTube</h3>
               <p class="platform-desc">Liked videos</p>
             </div>
           </div>
           <span v-if="syncStatus.youtube === 'syncing'" class="spinner"></span>
-          <span v-else-if="syncStatus.youtube === 'success'" class="status-icon success">✓</span>
-          <span v-else-if="syncStatus.youtube === 'error'" class="status-icon error">✗</span>
+          <Check v-else-if="syncStatus.youtube === 'success'" :size="20" class="status-icon success" />
+          <X v-else-if="syncStatus.youtube === 'error'" :size="20" class="status-icon error" />
         </div>
 
         <div v-if="syncResults.youtube" class="sync-result">
@@ -54,15 +56,17 @@
       <div class="platform-card">
         <div class="platform-header">
           <div class="platform-info">
-            <span class="platform-icon spotify">🎵</span>
+            <div class="platform-icon spotify">
+              <Music :size="24" />
+            </div>
             <div>
               <h3>Spotify</h3>
               <p class="platform-desc">Saved tracks</p>
             </div>
           </div>
           <span v-if="syncStatus.spotify === 'syncing'" class="spinner"></span>
-          <span v-else-if="syncStatus.spotify === 'success'" class="status-icon success">✓</span>
-          <span v-else-if="syncStatus.spotify === 'error'" class="status-icon error">✗</span>
+          <Check v-else-if="syncStatus.spotify === 'success'" :size="20" class="status-icon success" />
+          <X v-else-if="syncStatus.spotify === 'error'" :size="20" class="status-icon error" />
         </div>
 
         <div v-if="syncResults.spotify" class="sync-result">
@@ -85,15 +89,17 @@
       <div class="platform-card">
         <div class="platform-header">
           <div class="platform-info">
-            <span class="platform-icon vimeo">🎬</span>
+            <div class="platform-icon vimeo">
+              <Film :size="24" />
+            </div>
             <div>
               <h3>Vimeo</h3>
               <p class="platform-desc">Liked videos</p>
             </div>
           </div>
           <span v-if="syncStatus.vimeo === 'syncing'" class="spinner"></span>
-          <span v-else-if="syncStatus.vimeo === 'success'" class="status-icon success">✓</span>
-          <span v-else-if="syncStatus.vimeo === 'error'" class="status-icon error">✗</span>
+          <Check v-else-if="syncStatus.vimeo === 'success'" :size="20" class="status-icon success" />
+          <X v-else-if="syncStatus.vimeo === 'error'" :size="20" class="status-icon error" />
         </div>
 
         <div v-if="syncResults.vimeo" class="sync-result">
@@ -116,15 +122,17 @@
       <div class="platform-card">
         <div class="platform-header">
           <div class="platform-info">
-            <span class="platform-icon pinterest">📌</span>
+            <div class="platform-icon pinterest">
+              <Pin :size="24" />
+            </div>
             <div>
               <h3>Pinterest</h3>
               <p class="platform-desc">Saved pins</p>
             </div>
           </div>
           <span v-if="syncStatus.pinterest === 'syncing'" class="spinner"></span>
-          <span v-else-if="syncStatus.pinterest === 'success'" class="status-icon success">✓</span>
-          <span v-else-if="syncStatus.pinterest === 'error'" class="status-icon error">✗</span>
+          <Check v-else-if="syncStatus.pinterest === 'success'" :size="20" class="status-icon success" />
+          <X v-else-if="syncStatus.pinterest === 'error'" :size="20" class="status-icon error" />
         </div>
 
         <div v-if="syncResults.pinterest" class="sync-result">
@@ -147,15 +155,17 @@
       <div class="platform-card">
         <div class="platform-header">
           <div class="platform-info">
-            <span class="platform-icon github">⭐</span>
+            <div class="platform-icon github">
+              <Star :size="24" />
+            </div>
             <div>
               <h3>GitHub</h3>
               <p class="platform-desc">Starred repos</p>
             </div>
           </div>
           <span v-if="syncStatus.github === 'syncing'" class="spinner"></span>
-          <span v-else-if="syncStatus.github === 'success'" class="status-icon success">✓</span>
-          <span v-else-if="syncStatus.github === 'error'" class="status-icon error">✗</span>
+          <Check v-else-if="syncStatus.github === 'success'" :size="20" class="status-icon success" />
+          <X v-else-if="syncStatus.github === 'error'" :size="20" class="status-icon error" />
         </div>
 
         <div v-if="syncResults.github" class="sync-result">
@@ -180,6 +190,7 @@
 <script setup>
 import { ref, reactive, computed } from 'vue'
 import { useToast } from '../../composables/useToast.js'
+import { Music, Film, Pin, Star, Play, RefreshCw, Check, X } from 'lucide-vue-next'
 
 const { success, error, info } = useToast()
 
@@ -372,7 +383,9 @@ h2 {
 }
 
 .icon {
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .platforms-grid {
@@ -407,7 +420,6 @@ h2 {
 }
 
 .platform-icon {
-  font-size: 32px;
   width: 48px;
   height: 48px;
   display: flex;
@@ -464,8 +476,10 @@ h2 {
 }
 
 .status-icon {
-  font-size: 20px;
-  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .status-icon.success {

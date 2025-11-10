@@ -3,7 +3,9 @@
     <div class="shortcuts-panel" @click.stop>
       <div class="shortcuts-header">
         <h3>Keyboard Shortcuts</h3>
-        <button class="close-btn" @click="close" aria-label="Close">×</button>
+        <button class="close-btn" @click="close" aria-label="Close">
+          <X :size="20" />
+        </button>
       </div>
       <div class="shortcuts-list">
         <div class="shortcut-item">
@@ -40,6 +42,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { X } from 'lucide-vue-next'
 
 const props = defineProps({
   visible: {
@@ -124,7 +127,6 @@ onUnmounted(() => {
 .close-btn {
   background: none;
   border: none;
-  font-size: 32px;
   color: #6b7280;
   cursor: pointer;
   padding: 0;

@@ -413,3 +413,209 @@ export function getCollectionItems(collectionId, options = {}) {
     db.close();
   }
 }
+
+/**
+ * Create a new collection
+ *
+ * @param {Object} data - Collection data
+ * @param {string} data.name - Collection name
+ * @param {string} data.slug - URL-friendly slug
+ * @param {string} data.description - Collection description (optional)
+ * @param {Object} data.tagQuery - Tag query AST
+ * @param {boolean} data.public - Whether collection is public (default: false)
+ * @param {string} data.viewMode - View mode: 'grid' | 'list' | 'spatial' (default: 'grid')
+ * @returns {Object} - Created collection with id
+ *
+ * @example
+ * createCollection({
+ *   name: "My Music",
+ *   slug: "my-music",
+ *   description: "Music I love",
+ *   tagQuery: {type: "tag", value: "music"},
+ *   public: false,
+ *   viewMode: "grid"
+ * })
+ */
+export function createCollection(data) {
+  const { name, slug, description = '', tagQuery, public: isPublic = false, viewMode = 'grid' } = data;
+
+  // Validate required fields
+  if (!name || !slug || !tagQuery) {
+    throw new Error('name, slug, and tagQuery are required');
+  }
+
+  // Validate tag query
+  const validation = validateTagQueryAST(tagQuery);
+  if (!validation.valid) {
+    throw new Error(`Invalid tag query: ${validation.error}`);
+  }
+
+  const db = getDb();
+
+  try {
+    // Check if slug already exists
+    const existing = db.prepare('SELECT id FROM collections WHERE slug = ?').get(slug);
+    if (existing) {
+      throw new Error(`Collection with slug "${slug}" already exists`);
+    }
+
+    // Prepare collection data JSON
+    const collectionData = {
+      description,
+      viewMode
+    };
+
+    // Insert collection
+    const result = db.prepare(`
+      INSERT INTO collections (name, slug, tag_query, data, public, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+    `).run(
+      name,
+      slug,
+      JSON.stringify(tagQuery),
+      JSON.stringify(collectionData),
+      isPublic ? 1 : 0
+    );
+
+    // Return created collection
+    return {
+      id: result.lastInsertRowid,
+      name,
+      slug,
+      tag_query: tagQuery,
+      data: collectionData,
+      public: isPublic
+    };
+  } catch (error) {
+    console.error('Error creating collection:', error);
+    throw error;
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Update an existing collection
+ *
+ * @param {number} id - Collection ID
+ * @param {Object} data - Collection data to update
+ * @param {string} data.name - Collection name (optional)
+ * @param {string} data.slug - URL-friendly slug (optional)
+ * @param {string} data.description - Collection description (optional)
+ * @param {Object} data.tagQuery - Tag query AST (optional)
+ * @param {boolean} data.public - Whether collection is public (optional)
+ * @param {string} data.viewMode - View mode (optional)
+ * @returns {Object} - Updated collection
+ *
+ * @example
+ * updateCollection(1, {
+ *   name: "Updated Music Collection",
+ *   public: true
+ * })
+ */
+export function updateCollection(id, data) {
+  const db = getDb();
+
+  try {
+    // Get existing collection
+    const existing = db.prepare('SELECT * FROM collections WHERE id = ?').get(id);
+    if (!existing) {
+      throw new Error(`Collection with id ${id} not found`);
+    }
+
+    // Parse existing data
+    const existingTagQuery = JSON.parse(existing.tag_query);
+    const existingData = existing.data ? JSON.parse(existing.data) : {};
+
+    // Prepare updates (only update provided fields)
+    const name = data.name !== undefined ? data.name : existing.name;
+    const slug = data.slug !== undefined ? data.slug : existing.slug;
+    const tagQuery = data.tagQuery !== undefined ? data.tagQuery : existingTagQuery;
+    const isPublic = data.public !== undefined ? data.public : Boolean(existing.public);
+
+    // Update data JSON fields
+    const collectionData = {
+      description: data.description !== undefined ? data.description : existingData.description,
+      viewMode: data.viewMode !== undefined ? data.viewMode : existingData.viewMode || 'grid'
+    };
+
+    // Validate tag query if provided
+    if (data.tagQuery !== undefined) {
+      const validation = validateTagQueryAST(tagQuery);
+      if (!validation.valid) {
+        throw new Error(`Invalid tag query: ${validation.error}`);
+      }
+    }
+
+    // Check if slug is taken by another collection
+    if (data.slug !== undefined && data.slug !== existing.slug) {
+      const slugCheck = db.prepare('SELECT id FROM collections WHERE slug = ? AND id != ?').get(slug, id);
+      if (slugCheck) {
+        throw new Error(`Collection with slug "${slug}" already exists`);
+      }
+    }
+
+    // Update collection
+    db.prepare(`
+      UPDATE collections
+      SET name = ?, slug = ?, tag_query = ?, data = ?, public = ?, updated_at = datetime('now')
+      WHERE id = ?
+    `).run(
+      name,
+      slug,
+      JSON.stringify(tagQuery),
+      JSON.stringify(collectionData),
+      isPublic ? 1 : 0,
+      id
+    );
+
+    // Return updated collection
+    return {
+      id,
+      name,
+      slug,
+      tag_query: tagQuery,
+      data: collectionData,
+      public: isPublic
+    };
+  } catch (error) {
+    console.error('Error updating collection:', error);
+    throw error;
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Delete a collection
+ *
+ * @param {number} id - Collection ID
+ * @returns {boolean} - True if deleted successfully
+ *
+ * @example
+ * deleteCollection(1)
+ */
+export function deleteCollection(id) {
+  const db = getDb();
+
+  try {
+    // Check if collection exists
+    const existing = db.prepare('SELECT id FROM collections WHERE id = ?').get(id);
+    if (!existing) {
+      throw new Error(`Collection with id ${id} not found`);
+    }
+
+    // Delete collection
+    db.prepare('DELETE FROM collections WHERE id = ?').run(id);
+
+    // Also delete any associated spatial positions
+    db.prepare('DELETE FROM collection_positions WHERE collection_id = ?').run(id);
+
+    return true;
+  } catch (error) {
+    console.error('Error deleting collection:', error);
+    throw error;
+  } finally {
+    db.close();
+  }
+}

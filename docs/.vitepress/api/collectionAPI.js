@@ -33,6 +33,28 @@ export const collectionAPI = {
   },
 
   /**
+   * Update collection
+   */
+  async updateCollection(id, data) {
+    const response = await fetch(`/api/collections/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return response.json();
+  },
+
+  /**
+   * Delete collection
+   */
+  async deleteCollection(id) {
+    const response = await fetch(`/api/collections/${id}`, {
+      method: 'DELETE'
+    });
+    return response.json();
+  },
+
+  /**
    * Get items by tag query
    */
   async getItemsByTagQuery(tagQuery) {

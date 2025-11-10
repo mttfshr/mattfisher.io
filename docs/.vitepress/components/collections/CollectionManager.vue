@@ -2,9 +2,9 @@
   <div class="collection-manager">
     <h2>Collections Manager</h2>
 
-    <!-- Create New Collection -->
+    <!-- Create/Edit Collection -->
     <section class="create-section">
-      <h3>Save Search as Collection</h3>
+      <h3>{{ editingCollection ? 'Edit Collection' : 'Save Search as Collection' }}</h3>
 
       <form @submit.prevent="saveCollection" class="create-form">
         <div class="form-group">
@@ -25,7 +25,8 @@
             v-model="newCollection.slug"
             placeholder="my-music-collection"
             required
-            pattern="[a-z0-9-]+"
+            pattern="[a-z0-9\-]+"
+            title="Lowercase letters, numbers, and hyphens only"
             type="text"
           />
           <p class="hint">Lowercase letters, numbers, and hyphens only</p>
@@ -58,10 +59,10 @@
 
         <div class="form-actions">
           <button type="submit" class="btn-primary">
-            Save Collection
+            {{ editingCollection ? 'Update Collection' : 'Save Collection' }}
           </button>
-          <button type="button" @click="resetForm" class="btn-secondary">
-            Reset
+          <button type="button" @click="cancelEdit" class="btn-secondary">
+            {{ editingCollection ? 'Cancel' : 'Reset' }}
           </button>
         </div>
       </form>
@@ -92,14 +93,23 @@
               {{ collection.public ? 'Public' : 'Private' }}
             </span>
           </div>
-          
-          <p v-if="collection.description" class="collection-description">
-            {{ collection.description }}
+
+          <p v-if="collection.data?.description" class="collection-description">
+            {{ collection.data.description }}
           </p>
 
           <div class="collection-meta">
             <span class="slug">/collections/{{ collection.slug }}</span>
             <span class="date">{{ formatDate(collection.created_at) }}</span>
+          </div>
+
+          <div class="collection-actions">
+            <button @click="editCollection(collection)" class="btn-edit">
+              Edit
+            </button>
+            <button @click="confirmDelete(collection)" class="btn-delete">
+              Delete
+            </button>
           </div>
         </div>
       </div>
@@ -122,6 +132,7 @@ const newCollection = ref({
 const isPublic = ref(false);
 const statusMessage = ref('');
 const statusType = ref(''); // 'success' or 'error'
+const editingCollection = ref(null);
 
 onMounted(() => {
   loadCollections();
@@ -138,21 +149,61 @@ async function loadCollections() {
 }
 
 async function saveCollection() {
-  const result = await collectionAPI.createCollection({
-    name: newCollection.value.name,
-    slug: newCollection.value.slug,
-    description: newCollection.value.description,
-    tagQuery: newCollection.value.tagQuery,
-    visibility: isPublic.value ? 'public' : 'private'
-  });
+  try {
+    let result;
 
-  if (result.success) {
-    showStatus('Collection saved successfully!', 'success');
-    loadCollections();
-    resetForm();
-  } else {
-    showStatus(`Error: ${result.error}`, 'error');
+    if (editingCollection.value) {
+      // Update existing collection
+      result = await collectionAPI.updateCollection(editingCollection.value.id, {
+        name: newCollection.value.name,
+        slug: newCollection.value.slug,
+        description: newCollection.value.description,
+        tagQuery: newCollection.value.tagQuery,
+        public: isPublic.value
+      });
+    } else {
+      // Create new collection
+      result = await collectionAPI.createCollection({
+        name: newCollection.value.name,
+        slug: newCollection.value.slug,
+        description: newCollection.value.description,
+        tagQuery: newCollection.value.tagQuery,
+        public: isPublic.value
+      });
+    }
+
+    if (result.success) {
+      showStatus(
+        editingCollection.value ? 'Collection updated successfully!' : 'Collection created successfully!',
+        'success'
+      );
+      loadCollections();
+      resetForm();
+    } else {
+      showStatus(`Error: ${result.error}`, 'error');
+    }
+  } catch (error) {
+    console.error('Error saving collection:', error);
+    showStatus(`Error: ${error.message}`, 'error');
   }
+}
+
+function editCollection(collection) {
+  editingCollection.value = collection;
+  newCollection.value = {
+    name: collection.name,
+    slug: collection.slug,
+    description: collection.data?.description || '',
+    tagQuery: collection.tag_query
+  };
+  isPublic.value = collection.public;
+
+  // Scroll to form
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cancelEdit() {
+  resetForm();
 }
 
 function resetForm() {
@@ -163,12 +214,38 @@ function resetForm() {
     tagQuery: { type: 'tag', value: '' }
   };
   isPublic.value = false;
+  editingCollection.value = null;
+}
+
+async function confirmDelete(collection) {
+  if (!confirm(`Are you sure you want to delete "${collection.name}"? This cannot be undone.`)) {
+    return;
+  }
+
+  try {
+    const result = await collectionAPI.deleteCollection(collection.id);
+
+    if (result.success) {
+      showStatus('Collection deleted successfully!', 'success');
+      loadCollections();
+
+      // If we were editing this collection, reset the form
+      if (editingCollection.value?.id === collection.id) {
+        resetForm();
+      }
+    } else {
+      showStatus(`Error: ${result.error}`, 'error');
+    }
+  } catch (error) {
+    console.error('Error deleting collection:', error);
+    showStatus(`Error: ${error.message}`, 'error');
+  }
 }
 
 function showStatus(message, type) {
   statusMessage.value = message;
   statusType.value = type;
-  
+
   // Clear after 5 seconds
   setTimeout(() => {
     statusMessage.value = '';
@@ -194,9 +271,9 @@ function generateSlug(name) {
     .substring(0, 50);
 }
 
-// Watch name and auto-generate slug if slug is empty
+// Watch name and auto-generate slug if slug is empty (only when creating, not editing)
 watch(() => newCollection.value.name, (newName) => {
-  if (!newCollection.value.slug || newCollection.value.slug === generateSlug(newCollection.value.name)) {
+  if (!editingCollection.value && (!newCollection.value.slug || newCollection.value.slug === generateSlug(newCollection.value.name))) {
     newCollection.value.slug = generateSlug(newName);
   }
 });
@@ -282,7 +359,9 @@ watch(() => newCollection.value.name, (newName) => {
 }
 
 .btn-primary,
-.btn-secondary {
+.btn-secondary,
+.btn-edit,
+.btn-delete {
   padding: 0.5rem 1.5rem;
   border: none;
   border-radius: 4px;
@@ -308,6 +387,29 @@ watch(() => newCollection.value.name, (newName) => {
 
 .btn-secondary:hover {
   background: var(--vp-c-bg-soft);
+}
+
+.btn-edit {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand);
+  font-size: 0.875rem;
+  padding: 0.375rem 1rem;
+}
+
+.btn-edit:hover {
+  background: var(--vp-c-brand);
+  color: white;
+}
+
+.btn-delete {
+  background: #f8d7da;
+  color: #721c24;
+  font-size: 0.875rem;
+  padding: 0.375rem 1rem;
+}
+
+.btn-delete:hover {
+  background: #f5c6cb;
 }
 
 .status-message {
@@ -403,5 +505,11 @@ watch(() => newCollection.value.name, (newName) => {
 
 .slug {
   font-family: monospace;
+}
+
+.collection-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 </style>

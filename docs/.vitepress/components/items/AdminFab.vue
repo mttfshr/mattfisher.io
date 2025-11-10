@@ -1,7 +1,8 @@
 <template>
   <div v-if="isCreateMode" class="admin-fab">
     <button @click="openCreateModal" class="fab-button">
-      ➕ New Item
+      <component :is="PlusIconComponent" :size="20" class="fab-icon" />
+      New Item
     </button>
   </div>
 </template>
@@ -9,8 +10,12 @@
 <script setup>
 import { ref } from 'vue';
 import { useCreateMode } from '../../composables/useCreateMode.js';
+import { actionIcons } from '../../utils/iconRegistry.js';
 
 const { isCreateMode } = useCreateMode();
+
+// Icon component
+const PlusIconComponent = actionIcons.create
 
 function openCreateModal() {
   // TODO: Open create item modal
@@ -27,6 +32,9 @@ function openCreateModal() {
 }
 
 .fab-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 1rem 1.5rem;
   background: var(--vp-c-brand-1);
   color: white;
@@ -37,6 +45,11 @@ function openCreateModal() {
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   transition: all 0.2s;
+}
+
+.fab-icon {
+  display: flex;
+  align-items: center;
 }
 
 .fab-button:hover {

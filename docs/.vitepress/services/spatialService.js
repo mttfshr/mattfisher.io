@@ -20,31 +20,34 @@ function getDb() {
 }
 
 /**
- * Save or update position AND size for an item within a collection
+ * Save or update position and scale for an item within a collection
  * Uses REPLACE to insert or update in one operation
+ *
+ * Scale is a multiplier applied to the base width (150px).
+ * Aspect ratio comes from item.data.thumbnail_width/thumbnail_height.
  *
  * @param {number} collectionId - Collection ID
  * @param {number} itemId - Item ID
  * @param {number} x - X coordinate (can be any real number for infinite canvas)
  * @param {number} y - Y coordinate (can be any real number for infinite canvas)
  * @param {number} [zIndex=0] - Z-index for stacking order (higher = on top)
- * @param {number} [size=150] - Thumbnail size in pixels (100-300)
- * @returns {Object} - {success: boolean, collectionId, itemId, x, y, zIndex, size}
+ * @param {number} [scale=1.0] - Scale multiplier (1.0 = 150px base width)
+ * @returns {Object} - {success: boolean, collectionId, itemId, x, y, zIndex, scale}
  *
  * @example
- * savePosition(1, 42, 150.5, -200.3, 5, 200)
- * // Returns: {success: true, collectionId: 1, itemId: 42, x: 150.5, y: -200.3, zIndex: 5, size: 200}
+ * savePosition(1, 42, 150.5, -200.3, 5, 1.5)
+ * // Returns: {success: true, collectionId: 1, itemId: 42, x: 150.5, y: -200.3, zIndex: 5, scale: 1.5}
  */
-export function savePosition(collectionId, itemId, x, y, zIndex = 0, size = 150) {
+export function savePosition(collectionId, itemId, x, y, zIndex = 0, scale = 1.0) {
   const db = getDb();
 
   try {
     const stmt = db.prepare(`
-      REPLACE INTO collection_positions (collection_id, item_id, x, y, z_index, size)
+      REPLACE INTO collection_positions (collection_id, item_id, x, y, z_index, scale)
       VALUES (?, ?, ?, ?, ?, ?)
     `);
 
-    stmt.run(collectionId, itemId, x, y, zIndex, size);
+    stmt.run(collectionId, itemId, x, y, zIndex, scale);
 
     return {
       success: true,
@@ -53,7 +56,7 @@ export function savePosition(collectionId, itemId, x, y, zIndex = 0, size = 150)
       x,
       y,
       zIndex,
-      size
+      scale
     };
   } catch (error) {
     console.error('Error saving position:', error);
@@ -63,11 +66,11 @@ export function savePosition(collectionId, itemId, x, y, zIndex = 0, size = 150)
       setTimeout(() => {
         try {
           const stmt = db.prepare(`
-            REPLACE INTO collection_positions (collection_id, item_id, x, y, z_index, size)
+            REPLACE INTO collection_positions (collection_id, item_id, x, y, z_index, scale)
             VALUES (?, ?, ?, ?, ?, ?)
           `);
 
-          stmt.run(collectionId, itemId, x, y, zIndex, size);
+          stmt.run(collectionId, itemId, x, y, zIndex, scale);
 
           resolve({
             success: true,
@@ -76,7 +79,7 @@ export function savePosition(collectionId, itemId, x, y, zIndex = 0, size = 150)
             x,
             y,
             zIndex,
-            size
+            scale
           });
         } catch (retryError) {
           console.error('Error saving position (retry):', retryError);
@@ -93,18 +96,19 @@ export function savePosition(collectionId, itemId, x, y, zIndex = 0, size = 150)
  * Get all positions for items in a collection
  *
  * @param {number} collectionId - Collection ID
- * @returns {Array<Object>} - Array of {itemId, x, y, zIndex, size}
+ * @returns {Array<Object>} - Array of {itemId, x, y, zIndex, scale}
  *
  * @example
  * getPositions(1)
- * // Returns: [{itemId: 42, x: 150.5, y: -200.3, zIndex: 5, size: 200}, ...]
+ * // Returns: [{itemId: 42, x: 150.5, y: -200.3, zIndex: 5, scale: 1.5}, ...]
  */
 export function getPositions(collectionId) {
   const db = getDb();
 
   try {
     const stmt = db.prepare(`
-      SELECT item_id as itemId, x, y, z_index as zIndex, size
+      SELECT item_id as itemId, x, y, z_index as zIndex,
+             COALESCE(scale, 1.0) as scale
       FROM collection_positions
       WHERE collection_id = ?
       ORDER BY z_index ASC
@@ -123,13 +127,13 @@ export function getPositions(collectionId) {
  * Save multiple positions efficiently in a single transaction
  *
  * @param {number} collectionId - Collection ID
- * @param {Array<Object>} positions - Array of {itemId, x, y, zIndex, size}
+ * @param {Array<Object>} positions - Array of {itemId, x, y, zIndex, scale}
  * @returns {Object} - {success: boolean, count: number}
  *
  * @example
  * bulkSavePositions(1, [
- *   {itemId: 42, x: 100, y: 200, zIndex: 0, size: 150},
- *   {itemId: 43, x: 300, y: 400, zIndex: 1, size: 200}
+ *   {itemId: 42, x: 100, y: 200, zIndex: 0, scale: 1.0},
+ *   {itemId: 43, x: 300, y: 400, zIndex: 1, scale: 1.5}
  * ])
  * // Returns: {success: true, count: 2}
  */
@@ -138,7 +142,7 @@ export function bulkSavePositions(collectionId, positions) {
 
   try {
     const stmt = db.prepare(`
-      REPLACE INTO collection_positions (collection_id, item_id, x, y, z_index, size)
+      REPLACE INTO collection_positions (collection_id, item_id, x, y, z_index, scale)
       VALUES (?, ?, ?, ?, ?, ?)
     `);
 
@@ -150,7 +154,7 @@ export function bulkSavePositions(collectionId, positions) {
           pos.x,
           pos.y,
           pos.zIndex ?? 0,
-          pos.size ?? 150
+          pos.scale ?? 1.0
         );
       }
     });

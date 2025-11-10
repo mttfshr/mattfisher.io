@@ -1,7 +1,7 @@
 <template>
   <div class="image-preview" @click="$emit('click')">
-    <img 
-      :src="item.data.image_url || item.data.source_url" 
+    <img
+      :src="item.data.thumbnail || item.data.image_url || item.data.source_url"
       :alt="item.data.alt_text || item.title"
       :width="item.data.width"
       :height="item.data.height"

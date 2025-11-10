@@ -10,7 +10,8 @@
     <div v-else-if="error" class="workbook-error">
       <p>{{ error }}</p>
       <button @click="handleExit" class="btn-back">
-        ← Back to Collection
+        <ArrowLeft :size="16" />
+        Back to Collection
       </button>
     </div>
 
@@ -18,7 +19,8 @@
     <div v-else-if="mediaItems.length === 0" class="workbook-empty">
       <p>No media items in this collection</p>
       <button @click="handleExit" class="btn-back">
-        ← Back to Collection
+        <ArrowLeft :size="16" />
+        Back to Collection
       </button>
     </div>
 
@@ -79,6 +81,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useKeyboardNav } from '../../composables/useKeyboardNav'
+import { ArrowLeft } from 'lucide-vue-next'
 import WorkbookControls from './WorkbookControls.vue'
 
 // Import media components from spec 010
@@ -275,6 +278,9 @@ function formatDate(dateStr) {
   cursor: pointer;
   font-size: 1rem;
   transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .btn-back:hover {

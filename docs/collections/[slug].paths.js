@@ -12,7 +12,9 @@ export default {
     try {
       // In dev mode: all collections (for preview and management)
       // In build/production mode: only public collections
-      const isDev = process.env.NODE_ENV === 'development';
+      // Note: VitePress sets NODE_ENV, but in dev mode paths generation
+      // may run before env is set. Generate all paths to be safe.
+      const isDev = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === undefined;
 
       const query = isDev
         ? 'SELECT slug FROM collections'
@@ -20,7 +22,7 @@ export default {
 
       const collections = db.prepare(query).all();
 
-      console.log(`[Collections Paths] Generating ${collections.length} collection pages (${isDev ? 'all' : 'public only'})`);
+      console.log(`[Collections Paths] Generating ${collections.length} collection pages (${isDev ? 'dev mode - all' : 'prod mode - public only'})`);
 
       // Return paths in format VitePress expects
       return collections.map(collection => ({

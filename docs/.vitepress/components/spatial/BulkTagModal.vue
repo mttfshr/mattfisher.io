@@ -5,7 +5,7 @@
         <div class="modal-header">
           <h2>{{ mode === 'add' ? 'Add Tags' : 'Remove Tags' }}</h2>
           <button @click="$emit('close')" class="close-button" aria-label="Close">
-            ✕
+            <X :size="20" />
           </button>
         </div>
 
@@ -130,6 +130,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
+import { X } from 'lucide-vue-next'
 import TagListInput from '../TagListInput.vue'
 
 const props = defineProps({
@@ -308,7 +309,6 @@ async function handleApply() {
 .close-button {
   background: none;
   border: none;
-  font-size: 24px;
   color: #999;
   cursor: pointer;
   padding: 0;

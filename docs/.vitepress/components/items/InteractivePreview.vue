@@ -1,25 +1,28 @@
 <template>
   <div class="interactive-preview" @click="$emit('click')">
     <div v-if="item.data.thumbnail" class="interactive-preview__thumbnail">
-      <img 
-        :src="item.data.thumbnail" 
+      <img
+        :src="item.data.thumbnail"
         :alt="item.title"
         class="interactive-preview__image"
+        loading="lazy"
       />
       <div class="interactive-preview__overlay">
-        <span class="interactive-preview__icon">🎮</span>
+        <Gamepad2 :size="40" class="interactive-preview__icon" />
         <span class="interactive-preview__label">Interactive</span>
       </div>
     </div>
-    
+
     <div v-else class="interactive-preview__placeholder">
-      <span class="interactive-preview__icon">🎮</span>
+      <Gamepad2 :size="40" class="interactive-preview__icon" />
       <span class="interactive-preview__type">{{ item.data.interaction_type }}</span>
     </div>
   </div>
 </template>
 
 <script setup>
+import { Gamepad2 } from 'lucide-vue-next';
+
 defineProps({
   item: { type: Object, required: true }
 });
@@ -75,7 +78,8 @@ defineEmits(['click']);
 }
 
 .interactive-preview__icon {
-  font-size: 3rem;
+  color: white;
+  flex-shrink: 0;
 }
 
 .interactive-preview__label,

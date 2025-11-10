@@ -6,8 +6,8 @@
       @click="toggleExpanded"
       aria-label="Site navigation"
     >
-      <span class="fab-icon" v-if="!isExpanded">🏠</span>
-      <span class="fab-icon fab-icon-close" v-else>✕</span>
+      <Home v-if="!isExpanded" :size="24" class="fab-icon" />
+      <X v-else :size="20" class="fab-icon fab-icon-close" />
     </button>
 
     <transition name="fab-menu">
@@ -19,7 +19,7 @@
           class="fab-option"
           :class="{ 'active': isActiveSection(section.value) }"
         >
-          <span class="fab-option-icon">{{ section.icon }}</span>
+          <component :is="section.icon" :size="18" class="fab-option-icon" />
           <span class="fab-option-label">{{ section.label }}</span>
         </a>
       </div>
@@ -31,6 +31,7 @@
 import { ref, computed } from 'vue';
 import { useRoute } from 'vitepress';
 import { useDevMode } from '@composables/useDevMode.js';
+import { Home, X, Package, Folder, ClipboardList, Notebook, Settings } from 'lucide-vue-next';
 
 const route = useRoute();
 const { isDev } = useDevMode();
@@ -43,11 +44,11 @@ function toggleExpanded() {
 
 // Define site sections
 const baseSections = [
-  { value: 'home', label: 'Home', icon: '🏠', href: '/' },
-  { value: 'items', label: 'Items', icon: '📦', href: '/items/' },
-  { value: 'collections', label: 'Collections', icon: '📁', href: '/collections/' },
-  { value: 'log', label: 'Log', icon: '📝', href: '/log/' },
-  { value: 'notes', label: 'Notes', icon: '📓', href: '/notes/' }
+  { value: 'home', label: 'Home', icon: Home, href: '/' },
+  { value: 'items', label: 'Items', icon: Package, href: '/items/' },
+  { value: 'collections', label: 'Collections', icon: Folder, href: '/collections/' },
+  { value: 'log', label: 'Log', icon: ClipboardList, href: '/log/' },
+  { value: 'notes', label: 'Notes', icon: Notebook, href: '/notes/' }
 ];
 
 // Add admin section in dev mode
@@ -55,7 +56,7 @@ const sections = computed(() => {
   if (isDev.value) {
     return [
       ...baseSections,
-      { value: 'admin', label: 'Admin', icon: '⚙️', href: '/admin/' }
+      { value: 'admin', label: 'Admin', icon: Settings, href: '/admin/' }
     ];
   }
   return baseSections;
@@ -105,12 +106,15 @@ function isActiveSection(sectionValue) {
 }
 
 .fab-icon {
-  font-size: 24px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .fab-icon-close {
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Expanded Menu */
@@ -152,10 +156,10 @@ function isActiveSection(sectionValue) {
 }
 
 .fab-option-icon {
-  font-size: 18px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-width: 20px;
-  text-align: center;
 }
 
 .fab-option-label {
@@ -183,20 +187,12 @@ function isActiveSection(sectionValue) {
     height: 48px;
   }
 
-  .fab-icon {
-    font-size: 20px;
-  }
-
   .fab-menu {
     min-width: 160px;
   }
 
   .fab-option {
     padding: 0.625rem 0.875rem;
-  }
-
-  .fab-option-icon {
-    font-size: 16px;
   }
 
   .fab-option-label {

@@ -73,7 +73,9 @@
           <strong>{{ matchingItemsCount }}</strong> item{{ matchingItemsCount !== 1 ? 's' : '' }} match{{ matchingItemsCount === 1 ? 'es' : '' }} this query
         </span>
         <button type="button" class="toggle-preview">
-          {{ showPreview ? '▼' : '▶' }} {{ showPreview ? 'Hide' : 'Show' }} items
+          <ChevronDown v-if="showPreview" :size="18" />
+          <ChevronRight v-else :size="18" />
+          {{ showPreview ? 'Hide' : 'Show' }} items
         </button>
       </div>
       
@@ -100,13 +102,15 @@
 
     <!-- Validation Feedback -->
     <div v-if="validationError" class="validation-error">
-      ⚠️ {{ validationError }}
+      <AlertTriangle :size="16" />
+      <span>{{ validationError }}</span>
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, watch } from 'vue';
+import { AlertTriangle, ChevronDown, ChevronRight } from 'lucide-vue-next';
 import { validateTagQueryAST } from '../../utils/tagQueryUtils.js';
 import { collectionAPI } from '../../api/collectionAPI.js';
 import TagInput from './TagInput.vue';
@@ -435,5 +439,12 @@ watch(() => props.modelValue, (newVal) => {
   border: 1px solid #f5c6cb;
   border-radius: 6px;
   font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.validation-error span {
+  flex: 1;
 }
 </style>

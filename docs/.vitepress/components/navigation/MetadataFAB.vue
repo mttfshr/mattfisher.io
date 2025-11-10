@@ -7,12 +7,14 @@
       aria-label="Toggle item information"
       title="Show/hide item details"
     >
-      <span class="fab-icon">ℹ️</span>
+      <component :is="InfoIconComponent" :size="24" class="fab-icon" />
     </button>
   </div>
 </template>
 
 <script setup>
+import { actionIcons } from '../../utils/iconRegistry.js'
+
 /**
  * MetadataFAB - Toggle metadata/information overlay
  *
@@ -34,6 +36,9 @@ defineProps({
 });
 
 defineEmits(['update:modelValue']);
+
+// Icon component
+const InfoIconComponent = actionIcons.info
 </script>
 
 <style scoped>
@@ -68,8 +73,9 @@ defineEmits(['update:modelValue']);
 }
 
 .fab-icon {
-  font-size: 24px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Responsive */
@@ -77,10 +83,6 @@ defineEmits(['update:modelValue']);
   .fab-main {
     width: 48px;
     height: 48px;
-  }
-
-  .fab-icon {
-    font-size: 20px;
   }
 }
 </style>

@@ -1,12 +1,15 @@
 <template>
   <div class="video-preview">
     <div class="video-preview__thumbnail" @click="$emit('click')">
-      <img 
-        :src="item.data.thumbnail" 
+      <img
+        :src="item.data.thumbnail"
         :alt="item.title"
         class="video-preview__image"
+        loading="lazy"
       />
-      <div class="video-preview__play-button">▶</div>
+      <div class="video-preview__play-button">
+        <Play :size="40" />
+      </div>
       <div v-if="item.data.duration" class="video-preview__duration">
         {{ formatDuration(item.data.duration) }}
       </div>
@@ -15,6 +18,8 @@
 </template>
 
 <script setup>
+import { Play } from 'lucide-vue-next';
+
 defineProps({
   item: { type: Object, required: true }
 });
@@ -68,7 +73,6 @@ function formatDuration(seconds) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
   transition: background 0.2s;
 }
 

@@ -4,7 +4,9 @@
       <div class="modal-content">
         <div class="modal-header">
           <h2>Rename Tag</h2>
-          <button @click="$emit('close')" class="close-button">✕</button>
+          <button @click="$emit('close')" class="close-button">
+            <X :size="20" />
+          </button>
         </div>
 
         <div class="modal-body">
@@ -35,7 +37,7 @@
             <div class="preview-content">
               <div class="rename-flow">
                 <span class="tag tag-old">#{{ tag }}</span>
-                <span class="arrow">→</span>
+                <ArrowRight :size="18" class="arrow" />
                 <span class="tag tag-new">#{{ normalizedTag }}</span>
               </div>
               <p class="info">
@@ -62,6 +64,7 @@
 
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue'
+import { X, ArrowRight } from 'lucide-vue-next'
 import { normalizeTag, validateTag } from '../../utils/tagUtils.js'
 
 const props = defineProps({
@@ -166,7 +169,6 @@ watch(() => props.visible, (visible) => {
 .close-button {
   background: none;
   border: none;
-  font-size: 24px;
   color: #999;
   cursor: pointer;
   padding: 0;
@@ -284,7 +286,7 @@ h3 {
 }
 
 .arrow {
-  font-size: 20px;
+  flex-shrink: 0;
   color: #999;
 }
 

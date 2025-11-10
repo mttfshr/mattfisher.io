@@ -1,0 +1,21 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="300" fill="#f5f5f5"/>
+
+  <!-- Pin icon -->
+  <g transform="translate(180, 120)">
+    <!-- Pin head -->
+    <circle cx="20" cy="10" r="8" fill="#999" opacity="0.5"/>
+
+    <!-- Pin body -->
+    <path d="M 20 18 L 20 50" stroke="#999" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Pin point -->
+    <path d="M 20 50 L 18 55 L 22 55 Z" fill="#999" opacity="0.5"/>
+  </g>
+
+  <!-- Text -->
+  <text x="200" y="180" font-family="system-ui, sans-serif" font-size="14" fill="#999" text-anchor="middle" opacity="0.6">
+    No thumbnail available
+  </text>
+</svg>

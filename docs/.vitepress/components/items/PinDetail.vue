@@ -4,8 +4,13 @@
     <h1 class="pin-detail__title">{{ item.title }}</h1>
 
     <!-- Pin preview/thumbnail if available -->
-    <div v-if="item.data.image_url" class="pin-detail__image">
-      <img :src="item.data.image_url" :alt="item.title" />
+    <div v-if="item.data.thumbnail || item.data.image_url" class="pin-detail__image">
+      <img
+        :src="thumbnailSrc"
+        :alt="item.title"
+        loading="lazy"
+        @error="handleImageError"
+      />
     </div>
 
     <!-- Pin description -->
@@ -22,7 +27,7 @@
         rel="noopener noreferrer"
         class="visit-original-button"
       >
-        <span class="button-icon">→</span>
+        <ExternalLink :size="16" class="button-icon" />
         Visit Original
       </a>
       <span v-if="item.data.source_platform" class="pin-detail__platform">
@@ -33,9 +38,30 @@
 </template>
 
 <script setup>
-defineProps({
+import { ref, computed } from 'vue';
+import { ExternalLink } from 'lucide-vue-next';
+
+const props = defineProps({
   item: { type: Object, required: true }
 });
+
+// Use thumbnail from data (YouTube, Pinterest, etc. provide this)
+// Fall back to image_url if present, or use placeholder
+const placeholderUrl = '/theme/assets/placeholder-pin.svg';
+const thumbnailSrc = ref(
+  props.item.data.thumbnail ||
+  props.item.data.image_url ||
+  placeholderUrl
+);
+
+// Handle image load errors - fall back to placeholder
+function handleImageError(event) {
+  if (event.target.src !== placeholderUrl) {
+    console.warn(`Failed to load thumbnail: ${event.target.src}`);
+    event.target.src = placeholderUrl;
+    thumbnailSrc.value = placeholderUrl;
+  }
+}
 </script>
 
 <style scoped>
@@ -104,8 +130,7 @@ defineProps({
 }
 
 .button-icon {
-  font-size: 1.25rem;
-  line-height: 1;
+  flex-shrink: 0;
 }
 
 .pin-detail__platform {

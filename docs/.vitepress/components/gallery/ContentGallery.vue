@@ -22,7 +22,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import ItemCard from '../items/ItemCard.vue';
+import ItemThumbnailCard from '../items/ItemThumbnailCard.vue';
 import CollectionThumbnail from './CollectionThumbnail.vue';
 import LogEntryCard from './LogEntryCard.vue';
 
@@ -49,19 +49,19 @@ const emit = defineEmits(['click']);
 
 // Map content types to their card components
 const cardComponents = {
-  video: ItemCard,
-  image: ItemCard,
-  sound: ItemCard,
-  interactive: ItemCard,
-  post: ItemCard,
-  note: ItemCard,
-  pin: ItemCard,
+  video: ItemThumbnailCard,
+  image: ItemThumbnailCard,
+  sound: ItemThumbnailCard,
+  interactive: ItemThumbnailCard,
+  post: ItemThumbnailCard,
+  note: ItemThumbnailCard,
+  pin: ItemThumbnailCard,
   log: LogEntryCard,
   collection: CollectionThumbnail
 };
 
 function getCardComponent(type) {
-  return cardComponents[type] || ItemCard;
+  return cardComponents[type] || ItemThumbnailCard;
 }
 
 // Sort items chronologically (most recent first by default)
@@ -93,8 +93,10 @@ function handleClick(item) {
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-auto-rows: min-content;
   gap: 1.25rem;
   width: 100%;
+  align-items: start;
 }
 
 /* Empty State */

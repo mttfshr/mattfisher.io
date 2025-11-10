@@ -3,15 +3,17 @@
     <div class="note-preview__content">
       {{ truncateContent(item.data.content) }}
     </div>
-    
+
     <div class="note-preview__footer">
-      <span class="note-preview__icon">📄</span>
+      <FileText :size="18" class="note-preview__icon" />
       <span class="note-preview__label">Note</span>
     </div>
   </div>
 </template>
 
 <script setup>
+import { FileText } from 'lucide-vue-next';
+
 defineProps({
   item: { type: Object, required: true }
 });
@@ -48,5 +50,9 @@ function truncateContent(content) {
   gap: 0.5rem;
   color: var(--vp-c-text-3);
   font-size: 0.875rem;
+}
+
+.note-preview__icon {
+  flex-shrink: 0;
 }
 </style>

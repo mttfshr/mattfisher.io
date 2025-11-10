@@ -4,7 +4,9 @@
       <div class="modal-content">
         <div class="modal-header">
           <h2>Untagged Items</h2>
-          <button @click="$emit('close')" class="close-button">✕</button>
+          <button @click="$emit('close')" class="close-button">
+            <component :is="actionIcons.close" :size="20" stroke-width="2.5" />
+          </button>
         </div>
 
         <div class="modal-body">
@@ -32,10 +34,16 @@
                   @click.stop="toggleItem(item.id)"
                 />
                 <div class="item-info">
-                  <span class="item-type">{{ getTypeIcon(item.type) }}</span>
+                  <component :is="getTypeIcon(item.type)" :size="18" class="item-type-icon" stroke-width="2" />
                   <span class="item-title">{{ item.title }}</span>
                   <span class="public-badge" :class="{ 'is-public': item.public }">
-                    {{ item.public ? '🌐 Public' : '🔒 Private' }}
+                    <component
+                      :is="item.public ? statusIcons.public : statusIcons.private"
+                      :size="14"
+                      class="status-icon"
+                      stroke-width="2"
+                    />
+                    {{ item.public ? 'Public' : 'Private' }}
                   </span>
                 </div>
               </div>
@@ -59,7 +67,8 @@
           </div>
 
           <div v-else class="empty-state">
-            <p>✅ All items have tags!</p>
+            <component :is="feedbackIcons.success" :size="48" class="empty-state-icon" stroke-width="1.5" />
+            <p>All items have tags!</p>
           </div>
         </div>
 
@@ -75,6 +84,7 @@
 import { ref, watch } from 'vue'
 import TagListInput from '../TagListInput.vue'
 import { useToast } from '../../composables/useToast.js'
+import { getTypeIcon, statusIcons, actionIcons, feedbackIcons } from '../../utils/iconRegistry.js'
 
 const { success, error } = useToast()
 
@@ -139,19 +149,6 @@ function toggleItem(itemId) {
   selectedItems.value = newSelection
 }
 
-function getTypeIcon(type) {
-  const icons = {
-    video: '🎬',
-    image: '🖼️',
-    sound: '🎵',
-    interactive: '🎮',
-    post: '📝',
-    note: '📄',
-    pin: '📌',
-    log: '📅'
-  }
-  return icons[type] || '📋'
-}
 
 async function applyTags() {
   if (tagsToAdd.value.length === 0 || selectedItems.value.size === 0) return
@@ -334,8 +331,12 @@ watch(() => props.visible, (visible) => {
   gap: 8px;
 }
 
-.item-type {
-  font-size: 18px;
+.item-type-icon {
+  flex-shrink: 0;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .item-title {
@@ -352,11 +353,18 @@ watch(() => props.visible, (visible) => {
   background: #f5f5f5;
   color: #666;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .public-badge.is-public {
   background: #e3f2fd;
   color: #1976d2;
+}
+
+.status-icon {
+  flex-shrink: 0;
 }
 
 .bulk-actions {
@@ -383,6 +391,15 @@ watch(() => props.visible, (visible) => {
   padding: 48px;
   color: #666;
   font-size: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.empty-state-icon {
+  color: #4caf50;
+  flex-shrink: 0;
 }
 
 .modal-footer {

@@ -1,20 +1,25 @@
 <template>
   <div v-if="isCreateMode" class="admin-overlay">
     <div class="admin-overlay__actions">
-      <button @click="handleEdit" class="admin-btn admin-btn--edit">
-        ✏️ Edit
+      <button @click="handleEdit" class="admin-btn admin-btn--edit" :title="'Edit'">
+        <Edit :size="18" class="icon" />
+        <span>Edit</span>
       </button>
-      <button @click="handleDelete" class="admin-btn admin-btn--delete">
-        🗑️ Delete
+      <button @click="handleDelete" class="admin-btn admin-btn--delete" :title="'Delete'">
+        <Trash2 :size="18" class="icon" />
+        <span>Delete</span>
       </button>
-      <button @click="togglePublic" class="admin-btn admin-btn--toggle">
-        {{ item.public ? '👁️ Public' : '🔒 Private' }}
+      <button @click="togglePublic" class="admin-btn admin-btn--toggle" :title="item.public ? 'Public' : 'Private'">
+        <Eye v-if="item.public" :size="18" class="icon" />
+        <Lock v-else :size="18" class="icon" />
+        <span>{{ item.public ? 'Public' : 'Private' }}</span>
       </button>
     </div>
   </div>
 </template>
 
 <script setup>
+import { Edit, Trash2, Eye, Lock } from 'lucide-vue-next';
 import { useCreateMode } from '../../composables/useCreateMode.js';
 import { itemsService } from '../../services/items.js';
 
@@ -83,6 +88,9 @@ async function togglePublic() {
 }
 
 .admin-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--vp-c-divider);
   border-radius: 4px;
@@ -92,6 +100,10 @@ async function togglePublic() {
   font-size: 0.875rem;
   font-weight: 500;
   transition: all 0.2s;
+}
+
+.admin-btn .icon {
+  flex-shrink: 0;
 }
 
 .admin-btn:hover {

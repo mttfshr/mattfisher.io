@@ -4,7 +4,9 @@
       <div class="modal-content">
         <div class="modal-header">
           <h2>Merge Tags</h2>
-          <button @click="$emit('close')" class="close-button">✕</button>
+          <button @click="$emit('close')" class="close-button">
+            <X :size="20" />
+          </button>
         </div>
 
         <div class="modal-body">
@@ -55,7 +57,8 @@
                 <span class="tag tag-keep">#{{ targetTag }}</span>
               </div>
               <p class="warning">
-                ⚠️ All items with {{ tagsToRemove.join(', ') }} will be updated to use #{{ targetTag }}
+                <AlertTriangle :size="16" />
+                <span>All items with {{ tagsToRemove.join(', ') }} will be updated to use #{{ targetTag }}</span>
               </p>
             </div>
           </div>
@@ -78,6 +81,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
+import { X, AlertTriangle } from 'lucide-vue-next'
 
 const props = defineProps({
   visible: {
@@ -156,7 +160,6 @@ watch(() => props.visible, (visible) => {
 .close-button {
   background: none;
   border: none;
-  font-size: 24px;
   color: #999;
   cursor: pointer;
   padding: 0;
@@ -295,6 +298,13 @@ h3 {
   color: #e65100;
   font-size: 13px;
   border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.warning span {
+  flex: 1;
 }
 
 .modal-footer {

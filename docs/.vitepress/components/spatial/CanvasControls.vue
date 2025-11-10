@@ -16,16 +16,16 @@
     <div class="control-section">
       <div class="control-group">
         <button @click="$emit('zoom-in')" class="control-btn" title="Zoom In">
-          <span class="icon">+</span>
+          <Plus size="20" />
         </button>
         <button @click="$emit('zoom-out')" class="control-btn" title="Zoom Out">
-          <span class="icon">−</span>
+          <Minus size="20" />
         </button>
         <button @click="$emit('recenter')" class="control-btn" title="Re-center View">
-          <span class="icon">⊕</span>
+          <ZoomIn size="20" />
         </button>
         <button @click="$emit('reset-view')" class="control-btn" title="Reset View">
-          <span class="icon">⊙</span>
+          <RotateCcw size="20" />
         </button>
       </div>
 
@@ -68,6 +68,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import { Plus, Minus, ZoomIn, RotateCcw } from 'lucide-vue-next'
 import SearchBar from './SearchBar.vue'
 
 const props = defineProps({
@@ -193,8 +194,8 @@ function handleClearSearch() {
 }
 
 .control-btn {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border: 1px solid #ddd;
   background: white;
   border-radius: 4px;
@@ -203,6 +204,7 @@ function handleClearSearch() {
   align-items: center;
   justify-content: center;
   transition: all 0.2s ease;
+  padding: 0;
 }
 
 .control-btn:hover {
@@ -214,11 +216,9 @@ function handleClearSearch() {
   transform: scale(0.95);
 }
 
-.icon {
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
-  line-height: 1;
+.control-btn :deep(svg) {
+  stroke: #333;
+  stroke-width: 2;
 }
 
 .zoom-display {

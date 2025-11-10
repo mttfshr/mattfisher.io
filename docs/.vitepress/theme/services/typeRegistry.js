@@ -1,7 +1,9 @@
+import { typeIcons } from '@utils/iconRegistry.js'
+
 export const TYPE_REGISTRY = {
   video: {
     label: 'Video',
-    icon: '▶',
+    icon: typeIcons.video,
     requiredFields: ['vimeo_id', 'duration', 'thumbnail'],
     optionalFields: ['platform'],
     validate: (data) => {
@@ -20,7 +22,7 @@ export const TYPE_REGISTRY = {
 
   image: {
     label: 'Image',
-    icon: '🖼️',
+    icon: typeIcons.image,
     requiredFields: ['image_url', 'width', 'height', 'alt_text'],
     optionalFields: [],
     validate: (data) => {
@@ -39,7 +41,7 @@ export const TYPE_REGISTRY = {
 
   sound: {
     label: 'Sound Clip',
-    icon: '🔊',
+    icon: typeIcons.sound,
     requiredFields: ['audio_url', 'duration'],
     optionalFields: ['waveform_url'],
     validate: (data) => {
@@ -55,7 +57,7 @@ export const TYPE_REGISTRY = {
 
   interactive: {
     label: 'Interactive',
-    icon: '⚡',
+    icon: typeIcons.interactive,
     requiredFields: ['embed_url', 'thumbnail', 'interaction_type'],
     optionalFields: ['width', 'height'],
     validate: (data) => {
@@ -78,7 +80,7 @@ export const TYPE_REGISTRY = {
 
   post: {
     label: 'Post',
-    icon: '📝',
+    icon: typeIcons.post,
     requiredFields: ['content', 'publish_date'],
     optionalFields: ['excerpt'],
     validate: (data) => {
@@ -94,7 +96,7 @@ export const TYPE_REGISTRY = {
 
   note: {
     label: 'Note',
-    icon: '📝',
+    icon: typeIcons.note,
     requiredFields: ['content', 'publish_date'],
     optionalFields: ['excerpt'],
     validate: (data) => {

@@ -3,7 +3,8 @@
     <!-- Back link -->
     <nav class="breadcrumb">
       <a href="/log/" class="back-link">
-        ← Back to Log
+        <ArrowLeft :size="16" />
+        Back to Log
       </a>
     </nav>
 
@@ -75,6 +76,7 @@ import { ref, computed, onMounted } from 'vue';
 import { useData } from 'vitepress';
 import { useDevMode } from '../../composables/useDevMode.js';
 import { marked } from 'marked';
+import { ArrowLeft } from 'lucide-vue-next';
 import LogEditor from './LogEditor.vue';
 
 const props = defineProps({
@@ -214,7 +216,7 @@ function handleDeleted(id) {
   font-size: 0.9rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.5rem;
 }
 
 .back-link:hover {

@@ -2,7 +2,7 @@
   <div class="item-card" :class="`item-card--${item.type}`">
     <!-- Type indicator -->
     <div class="item-card__type-indicator">
-      <span class="item-card__icon">{{ typeIcon }}</span>
+      <component :is="typeIcon" class="item-card__icon" :size="20" :stroke-width="2" />
       <span class="item-card__type-label">{{ item.type }}</span>
     </div>
     
@@ -33,6 +33,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { getTypeIcon } from '@utils/iconRegistry.js';
 import VideoPreview from './VideoPreview.vue';
 import ImagePreview from './ImagePreview.vue';
 import SoundPreview from './SoundPreview.vue';
@@ -41,9 +42,9 @@ import PostPreview from './PostPreview.vue';
 import NotePreview from './NotePreview.vue';
 
 const props = defineProps({
-  item: { 
-    type: Object, 
-    required: true 
+  item: {
+    type: Object,
+    required: true
   }
 });
 
@@ -61,20 +62,8 @@ const typeComponents = {
   log: PostPreview    // Logs use post preview
 };
 
-// Type indicator icons
-const typeIcons = {
-  video: '🎬',
-  image: '🖼️',
-  sound: '🎵',
-  interactive: '🎮',
-  post: '📝',
-  note: '📄',
-  pin: '📌',
-  log: '📆'
-};
-
 const typeComponent = computed(() => typeComponents[props.item.type]);
-const typeIcon = computed(() => typeIcons[props.item.type]);
+const typeIcon = computed(() => getTypeIcon(props.item.type));
 </script>
 
 
@@ -104,7 +93,11 @@ const typeIcon = computed(() => typeIcons[props.item.type]);
 }
 
 .item-card__icon {
-  font-size: 1.25rem;
+  color: var(--vp-c-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .item-card__type-label {

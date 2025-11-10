@@ -2,7 +2,9 @@
   <div class="log-editor">
     <div class="editor-header">
       <h2>{{ isEditMode ? 'Edit Log Entry' : 'Create Log Entry' }}</h2>
-      <button class="close-button" @click="handleClose">✕</button>
+      <button class="close-button" @click="handleClose">
+        <X :size="20" />
+      </button>
     </div>
 
     <form class="editor-form" @submit.prevent="handleSubmit">
@@ -92,7 +94,7 @@
               @click="removeTag(index)"
               :disabled="isSubmitting"
             >
-              ×
+              <X :size="14" />
             </button>
           </span>
         </div>
@@ -163,6 +165,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue';
+import { X } from 'lucide-vue-next';
 
 const props = defineProps({
   entry: {
@@ -375,11 +378,12 @@ function hasUnsavedChanges() {
 .close-button {
   background: none;
   border: none;
-  font-size: 1.5rem;
   color: var(--vp-c-text-2);
   cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  line-height: 1;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 4px;
   transition: all 0.2s ease;
 }
@@ -480,8 +484,8 @@ function hasUnsavedChanges() {
   cursor: pointer;
   padding: 0;
   margin-left: 0.25rem;
-  font-size: 1.2rem;
-  line-height: 1;
+  display: flex;
+  align-items: center;
   opacity: 0.7;
   transition: opacity 0.2s ease;
 }

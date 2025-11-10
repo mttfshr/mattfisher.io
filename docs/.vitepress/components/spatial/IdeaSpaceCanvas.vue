@@ -37,25 +37,6 @@
       </div>
     </div>
 
-    <CanvasControls
-      :scale="scale"
-      :thumbnail-size="thumbnailSize"
-      :show-size-control="true"
-      :show-search="true"
-      :collection-id="selectedCollectionId ? parseInt(selectedCollectionId) : null"
-      :search-results="searchResults"
-      :is-searching="isSearching"
-      :search-duration="searchDuration"
-      @zoom-in="zoomIn"
-      @zoom-out="zoomOut"
-      @reset-view="resetView"
-      @recenter="recenterView"
-      @zoom-to="zoomTo"
-      @size-change="handleSizeChange"
-      @search="handleSearch"
-      @clear-search="handleClearSearch"
-    />
-
     <div class="canvas-wrapper">
       <v-stage
         ref="stageRef"
@@ -81,7 +62,7 @@
             :x="getItemPosition(item.id).x"
             :y="getItemPosition(item.id).y"
             :z-index="getItemPosition(item.id).zIndex"
-            :size="getItemSize(item.id)"
+            :scale="getItemPosition(item.id).scale"
             :selected="selectedItemId === item.id || selectedItems.has(item.id)"
             :highlighted="highlightedItemId === item.id"
             :dev-mode="devMode"
@@ -172,22 +153,11 @@
       :visible="showKeyboardHelp"
       @close="showKeyboardHelp = false"
     />
-
-    <!-- Help Button -->
-    <button
-      class="help-button"
-      @click="showKeyboardHelp = !showKeyboardHelp"
-      title="Keyboard shortcuts (?)"
-      aria-label="Show keyboard shortcuts"
-    >
-      ?
-    </button>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive, computed, onMounted, watch, nextTick } from 'vue'
-import CanvasControls from './CanvasControls.vue'
 import IdeaThumbnail from './IdeaThumbnail.vue'
 import ItemDetailOverlay from './ItemDetailOverlay.vue'
 import SearchResults from './SearchResults.vue'
@@ -197,9 +167,11 @@ import ToastContainer from '../ToastContainer.vue'
 import KeyboardShortcutsHelp from './KeyboardShortcutsHelp.vue'
 import { useToast } from '../../composables/useToast.js'
 import { isDevMode } from '../../composables/useDevMode.js'
+import { useSpatialControls } from '../../composables/useSpatialControls.js'
 
 const { success, error, info } = useToast()
 const devMode = isDevMode()
+const spatialControls = useSpatialControls()
 
 const props = defineProps({
   collectionId: {
@@ -237,7 +209,7 @@ const collections = ref([])
 const selectedCollectionId = ref(props.collectionId || '')
 const currentCollection = ref(null)
 const items = ref([])
-const positions = ref(new Map()) // itemId -> {x, y, zIndex, size}
+const positions = ref(new Map()) // itemId -> {x, y, zIndex, scale}
 const selectedItemId = ref(null)
 const selectedItems = ref(new Set()) // Multi-select state (Spec 015 Phase 2)
 const thumbnailSize = ref(150) // Default size for thumbnails (now per-item)
@@ -299,6 +271,26 @@ const ZOOM_STEP = 0.1
 const MIN_ZOOM = 0.1
 const MAX_ZOOM = 2.0
 const CULLING_MARGIN = 0.2 // 20% margin around viewport
+const BASE_WIDTH = 150 // Base width for thumbnails
+
+/**
+ * Calculate dimensions for an item based on its aspect ratio and scale
+ */
+function calculateDimensions(item, itemScale) {
+  const thumbWidth = item.data?.thumbnail_width
+  const thumbHeight = item.data?.thumbnail_height
+
+  // Calculate aspect ratio (default to square if not available)
+  const aspectRatio = (thumbWidth && thumbHeight && thumbHeight > 0)
+    ? thumbWidth / thumbHeight
+    : 1.0
+
+  // Calculate dimensions
+  const width = BASE_WIDTH * itemScale
+  const height = width / aspectRatio
+
+  return { width, height }
+}
 
 // Computed
 const visibleItems = computed(() => {
@@ -322,19 +314,16 @@ const visibleItems = computed(() => {
   viewportBounds.top -= marginY
   viewportBounds.bottom += marginY
 
-  // Item dimensions (from IdeaThumbnail.vue)
-  const ITEM_WIDTH = 150
-  const ITEM_HEIGHT = 150
-
   // Filter items within viewport
   return items.value.filter(item => {
     const pos = getItemPosition(item.id)
+    const dims = calculateDimensions(item, pos.scale)
 
     // Check if item intersects with viewport bounds
     return !(
-      pos.x + ITEM_WIDTH < viewportBounds.left ||
+      pos.x + dims.width < viewportBounds.left ||
       pos.x > viewportBounds.right ||
-      pos.y + ITEM_HEIGHT < viewportBounds.top ||
+      pos.y + dims.height < viewportBounds.top ||
       pos.y > viewportBounds.bottom
     )
   })
@@ -399,14 +388,14 @@ async function loadCollection() {
       `/api/collections/${selectedCollectionId.value}/positions`
     )
 
-    // Convert to Map for fast lookup (including size)
+    // Convert to Map for fast lookup (including scale)
     const posMap = new Map()
     savedPositions.forEach(pos => {
       posMap.set(pos.itemId, {
         x: pos.x,
         y: pos.y,
         zIndex: pos.zIndex,
-        size: pos.size || 150 // Default to 150 if not set
+        scale: pos.scale || 1.0 // Default to 1.0 if not set
       })
     })
 
@@ -415,7 +404,7 @@ async function loadCollection() {
     items.value.forEach(item => {
       if (!posMap.has(item.id)) {
         const pos = getGridPosition(nextSlot)
-        posMap.set(item.id, { x: pos.x, y: pos.y, zIndex: 0, size: 150 })
+        posMap.set(item.id, { x: pos.x, y: pos.y, zIndex: 0, scale: 1.0 })
         nextSlot++
       }
     })
@@ -485,18 +474,7 @@ function enableLayerCaching() {
  * Get position for an item (with fallback to origin)
  */
 function getItemPosition(itemId) {
-  return positions.value.get(itemId) || { x: 0, y: 0, zIndex: 0, size: 150 }
-}
-
-/**
- * Get size for an item
- */
-function getItemSize(itemId) {
-  const pos = positions.value.get(itemId)
-  const size = pos ? pos.size : 150
-  // Uncomment for debugging:
-  // console.log('getItemSize for', itemId, ':', size)
-  return size
+  return positions.value.get(itemId) || { x: 0, y: 0, zIndex: 0, scale: 1.0 }
 }
 
 /**
@@ -521,12 +499,12 @@ function handleDragEnd(event) {
   saveToHistory()
 
   // Optimistic update - immediately update UI
-  const currentPos = positions.value.get(itemId) || { zIndex: 0 }
+  const currentPos = positions.value.get(itemId) || { zIndex: 0, scale: 1.0 }
   positions.value.set(itemId, {
     x,
     y,
     zIndex: currentPos.zIndex,
-    size: currentPos.size || 150
+    scale: currentPos.scale
   })
 
   // Debounced DB save (300ms)
@@ -542,7 +520,7 @@ function handleDragEnd(event) {
         x,
         y,
         zIndex: currentPos.zIndex,
-        size: currentPos.size || 150
+        scale: currentPos.scale
       })
     } catch (error) {
       console.error('Error saving position:', error)
@@ -551,12 +529,12 @@ function handleDragEnd(event) {
 }
 
 /**
- * Handle item resize - save size with debouncing
+ * Handle item resize - save scale with debouncing
  */
 function handleResize(event) {
-  const { itemId, size } = event
+  const { itemId, scale } = event
 
-  console.log('IdeaSpaceCanvas handleResize:', itemId, size)
+  console.log('IdeaSpaceCanvas handleResize:', itemId, scale)
 
   // Save to history for undo/redo
   saveToHistory()
@@ -568,7 +546,7 @@ function handleResize(event) {
   const newPositions = new Map(positions.value)
   newPositions.set(itemId, {
     ...currentPos,
-    size
+    scale
   })
   positions.value = newPositions
 
@@ -588,11 +566,11 @@ function handleResize(event) {
         x: currentPos.x,
         y: currentPos.y,
         zIndex: currentPos.zIndex,
-        size
+        scale
       })
-      console.log('Size saved to DB:', itemId, size)
+      console.log('Scale saved to DB:', itemId, scale)
     } catch (error) {
-      console.error('Error saving size:', error)
+      console.error('Error saving scale:', error)
     }
   }, 300)
 }
@@ -1208,7 +1186,7 @@ async function bulkSavePositions() {
       x: pos.x,
       y: pos.y,
       zIndex: pos.zIndex,
-      size: pos.size || 150
+      scale: pos.scale || 1.0
     }))
 
     await postJSON('/api/positions/bulk', {
@@ -1319,6 +1297,16 @@ onMounted(() => {
   loadCollections() // Load all collections first
   resizeCanvas()
 
+  // Register spatial control handlers
+  spatialControls.registerHandlers({
+    zoomIn,
+    zoomOut,
+    resetView,
+    zoomTo,
+    search: handleSearch,
+    toggleHelp: () => { showKeyboardHelp.value = !showKeyboardHelp.value }
+  })
+
   // Add event listeners
   window.addEventListener('resize', resizeCanvas)
   window.addEventListener('keydown', handleKeyDown)
@@ -1332,6 +1320,16 @@ onMounted(() => {
     if (savePositionTimer) clearTimeout(savePositionTimer)
     if (saveViewportTimer) clearTimeout(saveViewportTimer)
   }
+})
+
+// Watch for scale changes and update spatial controls
+watch(scale, (newScale) => {
+  spatialControls.updateScale(newScale)
+})
+
+// Watch for help visibility changes
+watch(showKeyboardHelp, (visible) => {
+  spatialControls.updateHelpVisibility(visible)
 })
 
 // Watch for collection changes
@@ -1493,37 +1491,5 @@ watch(() => props.collectionId, (newId) => {
 .collection-info .edit-link:hover {
   color: #357abd;
   text-decoration: underline;
-}
-
-/* Help Button */
-.help-button {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #4a90e2;
-  color: white;
-  border: none;
-  font-size: 24px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
-  transition: all 0.2s;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.help-button:hover {
-  background: #357abd;
-  transform: scale(1.1);
-  box-shadow: 0 6px 16px rgba(74, 144, 226, 0.5);
-}
-
-.help-button:active {
-  transform: scale(0.95);
 }
 </style>

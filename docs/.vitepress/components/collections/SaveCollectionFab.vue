@@ -29,7 +29,9 @@
       <div class="modal-content" @click.stop>
         <div class="modal-header">
           <h3>Save as Collection</h3>
-          <button @click="showModal = false" class="close-btn">✕</button>
+          <button @click="showModal = false" class="close-btn">
+            <X :size="20" />
+          </button>
         </div>
 
         <div class="modal-body">
@@ -95,6 +97,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue';
+import { X } from 'lucide-vue-next';
 import { collectionAPI } from '../../api/collectionAPI.js';
 import TagQueryBuilder from './TagQueryBuilder.vue';
 
@@ -247,7 +250,6 @@ function showStatus(message, type) {
 .close-btn {
   background: transparent;
   border: none;
-  font-size: 1.5rem;
   color: var(--vp-c-text-3);
   cursor: pointer;
   padding: 0;

@@ -5,12 +5,12 @@
         <div class="overlay-content" @click.stop>
           <!-- Close button -->
           <button class="close-btn" @click="$emit('close')" title="Close (ESC)">
-            ×
+            <X :size="20" />
           </button>
 
           <!-- Item Header -->
           <div class="item-header">
-            <span class="type-icon">{{ typeIcon }}</span>
+            <component :is="TypeIconComponent" class="type-icon" :size="32" />
             <h2>{{ item.title }}</h2>
           </div>
 
@@ -32,7 +32,8 @@
               />
               <span class="toggle-slider"></span>
               <span class="toggle-text">
-                {{ isPublic ? '🌐 Public' : '🔒 Private' }}
+                <component :is="isPublic ? PublicIconComponent : PrivateIconComponent" :size="16" class="toggle-icon" />
+                {{ isPublic ? 'Public' : 'Private' }}
               </span>
             </label>
             <span class="toggle-hint">
@@ -55,7 +56,7 @@
                 <span v-if="collection.id === currentCollectionId" class="current-badge">
                   Current
                 </span>
-                <span v-else class="nav-icon">→</span>
+                <component v-else :is="ArrowRightIconComponent" :size="18" class="nav-icon" />
               </button>
             </div>
           </div>
@@ -70,7 +71,7 @@
               rel="noopener noreferrer"
               class="action-btn external-link"
             >
-              <span class="icon">🔗</span>
+              <component :is="LinkIconComponent" :size="18" class="icon" />
               Visit Source
             </a>
 
@@ -80,7 +81,7 @@
               class="action-btn view-details"
               @click="$emit('view-details', item.id)"
             >
-              <span class="icon">⤢</span>
+              <component :is="ExternalIconComponent" :size="18" class="icon" />
               View Details
             </button>
           </div>
@@ -93,6 +94,8 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { isDevMode } from '../../composables/useDevMode.js'
+import { getTypeIcon, statusIcons, actionIcons, navigationIcons } from '../../utils/iconRegistry.js'
+import { X } from 'lucide-vue-next'
 
 const props = defineProps({
   item: {
@@ -146,19 +149,15 @@ async function togglePublic() {
   }
 }
 
-const typeIcon = computed(() => {
-  const iconMap = {
-    video: '🎬',
-    image: '🖼️',
-    sound: '🎵',
-    interactive: '🎮',
-    post: '📝',
-    note: '📄',
-    pin: '📌',
-    log: '📅'
-  }
-  return iconMap[props.item.type] || '📋'
+const TypeIconComponent = computed(() => {
+  return getTypeIcon(props.item.type)
 })
+
+const PublicIconComponent = computed(() => statusIcons.public)
+const PrivateIconComponent = computed(() => statusIcons.private)
+const LinkIconComponent = actionIcons.link
+const ExternalIconComponent = actionIcons.external
+const ArrowRightIconComponent = navigationIcons.forward
 
 const itemTags = computed(() => {
   if (props.item.data && Array.isArray(props.item.data.tags)) {
@@ -240,8 +239,6 @@ watch(() => props.visible, (newVal) => {
   background: #f5f5f5;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 24px;
-  line-height: 1;
   color: #666;
   transition: all 0.2s ease;
   display: flex;
@@ -262,7 +259,10 @@ watch(() => props.visible, (newVal) => {
 }
 
 .type-icon {
-  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4a90e2;
 }
 
 .item-header h2 {
@@ -337,9 +337,18 @@ watch(() => props.visible, (newVal) => {
 }
 
 .toggle-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
   font-weight: 600;
   color: #333;
+}
+
+.toggle-icon {
+  display: flex;
+  align-items: center;
+  color: #666;
 }
 
 .toggle-hint {
@@ -407,8 +416,9 @@ watch(() => props.visible, (newVal) => {
 }
 
 .nav-icon {
+  display: flex;
+  align-items: center;
   color: #999;
-  font-size: 18px;
 }
 
 .actions-section {
@@ -451,7 +461,8 @@ watch(() => props.visible, (newVal) => {
 }
 
 .icon {
-  font-size: 18px;
+  display: flex;
+  align-items: center;
 }
 
 /* Transitions */

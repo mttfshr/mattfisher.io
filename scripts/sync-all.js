@@ -15,10 +15,10 @@ import { spawn } from 'child_process';
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 
-const spotifyMax = parseInt(args.find(arg => arg.startsWith('--spotify-max='))?.split('=')[1]) || 50;
-const vimeoMax = parseInt(args.find(arg => arg.startsWith('--vimeo-max='))?.split('=')[1]) || 50;
-const youtubeMax = parseInt(args.find(arg => arg.startsWith('--youtube-max='))?.split('=')[1]) || 50;
-const pinterestMax = parseInt(args.find(arg => arg.startsWith('--pinterest-max='))?.split('=')[1]) || 25;
+const spotifyMax = parseInt(args.find(arg => arg.startsWith('--spotify-max='))?.split('=')[1]) || 500;
+const vimeoMax = parseInt(args.find(arg => arg.startsWith('--vimeo-max='))?.split('=')[1]) || 500;
+const youtubeMax = parseInt(args.find(arg => arg.startsWith('--youtube-max='))?.split('=')[1]) || 500;
+const pinterestMax = parseInt(args.find(arg => arg.startsWith('--pinterest-max='))?.split('=')[1]) || 250;
 
 console.log('=== Sync All Platforms ===');
 console.log(`Mode: ${dryRun ? 'DRY RUN' : 'LIVE'}`);

@@ -29,17 +29,53 @@ export async function handleAPIRequest(req, res) {
       return;
     }
 
-    // TODO: Implement createCollection in collectionService if needed
-    // if (path === '/api/collections' && req.method === 'POST') {
-    //   let body = '';
-    //   req.on('data', chunk => { body += chunk; });
-    //   req.on('end', () => {
-    //     const data = JSON.parse(body);
-    //     const result = collectionService.createCollection(data);
-    //     res.end(JSON.stringify(result));
-    //   });
-    //   return;
-    // }
+    // Create collection
+    if (path === '/api/collections' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', () => {
+        try {
+          const data = JSON.parse(body);
+          const result = collectionService.createCollection(data);
+          res.end(JSON.stringify({ success: true, collection: result }));
+        } catch (error) {
+          res.statusCode = 400;
+          res.end(JSON.stringify({ success: false, error: error.message }));
+        }
+      });
+      return;
+    }
+
+    // Update collection
+    if (path.match(/^\/api\/collections\/\d+$/) && req.method === 'PUT') {
+      const id = parseInt(path.split('/')[3]);
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', () => {
+        try {
+          const data = JSON.parse(body);
+          const result = collectionService.updateCollection(id, data);
+          res.end(JSON.stringify({ success: true, collection: result }));
+        } catch (error) {
+          res.statusCode = 400;
+          res.end(JSON.stringify({ success: false, error: error.message }));
+        }
+      });
+      return;
+    }
+
+    // Delete collection
+    if (path.match(/^\/api\/collections\/\d+$/) && req.method === 'DELETE') {
+      const id = parseInt(path.split('/')[3]);
+      try {
+        collectionService.deleteCollection(id);
+        res.end(JSON.stringify({ success: true, id }));
+      } catch (error) {
+        res.statusCode = 400;
+        res.end(JSON.stringify({ success: false, error: error.message }));
+      }
+      return;
+    }
 
     if (path === '/api/collections/public' && req.method === 'GET') {
       const collections = collectionService.getPublicCollections();
@@ -51,7 +87,14 @@ export async function handleAPIRequest(req, res) {
       const id = parseInt(path.split('/')[3]);
       // In dev mode, show all items (public and private)
       const items = collectionService.getCollectionItems(id, { publicOnly: false });
-      res.end(JSON.stringify(items));
+
+      // Parse JSON data field for each item
+      const parsedItems = items.map(item => ({
+        ...item,
+        data: JSON.parse(item.data || '{}')
+      }));
+
+      res.end(JSON.stringify(parsedItems));
       return;
     }
 
@@ -62,7 +105,14 @@ export async function handleAPIRequest(req, res) {
         const { tagQuery } = JSON.parse(body);
         // In dev mode, show all items (public and private)
         const items = collectionService.getItemsByTagQuery(tagQuery, { publicOnly: false });
-        res.end(JSON.stringify(items));
+
+        // Parse JSON data field for each item
+        const parsedItems = items.map(item => ({
+          ...item,
+          data: JSON.parse(item.data || '{}')
+        }));
+
+        res.end(JSON.stringify(parsedItems));
       });
       return;
     }
@@ -88,13 +138,13 @@ export async function handleAPIRequest(req, res) {
       return;
     }
 
-    // Save position (with size support)
+    // Save position (with scale support)
     if (path === '/api/positions' && req.method === 'POST') {
       let body = '';
       req.on('data', chunk => { body += chunk; });
       req.on('end', () => {
-        const { collectionId, itemId, x, y, zIndex, size } = JSON.parse(body);
-        const result = spatialService.savePosition(collectionId, itemId, x, y, zIndex, size);
+        const { collectionId, itemId, x, y, zIndex, scale } = JSON.parse(body);
+        const result = spatialService.savePosition(collectionId, itemId, x, y, zIndex, scale);
         res.end(JSON.stringify(result));
       });
       return;

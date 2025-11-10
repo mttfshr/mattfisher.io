@@ -12,7 +12,7 @@
             class="btn btn-primary"
             title="Add tags to selected items"
           >
-            <span class="icon">+</span>
+            <component :is="PlusIconComponent" :size="18" class="icon" />
             Add Tags
           </button>
 
@@ -21,7 +21,7 @@
             class="btn btn-danger"
             title="Remove tags from selected items"
           >
-            <span class="icon">−</span>
+            <component :is="MinusIconComponent" :size="18" class="icon" />
             Remove Tags
           </button>
 
@@ -30,7 +30,7 @@
             class="btn btn-success"
             title="Make selected items public"
           >
-            <span class="icon">🌐</span>
+            <component :is="PublicIconComponent" :size="18" class="icon" />
             Make Public
           </button>
 
@@ -39,7 +39,7 @@
             class="btn btn-warning"
             title="Make selected items private"
           >
-            <span class="icon">🔒</span>
+            <component :is="PrivateIconComponent" :size="18" class="icon" />
             Make Private
           </button>
 
@@ -48,7 +48,7 @@
             class="btn btn-secondary"
             title="Clear selection"
           >
-            <span class="icon">✕</span>
+            <component :is="CloseIconComponent" :size="18" class="icon" />
             Clear
           </button>
         </div>
@@ -59,6 +59,8 @@
 
 <script setup>
 import { computed } from 'vue'
+import { statusIcons, actionIcons } from '../../utils/iconRegistry.js'
+import { Plus, Minus } from 'lucide-vue-next'
 
 const props = defineProps({
   selectedItems: {
@@ -70,6 +72,13 @@ const props = defineProps({
 const emit = defineEmits(['add-tags', 'remove-tags', 'make-public', 'make-private', 'clear'])
 
 const selectedCount = computed(() => props.selectedItems.size)
+
+// Icon components
+const PlusIconComponent = Plus
+const MinusIconComponent = Minus
+const PublicIconComponent = statusIcons.public
+const PrivateIconComponent = statusIcons.private
+const CloseIconComponent = actionIcons.close
 </script>
 
 <style scoped>
@@ -128,8 +137,8 @@ const selectedCount = computed(() => props.selectedItems.size)
 }
 
 .btn .icon {
-  font-size: 18px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
 }
 
 .btn-primary {

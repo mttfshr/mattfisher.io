@@ -75,13 +75,13 @@
             <option value="group">Group</option>
           </select>
           
-          <button 
+          <button
             @click="removeOperand(index)"
             class="btn-remove-small"
             type="button"
             :disabled="operands.length <= 1"
           >
-            ✕
+            <X :size="20" />
           </button>
         </div>
 
@@ -113,6 +113,7 @@
 
 <script setup>
 import { ref, watch, onMounted, defineOptions } from 'vue';
+import { X } from 'lucide-vue-next';
 import TagInput from './TagInput.vue';
 
 // Define component name for recursive self-reference
@@ -396,9 +397,11 @@ watch(() => props.modelValue, (newVal) => {
   color: var(--vp-c-text-3);
   border: 1px solid var(--vp-c-divider);
   border-radius: 4px;
-  font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-remove-small:hover:not(:disabled) {

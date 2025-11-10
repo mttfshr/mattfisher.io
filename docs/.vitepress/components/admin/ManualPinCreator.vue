@@ -70,7 +70,9 @@
           <div v-if="book.coverUrl" class="book-cover">
             <img :src="book.coverUrl" :alt="book.title" />
           </div>
-          <div v-else class="book-cover placeholder">📚</div>
+          <div v-else class="book-cover placeholder">
+            <BookMarked :size="64" />
+          </div>
           <div class="book-info">
             <h4>{{ book.title }}</h4>
             <p v-if="book.authors.length > 0" class="author">
@@ -119,7 +121,7 @@
             class="star-btn"
             :class="{ active: star <= (bookDetails.rating || 0) }"
           >
-            ⭐
+            <Star :size="20" :fill="star <= (bookDetails.rating || 0) ? 'currentColor' : 'none'" />
           </button>
           <button
             v-if="bookDetails.rating"
@@ -164,6 +166,7 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
+import { BookMarked, Star } from 'lucide-vue-next'
 import { useToast } from '../../composables/useToast.js'
 
 const { success, error, info } = useToast()
@@ -424,7 +427,10 @@ h2 {
 
 .book-cover.placeholder {
   background: #f3f4f6;
-  font-size: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
 }
 
 .book-info h4 {
@@ -531,10 +537,14 @@ h2 {
 .star-btn {
   background: none;
   border: none;
-  font-size: 24px;
   cursor: pointer;
   opacity: 0.3;
   transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  color: #f59e0b;
 }
 
 .star-btn.active {

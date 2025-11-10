@@ -15,42 +15,11 @@
   <div :class="['collection-list-view', `view-mode-${viewMode}`]">
     <!-- Grid View -->
     <div v-if="viewMode === 'grid'" class="grid-layout">
-      <div
+      <ItemThumbnailCard
         v-for="item in items"
         :key="item.id"
-        class="item-card"
-      >
-        <div class="item-header">
-          <span class="item-type">{{ item.type }}</span>
-          <a 
-            :href="`/items/${item.slug}`"
-            class="item-link"
-            :title="`View ${item.data.title || 'item'}`"
-          >
-            {{ item.data.title || 'Untitled' }}
-          </a>
-        </div>
-        
-        <div v-if="item.data.tags && item.data.tags.length > 0" class="item-tags">
-          <span
-            v-for="tag in item.data.tags"
-            :key="tag"
-            class="tag"
-          >
-            {{ tag }}
-          </span>
-        </div>
-        
-        <div v-if="item.data.description" class="item-description">
-          {{ item.data.description }}
-        </div>
-        
-        <div class="item-footer">
-          <span class="item-date">
-            {{ formatDate(item.created_at) }}
-          </span>
-        </div>
-      </div>
+        :item="item"
+      />
     </div>
     
     <!-- List View -->
@@ -60,9 +29,23 @@
         :key="item.id"
         class="item-row"
       >
+        <!-- Thumbnail (small) -->
+        <a
+          v-if="item.data.thumbnail"
+          :href="`/items/${item.slug}`"
+          class="item-thumbnail-small"
+        >
+          <img
+            :src="item.data.thumbnail"
+            :alt="item.data.title || 'Item thumbnail'"
+            loading="lazy"
+            @error="handleImageError"
+          />
+        </a>
+
         <div class="item-main">
           <span class="item-type-badge">{{ item.type }}</span>
-          <a 
+          <a
             :href="`/items/${item.slug}`"
             class="item-title"
           >
@@ -100,6 +83,7 @@
 
 <script setup>
 import { defineProps } from 'vue';
+import ItemThumbnailCard from '../items/ItemThumbnailCard.vue';
 
 const props = defineProps({
   items: {
@@ -119,11 +103,20 @@ const props = defineProps({
 const formatDate = (dateString) => {
   if (!dateString) return 'No date';
   const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', { 
-    year: 'numeric', 
-    month: 'short', 
-    day: 'numeric' 
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
   });
+};
+
+/**
+ * Handle image load errors - show placeholder
+ */
+const handleImageError = (event) => {
+  console.warn(`Failed to load thumbnail: ${event.target.src}`);
+  const img = event.target;
+  img.style.display = 'none';
 };
 </script>
 
@@ -135,93 +128,11 @@ const formatDate = (dateString) => {
 /* Grid Layout */
 .grid-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: min-content;
+  gap: 1.25rem;
   margin: 2rem 0;
-}
-
-.item-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  transition: all 0.2s;
-}
-
-.item-card:hover {
-  border-color: var(--vp-c-brand);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.item-header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.item-type {
-  display: inline-block;
-  padding: 0.25rem 0.5rem;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand);
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  width: fit-content;
-}
-
-.item-link {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-  text-decoration: none;
-}
-
-.item-link:hover {
-  color: var(--vp-c-brand);
-  text-decoration: underline;
-}
-
-.item-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.tag {
-  padding: 0.25rem 0.5rem;
-  background: var(--vp-c-bg-mute);
-  border-radius: 4px;
-  font-size: 0.8125rem;
-  color: var(--vp-c-text-2);
-}
-
-.item-description {
-  font-size: 0.875rem;
-  color: var(--vp-c-text-2);
-  line-height: 1.5;
-  margin-bottom: 0.75rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.item-footer {
-  margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.item-date {
-  font-size: 0.8125rem;
-  color: var(--vp-c-text-3);
+  align-items: start;
 }
 
 /* List Layout */
@@ -246,6 +157,29 @@ const formatDate = (dateString) => {
 .item-row:hover {
   border-color: var(--vp-c-brand);
   background: var(--vp-c-bg-mute);
+}
+
+/* Thumbnail (small for list view) */
+.item-thumbnail-small {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--vp-c-bg-mute);
+  flex-shrink: 0;
+}
+
+.item-thumbnail-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.item-row:hover .item-thumbnail-small img {
+  transform: scale(1.1);
 }
 
 .item-main {
@@ -327,19 +261,20 @@ const formatDate = (dateString) => {
 /* Responsive */
 @media (max-width: 768px) {
   .grid-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
   }
-  
+
   .item-row {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.75rem;
   }
-  
+
   .item-main {
     width: 100%;
   }
-  
+
   .item-tags-inline {
     flex-wrap: wrap;
   }

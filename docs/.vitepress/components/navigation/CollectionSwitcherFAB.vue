@@ -6,8 +6,8 @@
       @click="toggleExpanded"
       aria-label="Switch collection"
     >
-      <span class="fab-icon" v-if="!isExpanded">📁</span>
-      <span class="fab-icon fab-icon-close" v-else>✕</span>
+      <Folder v-if="!isExpanded" :size="24" class="fab-icon" />
+      <X v-else :size="20" class="fab-icon fab-icon-close" />
     </button>
 
     <transition name="fab-menu">
@@ -24,7 +24,7 @@
             class="fab-option"
             :class="{ 'active': currentCollectionSlug === collection.slug }"
           >
-            <span class="fab-option-icon">{{ getCollectionIcon(collection) }}</span>
+            <component :is="getCollectionIcon(collection.name)" :size="18" class="fab-option-icon" />
             <span class="fab-option-label">{{ collection.name }}</span>
           </a>
 
@@ -41,6 +41,8 @@
 import { ref, computed } from 'vue';
 import { useRoute } from 'vitepress';
 import { data as collectionsData } from '../../loaders/collections.data.js';
+import { Folder, X } from 'lucide-vue-next';
+import { getCollectionIcon } from '../../utils/iconRegistry.js';
 
 const props = defineProps({
   currentCollectionSlug: {
@@ -60,23 +62,6 @@ function toggleExpanded() {
 const availableCollections = computed(() => {
   return collectionsData.collections || [];
 });
-
-// Simple icon mapping based on collection name or tags
-function getCollectionIcon(collection) {
-  const name = collection.name.toLowerCase();
-
-  // Common collection types
-  if (name.includes('music') || name.includes('sound')) return '🎵';
-  if (name.includes('video') || name.includes('film')) return '🎬';
-  if (name.includes('photo') || name.includes('image')) return '📷';
-  if (name.includes('code') || name.includes('dev')) return '💻';
-  if (name.includes('art') || name.includes('design')) return '🎨';
-  if (name.includes('book') || name.includes('read')) return '📚';
-  if (name.includes('note') || name.includes('writing')) return '📝';
-
-  // Default
-  return '📂';
-}
 </script>
 
 <style scoped>
@@ -111,12 +96,15 @@ function getCollectionIcon(collection) {
 }
 
 .fab-icon {
-  font-size: 24px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .fab-icon-close {
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Expanded Menu */
@@ -178,10 +166,10 @@ function getCollectionIcon(collection) {
 }
 
 .fab-option-icon {
-  font-size: 18px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-width: 20px;
-  text-align: center;
 }
 
 .fab-option-label {
@@ -236,10 +224,6 @@ function getCollectionIcon(collection) {
     height: 48px;
   }
 
-  .fab-icon {
-    font-size: 20px;
-  }
-
   .fab-menu {
     min-width: 200px;
     max-width: 240px;
@@ -251,10 +235,6 @@ function getCollectionIcon(collection) {
 
   .fab-option {
     padding: 0.625rem 0.875rem;
-  }
-
-  .fab-option-icon {
-    font-size: 16px;
   }
 
   .fab-option-label {

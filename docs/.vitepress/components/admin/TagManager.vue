@@ -14,7 +14,9 @@
           placeholder="Search tags..."
           class="search-input"
         />
-        <span class="search-icon">🔍</span>
+        <span class="search-icon">
+          <component :is="actionIcons.search" :size="18" />
+        </span>
       </div>
 
       <div class="action-buttons">
@@ -88,14 +90,14 @@
             class="btn-icon"
             title="View items with this tag"
           >
-            👁️
+            <component :is="statusIcons.visible" :size="18" />
           </button>
           <button
             @click.stop="renameTag(tagInfo.name)"
             class="btn-icon"
             title="Rename tag"
           >
-            ✏️
+            <component :is="actionIcons.edit" :size="18" />
           </button>
           <button
             @click.stop="deleteTag(tagInfo.name, tagInfo.count)"
@@ -103,7 +105,7 @@
             title="Delete tag"
             :disabled="tagInfo.count > 0"
           >
-            🗑️
+            <component :is="actionIcons.delete" :size="18" />
           </button>
         </div>
 
@@ -159,6 +161,7 @@ import RenameTagModal from './RenameTagModal.vue'
 import ToastContainer from '../ToastContainer.vue'
 import { useToast } from '../../composables/useToast.js'
 import { findSimilarTags } from '../../utils/tagUtils.js'
+import { actionIcons, statusIcons } from '../../utils/iconRegistry.js'
 
 const { success, error, info } = useToast()
 
@@ -403,6 +406,10 @@ onMounted(() => {
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
 }
 
 .action-buttons {
@@ -553,11 +560,14 @@ onMounted(() => {
 .btn-icon {
   background: none;
   border: none;
-  font-size: 18px;
   padding: 6px;
   cursor: pointer;
   border-radius: 4px;
   transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
 }
 
 .btn-icon:hover:not(:disabled) {

@@ -1,12 +1,13 @@
 <template>
   <div class="sound-preview">
     <div class="sound-preview__waveform">
-      <span class="sound-preview__icon">🎵</span>
+      <Music :size="40" class="sound-preview__icon" />
     </div>
-    
+
     <div class="sound-preview__controls">
       <button class="sound-preview__play-btn" @click.stop="$emit('click')">
-        ▶ Play
+        <Play :size="18" />
+        Play
       </button>
       <span v-if="item.data.duration" class="sound-preview__duration">
         {{ formatDuration(item.data.duration) }}
@@ -16,6 +17,8 @@
 </template>
 
 <script setup>
+import { Music, Play } from 'lucide-vue-next';
+
 defineProps({
   item: { type: Object, required: true }
 });
@@ -37,13 +40,16 @@ function formatDuration(seconds) {
 
 
 .sound-preview__waveform {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 1rem;
 }
 
 .sound-preview__icon {
-  font-size: 3rem;
+  color: var(--vp-c-text-2);
   opacity: 0.7;
+  flex-shrink: 0;
 }
 
 .sound-preview__controls {
@@ -62,6 +68,9 @@ function formatDuration(seconds) {
   cursor: pointer;
   font-weight: 600;
   transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .sound-preview__play-btn:hover {

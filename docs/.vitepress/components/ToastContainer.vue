@@ -36,7 +36,7 @@
 
           <!-- Close button -->
           <button class="toast-close" @click.stop="removeToast(toast.id)" aria-label="Close">
-            ×
+            <X :size="18" />
           </button>
         </div>
       </transition-group>
@@ -46,6 +46,7 @@
 
 <script setup>
 import { useToast } from '../composables/useToast.js'
+import { X } from 'lucide-vue-next'
 
 const { toasts, removeToast } = useToast()
 </script>
@@ -107,11 +108,12 @@ const { toasts, removeToast } = useToast()
   height: 24px;
   border: none;
   background: none;
-  font-size: 24px;
-  line-height: 1;
   color: #999;
   cursor: pointer;
   padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: color 0.2s;
 }
 

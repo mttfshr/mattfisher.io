@@ -9,9 +9,12 @@
         :style="{ backgroundImage: `url(${thumbnail})` }"
       >
         <!-- Fallback icon if no thumbnail -->
-        <span v-if="!thumbnail" class="collage-fallback">
-          {{ index === 0 ? collectionIcon : '📦' }}
-        </span>
+        <component
+          v-if="!thumbnail"
+          :is="index === 0 ? collectionIcon : packageIcon"
+          class="collage-fallback"
+          :size="fallbackIconSize"
+        />
       </div>
     </div>
 
@@ -29,6 +32,8 @@
 
 <script setup>
 import { computed } from 'vue';
+import { getCollectionIcon } from '@utils/iconRegistry.js';
+import { Package } from 'lucide-vue-next';
 
 const props = defineProps({
   item: {
@@ -38,20 +43,13 @@ const props = defineProps({
   }
 });
 
-// Get collection icon based on name
+// Get collection icon based on name using iconRegistry
 const collectionIcon = computed(() => {
-  const name = props.item.name?.toLowerCase() || '';
-
-  if (name.includes('music') || name.includes('sound')) return '🎵';
-  if (name.includes('video') || name.includes('film')) return '🎬';
-  if (name.includes('photo') || name.includes('image')) return '📷';
-  if (name.includes('code') || name.includes('dev')) return '💻';
-  if (name.includes('art') || name.includes('design')) return '🎨';
-  if (name.includes('book') || name.includes('read')) return '📚';
-  if (name.includes('note') || name.includes('writing')) return '📝';
-
-  return '📁';
+  return getCollectionIcon(props.item.name || '');
 });
+
+// Package icon for grid items
+const packageIcon = Package;
 
 // Extract thumbnails from collection items
 const thumbnails = computed(() => {
@@ -87,6 +85,13 @@ const collageClass = computed(() => {
 // Item count
 const itemCount = computed(() => {
   return props.item.data?.itemCount || props.item.data?.items?.length || 0;
+});
+
+// Icon sizes based on layout
+const fallbackIconSize = computed(() => {
+  const count = thumbnails.value.filter(t => t !== null).length;
+  // Larger icon for empty collections, smaller for grid items
+  return count === 0 ? 48 : 32;
 });
 </script>
 
@@ -205,12 +210,11 @@ const itemCount = computed(() => {
 
 /* Fallback icon for items without thumbnails */
 .collage-fallback {
-  font-size: 3rem;
   opacity: 0.3;
+  color: var(--vp-c-text-2);
 }
 
 .collage-empty .collage-fallback {
-  font-size: 4rem;
   opacity: 0.5;
 }
 
@@ -254,10 +258,6 @@ const itemCount = computed(() => {
 @media (max-width: 768px) {
   .collection-title {
     font-size: 1rem;
-  }
-
-  .collage-fallback {
-    font-size: 2.5rem;
   }
 }
 </style>

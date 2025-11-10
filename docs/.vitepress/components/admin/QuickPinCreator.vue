@@ -39,27 +39,37 @@
       <h3>Supported Formats</h3>
       <div class="examples-grid">
         <div class="example-card">
-          <div class="example-icon">📚</div>
+          <div class="example-icon">
+            <BookMarked :size="24" />
+          </div>
           <div class="example-title">Books (ISBN)</div>
           <code>9780142437247</code>
         </div>
         <div class="example-card">
-          <div class="example-icon">🎬</div>
+          <div class="example-icon">
+            <Film :size="24" />
+          </div>
           <div class="example-title">Movies (IMDb)</div>
           <code>tt0111161</code>
         </div>
         <div class="example-card">
-          <div class="example-icon">🎬</div>
+          <div class="example-icon">
+            <Film :size="24" />
+          </div>
           <div class="example-title">Movies (TMDB)</div>
           <code>tmdb:278</code>
         </div>
         <div class="example-card">
-          <div class="example-icon">🔗</div>
+          <div class="example-icon">
+            <Link :size="24" />
+          </div>
           <div class="example-title">Web URLs</div>
           <code>https://example.com</code>
         </div>
         <div class="example-card">
-          <div class="example-icon">⭐</div>
+          <div class="example-icon">
+            <Star :size="24" />
+          </div>
           <div class="example-title">GitHub Repos</div>
           <code>facebook/react</code>
         </div>
@@ -79,7 +89,7 @@
             <img :src="pin.thumbnail" :alt="pin.title" />
           </div>
           <div v-else class="pin-thumbnail placeholder">
-            {{ getPlatformEmoji(pin.platform) }}
+            <component :is="getPlatformIcon(pin.platform)" :size="20" />
           </div>
           <div class="pin-info">
             <h4>{{ pin.title }}</h4>
@@ -99,6 +109,8 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useToast } from '../../composables/useToast.js'
+import { BookMarked, Film, Link, Star } from 'lucide-vue-next'
+import { getPlatformIcon } from '../../utils/iconRegistry.js'
 
 const { success, error, info } = useToast()
 
@@ -190,16 +202,6 @@ async function createPin() {
   }
 }
 
-function getPlatformEmoji(platform) {
-  const emojis = {
-    book: '📚',
-    movie: '🎬',
-    github: '⭐',
-    youtube: '📺',
-    generic: '🔗'
-  }
-  return emojis[platform] || '📌'
-}
 </script>
 
 <style scoped>
@@ -337,8 +339,12 @@ h2 {
 }
 
 .example-icon {
-  font-size: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 32px;
   margin-bottom: 8px;
+  color: #374151;
 }
 
 .example-title {
@@ -407,7 +413,7 @@ h2 {
 
 .pin-thumbnail.placeholder {
   background: #f3f4f6;
-  font-size: 28px;
+  color: #6b7280;
 }
 
 .pin-info {

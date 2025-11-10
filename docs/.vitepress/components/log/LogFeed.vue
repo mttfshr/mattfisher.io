@@ -90,7 +90,8 @@
           :disabled="currentPage === 1"
           @click="goToPage(currentPage - 1)"
         >
-          ← Previous
+          <ArrowLeft :size="16" />
+          Previous
         </button>
 
         <span class="page-info">
@@ -102,7 +103,8 @@
           :disabled="currentPage === totalPages"
           @click="goToPage(currentPage + 1)"
         >
-          Next →
+          Next
+          <ArrowRight :size="16" />
         </button>
       </div>
     </div>
@@ -111,6 +113,7 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue';
+import { ArrowLeft, ArrowRight } from 'lucide-vue-next';
 import LogEditor from './LogEditor.vue';
 
 const props = defineProps({
@@ -364,6 +367,9 @@ function handleSaved(result) {
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .page-button:hover:not(:disabled) {

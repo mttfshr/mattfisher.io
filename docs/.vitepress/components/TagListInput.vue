@@ -34,7 +34,7 @@
           @click="removeTag(tag)"
           :aria-label="`Remove ${tag} tag`"
         >
-          ×
+          <X :size="18" />
         </button>
       </div>
 
@@ -86,6 +86,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
 import { normalizeTag, validateTag, formatTagForDisplay } from '../utils/tagUtils.js';
+import { X } from 'lucide-vue-next';
 
 const props = defineProps({
   modelValue: {
@@ -313,8 +314,6 @@ defineExpose({ focus });
   border: none;
   background: transparent;
   color: currentColor;
-  font-size: 1.25rem;
-  line-height: 1;
   cursor: pointer;
   border-radius: 50%;
   transition: background 0.2s;
