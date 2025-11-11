@@ -65,35 +65,45 @@ Pinterest doesn't have a direct "export as HTML" feature, but you can use browse
 
 #### Multiple Board Export:
 
-**For dozens of boards**, create a board list file and use the batch export script:
+**For dozens of boards**, use this workflow:
 
-1. **Create a board list** (`pinterest-boards.txt`):
-   ```
-   https://www.pinterest.com/username/board-1/
-   https://www.pinterest.com/username/board-2/
-   https://www.pinterest.com/username/board-3/
-   ```
+1. **Visit each Pinterest board** (one at a time)
+2. **Run the console script above** (takes ~5 seconds per board)
+3. **Downloads**: Each board creates `pinterest-{board-name}.html` automatically
 
-2. **Use the batch export script**:
-   ```bash
-   node scripts/export-pinterest-boards.js pinterest-boards.txt
-   ```
+**Then import all boards at once:**
 
-   This will:
-   - Open each board URL
-   - Extract pins from each
-   - Download separate HTML files for each board
-   - Create a combined file with all boards
+```bash
+# Preview all boards first
+node scripts/import-bookmarks.js ~/Downloads/pinterest-*.html --source=pinterest --dry-run
 
-**OR manually export each board:**
+# Import everything
+node scripts/import-bookmarks.js ~/Downloads/pinterest-*.html --source=pinterest
+```
 
-1. Visit each board
-2. Run the console script above
-3. Downloads one HTML file per board named `pinterest-{board-name}.html`
-4. Import all files together:
-   ```bash
-   node scripts/import-bookmarks.js ~/Downloads/pinterest-*.html --source=pinterest
-   ```
+**Example output:**
+```
+=== Browser Bookmark Import ===
+Pattern: ~/Downloads/pinterest-*.html
+Files: 12
+Source: pinterest
+
+📁 Processing: pinterest-design-inspiration.html
+   Board: "Design Inspiration"
+   Pins: 47
+
+📁 Processing: pinterest-recipes.html
+   Board: "Recipes"
+   Pins: 83
+
+...
+
+=== Import Summary ===
+Files processed: 12
+Boards found: 12
+Total bookmarks: 437
+New pins: 437
+```
 
 ## Step 2: Import Bookmarks to mattfisher.io
 
