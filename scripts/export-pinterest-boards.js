@@ -128,38 +128,111 @@ async function extractPinDetails(page, pinUrl) {
 }
 
 /**
+ * Fetch and parse Pinterest board HTML
+ */
+async function fetchBoardData(url) {
+  console.log(`\n📌 Fetching: ${url}`);
+
+  try {
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9'
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    }
+
+    const html = await response.text();
+
+    // Extract board name from title
+    const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+    const boardName = titleMatch
+      ? titleMatch[1].split('|')[0].trim()
+      : url.split('/').filter(x => x).pop();
+
+    // Pinterest embeds data in a <script> tag with __PWS_DATA__
+    // Look for the JSON data blob
+    const scriptMatch = html.match(/<script[^>]*id="__PWS_DATA__"[^>]*>(.*?)<\/script>/s);
+
+    let pinUrls = [];
+
+    if (scriptMatch) {
+      try {
+        const data = JSON.parse(scriptMatch[1]);
+
+        // Navigate the Pinterest data structure to find pins
+        // Structure: props.initialReduxState.pins or similar
+        const pins = extractPinsFromData(data);
+        pinUrls = pins.map(pin => `https://www.pinterest.com/pin/${pin.id}/`);
+
+        console.log(`   Found ${pinUrls.length} pins in JSON data`);
+      } catch (e) {
+        console.log(`   Failed to parse JSON data: ${e.message}`);
+      }
+    }
+
+    // Fallback: extract pin URLs from HTML
+    if (pinUrls.length === 0) {
+      const pinMatches = html.matchAll(/\/pin\/(\d+)\//g);
+      const pinIds = new Set();
+      for (const match of pinMatches) {
+        pinIds.add(match[1]);
+      }
+      pinUrls = Array.from(pinIds).map(id => `https://www.pinterest.com/pin/${id}/`);
+      console.log(`   Extracted ${pinUrls.length} pins from HTML`);
+    }
+
+    return { pinUrls, boardName };
+  } catch (error) {
+    throw new Error(`Failed to fetch board: ${error.message}`);
+  }
+}
+
+/**
+ * Extract pin IDs from Pinterest JSON data structure
+ */
+function extractPinsFromData(data) {
+  const pins = [];
+
+  // Try to find pins in the data structure
+  // Pinterest's structure can vary, so try multiple paths
+  const tryPaths = [
+    () => data?.props?.initialReduxState?.pins,
+    () => data?.resourceResponses?.[0]?.response?.data,
+    () => Object.values(data?.props?.initialReduxState?.resources || {})
+          .flatMap(r => r?.data?.results || [])
+  ];
+
+  for (const tryPath of tryPaths) {
+    try {
+      const result = tryPath();
+      if (result && Array.isArray(result) && result.length > 0) {
+        return result;
+      }
+      if (result && typeof result === 'object') {
+        const values = Object.values(result);
+        if (values.length > 0 && values[0]?.id) {
+          return values;
+        }
+      }
+    } catch (e) {
+      // Try next path
+    }
+  }
+
+  return pins;
+}
+
+/**
  * Extract pins from a Pinterest board
  */
 async function exportBoard(page, url) {
-  console.log(`\n📌 Visiting: ${url}`);
-
   try {
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 30000 });
-
-    // Wait for pins to load
-    await page.waitForSelector('a[href*="/pin/"]', { timeout: 10000 });
-
-    // Scroll to load more pins (scroll 3 times)
-    console.log('   Scrolling to load pins...');
-    for (let i = 0; i < 3; i++) {
-      await page.evaluate(() => window.scrollBy(0, window.innerHeight * 2));
-      await new Promise(resolve => setTimeout(resolve, 2000));
-    }
-
-    // Extract pin URLs and board name
-    const boardData = await page.evaluate(() => {
-      // Extract all pin URLs
-      const pinUrls = Array.from(document.querySelectorAll('a[href*="/pin/"]'))
-        .map(a => a.href)
-        .filter(url => url.includes('/pin/'))
-        .filter((url, i, arr) => arr.indexOf(url) === i); // unique only
-
-      // Get board name from page title or URL
-      const boardName = document.title.split('|')[0].trim() ||
-                       window.location.pathname.split('/').filter(x => x).pop();
-
-      return { pinUrls, boardName };
-    });
+    const boardData = await fetchBoardData(url);
 
     console.log(`   Board: "${boardData.boardName}"`);
     console.log(`   Pins: ${boardData.pinUrls.length}`);
