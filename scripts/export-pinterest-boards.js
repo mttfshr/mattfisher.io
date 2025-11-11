@@ -2,7 +2,7 @@
 
 /**
  * Automated Pinterest Board Export
- * Uses fetch() to scrape boards and extract all pins with pagination
+ * Uses Puppeteer to scroll and load all pins, then extracts with fetch()
  *
  * Usage: node scripts/export-pinterest-boards.js <board-list.txt> [--output=./downloads]
  *
@@ -13,6 +13,7 @@
  * Spec: 002-social-bookmark-sync
  */
 
+import puppeteer from 'puppeteer';
 import fs from 'fs';
 import path from 'path';
 
@@ -209,70 +210,67 @@ function findPinDataInJSON(data) {
 }
 
 /**
- * Extract board ID and username from URL
+ * Fetch all pins from a Pinterest board using Puppeteer to scroll and load all pins
  */
-function parseBoardUrl(url) {
-  // URL format: https://www.pinterest.com/{username}/{board-name}/
-  const match = url.match(/pinterest\.com\/([^\/]+)\/([^\/]+)/);
-  if (!match) throw new Error('Invalid Pinterest board URL');
-  return {
-    username: match[1],
-    boardSlug: match[2]
-  };
-}
-
-/**
- * Fetch all pins from a Pinterest board using pagination
- */
-async function fetchBoardData(url) {
-  console.log(`\n📌 Fetching: ${url}`);
+async function fetchBoardData(page, url) {
+  console.log(`\n📌 Visiting: ${url}`);
 
   try {
-    // First, fetch the initial page to get board name
-    const response = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9'
-      }
+    await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+
+    // Get board name from page title
+    const boardName = await page.evaluate(() => {
+      const title = document.title;
+      return title.split('|')[0].trim();
     });
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    console.log(`   Scrolling to load all pins...`);
+
+    // Scroll to load ALL pins
+    let previousHeight = 0;
+    let scrollAttempts = 0;
+    const maxScrollAttempts = 50; // Lots of scrolls to get all pins
+
+    while (scrollAttempts < maxScrollAttempts) {
+      // Get current scroll height
+      const currentHeight = await page.evaluate(() => document.body.scrollHeight);
+
+      // If height didn't change, we've loaded everything
+      if (currentHeight === previousHeight) {
+        break;
+      }
+
+      previousHeight = currentHeight;
+
+      // Scroll to bottom
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+
+      // Wait for new content to load
+      await page.waitForTimeout(2000);
+
+      scrollAttempts++;
+      process.stdout.write(`\r   Scrolled ${scrollAttempts} times...`);
     }
 
-    const html = await response.text();
+    console.log(`\r   Scrolling complete (${scrollAttempts} scrolls)                    `);
 
-    // Extract board name from title
-    const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-    const boardName = titleMatch
-      ? titleMatch[1].split('|')[0].trim()
-      : url.split('/').filter(x => x).pop();
+    // Extract all pin URLs
+    const pinUrls = await page.evaluate(() => {
+      const links = document.querySelectorAll('a[href*="/pin/"]');
+      const urls = new Set();
 
-    // Use Pinterest's API directly to fetch ALL pins with pagination
-    // Start with no bookmark (gets first page)
-    const { username, boardSlug } = parseBoardUrl(url);
-    let allPins = [];
-    let bookmark = '-end-';  // Pinterest uses '-end-' for first page
-    let pageCount = 0;
+      links.forEach(link => {
+        const match = link.href.match(/\/pin\/(\d+)/);
+        if (match) {
+          urls.add(`https://www.pinterest.com/pin/${match[1]}/`);
+        }
+      });
 
-    while (bookmark && pageCount < 100) { // Safety limit of 100 pages (~2500 pins)
-      process.stdout.write(`\r   Fetching page ${pageCount + 1}...`);
+      return Array.from(urls);
+    });
 
-      const pageResult = await fetchBoardPage(username, boardSlug, bookmark);
-      if (pageResult.pins.length === 0) break;
+    console.log(`   Found ${pinUrls.length} pins`);
 
-      allPins = allPins.concat(pageResult.pins);
-      bookmark = pageResult.bookmark;
-      pageCount++;
-
-      // Small delay to avoid rate limiting
-      await new Promise(resolve => setTimeout(resolve, 500));
-    }
-
-    console.log(`\r   Found ${allPins.length} total pins (${pageCount} pages)                    `);
-
-    const pinUrls = allPins.map(pin => `https://www.pinterest.com/pin/${pin.id}/`);
     return { pinUrls, boardName };
 
   } catch (error) {
@@ -280,97 +278,13 @@ async function fetchBoardData(url) {
   }
 }
 
-/**
- * Fetch a page of pins from Pinterest's API
- */
-async function fetchBoardPage(username, boardSlug, bookmark) {
-  try {
-    // Pinterest's internal API endpoint
-    const apiUrl = 'https://www.pinterest.com/resource/BoardFeedResource/get/';
-
-    const options = {
-      board_id: null,
-      board_url: `/${username}/${boardSlug}/`,
-      field_set_key: 'react_grid_pin',
-      filter_section_pins: true,
-      sort: 'default',
-      layout: 'default',
-      page_size: 25,
-      redux_normalize_feed: true,
-      bookmarks: [bookmark]
-    };
-
-    const params = new URLSearchParams({
-      data: JSON.stringify({ options }),
-      _: Date.now()
-    });
-
-    const response = await fetch(`${apiUrl}?${params}`, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
-        'Accept': 'application/json',
-        'X-Requested-With': 'XMLHttpRequest'
-      }
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-    const pins = data?.resource_response?.data || [];
-    const nextBookmark = data?.resource?.options?.bookmarks?.[0];
-
-    return {
-      pins: pins,
-      bookmark: nextBookmark
-    };
-  } catch (error) {
-    return { pins: [], bookmark: null };
-  }
-}
-
-/**
- * Extract pin IDs from Pinterest JSON data structure
- */
-function extractPinsFromData(data) {
-  const pins = [];
-
-  // Try to find pins in the data structure
-  // Pinterest's structure can vary, so try multiple paths
-  const tryPaths = [
-    () => data?.props?.initialReduxState?.pins,
-    () => data?.resourceResponses?.[0]?.response?.data,
-    () => Object.values(data?.props?.initialReduxState?.resources || {})
-          .flatMap(r => r?.data?.results || [])
-  ];
-
-  for (const tryPath of tryPaths) {
-    try {
-      const result = tryPath();
-      if (result && Array.isArray(result) && result.length > 0) {
-        return result;
-      }
-      if (result && typeof result === 'object') {
-        const values = Object.values(result);
-        if (values.length > 0 && values[0]?.id) {
-          return values;
-        }
-      }
-    } catch (e) {
-      // Try next path
-    }
-  }
-
-  return pins;
-}
 
 /**
  * Extract pins from a Pinterest board
  */
-async function exportBoard(url) {
+async function exportBoard(page, url) {
   try {
-    const boardData = await fetchBoardData(url);
+    const boardData = await fetchBoardData(page, url);
 
     console.log(`   Board: "${boardData.boardName}"`);
     console.log(`   Pins: ${boardData.pinUrls.length}`);
@@ -449,10 +363,21 @@ async function exportBoards() {
 
   const results = [];
 
+  console.log('Launching browser...');
+  const browser = await puppeteer.launch({
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox']
+  });
+
   try {
+    const page = await browser.newPage();
+
+    // Set user agent to avoid bot detection
+    await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
+
     // Process each board
     for (const url of boardUrls) {
-      const result = await exportBoard(url);
+      const result = await exportBoard(page, url);
       results.push({ url, ...result });
 
       if (result.success) {
@@ -465,8 +390,9 @@ async function exportBoards() {
       // Wait between boards to avoid rate limiting
       await new Promise(resolve => setTimeout(resolve, 2000));
     }
-  } catch (error) {
-    console.error('\nUnexpected error:', error.message);
+
+  } finally {
+    await browser.close();
   }
 
   // Print summary
