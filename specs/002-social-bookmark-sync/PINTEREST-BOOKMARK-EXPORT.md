@@ -2,6 +2,20 @@
 
 Since Pinterest API trial access was denied, use browser bookmark export as an alternative method to import your Pinterest boards.
 
+## Quick Start
+
+**Recommended: Automated Export** for multiple boards
+
+1. Create a text file with your board URLs (one per line)
+2. Run: `node scripts/export-pinterest-boards.js my-boards.txt`
+3. Import: `node scripts/import-bookmarks.js ./downloads/pinterest-*.html --source=pinterest`
+
+The automated script extracts:
+- ✅ Original source URLs (not Pinterest URLs)
+- ✅ Open Graph images from source sites
+- ✅ Titles and descriptions
+- ✅ Board organization
+
 ## Step 1: Export Pinterest Board as Bookmarks
 
 Pinterest doesn't have a direct "export as HTML" feature, but you can use browser bookmarks:
@@ -23,46 +37,60 @@ Pinterest doesn't have a direct "export as HTML" feature, but you can use browse
 
 **For dozens of boards**, use the automated Puppeteer script:
 
-1. **Create a board list file** with one URL per line:
-   ```text
-   # my-boards.txt
-   https://www.pinterest.com/username/board-1/
-   https://www.pinterest.com/username/board-2/
-   https://www.pinterest.com/username/board-3/
-   ```
+#### Step 1: Get Your Board URLs
 
-2. **Run the export script**:
-   ```bash
-   node scripts/export-pinterest-boards.js my-boards.txt
+1. **Go to your Pinterest profile**
+   - Visit `https://pinterest.com/[your-username]/boards/`
+   - You'll see all your boards
 
-   # Or specify custom output directory
-   node scripts/export-pinterest-boards.js my-boards.txt --output=./pinterest-exports
-   ```
+2. **Copy board URLs**
+   - Click on each board you want to export
+   - Copy the URL from the address bar (looks like: `https://www.pinterest.com/username/board-name/`)
+   - Paste into a text file (one URL per line)
 
-3. **The script will**:
-   - Visit each board automatically
-   - Scroll to load pins
-   - Visit each pin to extract:
-     - Original source URL (from "Visit Site" link)
-     - Pinterest pin URL
-     - Title and description
-   - Visit source URL to extract Open Graph image (falls back to Pinterest image if unavailable)
-   - Save as `pinterest-{board-name}.html` files with enhanced metadata
+**Example board list file** (`my-boards.txt`):
+```text
+https://www.pinterest.com/username/design-inspiration/
+https://www.pinterest.com/username/recipes/
+https://www.pinterest.com/username/travel-ideas/
+https://www.pinterest.com/username/home-decor/
+```
 
-4. **Import all boards at once**:
-   ```bash
-   # Preview first
-   node scripts/import-bookmarks.js ./downloads/pinterest-*.html --source=pinterest --dry-run
+**Tip**: You can add comments with `#`:
+```text
+# My favorite boards
+https://www.pinterest.com/username/design-inspiration/
+https://www.pinterest.com/username/recipes/
 
-   # Then import
-   node scripts/import-bookmarks.js ./downloads/pinterest-*.html --source=pinterest
-   ```
+# Work-related boards
+https://www.pinterest.com/username/project-ideas/
+```
 
-**Example output:**
+#### Step 2: Run the Export Script
+
+```bash
+# Export to default ./downloads directory
+node scripts/export-pinterest-boards.js my-boards.txt
+
+# Or specify custom output directory
+node scripts/export-pinterest-boards.js my-boards.txt --output=./pinterest-exports
+```
+
+**What happens:**
+- The script visits each board in headless Chrome
+- Scrolls to load pins (default: 3 scrolls, loads ~20-50 pins per board)
+- Visits each pin individually to extract:
+  - Original source URL from "Visit" button
+  - Pinterest pin URL
+  - Title and description from Pinterest
+- Visits each source URL to extract Open Graph image (falls back to Pinterest image if unavailable)
+- Saves everything as `pinterest-{board-name}.html` files with enhanced metadata
+
+**Progress output:**
 ```
 === Pinterest Board Export ===
 Board list: my-boards.txt
-Boards: 12
+Boards: 4
 Output: ./downloads
 
 📌 Visiting: https://www.pinterest.com/username/design-inspiration/
@@ -74,24 +102,66 @@ Output: ./downloads
    Extracted details for 47 pins
    ✓ Saved: pinterest-design-inspiration.html
 
-... (continues for all boards)
-
-=== Export Summary ===
-Boards processed: 12
-Success: 12
-Failed: 0
-Total pins: 437
-
-Exported files:
-  - pinterest-design-inspiration.html (47 pins)
-  - pinterest-recipes.html (83 pins)
-  ...
-
-✓ Export complete!
-
-Next step - import to database:
-  node scripts/import-bookmarks.js ./downloads/pinterest-*.html --source=pinterest
+... (continues for remaining boards)
 ```
+
+#### Step 3: Import to Database
+
+Once export is complete, import all boards:
+
+```bash
+# Preview first (dry run - no database changes)
+node scripts/import-bookmarks.js ./downloads/pinterest-*.html --source=pinterest --dry-run
+
+# Review the output, then import for real
+node scripts/import-bookmarks.js ./downloads/pinterest-*.html --source=pinterest
+```
+
+**Import output:**
+```
+=== Browser Bookmark Import ===
+Pattern: ./downloads/pinterest-*.html
+Files: 4
+Source: pinterest
+Mode: LIVE
+
+📁 Processing: pinterest-design-inspiration.html
+   Board: "Design Inspiration"
+   Pins: 47
+
+   ✓ NEW: "Modern Minimalist Kitchen Design" (pin #142)
+   ✓ NEW: "Scandinavian Living Room Ideas" (pin #143)
+   ⊘ SKIP: "Industrial Loft Design" (already exists as pin #98)
+   ...
+
+=== Import Summary ===
+Files processed: 4
+Boards found: 4
+Total bookmarks: 187
+New pins: 184
+Duplicates skipped: 3
+Errors: 0
+
+Board names:
+  - Design Inspiration
+  - Recipes
+  - Travel Ideas
+  - Home Decor
+
+✓ Import complete!
+```
+
+#### Customizing Export Behavior
+
+**Load more pins** by increasing scroll count:
+
+Edit `scripts/export-pinterest-boards.js`, line ~71:
+```javascript
+// Change from 3 to 5 or 10 for more pins
+for (let i = 0; i < 3; i++) {
+```
+
+**Note**: More scrolls = longer export time (roughly +30-60 seconds per additional scroll per board)
 
 ### Option C: Manual URL Collection (For larger boards)
 
@@ -170,7 +240,66 @@ When using manual export (Option C), pins include:
 
 ## Duplicate Detection
 
-The script checks for existing pins with matching `source_url` or `pinterest_url` to prevent duplicates.
+The script checks for existing pins with matching `source_url` or `pinterest_url` to prevent duplicates. You can safely run the import multiple times - duplicate pins will be skipped.
+
+## Performance & Timing
+
+**Automated Export (Option B) timing:**
+- Board visit: ~5 seconds
+- Per pin extraction: ~3-5 seconds (visits pin + source URL for OG image)
+- **Rough estimate**: ~3-5 minutes per 20-pin board
+
+**Example:**
+- 4 boards with 20 pins each = ~80 pins total
+- Expected time: ~15-20 minutes
+- Output: 4 HTML files ready to import
+
+**Tips for faster exports:**
+- Run during off-peak hours (less rate limiting)
+- Use wired internet connection
+- Close other browser tabs/apps
+
+## Troubleshooting
+
+### "Failed to extract details" warnings
+
+**Cause**: Some Pinterest pins don't have a "Visit" button (text-only pins, deleted sources)
+
+**Solution**: Script continues and saves what it can. Pinterest image is used as fallback.
+
+### "Failed to extract OG image from source" warnings
+
+**Cause**: Source website doesn't have Open Graph tags, blocks bots, or is offline
+
+**Solution**: Script falls back to Pinterest image automatically. This is expected for ~10-20% of pins.
+
+### Timeout errors
+
+**Cause**: Slow network or Pinterest rate limiting
+
+**Solutions**:
+- Increase timeout in script (line ~62): `timeout: 60000` (60 seconds)
+- Add longer delays between pins (line ~108): `setTimeout(resolve, 2000)` → `3000`
+- Split board list into smaller files
+
+### "No files found matching pattern"
+
+**Cause**: Wrong output directory or glob pattern
+
+**Solution**: Check the output directory specified in export script
+```bash
+# If you used --output=./pinterest-exports
+node scripts/import-bookmarks.js ./pinterest-exports/pinterest-*.html --source=pinterest
+```
+
+### Browser crashes or "Target closed"
+
+**Cause**: Insufficient memory for headless Chrome
+
+**Solutions**:
+- Close other applications
+- Process fewer boards at once
+- Add to script launch options: `args: ['--disable-dev-shm-usage']`
 
 ## Limitations
 
