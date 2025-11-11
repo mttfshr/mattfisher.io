@@ -125,13 +125,25 @@ function transformToPinFormat(bookmark, source) {
     // Invalid URL, skip domain tag
   }
 
+  // Parse enhanced metadata (if present)
+  let metadata = {};
+  try {
+    if (bookmark.description && bookmark.description.startsWith('{')) {
+      metadata = JSON.parse(bookmark.description);
+    }
+  } catch (e) {
+    // Not JSON, use as plain description
+  }
+
   return {
     title: bookmark.title,
     slug: slug,
     data: {
       source_platform: source,
-      source_url: bookmark.url,
-      description: bookmark.description,
+      source_url: bookmark.url, // Original source URL
+      pinterest_url: metadata.pinterest_url || null, // Pinterest pin URL (if available)
+      thumbnail: metadata.image || null, // Pin image
+      description: metadata.description || bookmark.description || '', // Pin description
       tags: tags,
       board: bookmark.board || null,
       synced_at: new Date().toISOString()
@@ -174,14 +186,27 @@ async function importBookmarks() {
       // Process each bookmark
       for (const bookmark of bookmarks) {
         try {
+          // Parse enhanced metadata (if present)
+          let metadata = {};
+          try {
+            if (bookmark.description && bookmark.description.startsWith('{')) {
+              metadata = JSON.parse(bookmark.description);
+            }
+          } catch (e) {
+            // Not JSON, use as plain description
+          }
+
           const pinData = transformToPinFormat(bookmark, sourcePlatform);
 
-          // Check for duplicate by URL
+          // Check for duplicate by URL (check both source_url and pinterest_url)
           const existing = db.prepare(`
             SELECT id FROM items
             WHERE type = 'pin'
-            AND json_extract(data, '$.source_url') = ?
-          `).get(bookmark.url);
+            AND (
+              json_extract(data, '$.source_url') = ?
+              OR (json_extract(data, '$.pinterest_url') IS NOT NULL AND json_extract(data, '$.pinterest_url') = ?)
+            )
+          `).get(bookmark.url, metadata.pinterest_url || null);
 
           if (existing) {
             stats.duplicates++;

@@ -42,8 +42,12 @@ Pinterest doesn't have a direct "export as HTML" feature, but you can use browse
 3. **The script will**:
    - Visit each board automatically
    - Scroll to load pins
-   - Extract all pin URLs
-   - Save as `pinterest-{board-name}.html` files
+   - Visit each pin to extract:
+     - Original source URL (from "Visit Site" link)
+     - Pinterest pin URL
+     - Pin image/thumbnail
+     - Title and description
+   - Save as `pinterest-{board-name}.html` files with enhanced metadata
 
 4. **Import all boards at once**:
    ```bash
@@ -65,6 +69,9 @@ Output: ./downloads
    Scrolling to load pins...
    Board: "Design Inspiration"
    Pins: 47
+   Extracting pin details...
+   Progress: 47/47
+   Extracted details for 47 pins
    ✓ Saved: pinterest-design-inspiration.html
 
 ... (continues for all boards)
@@ -144,7 +151,18 @@ node scripts/import-bookmarks.js ~/Downloads/pinterest-board.html --source=pinte
 
 ## What Gets Imported
 
-- **URL**: The pin's destination URL
+When using the automated export (Option B), pins include:
+- **Original Source URL**: The "Visit Site" link from Pinterest (primary URL)
+- **Pinterest URL**: The Pinterest pin URL (stored as metadata)
+- **Thumbnail**: The pin's image
+- **Title**: Extracted from the pin
+- **Description**: Pin description from Pinterest
+- **Tags**: Automatically tagged with `pinterest`, board name, and domain
+- **Type**: Created as `pin` items
+- **Visibility**: Private by default
+
+When using manual export (Option C), pins include:
+- **URL**: The pin's URL
 - **Title**: Extracted from bookmark or URL
 - **Tags**: Automatically tagged with `pinterest` and domain name
 - **Type**: Created as `pin` items
@@ -152,14 +170,20 @@ node scripts/import-bookmarks.js ~/Downloads/pinterest-board.html --source=pinte
 
 ## Duplicate Detection
 
-The script checks for existing pins with the same `source_url` to prevent duplicates.
+The script checks for existing pins with matching `source_url` or `pinterest_url` to prevent duplicates.
 
 ## Limitations
 
-- No automatic thumbnail extraction (Pinterest API restriction)
+**Automated Export (Option B)**:
+- Slower than API (visits each pin individually)
+- Requires headless browser (Puppeteer)
+- Manual process (can't auto-sync like other platforms)
+
+**Manual Export (Option C)**:
+- No automatic thumbnail extraction
 - No board names (unless manually organized in bookmark folders)
 - No pin descriptions (unless manually added to bookmarks)
-- Manual process (can't auto-sync like other platforms)
+- Very manual process
 
 ## Alternative: Stay with Working Platforms
 

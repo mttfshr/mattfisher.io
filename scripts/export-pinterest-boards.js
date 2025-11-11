@@ -55,6 +55,44 @@ console.log(`Output: ${outputDir}`);
 console.log('');
 
 /**
+ * Extract pin details from a Pinterest pin page
+ */
+async function extractPinDetails(page, pinUrl) {
+  try {
+    await page.goto(pinUrl, { waitUntil: 'networkidle2', timeout: 30000 });
+
+    // Extract pin data
+    const pinData = await page.evaluate(() => {
+      // Find the "Visit" or external link button (original source)
+      const visitButton = document.querySelector('a[data-test-id="visit-button"]') ||
+                         document.querySelector('a[href]:not([href*="pinterest.com"])');
+      const sourceUrl = visitButton?.href || null;
+
+      // Find the main pin image
+      const pinImage = document.querySelector('img[src*="pinimg.com"]') ||
+                      document.querySelector('img[alt]');
+      const imageUrl = pinImage?.src || null;
+
+      // Get title and description
+      const titleEl = document.querySelector('h1') ||
+                     document.querySelector('[data-test-id="pin-title"]');
+      const title = titleEl?.textContent?.trim() || 'Untitled';
+
+      const descEl = document.querySelector('[data-test-id="pin-description"]') ||
+                    document.querySelector('div[data-test-id="pinDescription"]');
+      const description = descEl?.textContent?.trim() || '';
+
+      return { sourceUrl, imageUrl, title, description };
+    });
+
+    return { success: true, ...pinData };
+  } catch (error) {
+    console.error(`     ⚠ Failed to extract details: ${error.message}`);
+    return { success: false, sourceUrl: null, imageUrl: null, title: 'Untitled', description: '' };
+  }
+}
+
+/**
  * Extract pins from a Pinterest board
  */
 async function exportBoard(page, url) {
@@ -73,10 +111,10 @@ async function exportBoard(page, url) {
       await new Promise(resolve => setTimeout(resolve, 2000));
     }
 
-    // Extract pins and board name
-    const result = await page.evaluate(() => {
+    // Extract pin URLs and board name
+    const boardData = await page.evaluate(() => {
       // Extract all pin URLs
-      const pins = Array.from(document.querySelectorAll('a[href*="/pin/"]'))
+      const pinUrls = Array.from(document.querySelectorAll('a[href*="/pin/"]'))
         .map(a => a.href)
         .filter(url => url.includes('/pin/'))
         .filter((url, i, arr) => arr.indexOf(url) === i); // unique only
@@ -85,32 +123,66 @@ async function exportBoard(page, url) {
       const boardName = document.title.split('|')[0].trim() ||
                        window.location.pathname.split('/').filter(x => x).pop();
 
-      return { pins, boardName };
+      return { pinUrls, boardName };
     });
 
-    console.log(`   Board: "${result.boardName}"`);
-    console.log(`   Pins: ${result.pins.length}`);
+    console.log(`   Board: "${boardData.boardName}"`);
+    console.log(`   Pins: ${boardData.pinUrls.length}`);
+    console.log(`   Extracting pin details...`);
 
-    // Create bookmark HTML
+    // Extract details from each pin
+    const pinsWithDetails = [];
+    for (let i = 0; i < boardData.pinUrls.length; i++) {
+      const pinUrl = boardData.pinUrls[i];
+      process.stdout.write(`\r   Progress: ${i + 1}/${boardData.pinUrls.length}`);
+
+      const details = await extractPinDetails(page, pinUrl);
+      pinsWithDetails.push({
+        pinterestUrl: pinUrl,
+        ...details
+      });
+
+      // Small delay to avoid rate limiting
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+    console.log(''); // New line after progress
+
+    console.log(`   Extracted details for ${pinsWithDetails.filter(p => p.success).length} pins`);
+
+    // Create enhanced bookmark HTML with JSON metadata
+    const bookmarkEntries = pinsWithDetails.map(pin => {
+      const href = pin.sourceUrl || pin.pinterestUrl;
+      const title = pin.title || href.split('/').pop();
+
+      // Store metadata as JSON in description field
+      const metadata = JSON.stringify({
+        pinterest_url: pin.pinterestUrl,
+        image: pin.imageUrl,
+        description: pin.description
+      });
+
+      return `    <DT><A HREF="${href}">${title}</A>\n    <DD>${metadata}`;
+    }).join('\n');
+
     const html = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
 <TITLE>Bookmarks</TITLE>
 <H1>Bookmarks</H1>
 <DL><p>
-  <DT><H3>${result.boardName}</H3>
+  <DT><H3>${boardData.boardName}</H3>
   <DL><p>
-${result.pins.map(url => `    <DT><A HREF="${url}">${url.split('/').pop()}</A>`).join('\n')}
+${bookmarkEntries}
   </DL><p>
 </DL><p>`;
 
     // Save to file
-    const filename = `pinterest-${result.boardName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.html`;
+    const filename = `pinterest-${boardData.boardName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.html`;
     const filepath = path.join(outputDir, filename);
     fs.writeFileSync(filepath, html, 'utf-8');
 
     console.log(`   ✓ Saved: ${filename}`);
 
-    return { success: true, boardName: result.boardName, pins: result.pins.length, filename };
+    return { success: true, boardName: boardData.boardName, pins: pinsWithDetails.length, filename };
 
   } catch (error) {
     console.error(`   ✗ ERROR: ${error.message}`);
@@ -179,6 +251,12 @@ async function exportBoards() {
     console.log('');
 
     console.log('✓ Export complete!');
+    console.log('');
+    console.log('Each pin includes:');
+    console.log('  - Original source URL (from "Visit Site" link)');
+    console.log('  - Pinterest pin URL');
+    console.log('  - Pin image/thumbnail');
+    console.log('  - Title and description');
     console.log('');
     console.log('Next step - import to database:');
     console.log(`  node scripts/import-bookmarks.js ${outputDir}/pinterest-*.html --source=pinterest`);
