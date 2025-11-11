@@ -30,6 +30,15 @@
         <ExternalLink :size="16" class="button-icon" />
         Visit Original
       </a>
+      <a
+        v-if="item.data.pinterest_url"
+        :href="item.data.pinterest_url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="view-on-pinterest-button"
+      >
+        View on Pinterest
+      </a>
       <span v-if="item.data.source_platform" class="pin-detail__platform">
         Source: {{ item.data.source_platform }}
       </span>
@@ -125,6 +134,26 @@ function handleImageError(event) {
 
 .visit-original-button:hover {
   background: var(--vp-c-brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.view-on-pinterest-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #E60023; /* Pinterest brand color */
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.view-on-pinterest-button:hover {
+  background: #ad081b;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
