@@ -22,9 +22,14 @@ const args = process.argv.slice(2);
 const boardListFile = args.find(arg => !arg.startsWith('--'));
 const outputArg = args.find(arg => arg.startsWith('--output='));
 const outputDir = outputArg ? outputArg.split('=')[1] : './downloads';
+const headless = !args.includes('--visible'); // Run with --visible to see browser
 
 if (!boardListFile) {
-  console.error('Usage: node scripts/export-pinterest-boards.js <board-list.txt> [--output=./downloads]');
+  console.error('Usage: node scripts/export-pinterest-boards.js <board-list.txt> [--output=./downloads] [--visible]');
+  console.error('');
+  console.error('Options:');
+  console.error('  --output=DIR   Output directory (default: ./downloads)');
+  console.error('  --visible      Show browser window (for debugging or manual login)');
   console.error('');
   console.error('Board list format (one URL per line):');
   console.error('  https://www.pinterest.com/username/board-1/');
@@ -261,24 +266,34 @@ async function fetchBoardData(page, url) {
     console.log(`\r   Scrolling complete (${scrollAttempts} scrolls, stopped after ${noNewPinsCount} scrolls with no new pins)                    `);
 
     // Extract all pin URLs
-    const pinUrls = await page.evaluate(() => {
+    const { pinUrls, totalLinks } = await page.evaluate(() => {
       const links = document.querySelectorAll('a[href*="/pin/"]');
       const urls = new Set();
+      const pinIds = new Set();
 
       links.forEach(link => {
         const match = link.href.match(/\/pin\/(\d+)/);
         if (match) {
+          pinIds.add(match[1]);
           urls.add(`https://www.pinterest.com/pin/${match[1]}/`);
         }
       });
 
-      return Array.from(urls);
+      // Debug: log first few unique pin IDs
+      console.log('Unique pin IDs found:', Array.from(pinIds).slice(0, 10));
+
+      return {
+        pinUrls: Array.from(urls),
+        totalLinks: links.length
+      };
     });
 
-    console.log(`   Found ${pinUrls.length} unique pins`);
+    console.log(`   Found ${pinUrls.length} unique pins from ${totalLinks} total link elements`);
 
     if (pinUrls.length === 0) {
       console.log('   WARNING: No pins found! Check if Pinterest HTML structure changed.');
+    } else if (pinUrls.length < 10 && totalLinks > 50) {
+      console.log(`   WARNING: Only ${pinUrls.length} unique pins from ${totalLinks} links - board may need login or has restricted access`);
     }
 
     return { pinUrls, boardName };
@@ -398,11 +413,17 @@ async function exportBoards() {
 
   const results = [];
 
-  console.log('Launching browser...');
+  console.log(`Launching browser${headless ? ' (headless)' : ' (visible - you can manually log in)'}...`);
   const browser = await puppeteer.launch({
-    headless: true,
+    headless: headless,
     args: ['--no-sandbox', '--disable-setuid-sandbox']
   });
+
+  if (!headless) {
+    console.log('Browser visible - if Pinterest asks you to log in, do it now.');
+    console.log('The script will wait 30 seconds before starting...');
+    await new Promise(resolve => setTimeout(resolve, 30000));
+  }
 
   try {
     const page = await browser.newPage();
