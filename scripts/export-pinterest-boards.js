@@ -246,7 +246,7 @@ async function fetchBoardData(page, url) {
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
       // Wait for new content to load
-      await page.waitForTimeout(2000);
+      await new Promise(resolve => setTimeout(resolve, 2000));
 
       scrollAttempts++;
       process.stdout.write(`\r   Scrolled ${scrollAttempts} times...`);
