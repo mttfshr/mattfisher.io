@@ -265,7 +265,7 @@ async function fetchBoardData(page, url) {
 
     console.log(`\r   Scrolling complete (${scrollAttempts} scrolls, stopped after ${noNewPinsCount} scrolls with no new pins)                    `);
 
-    // Extract all pin URLs - try multiple selectors
+    // Extract all pin URLs - try multiple selectors, but stop at "More Like This"
     const { pinUrls, totalLinks, debug } = await page.evaluate(() => {
       // Try different selectors
       const selectors = [
@@ -274,6 +274,25 @@ async function fetchBoardData(page, url) {
         'div[data-test-id="pinWrapper"] a',
         'a[href^="/pin/"]'
       ];
+
+      // Find "More Like This" or similar headers to stop before suggestions
+      const stopMarkers = [
+        'More like this',
+        'More ideas',
+        'More to explore',
+        'Inspired by your board',
+        'Related pins'
+      ];
+
+      let stopElement = null;
+      for (const markerText of stopMarkers) {
+        const elements = Array.from(document.querySelectorAll('h2, h3, div[role="heading"], [data-test-id="boardFeedSectionHeader"]'));
+        stopElement = elements.find(el => el.textContent.includes(markerText));
+        if (stopElement) {
+          console.log(`Found stop marker: "${markerText}"`);
+          break;
+        }
+      }
 
       let allLinks = [];
       let bestSelector = '';
@@ -284,6 +303,15 @@ async function fetchBoardData(page, url) {
           allLinks = links;
           bestSelector = selector;
         }
+      }
+
+      // Filter out links that appear after the "More Like This" section
+      if (stopElement) {
+        allLinks = allLinks.filter(link => {
+          const linkPos = link.compareDocumentPosition(stopElement);
+          // DOCUMENT_POSITION_FOLLOWING = 4 means stopElement comes after link
+          return (linkPos & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+        });
       }
 
       const urls = new Set();
@@ -309,13 +337,17 @@ async function fetchBoardData(page, url) {
           selector: bestSelector,
           pinIds: pinIds,
           firstFewIds: pinIds.slice(0, 15),
-          allIds: pinIds
+          allIds: pinIds,
+          stoppedAt: stopElement ? stopElement.textContent.trim() : null
         }
       };
     });
 
     console.log(`   Found ${pinUrls.length} unique pins from ${totalLinks} link elements`);
     console.log(`   Selector used: ${debug.selector}`);
+    if (debug.stoppedAt) {
+      console.log(`   Stopped at marker: "${debug.stoppedAt.substring(0, 50)}..."`);
+    }
     console.log(`   First 15 pin IDs: ${debug.firstFewIds.join(', ')}`);
 
     if (pinUrls.length === 0) {
