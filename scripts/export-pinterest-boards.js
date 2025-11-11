@@ -265,35 +265,64 @@ async function fetchBoardData(page, url) {
 
     console.log(`\r   Scrolling complete (${scrollAttempts} scrolls, stopped after ${noNewPinsCount} scrolls with no new pins)                    `);
 
-    // Extract all pin URLs
-    const { pinUrls, totalLinks } = await page.evaluate(() => {
-      const links = document.querySelectorAll('a[href*="/pin/"]');
-      const urls = new Set();
-      const pinIds = new Set();
+    // Extract all pin URLs - try multiple selectors
+    const { pinUrls, totalLinks, debug } = await page.evaluate(() => {
+      // Try different selectors
+      const selectors = [
+        'a[href*="/pin/"]',
+        '[data-test-id="pin"] a',
+        'div[data-test-id="pinWrapper"] a',
+        'a[href^="/pin/"]'
+      ];
 
-      links.forEach(link => {
+      let allLinks = [];
+      let bestSelector = '';
+
+      for (const selector of selectors) {
+        const links = Array.from(document.querySelectorAll(selector));
+        if (links.length > allLinks.length) {
+          allLinks = links;
+          bestSelector = selector;
+        }
+      }
+
+      const urls = new Set();
+      const pinIds = [];
+      const seenIds = new Set();
+
+      allLinks.forEach(link => {
         const match = link.href.match(/\/pin\/(\d+)/);
-        if (match) {
-          pinIds.add(match[1]);
-          urls.add(`https://www.pinterest.com/pin/${match[1]}/`);
+        if (match && match[1]) {
+          const id = match[1];
+          if (!seenIds.has(id)) {
+            seenIds.add(id);
+            pinIds.push(id);
+            urls.add(`https://www.pinterest.com/pin/${id}/`);
+          }
         }
       });
 
-      // Debug: log first few unique pin IDs
-      console.log('Unique pin IDs found:', Array.from(pinIds).slice(0, 10));
-
       return {
         pinUrls: Array.from(urls),
-        totalLinks: links.length
+        totalLinks: allLinks.length,
+        debug: {
+          selector: bestSelector,
+          pinIds: pinIds,
+          firstFewIds: pinIds.slice(0, 15),
+          allIds: pinIds
+        }
       };
     });
 
-    console.log(`   Found ${pinUrls.length} unique pins from ${totalLinks} total link elements`);
+    console.log(`   Found ${pinUrls.length} unique pins from ${totalLinks} link elements`);
+    console.log(`   Selector used: ${debug.selector}`);
+    console.log(`   First 15 pin IDs: ${debug.firstFewIds.join(', ')}`);
 
     if (pinUrls.length === 0) {
       console.log('   WARNING: No pins found! Check if Pinterest HTML structure changed.');
     } else if (pinUrls.length < 10 && totalLinks > 50) {
-      console.log(`   WARNING: Only ${pinUrls.length} unique pins from ${totalLinks} links - board may need login or has restricted access`);
+      console.log(`   WARNING: Only ${pinUrls.length} unique pins from ${totalLinks} links`);
+      console.log(`   All pin IDs found: ${debug.allIds.join(', ')}`);
     }
 
     return { pinUrls, boardName };
