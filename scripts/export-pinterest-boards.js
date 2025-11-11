@@ -227,32 +227,38 @@ async function fetchBoardData(page, url) {
     console.log(`   Scrolling to load all pins...`);
 
     // Scroll to load ALL pins
-    let previousHeight = 0;
+    let previousPinCount = 0;
     let scrollAttempts = 0;
-    const maxScrollAttempts = 50; // Lots of scrolls to get all pins
+    let noNewPinsCount = 0;
+    const maxScrollAttempts = 30; // Max scrolls
+    const maxNoNewPins = 3; // Stop after 3 scrolls with no new pins
 
-    while (scrollAttempts < maxScrollAttempts) {
-      // Get current scroll height
-      const currentHeight = await page.evaluate(() => document.body.scrollHeight);
-
-      // If height didn't change, we've loaded everything
-      if (currentHeight === previousHeight) {
-        break;
-      }
-
-      previousHeight = currentHeight;
-
+    while (scrollAttempts < maxScrollAttempts && noNewPinsCount < maxNoNewPins) {
       // Scroll to bottom
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
       // Wait for new content to load
       await new Promise(resolve => setTimeout(resolve, 2000));
 
+      // Count pins
+      const currentPinCount = await page.evaluate(() => {
+        return document.querySelectorAll('a[href*="/pin/"]').length;
+      });
+
+      // Check if we got new pins
+      if (currentPinCount === previousPinCount) {
+        noNewPinsCount++;
+      } else {
+        noNewPinsCount = 0; // Reset counter if we found new pins
+      }
+
+      previousPinCount = currentPinCount;
       scrollAttempts++;
-      process.stdout.write(`\r   Scrolled ${scrollAttempts} times...`);
+
+      process.stdout.write(`\r   Scrolled ${scrollAttempts} times (${currentPinCount} pins found)...`);
     }
 
-    console.log(`\r   Scrolling complete (${scrollAttempts} scrolls)                    `);
+    console.log(`\r   Scrolling complete (${scrollAttempts} scrolls, stopped after ${noNewPinsCount} scrolls with no new pins)                    `);
 
     // Extract all pin URLs
     const pinUrls = await page.evaluate(() => {
@@ -269,7 +275,11 @@ async function fetchBoardData(page, url) {
       return Array.from(urls);
     });
 
-    console.log(`   Found ${pinUrls.length} pins`);
+    console.log(`   Found ${pinUrls.length} unique pins`);
+
+    if (pinUrls.length === 0) {
+      console.log('   WARNING: No pins found! Check if Pinterest HTML structure changed.');
+    }
 
     return { pinUrls, boardName };
 
@@ -287,27 +297,46 @@ async function exportBoard(page, url) {
     const boardData = await fetchBoardData(page, url);
 
     console.log(`   Board: "${boardData.boardName}"`);
-    console.log(`   Pins: ${boardData.pinUrls.length}`);
-    console.log(`   Extracting pin details...`);
+    console.log(`   Pins found after scrolling: ${boardData.pinUrls.length}`);
+
+    if (boardData.pinUrls.length === 0) {
+      console.log(`   ✗ No pins to extract`);
+      return { success: false, error: 'No pins found' };
+    }
+
+    console.log(`   Extracting pin details (source URLs + OG images)...`);
 
     // Extract details from each pin
     const pinsWithDetails = [];
     for (let i = 0; i < boardData.pinUrls.length; i++) {
       const pinUrl = boardData.pinUrls[i];
-      process.stdout.write(`\r   Progress: ${i + 1}/${boardData.pinUrls.length}`);
+      process.stdout.write(`\r   Progress: ${i + 1}/${boardData.pinUrls.length} - extracting ${pinUrl.substring(0, 50)}...`);
 
-      const details = await extractPinDetails(pinUrl);
-      pinsWithDetails.push({
-        pinterestUrl: pinUrl,
-        ...details
-      });
+      try {
+        const details = await extractPinDetails(pinUrl);
+        pinsWithDetails.push({
+          pinterestUrl: pinUrl,
+          ...details
+        });
+      } catch (error) {
+        console.error(`\n   ERROR extracting ${pinUrl}: ${error.message}`);
+        pinsWithDetails.push({
+          pinterestUrl: pinUrl,
+          success: false,
+          sourceUrl: null,
+          imageUrl: null,
+          title: 'Untitled',
+          description: ''
+        });
+      }
 
       // Small delay to avoid rate limiting
       await new Promise(resolve => setTimeout(resolve, 1000));
     }
     console.log(''); // New line after progress
 
-    console.log(`   Extracted details for ${pinsWithDetails.filter(p => p.success).length} pins`);
+    const successCount = pinsWithDetails.filter(p => p.success).length;
+    console.log(`   Extracted details for ${successCount}/${pinsWithDetails.length} pins`);
 
     // Create enhanced bookmark HTML with JSON metadata
     const bookmarkEntries = pinsWithDetails.map(pin => {
@@ -340,7 +369,13 @@ ${bookmarkEntries}
     const filepath = path.join(outputDir, filename);
     fs.writeFileSync(filepath, html, 'utf-8');
 
+    const withSourceUrls = pinsWithDetails.filter(p => p.sourceUrl && !p.sourceUrl.includes('pinterest.com')).length;
+    const withImages = pinsWithDetails.filter(p => p.imageUrl).length;
+
     console.log(`   ✓ Saved: ${filename}`);
+    console.log(`     - ${pinsWithDetails.length} total pins`);
+    console.log(`     - ${withSourceUrls} with original source URLs`);
+    console.log(`     - ${withImages} with images`);
 
     return { success: true, boardName: boardData.boardName, pins: pinsWithDetails.length, filename };
 
