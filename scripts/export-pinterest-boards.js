@@ -2,7 +2,7 @@
 
 /**
  * Automated Pinterest Board Export
- * Uses Puppeteer to visit boards and extract pins
+ * Uses fetch() to scrape boards and extract all pins with pagination
  *
  * Usage: node scripts/export-pinterest-boards.js <board-list.txt> [--output=./downloads]
  *
@@ -13,7 +13,6 @@
  * Spec: 002-social-bookmark-sync
  */
 
-import puppeteer from 'puppeteer';
 import fs from 'fs';
 import path from 'path';
 
@@ -229,7 +228,7 @@ async function fetchBoardData(url) {
   console.log(`\n📌 Fetching: ${url}`);
 
   try {
-    // First, fetch the initial page to get board name and initial pins
+    // First, fetch the initial page to get board name
     const response = await fetch(url, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
@@ -250,69 +249,28 @@ async function fetchBoardData(url) {
       ? titleMatch[1].split('|')[0].trim()
       : url.split('/').filter(x => x).pop();
 
-    // Pinterest embeds data in a <script> tag with __PWS_DATA__
-    const scriptMatch = html.match(/<script[^>]*id="__PWS_DATA__"[^>]*>(.*?)<\/script>/s);
-
+    // Use Pinterest's API directly to fetch ALL pins with pagination
+    // Start with no bookmark (gets first page)
+    const { username, boardSlug } = parseBoardUrl(url);
     let allPins = [];
-    let bookmark = null;
+    let bookmark = '-end-';  // Pinterest uses '-end-' for first page
+    let pageCount = 0;
 
-    if (scriptMatch) {
-      try {
-        const data = JSON.parse(scriptMatch[1]);
+    while (bookmark && pageCount < 100) { // Safety limit of 100 pages (~2500 pins)
+      process.stdout.write(`\r   Fetching page ${pageCount + 1}...`);
 
-        // Extract initial pins and bookmark for pagination
-        const initialPins = extractPinsFromData(data);
-        allPins = initialPins;
+      const pageResult = await fetchBoardPage(username, boardSlug, bookmark);
+      if (pageResult.pins.length === 0) break;
 
-        // Look for bookmark in the data structure for pagination
-        const resources = data?.props?.initialReduxState?.resources;
-        if (resources) {
-          for (const key in resources) {
-            if (key.includes('BoardFeedResource') && resources[key]?.data?.bookmark) {
-              bookmark = resources[key].data.bookmark;
-              break;
-            }
-          }
-        }
+      allPins = allPins.concat(pageResult.pins);
+      bookmark = pageResult.bookmark;
+      pageCount++;
 
-        console.log(`   Found ${allPins.length} pins in initial page`);
-
-        // If there's a bookmark, fetch more pins using Pinterest's API
-        if (bookmark) {
-          const { username, boardSlug } = parseBoardUrl(url);
-          let pageCount = 1;
-
-          while (bookmark && pageCount < 50) { // Safety limit of 50 pages
-            process.stdout.write(`\r   Fetching page ${pageCount + 1}...`);
-
-            const morePins = await fetchBoardPage(username, boardSlug, bookmark);
-            if (morePins.pins.length === 0) break;
-
-            allPins = allPins.concat(morePins.pins);
-            bookmark = morePins.bookmark;
-            pageCount++;
-
-            // Small delay to avoid rate limiting
-            await new Promise(resolve => setTimeout(resolve, 500));
-          }
-
-          console.log(`\r   Found ${allPins.length} total pins (${pageCount} pages)`);
-        }
-      } catch (e) {
-        console.log(`   Failed to parse JSON data: ${e.message}`);
-      }
+      // Small delay to avoid rate limiting
+      await new Promise(resolve => setTimeout(resolve, 500));
     }
 
-    // Fallback: extract pin URLs from HTML if no JSON data
-    if (allPins.length === 0) {
-      const pinMatches = html.matchAll(/\/pin\/(\d+)\//g);
-      const pinIds = new Set();
-      for (const match of pinMatches) {
-        pinIds.add(match[1]);
-      }
-      allPins = Array.from(pinIds).map(id => ({ id }));
-      console.log(`   Extracted ${allPins.length} pins from HTML`);
-    }
+    console.log(`\r   Found ${allPins.length} total pins (${pageCount} pages)                    `);
 
     const pinUrls = allPins.map(pin => `https://www.pinterest.com/pin/${pin.id}/`);
     return { pinUrls, boardName };
@@ -410,7 +368,7 @@ function extractPinsFromData(data) {
 /**
  * Extract pins from a Pinterest board
  */
-async function exportBoard(page, url) {
+async function exportBoard(url) {
   try {
     const boardData = await fetchBoardData(url);
 
@@ -424,7 +382,7 @@ async function exportBoard(page, url) {
       const pinUrl = boardData.pinUrls[i];
       process.stdout.write(`\r   Progress: ${i + 1}/${boardData.pinUrls.length}`);
 
-      const details = await extractPinDetails(page, pinUrl);
+      const details = await extractPinDetails(pinUrl);
       pinsWithDetails.push({
         pinterestUrl: pinUrl,
         ...details
@@ -491,21 +449,10 @@ async function exportBoards() {
 
   const results = [];
 
-  console.log('Launching browser...');
-  const browser = await puppeteer.launch({
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
-  });
-
   try {
-    const page = await browser.newPage();
-
-    // Set user agent to avoid bot detection
-    await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
-
     // Process each board
     for (const url of boardUrls) {
-      const result = await exportBoard(page, url);
+      const result = await exportBoard(url);
       results.push({ url, ...result });
 
       if (result.success) {
@@ -518,9 +465,8 @@ async function exportBoards() {
       // Wait between boards to avoid rate limiting
       await new Promise(resolve => setTimeout(resolve, 2000));
     }
-
-  } finally {
-    await browser.close();
+  } catch (error) {
+    console.error('\nUnexpected error:', error.message);
   }
 
   // Print summary
