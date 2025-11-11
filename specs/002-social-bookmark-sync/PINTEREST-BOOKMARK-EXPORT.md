@@ -21,9 +21,11 @@ Pinterest doesn't have a direct "export as HTML" feature, but you can use browse
 
 ### Option B: Pinterest Board URL Collection (For larger boards)
 
+#### Single Board Export:
+
 1. **Get all pin URLs from a board**:
    - Visit your Pinterest board
-   - Scroll to load all pins
+   - Scroll to load all pins (or just scroll partway for a sample)
    - Right-click → Inspect
    - Run in Console:
      ```javascript
@@ -33,13 +35,17 @@ Pinterest doesn't have a direct "export as HTML" feature, but you can use browse
        .filter(url => url.includes('/pin/'))
        .filter((url, i, arr) => arr.indexOf(url) === i); // unique only
 
+     // Get board name from page title or URL
+     const boardName = document.title.split('|')[0].trim() ||
+                      window.location.pathname.split('/').filter(x => x).pop();
+
      // Create bookmark HTML
      const html = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
      <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
      <TITLE>Bookmarks</TITLE>
      <H1>Bookmarks</H1>
      <DL><p>
-       <DT><H3>Pinterest Board</H3>
+       <DT><H3>${boardName}</H3>
        <DL><p>
      ${pins.map(url => `    <DT><A HREF="${url}">${url.split('/').pop()}</A>`).join('\n')}
        </DL><p>
@@ -49,11 +55,45 @@ Pinterest doesn't have a direct "export as HTML" feature, but you can use browse
      const blob = new Blob([html], { type: 'text/html' });
      const a = document.createElement('a');
      a.href = URL.createObjectURL(blob);
-     a.download = 'pinterest-board.html';
+     a.download = `pinterest-${boardName.toLowerCase().replace(/\s+/g, '-')}.html`;
      a.click();
+
+     console.log(`Exported ${pins.length} pins from "${boardName}"`);
      ```
 
-2. This will download a `pinterest-board.html` file
+2. This will download a `pinterest-{board-name}.html` file
+
+#### Multiple Board Export:
+
+**For dozens of boards**, create a board list file and use the batch export script:
+
+1. **Create a board list** (`pinterest-boards.txt`):
+   ```
+   https://www.pinterest.com/username/board-1/
+   https://www.pinterest.com/username/board-2/
+   https://www.pinterest.com/username/board-3/
+   ```
+
+2. **Use the batch export script**:
+   ```bash
+   node scripts/export-pinterest-boards.js pinterest-boards.txt
+   ```
+
+   This will:
+   - Open each board URL
+   - Extract pins from each
+   - Download separate HTML files for each board
+   - Create a combined file with all boards
+
+**OR manually export each board:**
+
+1. Visit each board
+2. Run the console script above
+3. Downloads one HTML file per board named `pinterest-{board-name}.html`
+4. Import all files together:
+   ```bash
+   node scripts/import-bookmarks.js ~/Downloads/pinterest-*.html --source=pinterest
+   ```
 
 ## Step 2: Import Bookmarks to mattfisher.io
 
