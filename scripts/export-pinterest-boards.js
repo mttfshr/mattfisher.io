@@ -445,7 +445,12 @@ async function exportBoards() {
   console.log(`Launching browser${headless ? ' (headless)' : ' (visible - you can manually log in)'}...`);
   const browser = await puppeteer.launch({
     headless: headless,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-blink-features=AutomationControlled',
+      '--disable-dev-shm-usage'
+    ]
   });
 
   if (!headless) {
@@ -457,8 +462,18 @@ async function exportBoards() {
   try {
     const page = await browser.newPage();
 
-    // Set user agent to avoid bot detection
+    // Anti-detection: Set realistic browser properties
     await page.setUserAgent('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36');
+
+    // Remove webdriver flag
+    await page.evaluateOnNewDocument(() => {
+      Object.defineProperty(navigator, 'webdriver', {
+        get: () => false,
+      });
+    });
+
+    // Set viewport to realistic size
+    await page.setViewport({ width: 1920, height: 1080 });
 
     // Process each board
     for (const url of boardUrls) {
