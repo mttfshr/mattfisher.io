@@ -55,6 +55,32 @@ console.log(`Output: ${outputDir}`);
 console.log('');
 
 /**
+ * Extract Open Graph image from source URL
+ */
+async function extractOGImage(page, sourceUrl) {
+  try {
+    await page.goto(sourceUrl, { waitUntil: 'networkidle2', timeout: 30000 });
+
+    const ogImage = await page.evaluate(() => {
+      // Try og:image first
+      const ogImageTag = document.querySelector('meta[property="og:image"]');
+      if (ogImageTag?.content) return ogImageTag.content;
+
+      // Try twitter:image as fallback
+      const twitterImageTag = document.querySelector('meta[name="twitter:image"]');
+      if (twitterImageTag?.content) return twitterImageTag.content;
+
+      return null;
+    });
+
+    return ogImage;
+  } catch (error) {
+    console.error(`     ⚠ Failed to extract OG image from source: ${error.message}`);
+    return null;
+  }
+}
+
+/**
  * Extract pin details from a Pinterest pin page
  */
 async function extractPinDetails(page, pinUrl) {
@@ -68,10 +94,10 @@ async function extractPinDetails(page, pinUrl) {
                          document.querySelector('a[href]:not([href*="pinterest.com"])');
       const sourceUrl = visitButton?.href || null;
 
-      // Find the main pin image
+      // Find the main pin image (fallback)
       const pinImage = document.querySelector('img[src*="pinimg.com"]') ||
                       document.querySelector('img[alt]');
-      const imageUrl = pinImage?.src || null;
+      const pinterestImageUrl = pinImage?.src || null;
 
       // Get title and description
       const titleEl = document.querySelector('h1') ||
@@ -82,10 +108,19 @@ async function extractPinDetails(page, pinUrl) {
                     document.querySelector('div[data-test-id="pinDescription"]');
       const description = descEl?.textContent?.trim() || '';
 
-      return { sourceUrl, imageUrl, title, description };
+      return { sourceUrl, pinterestImageUrl, title, description };
     });
 
-    return { success: true, ...pinData };
+    // Try to get OG image from source URL
+    let imageUrl = pinData.pinterestImageUrl; // Default to Pinterest image
+    if (pinData.sourceUrl) {
+      const ogImage = await extractOGImage(page, pinData.sourceUrl);
+      if (ogImage) {
+        imageUrl = ogImage; // Use OG image if available
+      }
+    }
+
+    return { success: true, ...pinData, imageUrl };
   } catch (error) {
     console.error(`     ⚠ Failed to extract details: ${error.message}`);
     return { success: false, sourceUrl: null, imageUrl: null, title: 'Untitled', description: '' };
@@ -255,7 +290,7 @@ async function exportBoards() {
     console.log('Each pin includes:');
     console.log('  - Original source URL (from "Visit Site" link)');
     console.log('  - Pinterest pin URL');
-    console.log('  - Pin image/thumbnail');
+    console.log('  - Open Graph image from source (or Pinterest image as fallback)');
     console.log('  - Title and description');
     console.log('');
     console.log('Next step - import to database:');

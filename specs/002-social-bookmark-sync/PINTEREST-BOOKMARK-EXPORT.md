@@ -45,8 +45,8 @@ Pinterest doesn't have a direct "export as HTML" feature, but you can use browse
    - Visit each pin to extract:
      - Original source URL (from "Visit Site" link)
      - Pinterest pin URL
-     - Pin image/thumbnail
      - Title and description
+   - Visit source URL to extract Open Graph image (falls back to Pinterest image if unavailable)
    - Save as `pinterest-{board-name}.html` files with enhanced metadata
 
 4. **Import all boards at once**:
@@ -154,7 +154,7 @@ node scripts/import-bookmarks.js ~/Downloads/pinterest-board.html --source=pinte
 When using the automated export (Option B), pins include:
 - **Original Source URL**: The "Visit Site" link from Pinterest (primary URL)
 - **Pinterest URL**: The Pinterest pin URL (stored as metadata)
-- **Thumbnail**: The pin's image
+- **Thumbnail**: Open Graph image from source URL (falls back to Pinterest image)
 - **Title**: Extracted from the pin
 - **Description**: Pin description from Pinterest
 - **Tags**: Automatically tagged with `pinterest`, board name, and domain
