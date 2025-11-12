@@ -14,7 +14,11 @@
     "test:e2e:debug": "playwright test --debug",
     "migrate:up": "node migrations/run.js",
     "db:reset": "rm -f data/mattfisher.db && npm run migrate:up",
-    "db:seed": "node scripts/seed.js"
+    "db:seed": "node scripts/seed.js",
+    "postinstall": "npm rebuild better-sqlite3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
