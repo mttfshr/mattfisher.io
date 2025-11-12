@@ -1,0 +1,3 @@
+# Inbox directory for bookmarklet captures
+# JSON files downloaded from the bookmarklet should be placed here
+# Run: node scripts/import-inbox.js to process them

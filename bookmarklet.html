@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pin Saver Bookmarklet</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    code {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Monaco', 'Courier New', monospace;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    .bookmarklet {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #007AFF;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      margin: 20px 0;
+    }
+    .bookmarklet:hover {
+      background: #0051D5;
+    }
+    .step {
+      margin: 30px 0;
+      padding: 20px;
+      background: #f9f9f9;
+      border-left: 4px solid #007AFF;
+    }
+    .step h3 {
+      margin-top: 0;
+    }
+    .example {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📌 Pin Saver Bookmarklet</h1>
+
+  <p>Save any webpage as a pin to your local inbox. Extracts Open Graph metadata automatically.</p>
+
+  <div class="step">
+    <h3>Step 1: Drag this button to your bookmarks bar</h3>
+    <a href="javascript:(function(){const meta=(selector)=>{const el=document.querySelector(selector);return el?el.getAttribute('content'):'';};const text=(selector)=>{const el=document.querySelector(selector);return el?el.textContent.trim():'';};const url=window.location.href;const title=meta('meta[property=&quot;og:title&quot;]')||meta('meta[name=&quot;twitter:title&quot;]')||document.title;const description=meta('meta[property=&quot;og:description&quot;]')||meta('meta[name=&quot;description&quot;]')||meta('meta[name=&quot;twitter:description&quot;]')||'';const image=meta('meta[property=&quot;og:image&quot;]')||meta('meta[name=&quot;twitter:image&quot;]')||'';const type=meta('meta[property=&quot;og:type&quot;]')||'website';const siteName=meta('meta[property=&quot;og:site_name&quot;]')||new URL(url).hostname;const isPinterest=url.includes('pinterest.com');let pinData={url:url,title:title,description:description,image:image,type:type,site_name:siteName,captured_at:new Date().toISOString()};if(isPinterest){const boardName=text('h1[data-test-id=&quot;board-name&quot;]')||text('h1');const pinImage=document.querySelector('img[data-test-id=&quot;pin-image&quot;]');if(pinImage){pinData.pinterest_image=pinImage.src;}if(boardName){pinData.pinterest_board=boardName;}}const json=JSON.stringify(pinData,null,2);const blob=new Blob([json],{type:'application/json'});const downloadUrl=URL.createObjectURL(blob);const timestamp=Date.now();const a=document.createElement('a');a.href=downloadUrl;a.download=`pin-${timestamp}.json`;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(downloadUrl);const notification=document.createElement('div');notification.textContent='✓ Pin saved!';notification.style.cssText='position:fixed;top:20px;right:20px;background:#28a745;color:white;padding:15px 20px;border-radius:6px;font-family:system-ui;font-weight:600;z-index:999999;box-shadow:0 4px 12px rgba(0,0,0,0.15);';document.body.appendChild(notification);setTimeout(()=>{notification.style.transition='opacity 0.3s';notification.style.opacity='0';setTimeout(()=>notification.remove(),300);},2000);})();" class="bookmarklet">
+      💾 Save Pin
+    </a>
+    <p><em>Drag the blue button above to your browser's bookmarks bar</em></p>
+  </div>
+
+  <div class="step">
+    <h3>Step 2: Click bookmarklet on any webpage</h3>
+    <p>When you're on a page you want to save (Pinterest pin, article, video, etc.), click the "Save Pin" bookmark.</p>
+    <p>A JSON file will download: <code>pin-{timestamp}.json</code></p>
+  </div>
+
+  <div class="step">
+    <h3>Step 3: Move files to inbox</h3>
+    <p>Move downloaded JSON files to your project inbox:</p>
+    <pre>mv ~/Downloads/pin-*.json /path/to/mattfisher.io/data/inbox/</pre>
+  </div>
+
+  <div class="step">
+    <h3>Step 4: Import to database</h3>
+    <p>Run the import script:</p>
+    <pre>node scripts/import-inbox.js</pre>
+    <p>All pins in the inbox will be imported to your database.</p>
+  </div>
+
+  <h2>What gets captured?</h2>
+
+  <div class="example">
+    <h4>Open Graph metadata:</h4>
+    <ul>
+      <li><strong>Title:</strong> og:title → twitter:title → document.title</li>
+      <li><strong>Description:</strong> og:description → meta description → twitter:description</li>
+      <li><strong>Image:</strong> og:image → twitter:image</li>
+      <li><strong>Type:</strong> og:type (article, video, etc.)</li>
+      <li><strong>Site:</strong> og:site_name → hostname</li>
+      <li><strong>URL:</strong> Current page URL</li>
+      <li><strong>Timestamp:</strong> When captured</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <h4>Pinterest-specific:</h4>
+    <ul>
+      <li><strong>Board name:</strong> Extracted from page</li>
+      <li><strong>Pin image:</strong> High-res pin image URL</li>
+      <li><strong>Pin URL:</strong> Current Pinterest URL</li>
+    </ul>
+  </div>
+
+  <h2>Example JSON output</h2>
+  <pre>{
+  "url": "https://example.com/article",
+  "title": "Interesting Article Title",
+  "description": "Article description from Open Graph tags",
+  "image": "https://example.com/image.jpg",
+  "type": "article",
+  "site_name": "Example Site",
+  "captured_at": "2025-11-12T10:30:00.000Z"
+}</pre>
+
+  <h2>Tips</h2>
+  <ul>
+    <li>Works on any website (not just Pinterest)</li>
+    <li>Batch save multiple pins, then import all at once</li>
+    <li>Review JSON files before importing if needed</li>
+    <li>Safe to re-import - duplicates are skipped by URL</li>
+  </ul>
+
+  <h2>Bookmarklet source code</h2>
+  <details>
+    <summary>Click to view unminified source</summary>
+    <pre>
+// Extract Open Graph metadata from current page
+const meta = (selector) => {
+  const el = document.querySelector(selector);
+  return el ? el.getAttribute('content') : '';
+};
+
+const text = (selector) => {
+  const el = document.querySelector(selector);
+  return el ? el.textContent.trim() : '';
+};
+
+const url = window.location.href;
+
+// Title (fallback chain)
+const title = meta('meta[property="og:title"]') ||
+              meta('meta[name="twitter:title"]') ||
+              document.title;
+
+// Description (fallback chain)
+const description = meta('meta[property="og:description"]') ||
+                   meta('meta[name="description"]') ||
+                   meta('meta[name="twitter:description"]') ||
+                   '';
+
+// Image (fallback chain)
+const image = meta('meta[property="og:image"]') ||
+              meta('meta[name="twitter:image"]') ||
+              '';
+
+// Type
+const type = meta('meta[property="og:type"]') || 'website';
+
+// Site name
+const siteName = meta('meta[property="og:site_name"]') ||
+                new URL(url).hostname;
+
+// Pinterest-specific extraction
+const isPinterest = url.includes('pinterest.com');
+let pinData = {
+  url: url,
+  title: title,
+  description: description,
+  image: image,
+  type: type,
+  site_name: siteName,
+  captured_at: new Date().toISOString()
+};
+
+if (isPinterest) {
+  const boardName = text('h1[data-test-id="board-name"]') || text('h1');
+  const pinImage = document.querySelector('img[data-test-id="pin-image"]');
+
+  if (pinImage) {
+    pinData.pinterest_image = pinImage.src;
+  }
+
+  if (boardName) {
+    pinData.pinterest_board = boardName;
+  }
+}
+
+// Create JSON file and trigger download
+const json = JSON.stringify(pinData, null, 2);
+const blob = new Blob([json], { type: 'application/json' });
+const downloadUrl = URL.createObjectURL(blob);
+const timestamp = Date.now();
+
+const a = document.createElement('a');
+a.href = downloadUrl;
+a.download = `pin-${timestamp}.json`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(downloadUrl);
+
+// Show success notification
+const notification = document.createElement('div');
+notification.textContent = '✓ Pin saved!';
+notification.style.cssText = 'position:fixed;top:20px;right:20px;background:#28a745;color:white;padding:15px 20px;border-radius:6px;font-family:system-ui;font-weight:600;z-index:999999;box-shadow:0 4px 12px rgba(0,0,0,0.15);';
+document.body.appendChild(notification);
+setTimeout(() => {
+  notification.style.transition = 'opacity 0.3s';
+  notification.style.opacity = '0';
+  setTimeout(() => notification.remove(), 300);
+}, 2000);
+    </pre>
+  </details>
+
+</body>
+</html>

@@ -46,3 +46,7 @@ coverage/
 
 # Archives (kept in repo for reference)
 # archive/
+
+# Inbox (bookmarklet captures - keep .gitkeep only)
+data/inbox/*.json
+data/inbox/processed/
