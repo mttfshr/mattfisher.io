@@ -1,6 +1,11 @@
-# Video Project Upload Script
+# Media Project Upload Scripts
 
-Interactive wizard for uploading video projects to Cloudflare R2 and Vimeo.
+Interactive wizards for uploading media projects to Cloudflare R2 and external platforms.
+
+## Scripts
+
+- **upload-media-project.js**: Unified uploader for all media types (recommended)
+- **upload-video-project.js**: Video-specific uploader (legacy, use upload-media-project.js instead)
 
 ## Status
 
@@ -9,20 +14,40 @@ Interactive wizard for uploading video projects to Cloudflare R2 and Vimeo.
 
 ## Usage
 
+### Recommended: Unified Script
+
+```bash
+node scripts/upload-media-project.js
+```
+
+Supports all media types:
+- 🎬 Video (master, web, clips, stills)
+- 🎵 Audio (master, web, clips, artwork)
+- 🖼️ Image (master, web, thumbnails, process shots)
+- ✨ Interactive (source, deployed URL, screenshots)
+
+### Legacy: Video-Only Script
+
 ```bash
 node scripts/upload-video-project.js
 ```
+
+Video projects only. Use unified script for new projects.
 
 ## What Works
 
 ✅ Interactive prompts for file paths
 ✅ File validation (checks files exist)
 ✅ Glob pattern support (`path/*.mp4`)
+✅ Media type selection (video, audio, image, interactive)
+✅ **Idempotent uploads** - add files to existing items
+✅ Update modes (add files, create new, replace)
 ✅ Project metadata collection
 ✅ Upload summary and confirmation
-✅ Database record creation (video + image items)
-✅ Related work linking (stills → video)
+✅ Database record creation (all item types)
+✅ Related work linking (stills/process shots → main item)
 ✅ Skip functionality (press Enter to skip)
+✅ Type-specific prompts and workflows
 
 ## What's TODO
 
@@ -62,4 +87,17 @@ To implement actual uploads:
    - `uploadToR2(filePath, destPath)`
    - `uploadToVimeo(filePath, title)`
 
-See [docs/workflows/VIDEO-PUBLISHING-WORKFLOW.md](../docs/workflows/VIDEO-PUBLISHING-WORKFLOW.md) for complete workflow documentation.
+## Idempotent Workflow
+
+The unified script supports iterative uploads:
+
+1. **First run**: Upload master and web version
+2. **Later**: Add clips to existing item
+3. **Later**: Add stills to existing item
+
+The script detects existing items by slug and offers:
+- Add files to existing item (recommended)
+- Create new item with different slug
+- Replace entire item
+
+See [docs/workflows/MEDIA-UPLOAD-WORKFLOW.md](../docs/workflows/MEDIA-UPLOAD-WORKFLOW.md) for complete documentation.
