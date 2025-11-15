@@ -74,15 +74,20 @@ Place all files in organized folder structure on NAS.
 
 ## Step 2: Run Upload Script
 
+### Interactive Mode (Recommended)
+
+Run the script and follow the prompts:
+
 ```bash
-node scripts/upload-video-project.js \
-  --master /Volumes/NAS/projects/my-performance-2024/master.mov \
-  --web /Volumes/NAS/projects/my-performance-2024/web-optimized.mp4 \
-  --clips "/Volumes/NAS/projects/my-performance-2024/clips/*.mp4" \
-  --stills "/Volumes/NAS/projects/my-performance-2024/stills/*.jpg" \
-  --title "My Performance 2024" \
-  --tags "music,performance,live"
+node scripts/upload-video-project.js
 ```
+
+The wizard will ask you for:
+1. File paths (master, web, clips, stills) - press Enter to skip any
+2. Project metadata (title, description, tags)
+3. Confirmation before uploading
+
+See [INTERACTIVE-UPLOAD-EXAMPLE.md](./INTERACTIVE-UPLOAD-EXAMPLE.md) for example session.
 
 ### What Happens:
 
