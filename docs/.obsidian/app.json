@@ -7,5 +7,6 @@
   "newFileLocation": "current",
   "strictLineBreaks": true,
   "useMarkdownLinks": true,
-  "attachmentFolderPath": "_media"
+  "attachmentFolderPath": "_media",
+  "openBehavior": "daily"
 }
