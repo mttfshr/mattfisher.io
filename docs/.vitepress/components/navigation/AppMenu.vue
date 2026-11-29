@@ -58,7 +58,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, inject } from 'vue'
 import { useRouter, useRoute } from 'vitepress'
 import { useSpatialControls } from '../../composables/useSpatialControls.js'
 import { data as collectionsData } from '../../loaders/collections.data.js'
@@ -113,6 +113,7 @@ const props = defineProps({
 const emit = defineEmits(['update:viewMode', 'update:metadataVisible'])
 
 const router = useRouter()
+const metadataAvailable = inject('globalMetadataAvailable', ref(true))
 const route = useRoute()
 const spatialControls = useSpatialControls()
 
@@ -347,7 +348,10 @@ const menuItems = computed(() => {
   // Metadata toggle for folio view and item detail pages
   const isItemDetailPage = route.path.startsWith('/items/') && route.path !== '/items/' && route.path !== '/items/index'
 
-  if (props.isFolioView || isItemDetailPage) {
+  // Item pages with no metadata panel (pins show their facts on the page) turn the toggle off
+  const hasMetadataPanel = isItemDetailPage && metadataAvailable.value
+
+  if (props.isFolioView || hasMetadataPanel) {
     items.push({
       id: 'metadata',
       icon: props.metadataVisible ? Eye : EyeOff,

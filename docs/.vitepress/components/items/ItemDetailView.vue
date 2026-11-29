@@ -39,8 +39,9 @@
     <div class="item-content">
       <component :is="detailComponent" :item="item" />
 
-      <!-- Metadata card (expands inline) -->
+      <!-- Metadata card (expands inline). Pins show their facts on the page itself. -->
       <ItemMetadataPanel
+        v-if="hasMetadataPanel"
         :item="item"
         :is-visible="showMetadata"
         :collections="itemCollections"
@@ -51,7 +52,7 @@
 </template>
 
 <script setup>
-import { ref, computed, inject, onMounted, onUnmounted } from 'vue';
+import { ref, computed, inject, watchEffect, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vitepress';
 import { useDevMode } from '../../composables/useDevMode.js';
 import { data as items } from '../../loaders/items.data.js';
@@ -81,6 +82,11 @@ const { isDev } = useDevMode();
 
 // Metadata visibility state - injected from global Layout
 const showMetadata = inject('globalMetadataVisible', ref(false));
+
+// Pins show their facts on the page, so the metadata panel and its menu toggle are off for them
+const metadataAvailable = inject('globalMetadataAvailable', ref(true));
+const hasMetadataPanel = computed(() => props.item.type !== 'pin');
+watchEffect(() => { metadataAvailable.value = hasMetadataPanel.value; });
 
 // Map item type to detail component
 const detailComponent = computed(() => {
@@ -209,6 +215,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  metadataAvailable.value = true;
   document.removeEventListener('keydown', handleKeydown);
 });
 </script>

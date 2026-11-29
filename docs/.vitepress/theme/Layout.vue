@@ -33,6 +33,7 @@ const viewMode = ref('grid');
 
 // Metadata visibility (shared with workbook)
 const metadataVisible = ref(false);
+const metadataAvailable = ref(true);
 
 // Determine current context based on route
 const isCollectionPage = computed(() => {
@@ -66,6 +67,8 @@ onMounted(() => {
 // This allows CollectionView and WorkbookViewer to sync with the global FABStack
 provide('globalViewMode', viewMode);
 provide('globalMetadataVisible', metadataVisible);
+// False on item pages that have no metadata panel (pins); ItemDetailView sets it.
+provide('globalMetadataAvailable', metadataAvailable);
 </script>
 
 <style>
