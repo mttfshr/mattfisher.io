@@ -18,7 +18,7 @@ const counts = computed(() => ({
 }))
 </script>
 
-<div class="prose f-prose">
+<div class="prose fnb">
 
 # f_ notebook
 

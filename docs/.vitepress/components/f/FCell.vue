@@ -112,16 +112,18 @@ onBeforeUnmount(() => worker?.terminate())
 </template>
 
 <style scoped>
-.fcell { margin: 1.5rem 0; padding: 1rem; border: 1px solid #8884; border-radius: 6px; }
-.fcell-label { font-size: 0.85rem; opacity: 0.75; margin-bottom: 0.75rem; }
+.fcell { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--fnb-line, #8883); border-radius: 6px; background: var(--fnb-tint, transparent); }
+.fcell-label { font-size: 0.8rem; line-height: 1.5; color: var(--fnb-muted, inherit); margin-bottom: 0.9rem; }
 .fcell-body { display: flex; flex-wrap: wrap; gap: 1rem; }
-.fcell-canvas { width: 384px; max-width: 100%; aspect-ratio: 1; background: #000; image-rendering: pixelated; }
-.fcell-side { display: flex; flex-direction: column; gap: 0.6rem; min-width: 200px; flex: 1; }
-.fcell-slider { display: flex; flex-direction: column; font-size: 0.85rem; font-family: monospace; }
+.fcell-canvas { width: 384px; max-width: 100%; aspect-ratio: 1; background: #000; image-rendering: pixelated; border-radius: 3px; }
+.fcell-side { display: flex; flex-direction: column; gap: 0.7rem; min-width: 200px; flex: 1; }
+.fcell-slider { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.78rem; font-family: var(--font-mono); color: var(--fnb-muted, inherit); }
+.fcell-slider b { color: var(--fnb-strong, inherit); font-weight: 500; }
 .fcell-buttons { display: flex; gap: 0.5rem; }
-.fcell button { padding: 0.3rem 0.9rem; border: 1px solid #888; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+.fcell button { padding: 0.3rem 0.9rem; font: inherit; font-size: 0.85rem; border: 1px solid var(--fnb-line, #888); border-radius: 4px; background: transparent; color: var(--fnb-strong, inherit); cursor: pointer; }
+.fcell button:hover:not(:disabled) { background: var(--fnb-tint, #8883); }
 .fcell button:disabled { opacity: 0.4; cursor: default; }
-.fcell-hint { margin-left: 0.75rem; font-size: 0.85rem; opacity: 0.7; }
-.fcell-status { font-size: 0.8rem; font-family: monospace; opacity: 0.8; }
-.fcell-status.err { color: #c33; opacity: 1; }
+.fcell-hint { margin-left: 0.75rem; font-size: 0.8rem; color: var(--fnb-muted, inherit); }
+.fcell-status { font-size: 0.75rem; font-family: var(--font-mono); color: var(--fnb-muted, inherit); }
+.fcell-status.err { color: #e08a8a; }
 </style>

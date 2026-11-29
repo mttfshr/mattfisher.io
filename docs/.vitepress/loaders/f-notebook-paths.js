@@ -34,9 +34,9 @@ export function pathsFor(kind) {
   return entries.filter(e => e.kind === kind).map(e => {
     const md = fs.readFileSync(path.join(root, 'notes', kind, e.slug + '.md'), 'utf-8')
     // v-pre: the notes contain braces and angle brackets that Vue would try to compile.
-    const body = `<div class="prose f-prose">\n\n<div v-pre>\n\n${rewriteLinks(md, kind, known)}\n\n</div>\n\n</div>\n`
+    const body = `<div class="prose fnb">\n\n<div v-pre>\n\n${rewriteLinks(md, kind, known)}\n\n</div>\n\n</div>\n`
     const banner = `<p class="f-banner"><a href="/f/">&larr; f_ notebook</a> &middot; <code>${e.path}</code>` +
-      (e.status_emoji ? ` &middot; status ${e.status_emoji}` : '') + `</p>\n\n`
+      `</p>\n\n`
     return { params: { slug: e.slug }, content: banner + body }
   })
 }
