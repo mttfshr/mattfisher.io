@@ -1,74 +1,23 @@
 /* /f/ open notebook. Conventions agreed with Matt 2026-11-29:
-   technical-docs register (compact, scannable, tables and code first), Inter body, dark mode as
+   technical-docs register (compact, scannable, tables and code first), Plex Sans body, dark mode as
    soft gray on charcoal (not near-black on white-ish), minimal provenance chrome.
    All colors are tokens on body:has(.fnb); change them here, not in rules below. */
 
-/* The site raises the root to 18px and 20px on wide screens; the notebook stays at 16px. */
-html:has(.fnb) { font-size: 16px; }
-
+/* The palette, type and 16px root now come from the site tokens (tokens/colors-vibrant.css,
+   tokens/typography.css, base.css); the notebook only aliases them under shorter names. */
 body:has(.fnb) {
-  --fnb-bg: #1f2125;          /* charcoal, lifted from the site's near-black */
-  --fnb-text: #c4c8ce;        /* body: about 80% gray */
-  --fnb-strong: #dcdfe3;      /* headings, bold, titles: one step up */
-  --fnb-muted: #8f959d;       /* summaries, banner, table heads, markers */
-  --fnb-line: rgba(255, 255, 255, 0.09);
-  --fnb-tint: rgba(255, 255, 255, 0.055);   /* code and block backgrounds */
-  --fnb-link: #8db3e2;        /* the only color in running text */
-  --fnb-link-line: rgba(141, 179, 226, 0.35);
-  background: var(--fnb-bg);
-  color: var(--fnb-text);
+  --fnb-bg: var(--vibrant-bg-base);
+  --fnb-text: var(--vibrant-text-secondary);
+  --fnb-strong: var(--vibrant-text-primary);
+  --fnb-muted: var(--vibrant-text-tertiary);
+  --fnb-line: var(--vibrant-line);
+  --fnb-tint: var(--vibrant-tint);
+  --fnb-link: var(--vibrant-cyan);
+  --fnb-link-line: var(--vibrant-link-line);
 }
 
 .fnb { color: var(--fnb-text); }
-.prose.fnb {
-  font-family: 'IBM Plex Sans', var(--font-body);
-  font-weight: 300;
-  max-width: 76ch;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-.fnb p, .fnb li { color: var(--fnb-text); }
-.fnb p { margin: 0 0 0.9em; }
-.fnb ul, .fnb ol { margin: 0 0 0.9em; padding-left: 1.3em; }
-.fnb li { margin: 0 0 0.3em; }
-.fnb li > ul, .fnb li > ol { margin: 0.3em 0 0; }
-.fnb ul > li::marker, .fnb ol > li::marker { color: var(--fnb-muted); font-weight: 400; }
-.fnb strong, .fnb b { color: var(--fnb-strong); font-weight: 500; }
-.fnb em { color: inherit; }
-
-/* Headings: compact scale, a hairline marks sections, no color */
-.prose.fnb h1, .prose.fnb h2, .prose.fnb h3, .prose.fnb h4 { color: var(--fnb-strong); }
-.prose.fnb h1 { font-size: 1.7rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; margin: 0.2em 0 0.7em; }
-.prose.fnb h2 {
-  font-size: 1.2rem; font-weight: 600; line-height: 1.3; margin: 2em 0 0.7em;
-  padding: 0.9em 0 0; border: 0; border-top: 1px solid var(--fnb-line);
-}
-.prose.fnb h3 { font-size: 1rem; font-weight: 600; line-height: 1.35; margin: 1.6em 0 0.5em; }
-.prose.fnb h4 { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--fnb-muted); margin: 1.5em 0 0.4em; }
-.fnb .header-anchor { display: none; }
-
-.prose.fnb a { color: var(--fnb-link); text-decoration: underline; text-decoration-color: var(--fnb-link-line); text-underline-offset: 3px; }
-.prose.fnb a:hover { text-decoration-color: var(--fnb-link); }
-
-/* Code */
-.prose.fnb code {
-  font-size: 0.84em; padding: 0.1em 0.35em; border: 0; border-radius: 3px;
-  background: var(--fnb-tint); color: var(--fnb-strong); font-variant-ligatures: none;
-}
-.prose.fnb pre {
-  font-size: 0.8rem; line-height: 1.55; padding: 0.9rem 1rem; margin: 1.1em 0;
-  background: var(--fnb-tint); border: 0; border-radius: 4px; overflow-x: auto;
-}
-.prose.fnb pre code { background: none; padding: 0; font-size: inherit; color: var(--fnb-text); }
-
-/* Tables */
-.prose.fnb table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.86rem; line-height: 1.45; margin: 1.1em 0; }
-.prose.fnb th, .prose.fnb td { padding: 0.4em 0.9em 0.4em 0; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid var(--fnb-line); background: none; color: var(--fnb-text); }
-.prose.fnb th { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fnb-muted); }
-
-.prose.fnb blockquote { margin: 1.1em 0; padding: 0 0 0 1em; border-left: 2px solid var(--fnb-line); background: none; font-style: normal; }
-.prose.fnb blockquote p { color: var(--fnb-muted); margin-bottom: 0.5em; }
-.prose.fnb hr { border: 0; border-top: 1px solid var(--fnb-line); margin: 1.8em 0; }
+/* Prose rules live in prose.css. */
 
 /* Banner above each note: back link and source path only */
 .f-banner { font-family: var(--font-mono); font-size: 0.72rem; color: var(--fnb-muted); margin: 0 0 1.4rem; }
@@ -86,6 +35,3 @@ body:has(.fnb) {
 .prose.fnb .f-list a:hover { text-decoration: underline; text-decoration-color: var(--fnb-muted); }
 .fnb .f-list small { font-family: var(--font-mono); font-size: 0.68rem; color: var(--fnb-muted); margin-left: 0.5em; }
 .fnb .f-sum { font-size: 0.85rem; line-height: 1.5; color: var(--fnb-muted); max-width: 68ch; margin: 0.15rem 0 0 1.7em; }
-.prose.fnb hr + h2 { border-top: 0; padding-top: 0; margin-top: 1em; }
-.prose.fnb ul:not(.f-list) { list-style: disc; }
-.prose.fnb ol { list-style: decimal; }

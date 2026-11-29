@@ -1,163 +1,46 @@
 /**
  * Vibrant Zone Styling
- * For browsing and exploration contexts: microblog, notes, ideas, bookmarks
- * Electric digital aesthetic with cyan/magenta/yellow accents
+ * Browsing and exploration contexts: home, notes, collections, bookmarks.
+ * Same register as .prose (technical docs, soft gray on charcoal); accents are the quiet link blue.
  */
 
 .zone-vibrant {
   background: var(--vibrant-bg-base);
-  color: var(--vibrant-text-primary);
+  color: var(--vibrant-text-secondary);
   min-height: 100vh;
 }
 
-/* Links in vibrant zone */
-.zone-vibrant a {
-  color: var(--vibrant-link);
-  transition: color var(--transition-fast);
-}
+.zone-vibrant a { color: var(--vibrant-link); transition: color var(--transition-fast); }
+.zone-vibrant a:hover { color: var(--vibrant-link-hover); }
 
-.zone-vibrant a:hover {
-  color: var(--vibrant-link-hover);
-}
-
-/* Headings in vibrant zone */
-.zone-vibrant h1,
-.zone-vibrant h2,
-.zone-vibrant h3,
-.zone-vibrant h4,
-.zone-vibrant h5,
-.zone-vibrant h6 {
+.zone-vibrant h1, .zone-vibrant h2, .zone-vibrant h3, .zone-vibrant h4, .zone-vibrant h5, .zone-vibrant h6 {
   font-family: var(--font-display);
   color: var(--vibrant-text-primary);
   font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-tight);
 }
+.zone-vibrant h1 { font-size: 1.7rem; line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 0.7em; }
+.zone-vibrant h2 { font-size: 1.2rem; line-height: 1.3; margin: 2em 0 0.7em; padding-top: 0.9em; border-top: 1px solid var(--vibrant-line); }
+.zone-vibrant h3 { font-size: 1rem; line-height: 1.35; margin: 1.6em 0 0.5em; }
 
-.zone-vibrant h1 {
-  font-size: var(--text-4xl);
-  line-height: var(--leading-tight);
-  margin-bottom: var(--space-8);
-  border-bottom: 3px solid var(--vibrant-cyan);
-  padding-bottom: var(--space-4);
-}
+.zone-vibrant p { font-family: var(--font-body); font-size: var(--text-base); line-height: 1.6; color: var(--vibrant-text-secondary); margin-bottom: 0.9em; }
 
-.zone-vibrant h2 {
-  font-size: var(--text-3xl);
-  line-height: var(--leading-tight);
-  margin-top: var(--space-12);
-  margin-bottom: var(--space-6);
-  border-bottom: 2px solid var(--vibrant-magenta);
-  padding-bottom: var(--space-3);
-}
+.zone-vibrant code { font-family: var(--font-mono); font-size: 0.84em; background: var(--vibrant-tint); color: var(--vibrant-text-primary); padding: 0.1em 0.35em; border-radius: 3px; border: 0; }
+.zone-vibrant pre { background: var(--vibrant-tint); padding: 0.9rem 1rem; border-radius: 4px; border: 0; overflow-x: auto; margin: 1.1em 0; }
+.zone-vibrant pre code { background: none; padding: 0; color: var(--vibrant-text-secondary); }
 
-.zone-vibrant h3 {
-  font-size: var(--text-2xl);
-  line-height: var(--leading-snug);
-  margin-top: var(--space-8);
-  margin-bottom: var(--space-4);
-}
+.zone-vibrant ul, .zone-vibrant ol { margin: 0 0 0.9em; padding-left: 1.3em; color: var(--vibrant-text-secondary); }
+.zone-vibrant li { margin-bottom: 0.3em; }
 
-/* Paragraphs and body text */
-.zone-vibrant p {
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  line-height: var(--leading-relaxed);
-  color: var(--vibrant-text-secondary);
-  margin-bottom: var(--space-4);
-}
+.zone-vibrant blockquote { border-left: 2px solid var(--vibrant-line); padding-left: 1em; margin: 1.1em 0; font-style: normal; color: var(--vibrant-text-tertiary); }
+.zone-vibrant hr { border: 0; border-top: 1px solid var(--vibrant-line); margin: 1.8em 0; }
 
-/* Code elements */
-.zone-vibrant code {
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-  background: var(--vibrant-bg-elevated-2);
-  color: var(--vibrant-cyan);
-  padding: 0.2em 0.4em;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--vibrant-bg-elevated-3);
-}
+.zone-vibrant table { width: 100%; border-collapse: collapse; margin: 1.1em 0; font-size: 0.86rem; }
+.zone-vibrant th, .zone-vibrant td { padding: 0.4em 0.9em 0.4em 0; border: 0; border-bottom: 1px solid var(--vibrant-line); text-align: left; }
+.zone-vibrant th { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--vibrant-text-tertiary); background: none; }
+.zone-vibrant td { color: var(--vibrant-text-secondary); }
 
-.zone-vibrant pre {
-  background: var(--vibrant-bg-elevated-2);
-  padding: var(--space-6);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--vibrant-cyan);
-  overflow-x: auto;
-  margin: var(--space-6) 0;
-}
-
-.zone-vibrant pre code {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--vibrant-text-primary);
-}
-
-/* Lists */
-.zone-vibrant ul,
-.zone-vibrant ol {
-  margin: var(--space-4) 0;
-  padding-left: var(--space-6);
-  color: var(--vibrant-text-secondary);
-}
-
-.zone-vibrant li {
-  margin-bottom: var(--space-2);
-}
-
-/* Blockquotes */
-.zone-vibrant blockquote {
-  border-left: 4px solid var(--vibrant-cyan);
-  padding-left: var(--space-4);
-  margin: var(--space-6) 0;
-  font-style: italic;
-  color: var(--vibrant-text-tertiary);
-}
-
-/* Horizontal rules */
-.zone-vibrant hr {
-  border: none;
-  border-top: 2px solid var(--vibrant-cyan);
-  margin: var(--space-8) 0;
-}
-
-/* Tables */
-.zone-vibrant table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: var(--space-6) 0;
-}
-
-.zone-vibrant th,
-.zone-vibrant td {
-  padding: var(--space-3);
-  border: 1px solid var(--vibrant-bg-elevated-3);
-  text-align: left;
-}
-
-.zone-vibrant th {
-  background: var(--vibrant-bg-elevated-2);
-  font-weight: var(--weight-semibold);
-  color: var(--vibrant-text-primary);
-}
-
-.zone-vibrant td {
-  color: var(--vibrant-text-secondary);
-}
-
-/* Utility classes for vibrant zone */
-.zone-vibrant .text-accent {
-  color: var(--vibrant-cyan);
-}
-
-.zone-vibrant .text-highlight {
-  color: var(--vibrant-magenta);
-}
-
-.zone-vibrant .bg-elevated {
-  background: var(--vibrant-bg-elevated-1);
-}
-
-.zone-vibrant .border-accent {
-  border-color: var(--vibrant-cyan);
-}
+/* Utility classes */
+.zone-vibrant .text-accent { color: var(--vibrant-cyan); }
+.zone-vibrant .text-highlight { color: var(--vibrant-text-primary); }
+.zone-vibrant .bg-elevated { background: var(--vibrant-bg-elevated-1); }
+.zone-vibrant .border-accent { border-color: var(--vibrant-line); }

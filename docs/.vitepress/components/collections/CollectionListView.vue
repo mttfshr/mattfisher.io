@@ -37,20 +37,22 @@
         >
           <img
             :src="item.data.thumbnail"
-            :alt="item.data.title || 'Item thumbnail'"
+            :alt="item.title || item.data.title || 'Item thumbnail'"
             loading="lazy"
             @error="handleImageError"
           />
         </a>
 
+        <span v-else class="item-thumbnail-small" aria-hidden="true"></span>
+
         <div class="item-main">
-          <span class="item-type-badge">{{ item.type }}</span>
           <a
             :href="`/items/${item.slug}`"
             class="item-title"
           >
-            {{ item.data.title || 'Untitled' }}
+            {{ item.title || item.data.title || 'Untitled' }}
           </a>
+          <span class="item-type-badge">{{ item.type }}</span>
         </div>
         
         <div v-if="item.data.tags && item.data.tags.length > 0" class="item-tags-inline">
@@ -135,38 +137,37 @@ const handleImageError = (event) => {
   align-items: start;
 }
 
-/* List Layout */
+/* List Layout: compact rows with hairlines, the same density as the f_ dashboard tables
+   (14px text, 7px row padding, pills for type and tags, no boxes). */
 .list-layout {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin: 2rem 0;
+  margin: 1rem 0 2rem;
+  max-width: 1180px;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
 .item-row {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.875rem 1rem;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  transition: all 0.2s;
+  gap: 0.75rem;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--vibrant-line);
+  transition: background var(--transition-fast);
 }
 
 .item-row:hover {
-  border-color: var(--vp-c-brand);
-  background: var(--vp-c-bg-mute);
+  background: var(--vibrant-tint);
 }
 
-/* Thumbnail (small for list view) */
 .item-thumbnail-small {
   display: block;
-  width: 60px;
-  height: 60px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
   overflow: hidden;
-  background: var(--vp-c-bg-mute);
+  background: var(--vibrant-tint);
   flex-shrink: 0;
 }
 
@@ -175,35 +176,19 @@ const handleImageError = (event) => {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.2s ease;
-}
-
-.item-row:hover .item-thumbnail-small img {
-  transform: scale(1.1);
 }
 
 .item-main {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   flex: 1;
   min-width: 0;
 }
 
-.item-type-badge {
-  padding: 0.25rem 0.5rem;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand);
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
 .item-title {
-  font-weight: 500;
-  color: var(--vp-c-text-1);
+  font-weight: 400;
+  color: var(--vibrant-text-primary);
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
@@ -211,46 +196,58 @@ const handleImageError = (event) => {
 }
 
 .item-title:hover {
-  color: var(--vp-c-brand);
   text-decoration: underline;
+  text-decoration-color: var(--vibrant-text-tertiary);
+}
+
+.item-type-badge {
+  padding: 0 0.45rem;
+  border: 1px solid var(--vibrant-line);
+  border-radius: 9px;
+  color: var(--vibrant-text-tertiary);
+  font-size: 0.6875rem;
+  white-space: nowrap;
 }
 
 .item-tags-inline {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.3rem;
   align-items: center;
   flex-shrink: 0;
 }
 
 .tag-small {
-  padding: 0.125rem 0.375rem;
-  background: var(--vp-c-bg-mute);
-  border-radius: 3px;
-  font-size: 0.75rem;
-  color: var(--vp-c-text-2);
+  padding: 0 0.45rem;
+  border-radius: 9px;
+  font-size: 0.6875rem;
+  color: var(--vibrant-cyan);
+  background: color-mix(in srgb, var(--vibrant-cyan) 10%, transparent);
   white-space: nowrap;
 }
 
 .tag-more {
-  font-size: 0.75rem;
-  color: var(--vp-c-text-3);
+  font-size: 0.6875rem;
+  color: var(--vibrant-text-tertiary);
 }
 
 .item-meta {
   flex-shrink: 0;
+  min-width: 6.5rem;
+  text-align: right;
 }
 
 .item-date-compact {
-  font-size: 0.8125rem;
-  color: var(--vp-c-text-3);
+  font-size: 0.75rem;
+  color: var(--vibrant-text-tertiary);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Empty State */
 .empty-state {
   padding: 4rem 2rem;
   text-align: center;
-  color: var(--vp-c-text-3);
+  color: var(--vibrant-text-tertiary);
 }
 
 .empty-state p {
@@ -266,9 +263,8 @@ const handleImageError = (event) => {
   }
 
   .item-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
   }
 
   .item-main {

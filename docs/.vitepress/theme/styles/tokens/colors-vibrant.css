@@ -1,36 +1,41 @@
 /**
  * Vibrant Zone Colors
- * Electric/digital aesthetic for browsing and exploration contexts
+ * Soft gray on charcoal (restyled 2026-11-29 from the electric palette, to match the f_ notebook)
  */
 
 :root {
   /* Primary brand colors - electric/digital aesthetic */
-  --vibrant-cyan: #00ff9f;
-  --vibrant-magenta: #ff006e;
-  --vibrant-yellow: #ffed4e;
-  --vibrant-blue: #0096ff;
+  --vibrant-cyan: #8db3e2;      /* accent: the quiet link blue (was electric green #00ff9f) */
+  --vibrant-magenta: #d98a9b;
+  --vibrant-yellow: #d9c27a;
+  --vibrant-blue: #7aa7d9;
 
   /* Background layers */
-  --vibrant-bg-base: #0a0a0f;         /* Deep dark with blue tint */
-  --vibrant-bg-elevated-1: #141419;   /* Slightly lighter (cards) */
-  --vibrant-bg-elevated-2: #1e1e26;   /* Card hover states */
-  --vibrant-bg-elevated-3: #28282f;   /* Interactive elements */
+  --vibrant-bg-base: #1f2125;         /* charcoal */
+  --vibrant-bg-elevated-1: #25272c;   /* cards */
+  --vibrant-bg-elevated-2: #2b2e33;   /* card hover states */
+  --vibrant-bg-elevated-3: #33363c;   /* interactive elements */
 
   /* Text hierarchy */
-  --vibrant-text-primary: #ffffff;    /* Headings, important text */
-  --vibrant-text-secondary: #b8b8c0;  /* Body text, descriptions */
-  --vibrant-text-tertiary: #6e6e76;   /* Metadata, timestamps */
+  --vibrant-text-primary: #dcdfe3;    /* headings, strong text */
+  --vibrant-text-secondary: #c4c8ce;  /* body text */
+  --vibrant-text-tertiary: #8f959d;   /* metadata, summaries, labels */
 
   /* Interactive states */
   --vibrant-link: var(--vibrant-cyan);
-  --vibrant-link-hover: var(--vibrant-magenta);
-  --vibrant-border: var(--vibrant-cyan);
-  --vibrant-border-hover: var(--vibrant-magenta);
+  --vibrant-link-hover: #b3cdf0;
+  --vibrant-border: rgba(255, 255, 255, 0.09);
+  --vibrant-border-hover: rgba(255, 255, 255, 0.22);
   --vibrant-focus: var(--vibrant-yellow);
 
   /* Semantic colors */
-  --vibrant-success: #00ff9f;
-  --vibrant-warning: #ffed4e;
-  --vibrant-error: #ff006e;
-  --vibrant-info: #00d9ff;
+  --vibrant-success: #7fc79a;
+  --vibrant-warning: #d9c27a;
+  --vibrant-error: #e08a8a;
+  --vibrant-info: #86bfd9;
+
+  /* Shared with the f_ notebook */
+  --vibrant-line: rgba(255, 255, 255, 0.09);
+  --vibrant-tint: rgba(255, 255, 255, 0.055);
+  --vibrant-link-line: rgba(141, 179, 226, 0.35);
 }

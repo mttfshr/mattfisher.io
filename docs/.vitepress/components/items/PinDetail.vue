@@ -1,47 +1,40 @@
 <template>
   <div class="pin-detail">
-    <!-- Title -->
-    <h1 class="pin-detail__title">{{ item.title }}</h1>
-
-    <!-- Pin preview/thumbnail if available -->
     <div v-if="item.data.thumbnail || item.data.image_url" class="pin-detail__image">
-      <img
-        :src="thumbnailSrc"
-        :alt="item.title"
-        loading="lazy"
-        @error="handleImageError"
-      />
+      <img :src="thumbnailSrc" :alt="item.title" loading="lazy" @error="handleImageError" />
     </div>
 
-    <!-- Pin description -->
-    <div v-if="item.data.description" class="pin-detail__description">
-      <p>{{ item.data.description }}</p>
-    </div>
+    <div class="pin-detail__body">
+      <h1 class="pin-detail__title">{{ item.title }}</h1>
 
-    <!-- Visit Original button -->
-    <div class="pin-detail__actions">
-      <a
-        v-if="item.data.source_url || item.data.url"
-        :href="item.data.source_url || item.data.url"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="visit-original-button"
-      >
-        <ExternalLink :size="16" class="button-icon" />
-        Visit Original
+      <p v-if="item.data.description" class="pin-detail__description">{{ item.data.description }}</p>
+
+      <dl class="pin-detail__facts">
+        <template v-if="sourceUrl">
+          <dt>Source</dt>
+          <dd>
+            <a :href="sourceUrl" target="_blank" rel="noopener noreferrer">{{ item.data.source_platform || item.data.domain || sourceUrl }}</a>
+          </dd>
+        </template>
+        <template v-if="item.data.pinterest_url">
+          <dt>Pinterest</dt>
+          <dd><a :href="item.data.pinterest_url" target="_blank" rel="noopener noreferrer">View pin</a></dd>
+        </template>
+        <template v-if="captured">
+          <dt>Captured</dt>
+          <dd>{{ captured }}</dd>
+        </template>
+        <template v-if="item.data.tags && item.data.tags.length">
+          <dt>Tags</dt>
+          <dd class="pin-detail__tags">
+            <a v-for="tag in item.data.tags" :key="tag" :href="'/tags/' + encodeURIComponent(tag)" class="pill pill--accent">{{ tag }}</a>
+          </dd>
+        </template>
+      </dl>
+
+      <a v-if="sourceUrl" :href="sourceUrl" target="_blank" rel="noopener noreferrer" class="pin-detail__visit">
+        <ExternalLink :size="14" /> Visit original
       </a>
-      <a
-        v-if="item.data.pinterest_url"
-        :href="item.data.pinterest_url"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="view-on-pinterest-button"
-      >
-        View on Pinterest
-      </a>
-      <span v-if="item.data.source_platform" class="pin-detail__platform">
-        Source: {{ item.data.source_platform }}
-      </span>
     </div>
   </div>
 </template>
@@ -54,19 +47,19 @@ const props = defineProps({
   item: { type: Object, required: true }
 });
 
-// Use thumbnail from data (YouTube, Pinterest, etc. provide this)
-// Fall back to image_url if present, or use placeholder
 const placeholderUrl = '/theme/assets/placeholder-pin.svg';
-const thumbnailSrc = ref(
-  props.item.data.thumbnail ||
-  props.item.data.image_url ||
-  placeholderUrl
-);
+const thumbnailSrc = ref(props.item.data.thumbnail || props.item.data.image_url || placeholderUrl);
 
-// Handle image load errors - fall back to placeholder
+const sourceUrl = computed(() => props.item.data.source_url || props.item.data.url || '');
+
+const captured = computed(() => {
+  const d = props.item.data.captured_at || props.item.created_at;
+  if (!d) return '';
+  return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+});
+
 function handleImageError(event) {
   if (event.target.src !== placeholderUrl) {
-    console.warn(`Failed to load thumbnail: ${event.target.src}`);
     event.target.src = placeholderUrl;
     thumbnailSrc.value = placeholderUrl;
   }
@@ -74,25 +67,20 @@ function handleImageError(event) {
 </script>
 
 <style scoped>
+/* Image left, facts right: the dashboard's density (14px, hairlines, pills). */
 .pin-detail {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  max-width: 900px;
-}
-
-.pin-detail__title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-  margin: 0;
-  line-height: 1.3;
+  gap: 1.75rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
 }
 
 .pin-detail__image {
-  border-radius: 8px;
+  flex: 0 1 560px;
+  max-width: 100%;
+  border-radius: var(--radius-md);
   overflow: hidden;
-  max-width: 800px;
+  background: var(--vibrant-tint);
 }
 
 .pin-detail__image img {
@@ -101,72 +89,70 @@ function handleImageError(event) {
   display: block;
 }
 
+.pin-detail__body {
+  flex: 1 1 300px;
+  min-width: 260px;
+  max-width: 560px;
+  font-size: var(--text-dense, 0.875rem);
+  line-height: 1.5;
+}
+
+.pin-detail__title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--vibrant-text-primary);
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: 0;
+}
+
 .pin-detail__description {
-  font-size: 1.125rem;
-  color: var(--vp-c-text-1);
-  line-height: 1.6;
+  color: var(--vibrant-text-secondary);
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
 }
 
-.pin-detail__description p {
+.pin-detail__facts {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  margin: 0 0 1rem;
+  border-top: 1px solid var(--vibrant-line);
+}
+
+.pin-detail__facts dt,
+.pin-detail__facts dd {
   margin: 0;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--vibrant-line);
 }
 
-.pin-detail__actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+.pin-detail__facts dt {
+  font-size: 0.75rem;
+  color: var(--vibrant-text-tertiary);
+  padding-top: 0.5rem;
 }
 
-.visit-original-button {
+.pin-detail__facts dd { color: var(--vibrant-text-secondary); overflow-wrap: anywhere; }
+.pin-detail__facts a { color: var(--vibrant-link); text-decoration: none; }
+.pin-detail__facts a:hover { text-decoration: underline; }
+
+.pin-detail__tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.pin-detail__tags .pill--accent { text-decoration: none; }
+
+.pin-detail__visit {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--vp-c-brand);
-  color: white;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--vibrant-border-hover);
+  border-radius: var(--radius-sm);
+  color: var(--vibrant-text-primary);
+  font-size: 0.8125rem;
   text-decoration: none;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 1rem;
-  transition: all 0.2s ease;
+  transition: background var(--transition-fast);
 }
 
-.visit-original-button:hover {
-  background: var(--vp-c-brand-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.view-on-pinterest-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: #E60023; /* Pinterest brand color */
-  color: white;
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 1rem;
-  transition: all 0.2s ease;
-}
-
-.view-on-pinterest-button:hover {
-  background: #ad081b;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.button-icon {
-  flex-shrink: 0;
-}
-
-.pin-detail__platform {
-  font-size: 0.875rem;
-  color: var(--vp-c-text-2);
-  padding: 0.5rem 1rem;
-  background: var(--vp-c-bg-soft);
-  border-radius: 4px;
-}
+.pin-detail__visit:hover { background: var(--vibrant-tint); }
 </style>

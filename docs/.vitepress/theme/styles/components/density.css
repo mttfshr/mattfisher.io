@@ -1,0 +1,21 @@
+/**
+ * Density utilities, taken from the f_ dashboard (compact, hairline, 14px).
+ * .pill     small outlined label (type, status)
+ * .pill--accent  tinted link-blue label (tags)
+ * .rows     a list of compact rows separated by hairlines (use with .row)
+ * Sizes: --text-dense is the working size for lists and tables.
+ */
+:root { --text-dense: 0.875rem; --text-label: 0.6875rem; --row-pad: 0.4rem 0.5rem; }
+
+.pill {
+  display: inline-block; padding: 0 0.45rem; font-size: var(--text-label); line-height: 1.5;
+  border: 1px solid var(--vibrant-line); border-radius: 9px; color: var(--vibrant-text-tertiary); white-space: nowrap;
+}
+.pill--accent {
+  border-color: transparent; color: var(--vibrant-cyan);
+  background: color-mix(in srgb, var(--vibrant-cyan) 10%, transparent);
+}
+
+.rows { font-size: var(--text-dense); line-height: 1.45; }
+.rows .row { padding: var(--row-pad); border-bottom: 1px solid var(--vibrant-line); transition: background var(--transition-fast); }
+.rows .row:hover { background: var(--vibrant-tint); }
