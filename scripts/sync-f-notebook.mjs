@@ -2,6 +2,7 @@
 //   f_ export  (build/notebook_out/, from `build/py.sh build/export_notebook.py` in f_):
 //       docs/.vitepress/f-notebook/{manifest.json,notes/}   read by loaders at build time
 //       docs/public/f-notebook/{cells.json,mirror/}         fetched by the worker in the browser
+//       docs/public/f-notebook/dashboard.html               the f_ review dashboard, served as a static page
 //   Pyodide (npm `pyodide`, core files) -> docs/public/f-pyodide/, plus the numpy wheel from the
 //       jsdelivr Pyodide mirror (the npm package does not carry wheels).
 // All targets are gitignored. Tolerant: if the f_ repo is missing, existing copies are kept.
@@ -36,6 +37,7 @@ if (fs.existsSync(src)) {
   copyDir(path.join(src, 'notes'), path.join(siteData, 'notes'))
   fs.mkdirSync(pub, { recursive: true })
   fs.copyFileSync(path.join(src, 'cells.json'), path.join(pub, 'cells.json'))
+  if (fs.existsSync(path.join(src, 'dashboard.html'))) fs.copyFileSync(path.join(src, 'dashboard.html'), path.join(pub, 'dashboard.html'))
   copyDir(path.join(src, 'mirror'), path.join(pub, 'mirror'))
   console.log('[f:sync] notebook content copied from', src)
 } else {

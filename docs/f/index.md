@@ -26,9 +26,11 @@ Studio research in progress: `f_` is a library of Max/Jitter modules for image a
 This is its working notebook, published as it stands. Status marks come from the notes themselves:
 🟢 built · 🟡 specced or mid-build · ⚪ concept only · 🔵 research note · 🧰 process. Nothing here is polished.
 
-## Live cells
+## Live
 
 - [f_cgl: complex Ginzburg-Landau, running in the browser](/f/cells/cgl.html) (a NumPy mirror via Pyodide, not the Max patch)
+
+- [Dashboard: status of every workstream, gate and idea](/f-notebook/dashboard.html) (generated from the f_ records; shows what the docs say, not verified status)
 
 ## Notes
 
