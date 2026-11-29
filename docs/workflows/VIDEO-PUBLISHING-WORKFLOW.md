@@ -87,8 +87,6 @@ The wizard will ask you for:
 2. Project metadata (title, description, tags)
 3. Confirmation before uploading
 
-See [INTERACTIVE-UPLOAD-EXAMPLE.md](./INTERACTIVE-UPLOAD-EXAMPLE.md) for example session.
-
 ### What Happens:
 
 **Uploads:**

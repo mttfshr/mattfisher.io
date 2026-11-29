@@ -74,18 +74,6 @@ Testing, debugging, and database utilities.
     <h3>Database</h3>
     <p>Direct database queries and schema inspection.</p>
   </a>
-
-  <a href="/admin/test-tag-editor" class="tool-card">
-    <div class="tool-icon">🧪</div>
-    <h3>Tag Editor Test</h3>
-    <p>Test tag editing component with live updates.</p>
-  </a>
-
-  <a href="/admin/test-query-builder" class="tool-card">
-    <div class="tool-icon">🔍</div>
-    <h3>Query Builder Test</h3>
-    <p>Test tag query builder with AND/OR/NOT logic.</p>
-  </a>
 </div>
 
 ## Quick Actions

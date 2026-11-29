@@ -458,7 +458,6 @@ After uploading:
 
 See also:
 - [VIDEO-PUBLISHING-WORKFLOW.md](./VIDEO-PUBLISHING-WORKFLOW.md) - Video-specific details
-- [INTERACTIVE-UPLOAD-EXAMPLE.md](./INTERACTIVE-UPLOAD-EXAMPLE.md) - Example sessions
 
 ---
 
