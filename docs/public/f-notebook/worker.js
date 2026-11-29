@@ -31,7 +31,12 @@ def reset(seed):
     st = m.pass_stage(texture(n, n), m.seed_noise(n, n, int(seed)), np.float32(1.0), 0)
 def set_params(c1, eps, rate):
     global p
-    p = m.Params(c1=float(c1), eps=float(eps), rate=float(rate), L=L)
+    c1 = float(c1)
+    # derive_c3 divides by c1 (it raises ZeroDivisionError at exactly 0). Near zero c3 is clamped
+    # anyway, so keep the slider off the singularity instead of changing the mirror.
+    if abs(c1) < 1e-3:
+        c1 = 1e-3 if c1 >= 0 else -1e-3
+    p = m.Params(c1=c1, eps=float(eps), rate=float(rate), L=L)
 def frame():
     global st
     st = m.cgl_frame(st, p)
@@ -50,7 +55,12 @@ reset(1)
 function loop() {
   if (!running) return;
   const a = performance.now();
-  const proxy = step();
+  let proxy;
+  try { proxy = step(); } catch (err) {
+    running = false;
+    postMessage({ type: 'error', text: String(err).split('\n').slice(-2).join(' ') });
+    return;
+  }
   const buf = proxy.toJs();
   proxy.destroy();
   const ms = performance.now() - a;

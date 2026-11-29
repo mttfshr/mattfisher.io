@@ -79,32 +79,36 @@ onBeforeUnmount(() => worker?.terminate())
 
 <template>
   <figure class="fcell">
-    <figcaption class="fcell-label">
-      NumPy mirror of <code>f_{{ id }}</code>, running in your browser (Pyodide). Not the Max patch;
-      it is the offline math the patch is checked against, so look and speed differ.
+    <figcaption class="fcell-cap">
+      <span class="fcell-id">f_{{ id }} &middot; NumPy mirror (Pyodide) &middot; not the Max patch</span>
+      <span class="fcell-readout" :class="{ err: state === 'error' }">
+        <template v-if="state === 'error'">{{ status }}</template>
+        <template v-else-if="state === 'loading'">{{ status }}&hellip;</template>
+        <template v-else-if="state === 'running'">{{ fps }} fps</template>
+        <template v-else-if="state === 'paused'">paused</template>
+      </span>
     </figcaption>
-    <div v-if="state === 'idle'" class="fcell-start">
-      <button @click="start">Run</button>
-      <span class="fcell-hint">Downloads about 15 MB the first time (Python and NumPy).</span>
-    </div>
-    <div v-else class="fcell-body">
-      <canvas ref="canvas" :width="cell?.size || 256" :height="cell?.size || 256" class="fcell-canvas" />
-      <div class="fcell-side">
+    <div class="fcell-body">
+      <div class="fcell-stage">
+        <canvas ref="canvas" :width="cell?.size || 256" :height="cell?.size || 256" class="fcell-canvas" />
+        <div v-if="state === 'idle'" class="fcell-start">
+          <button @click="start">Run</button>
+          <span class="fcell-hint">Downloads about 15 MB the first time (Python and NumPy).</span>
+        </div>
+      </div>
+      <div class="fcell-side" :class="{ off: !cell }">
         <template v-if="cell">
           <label v-for="(spec, key) in cell.params" :key="key" class="fcell-slider">
-            <span>{{ key }} <b>{{ Number(params[key]).toFixed(2) }}</b></span>
+            <span class="fcell-row"><span>{{ key }}</span><b>{{ Number(params[key]).toFixed(2) }}</b></span>
             <input type="range" :min="spec.min" :max="spec.max" :step="spec.step"
-                   v-model.number="params[key]" @input="sendParams" :disabled="state === 'loading'" />
+                   v-model.number="params[key]" @input="sendParams" :disabled="state === 'loading' || state === 'error'" />
           </label>
         </template>
-        <div class="fcell-buttons">
+        <div class="fcell-buttons" v-if="cell">
           <button @click="toggle" :disabled="state !== 'running' && state !== 'paused'">
             {{ state === 'paused' ? 'Resume' : 'Pause' }}
           </button>
           <button @click="reseed" :disabled="state !== 'running' && state !== 'paused'">Reseed</button>
-        </div>
-        <div class="fcell-status" :class="{ err: state === 'error' }">
-          {{ status }}<span v-if="state === 'running'"> &middot; {{ fps }} fps</span>
         </div>
       </div>
     </div>
@@ -112,18 +116,51 @@ onBeforeUnmount(() => worker?.terminate())
 </template>
 
 <style scoped>
-.fcell { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--fnb-line, #8883); border-radius: 6px; background: var(--fnb-tint, transparent); }
-.fcell-label { font-size: 0.8rem; line-height: 1.5; color: var(--fnb-muted, inherit); margin-bottom: 0.9rem; }
-.fcell-body { display: flex; flex-wrap: wrap; gap: 1rem; }
-.fcell-canvas { width: 384px; max-width: 100%; aspect-ratio: 1; background: #000; image-rendering: pixelated; border-radius: 3px; }
-.fcell-side { display: flex; flex-direction: column; gap: 0.7rem; min-width: 200px; flex: 1; }
-.fcell-slider { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.78rem; font-family: var(--font-mono); color: var(--fnb-muted, inherit); }
-.fcell-slider b { color: var(--fnb-strong, inherit); font-weight: 500; }
+.fcell { margin: 1.5rem 0; font-family: 'IBM Plex Sans', var(--font-body); }
+.fcell-cap {
+  display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem;
+  font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.4; color: var(--fnb-muted, inherit);
+}
+.fcell-readout { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fcell-readout.err { color: #e08a8a; white-space: normal; text-align: right; }
+
+.fcell-body { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+.fcell-stage {
+  position: relative; width: 384px; max-width: 100%; aspect-ratio: 1; flex: none;
+  background: #000; border: 1px solid var(--fnb-line, #8883); border-radius: 3px; overflow: hidden;
+}
+.fcell-canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.fcell-start {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 0.75rem; text-align: center; padding: 1rem;
+}
+.fcell-hint { font-size: 0.78rem; color: var(--fnb-muted, inherit); }
+
+.fcell-side { display: flex; flex-direction: column; gap: 1rem; flex: 1; min-width: 200px; max-width: 280px; padding-top: 0.25rem; }
+.fcell-slider { display: flex; flex-direction: column; gap: 0.35rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--fnb-muted, inherit); }
+.fcell-row { display: flex; justify-content: space-between; }
+.fcell-row b { font-weight: 400; color: var(--fnb-strong, inherit); font-variant-numeric: tabular-nums; }
+
+/* thin tracks, small round thumbs, color only on hover/focus */
+.fcell input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; background: transparent; margin: 0; cursor: pointer; }
+.fcell input[type='range']::-webkit-slider-runnable-track { height: 2px; background: var(--fnb-line, #8885); border-radius: 1px; }
+.fcell input[type='range']::-moz-range-track { height: 2px; background: var(--fnb-line, #8885); border-radius: 1px; }
+.fcell input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 10px; height: 10px; margin-top: -4px; border-radius: 50%;
+  background: var(--fnb-muted, #999); border: 0; transition: background 0.1s;
+}
+.fcell input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--fnb-muted, #999); border: 0; }
+.fcell input[type='range']:hover::-webkit-slider-thumb, .fcell input[type='range']:focus-visible::-webkit-slider-thumb { background: var(--fnb-link, #8db3e2); }
+.fcell input[type='range']:hover::-moz-range-thumb, .fcell input[type='range']:focus-visible::-moz-range-thumb { background: var(--fnb-link, #8db3e2); }
+.fcell input[type='range']:focus { outline: none; }
+.fcell input[type='range']:disabled { opacity: 0.4; cursor: default; }
+
 .fcell-buttons { display: flex; gap: 0.5rem; }
-.fcell button { padding: 0.3rem 0.9rem; font: inherit; font-size: 0.85rem; border: 1px solid var(--fnb-line, #888); border-radius: 4px; background: transparent; color: var(--fnb-strong, inherit); cursor: pointer; }
+.fcell button {
+  padding: 0.3rem 0.85rem; font: inherit; font-size: 0.8rem; font-weight: 400; color: var(--fnb-strong, inherit);
+  background: transparent; border: 1px solid var(--fnb-line, #8885); border-radius: 3px; cursor: pointer;
+}
 .fcell button:hover:not(:disabled) { background: var(--fnb-tint, #8883); }
 .fcell button:disabled { opacity: 0.4; cursor: default; }
-.fcell-hint { margin-left: 0.75rem; font-size: 0.8rem; color: var(--fnb-muted, inherit); }
-.fcell-status { font-size: 0.75rem; font-family: var(--font-mono); color: var(--fnb-muted, inherit); }
-.fcell-status.err { color: #e08a8a; }
+.fcell-start button { padding: 0.45rem 1.4rem; font-size: 0.9rem; }
 </style>
