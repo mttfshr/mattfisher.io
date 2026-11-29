@@ -34,6 +34,20 @@ Previous Report (v1.0.0 Initial Creation - 2025-10-20):
 - Established guardrails, scope boundaries, and governance rules
 -->
 
+> **⚠️ SUPERSEDED (2026-09-25).** This constitution was written for a single
+> codebase serving both a private workspace and a public site. That
+> assumption no longer holds — the project is now understood as two separate
+> apps. This document is kept as historical record of the original
+> "Idea-Space Explorer" vision (relationships between pins on a spatial
+> canvas), which was never fully built. It is replaced by:
+> - [`constitution-workspace.md`](./constitution-workspace.md) — the local
+>   workspace (capture, triage, canvas, curation)
+> - [`constitution-public-site.md`](./constitution-public-site.md) — the
+>   published static site
+>
+> See `/Users/matt/Github/mattfisher.io/ARCHITECTURE-SPLIT-PROPOSAL.md` for
+> the reasoning behind the split.
+
 # mattfisher.io Constitution
 
 ## Core Principles

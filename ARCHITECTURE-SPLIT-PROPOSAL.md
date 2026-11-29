@@ -122,9 +122,10 @@ friction was the ritual, and the shell can be picked on its merits.
 **Shape of the app: GTD + CMS, not a canvas.** Uncertain, but current
 thinking is that the workspace is more a content pipeline than a canvas app:
 capture → clarify (type, tags, public/private) → organize (collections, notes,
-walkthrough sequences) → review (untagged, unfinished, stale) → publish. The
-front door is an inbox and review queue; the spatial canvas becomes one view
-among several. Pieces of every stage appear to exist already (from file
+walkthrough sequences) → review (untagged, unfinished, stale) → publish.
+(Revised below: the inbox/review-queue front door is dropped in favor of
+per-project review and no visible backlog; see "Workspace as media library".)
+The spatial canvas becomes one view among several. Pieces of every stage appear to exist already (from file
 names, components not read): `data/inbox`, `import-inbox.js`,
 `bookmarklet.html`, `QuickPinCreator`, `UntaggedItemsModal`, `TagManager`,
 `CollectionManager`, the public flag. Demoting the canvas also removes the
@@ -140,6 +141,138 @@ provenance on every item (the architecture doc already sketches source and
 source ID in `items.data` for synced items), and treat Obsidian as a one-way
 writing surface so the workspace stays a curation and publishing tool, not
 another editor.
+
+## Workspace as media library: design principles (evolving; added 2026-09-24)
+
+**Job of the workspace, refined:** Obsidian is intuitive for writing but hard
+to wrangle for media, so the workspace is not a second editor. It is a
+**media library with a publishing pipeline** (closer to Lightroom or Eagle
+than a CMS). It has to help with getting media in, finding it later, and
+connecting it to writing. This refines the GTD + CMS framing above, and
+revises its "front door is an inbox and review queue" idea (see below).
+
+**Lesson from Eagle:** a heavily set-up Eagle library became overwhelming. The
+diagnosis: backlog as pressure, and conflating *finding* with *assessing*.
+
+- **Finding** = locating something you already know you want. Needs no
+  judgment about the item.
+- **Assessing** = deciding what it is, whether it's good, where it belongs.
+  Real cognitive effort, and only answerable relative to a purpose.
+
+Tagging and foldering try to make future finding easier but force assessment
+now, without a purpose, which turns the library into a second job.
+
+**Principles**
+1. **Finding never requires assessment.** Ingest is silent and automatic.
+   Retrieval works over what the system knows without asking: date, type,
+   source, provenance, filename, dimensions, duration. Chronological browsing
+   is retrieval on the one axis needing no judgment. Content-based search (by
+   what's visible in a frame) might reduce the need for tags; feasibility
+   on-device not checked.
+2. **Assessing happens inside a purpose.** Judgment is attached to a use
+   (chosen for this walkthrough stop, illustrating this note, in this
+   collection), not to the file in the abstract. Organization falls out of use;
+   a collection records a decision actually made.
+3. **The backlog is invisible.** No unread counts, no "N unprocessed" badge, no
+   inbox-zero goal. Unprocessed is the normal state of most of the library.
+4. **Review is per-project,** e.g. "is this stop ready to publish?", not a
+   whole-library inbox.
+5. **Metadata you never type.** Automatic at ingest. For `f_` captures, module
+   and preset come from the capture manifest.
+
+**Architecture implications** (proposed)
+- Media lives in a library outside the Obsidian vault (local folder or NAS),
+  not in iCloud alongside notes. Same reason the SQLite file shouldn't sit in
+  an iCloud-synced folder.
+- Each file gets a stable ID. Notes reference media by ID; the reference
+  resolves at publish time, decoupling writing from storage and hosting.
+- The core is a media pipeline: ingest, derivatives (thumbnails, poster frames,
+  transcodes), metadata extraction, upload (R2/Vimeo). Headless, in the
+  background agent. Specs 003 and 004 and the R2 upload scripts appear related
+  (not read).
+- `f_` capture clips enter the same library as media items with provenance;
+  the walkthrough and the workspace share this component.
+- Native browsing (Quick Look, AVFoundation scrubbing, Finder drag-and-drop,
+  thumbnail caches) is where a Mac app pays off most, which favors native or
+  Tauri over a web-app-in-Dock; the canvas is the least important piece.
+- Existing tag manager and untagged-items screens may belong to the opposite
+  philosophy; behavior not checked.
+
+**Open:** embeds of externally stored media won't preview in Obsidian by
+default. Options (local proxy thumbnails, a small plugin, placeholders while
+writing) untested.
+
+## Build vs. reuse reassessment (added 2026-09-24)
+
+Prompted by asking, ignoring sunk cost: if starting today, would we build
+this the same way? Per piece, honestly:
+
+**Public site — mostly earned.** Content + build step emitting static HTML is
+a proven pattern; the actually-custom part is the content model (items,
+collections, walkthrough stop sequence), not the plumbing. Reconsider
+VitePress specifically, though: it pulls in Vue for a job that could be plain
+templates. Astro or Eleventy fit a content-first site without dragging a
+component framework into markdown-rendering decisions.
+
+**Database-backed content model — questionable.** SQLite as source of truth
+for notes/collections is a choice made less readily today. **Correction
+(2026-09-25):** the first draft of this pointed at git-based headless CMSs
+(Keystatic, Tina, Decap) as the alternative — that was a reach for a familiar
+pattern that doesn't fit here. Those products solve "a non-technical editor
+needs a web UI to edit files without touching git." Obsidian already is the
+editing UI, and Matt is comfortable with files and git directly, so a CMS
+product would be a second editing surface with no gap to fill. The actual,
+narrower claim: **files as source of truth, read directly by the site
+generator's data layer** (VitePress's data loaders — `items.data.js` already
+does this for synced items — extended to read frontmatter from markdown
+directly), **instead of** SQLite as truth with a sync-to-database step. No CMS
+layer in between either way. This is the same files-as-truth-vs-SQLite fork
+flagged as open above; leaning toward files now removes a lot of custom
+sync-to-database code and gets version control as the audit trail for free.
+
+**Media library / browsing UI — not earned yet.** The core suspicion: Eagle's
+problem was a workflow one (heavy tagging setup → felt like debt), not a
+software gap. **Concrete next step, before building anything:** reconfigure
+Eagle (or try it fresh) using only the finding/assessing principles above —
+automatic metadata, no upfront tagging, folders as dated dumping grounds. If
+that removes the overwhelm, no library software needs building. If it still
+doesn't fit, purpose-built options exist before a bespoke app: **Kyno**
+(macOS, video-first DAM, browsing/scrubbing without full tagging discipline)
+or **Apple Photos** (automatic metadata, on-device content search for
+photo/video, but no Max-patch or sound-file support and no way to hold `f_`
+provenance). The honest gap, if any off-the-shelf tool is adopted: a thin
+metadata layer mapping "this clip came from this module/preset" onto files
+living in that tool — much smaller than a bespoke library app.
+
+**Mac app shell — not earned.** Most of the pull toward native was the canvas
+and inbox metaphors, both dropped above. What's left (quiet browser + publish
+button) doesn't need a native shell. A folder watcher + a generated local HTML
+page (regenerated on ingest, opened in a browser) satisfies "opens like a
+tool" with no app-packaging work; a menu-bar script or a Raycast command can
+be the whole publish ritual. Reach for Tauri/Swift only if browsing media in a
+plain browser feels wrong in practice — cheap to test.
+
+**Multi-platform sync pipeline — unclear, folded into the scope audit.** Not
+reassessed against this frame yet. Each synced platform (YouTube, Vimeo,
+Spotify, Pinterest, GitHub) is maintenance burden unrelated to the walkthrough
+or the media-library problem; candidate to prune in the scope audit
+(see Open questions) — keep what's actually published from, drop the rest.
+
+**`f_` capture pipeline — fully earned.** Nothing off the shelf drives Max
+over OSC and records what a specific module does with a specific preset. The
+one piece unambiguously worth building, because the need is genuinely
+project-specific.
+
+**Net effect:** the honest version of this project is smaller than what
+preceded this reassessment — adopt an existing DAM rather than build one,
+adopt a git-based CMS rather than a database, keep a static site generator but
+a lighter one, reduce "workspace app" to scripts + a generated page. The
+capture pipeline and the glue connecting an off-the-shelf library to the
+content/export are the real remaining software project.
+
+**Immediate next step:** try reconfiguring Eagle (or a fresh Eagle library)
+around the finding/assessing principles, before any further building on the
+workspace side.
 
 ## Public site component approach (tentative)
 
