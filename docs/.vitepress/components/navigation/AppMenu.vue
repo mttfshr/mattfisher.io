@@ -226,6 +226,11 @@ const menuItems = computed(() => {
       id: 'notes',
       label: 'Notes',
       action: () => router.go('/notes/')
+    },
+    {
+      id: 'f',
+      label: 'f_ notebook',
+      action: () => router.go('/f/')
     }
   ]
 

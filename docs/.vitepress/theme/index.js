@@ -11,6 +11,7 @@ import VueKonva from 'vue-konva'
 
 // Import custom layouts
 import Layout from './Layout.vue'
+import FCell from '../components/f/FCell.vue'
 import VibrantZone from './layouts/VibrantZone.vue'
 import ImmersiveZone from './layouts/ImmersiveZone.vue'
 
@@ -22,6 +23,7 @@ export default {
     app.use(VueKonva)
 
     // Register custom layouts
+    app.component('FCell', FCell)
     app.component('VibrantZone', VibrantZone)
     app.component('ImmersiveZone', ImmersiveZone)
   }

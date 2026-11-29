@@ -50,3 +50,9 @@ coverage/
 # Inbox (bookmarklet captures - keep .gitkeep only)
 data/inbox/*.json
 data/inbox/processed/
+
+# f_ open notebook (scripts/sync-f-notebook.mjs)
+docs/.vitepress/f-notebook/
+docs/public/f-notebook/cells.json
+docs/public/f-notebook/mirror/
+docs/public/f-pyodide/

@@ -57,7 +57,8 @@ export default defineConfig({
     '/workbook/',
     '/log/',
     '/notes/',
-    '/pins/'
+    '/pins/',
+    /^\/f\//
   ],
 
   // Transform head for SEO meta tags
@@ -68,7 +69,8 @@ export default defineConfig({
 
   themeConfig: {
     nav: [
-      { text: 'Home', link: '/' }
+      { text: 'Home', link: '/' },
+      { text: 'f_', link: '/f/' }
     ],
 
     socialLinks: [
