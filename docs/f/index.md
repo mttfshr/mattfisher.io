@@ -18,6 +18,8 @@ const counts = computed(() => ({
 }))
 </script>
 
+<div class="prose f-prose">
+
 # f_ notebook
 
 Studio research in progress: `f_` is a library of Max/Jitter modules for image and signal processing.
@@ -48,11 +50,5 @@ This is its working notebook, published as it stands. Status marks come from the
 
 <p v-if="!entries.length"><em>No manifest yet: run <code>npm run f:sync</code> (needs the f_ repo next to this one).</em></p>
 
-<style>
-.f-filter { display: flex; gap: .5rem; margin: .5rem 0 1rem; }
-.f-filter input, .f-filter select { padding: .25rem .5rem; border: 1px solid #8886; border-radius: 4px; background: transparent; color: inherit; }
-.f-list { list-style: none; padding: 0; }
-.f-list li { margin: 0 0 .9rem; }
-.f-sum { font-size: .85rem; opacity: .75; max-width: 70ch; }
-.f-banner { font-size: .8rem; opacity: .7; }
-</style>
+</div>
+
