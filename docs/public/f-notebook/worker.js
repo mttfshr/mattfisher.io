@@ -1,10 +1,12 @@
-// Module worker for the f_ open notebook cells. Loads self-hosted Pyodide, mounts the NumPy
-// mirror bundle (written by f_/build/export_notebook.py, copied by scripts/sync-f-notebook.mjs)
-// and steps the cgl mirror in a loop. Messages in: init, params, reset, run, pause, ack.
-// Messages out: status, ready, frame {rgb, n, ms}, error.
+// Generic module worker for the f_ open notebook cells. Loads self-hosted Pyodide, mounts the cell's
+// bundle (computed by f_/build/export_notebook.py: adapter, unmodified mirrors, tests/lib files,
+// runtime) flat into /home/pyodide, and drives build/notebook/runtime/cellrun.py's Runner.
+// No mirror or cell name appears here. Contract: f_/.specify/notebook/contract.md.
+// Messages in: init, params, source, event, reset, run, pause, ack.
+// Messages out: status, ready, frame {rgb, n, ms, info}, error.
 import { loadPyodide } from '/f-pyodide/pyodide.mjs';
 
-let py, step, setParams, reset, running = false, inflight = false, n = 256, msEma = 0;
+let py, runner, running = false, inflight = false, n = 256, msEma = 0, frameNo = 0;
 
 async function init(msg) {
   const t0 = performance.now();
@@ -13,42 +15,21 @@ async function init(msg) {
   py = await loadPyodide({ indexURL: '/f-pyodide/' });
   postMessage({ type: 'status', text: 'loading NumPy' });
   await py.loadPackage('numpy');
-  postMessage({ type: 'status', text: 'mounting mirror' });
+  postMessage({ type: 'status', text: 'mounting bundle' });
   py.FS.mkdirTree('/home/pyodide');
-  for (const f of ['paths.py', 'gpu_sim.py', 'dft_mirror.py', msg.cell.module + '.py']) {
+  for (const f of msg.cell.bundle) {
     py.FS.writeFile('/home/pyodide/' + f, await (await fetch('/f-notebook/mirror/' + f)).text());
   }
-  const L = msg.cell.fixed.L;
+  py.globals.set('cell_json', JSON.stringify(msg.cell));
+  py.globals.set('params_json', JSON.stringify(msg.params));
   await py.runPythonAsync(`
 import sys; sys.path.insert(0, '/home/pyodide')
-import numpy as np, cgl_mirror as m
-from gpu_sim import texture
-n = ${n}; L = ${L}
-p = m.Params(L=L)
-st = None
-def reset(seed):
-    global st
-    st = m.pass_stage(texture(n, n), m.seed_noise(n, n, int(seed)), np.float32(1.0), 0)
-def set_params(c1, eps, rate):
-    global p
-    c1 = float(c1)
-    # derive_c3 divides by c1 (it raises ZeroDivisionError at exactly 0). Near zero c3 is clamped
-    # anyway, so keep the slider off the singularity instead of changing the mirror.
-    if abs(c1) < 1e-3:
-        c1 = 1e-3 if c1 >= 0 else -1e-3
-    p = m.Params(c1=c1, eps=float(eps), rate=float(rate), L=L)
-def frame():
-    global st
-    st = m.cgl_frame(st, p)
-    t = m.look_encode(st, p.L, dt=p.rate)
-    return (np.clip(t[..., :3], 0, 1) * 255).astype(np.uint8).tobytes()
-reset(1)
+import cellrun
+runner = cellrun.Runner(cell_json)
+runner.set_params_json(params_json)
+runner.reset(1)
 `);
-  step = py.globals.get('frame');
-  setParams = py.globals.get('set_params');
-  reset = py.globals.get('reset');
-  const d = msg.params;
-  setParams(d.c1, d.eps, d.rate);
+  runner = py.globals.get('runner');
   postMessage({ type: 'ready', loadMs: Math.round(performance.now() - t0) });
 }
 
@@ -56,7 +37,7 @@ function loop() {
   if (!running) return;
   const a = performance.now();
   let proxy;
-  try { proxy = step(); } catch (err) {
+  try { proxy = runner.frame(); } catch (err) {
     running = false;
     postMessage({ type: 'error', text: String(err).split('\n').slice(-2).join(' ') });
     return;
@@ -67,7 +48,9 @@ function loop() {
   msEma = msEma ? msEma * 0.9 + ms * 0.1 : ms;
   if (!inflight) {
     inflight = true;
-    postMessage({ type: 'frame', rgb: buf.buffer, n, ms: msEma }, [buf.buffer]);
+    let info = '';
+    if (frameNo++ % 15 === 0) info = runner.info();
+    postMessage({ type: 'frame', rgb: buf.buffer, n, ms: msEma, info }, [buf.buffer]);
   }
   setTimeout(loop, 0);
 }
@@ -76,8 +59,10 @@ onmessage = async (e) => {
   const m = e.data;
   try {
     if (m.type === 'init') await init(m);
-    else if (m.type === 'params') setParams(m.params.c1, m.params.eps, m.params.rate);
-    else if (m.type === 'reset') reset(m.seed);
+    else if (m.type === 'params') runner.set_params_json(JSON.stringify(m.params));
+    else if (m.type === 'source') runner.set_source(m.name);
+    else if (m.type === 'event') runner.event(m.id);
+    else if (m.type === 'reset') runner.reset(m.seed);
     else if (m.type === 'run') { if (!running) { running = true; loop(); } }
     else if (m.type === 'pause') running = false;
     else if (m.type === 'ack') inflight = false;

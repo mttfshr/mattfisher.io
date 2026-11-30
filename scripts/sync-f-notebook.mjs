@@ -37,6 +37,7 @@ if (fs.existsSync(src)) {
   copyDir(path.join(src, 'notes'), path.join(siteData, 'notes'))
   fs.mkdirSync(pub, { recursive: true })
   fs.copyFileSync(path.join(src, 'cells.json'), path.join(pub, 'cells.json'))
+  fs.copyFileSync(path.join(src, 'cells.json'), path.join(siteData, 'cells.json')) // read by the cell page loader
   if (fs.existsSync(path.join(src, 'dashboard.html'))) fs.copyFileSync(path.join(src, 'dashboard.html'), path.join(pub, 'dashboard.html'))
   copyDir(path.join(src, 'mirror'), path.join(pub, 'mirror'))
   console.log('[f:sync] notebook content copied from', src)

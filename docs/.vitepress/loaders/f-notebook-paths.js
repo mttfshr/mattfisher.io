@@ -54,3 +54,28 @@ export function pathsFor(kind) {
     return { params: { slug: e.slug }, content: banner + body }
   })
 }
+
+// One page per live cell, generated from cells.json (f_/build/notebook/cells/<id>.json), one shared
+// layout. In a production build only cells Matt marked "seen" get a page (contract, Q3); `npm run dev`
+// shows every status so cells can be looked at first.
+export function cellPaths() {
+  const p = path.join(root, 'cells.json')
+  if (!fs.existsSync(p)) return []
+  const cells = JSON.parse(fs.readFileSync(p, 'utf-8'))
+  const known = new Set(readManifest().map(e => `${e.kind}/${e.slug}`))
+  const prod = process.env.NODE_ENV === 'production'
+  return Object.values(cells)
+    .filter(c => c.status !== 'parked' && (!prod || c.status === 'seen'))
+    .map(c => {
+      const links = []
+      if (c.note && known.has(`ideas/${c.note}`)) links.push(`[idea note](/f/ideas/${c.note}.html)`)
+      if (c.reference && known.has(`reference/${c.reference}`)) links.push(`[reference doc](/f/reference/${c.reference}.html)`)
+      const bullets = (c.controls || []).map(b => `- ${b}`).join('\n')
+      const badge = c.status === 'seen' ? '' : `\n\n<p class="f-banner">Status: ${c.status} (not published yet)</p>`
+      const content = `<div class="prose fnb">\n\n# ${c.module}, live\n\n${c.blurb}\n\n` +
+        `The cell below steps the NumPy mirror that \`${c.module}\`'s tests are written against, in your browser. ` +
+        `It is the NumPy mirror, not the Max patch, and it is not claimed to match the patch bit for bit.${badge}\n\n` +
+        `<FCell id="${c.id}" />\n\n${bullets}\n\n${links.join(' &middot; ')}\n\n</div>\n`
+      return { params: { id: c.id }, content }
+    })
+}

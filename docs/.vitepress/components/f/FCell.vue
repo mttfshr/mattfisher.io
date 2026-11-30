@@ -8,6 +8,8 @@ const props = defineProps({ id: { type: String, required: true } })
 const state = ref('idle') // idle | loading | ready | running | paused | error
 const status = ref('')
 const fps = ref(0)
+const infoText = ref('')
+const source = ref('')
 const cell = ref(null)
 const params = reactive({})
 const canvas = ref(null)
@@ -21,6 +23,7 @@ async function start() {
     cell.value = cells[props.id]
     if (!cell.value) throw new Error('unknown cell: ' + props.id)
     for (const [k, v] of Object.entries(cell.value.params)) params[k] = v.default
+    source.value = cell.value.inputs ? cell.value.inputs.default : ''
     worker = new Worker('/f-notebook/worker.js', { type: 'module' })
     worker.onmessage = onMessage
     worker.onerror = (e) => fail(e.message || 'worker failed to start')
@@ -46,6 +49,7 @@ function onMessage(e) {
   } else if (m.type === 'frame') {
     draw(new Uint8Array(m.rgb), m.n)
     fps.value = Math.round(1000 / m.ms)
+    if (m.info !== undefined && m.info !== '') infoText.value = m.info
     worker.postMessage({ type: 'ack' })
   }
 }
@@ -63,9 +67,25 @@ function draw(rgb, n) {
   c.getContext('2d').putImageData(new ImageData(px, n, n), 0, 0)
 }
 
+function toSlider(spec, v) {
+  const lo = Math.log(spec.min), hi = Math.log(spec.max)
+  return (Math.log(Math.max(v, spec.min)) - lo) / (hi - lo)
+}
+function fromSlider(key, spec, x) {
+  const lo = Math.log(spec.min), hi = Math.log(spec.max)
+  params[key] = Math.exp(lo + (hi - lo) * Number(x))
+  sendParams()
+}
 function sendParams() {
   worker?.postMessage({ type: 'params', params: { ...params } })
 }
+function sendSource() {
+  worker?.postMessage({ type: 'source', name: source.value })
+}
+function fire(id) {
+  worker?.postMessage({ type: 'event', id })
+}
+const live = () => state.value === 'running' || state.value === 'paused'
 function toggle() {
   if (state.value === 'running') { worker.postMessage({ type: 'pause' }); state.value = 'paused' }
   else if (state.value === 'paused') { worker.postMessage({ type: 'run' }); state.value = 'running' }
@@ -84,7 +104,7 @@ onBeforeUnmount(() => worker?.terminate())
       <span class="fcell-readout" :class="{ err: state === 'error' }">
         <template v-if="state === 'error'">{{ status }}</template>
         <template v-else-if="state === 'loading'">{{ status }}&hellip;</template>
-        <template v-else-if="state === 'running'">{{ fps }} fps</template>
+        <template v-else-if="state === 'running'"><span v-if="infoText">{{ infoText }} &middot; </span>{{ fps }} fps</template>
         <template v-else-if="state === 'paused'">paused</template>
       </span>
     </figcaption>
@@ -98,17 +118,33 @@ onBeforeUnmount(() => worker?.terminate())
       </div>
       <div class="fcell-side" :class="{ off: !cell }">
         <template v-if="cell">
+          <label v-if="cell.inputs" class="fcell-slider">
+            <span class="fcell-row"><span>input</span></span>
+            <select v-model="source" @change="sendSource" :disabled="state === 'loading' || state === 'error'">
+              <option v-for="s in cell.inputs.sources" :key="s" :value="s">{{ s }}</option>
+            </select>
+          </label>
           <label v-for="(spec, key) in cell.params" :key="key" class="fcell-slider">
-            <span class="fcell-row"><span>{{ key }}</span><b>{{ Number(params[key]).toFixed(2) }}</b></span>
-            <input type="range" :min="spec.min" :max="spec.max" :step="spec.step"
-                   v-model.number="params[key]" @input="sendParams" :disabled="state === 'loading' || state === 'error'" />
+            <template v-if="spec.type === 'choice'">
+              <span class="fcell-row"><span>{{ spec.label || key }}</span></span>
+              <select v-model="params[key]" @change="sendParams" :disabled="state === 'loading' || state === 'error'">
+                <option v-for="o in spec.options" :key="o" :value="o">{{ o }}</option>
+              </select>
+            </template>
+            <template v-else>
+              <span class="fcell-row"><span>{{ spec.label || key }}</span><b>{{ Number(params[key]).toFixed(2) }}</b></span>
+              <input v-if="spec.scale === 'log'" type="range" min="0" max="1" step="0.001"
+                     :value="toSlider(spec, params[key])" @input="fromSlider(key, spec, $event.target.value)"
+                     :disabled="state === 'loading' || state === 'error'" />
+              <input v-else type="range" :min="spec.min" :max="spec.max" :step="spec.step"
+                     v-model.number="params[key]" @input="sendParams" :disabled="state === 'loading' || state === 'error'" />
+            </template>
           </label>
         </template>
         <div class="fcell-buttons" v-if="cell">
-          <button @click="toggle" :disabled="state !== 'running' && state !== 'paused'">
-            {{ state === 'paused' ? 'Resume' : 'Pause' }}
-          </button>
-          <button @click="reseed" :disabled="state !== 'running' && state !== 'paused'">Reseed</button>
+          <button @click="toggle" :disabled="!live()">{{ state === 'paused' ? 'Resume' : 'Pause' }}</button>
+          <button v-if="cell.reseed" @click="reseed" :disabled="!live()">Reseed</button>
+          <button v-for="b in cell.buttons || []" :key="b.id" @click="fire(b.id)" :disabled="!live()">{{ b.label }}</button>
         </div>
       </div>
     </div>
@@ -155,7 +191,8 @@ onBeforeUnmount(() => worker?.terminate())
 .fcell input[type='range']:focus { outline: none; }
 .fcell input[type='range']:disabled { opacity: 0.4; cursor: default; }
 
-.fcell-buttons { display: flex; gap: 0.5rem; }
+.fcell-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.fcell select { font: inherit; font-size: 0.8rem; color: var(--fnb-strong, inherit); background: transparent; border: 1px solid var(--fnb-line, #8885); border-radius: 3px; padding: 0.2rem 0.4rem; }
 .fcell button {
   padding: 0.3rem 0.85rem; font: inherit; font-size: 0.8rem; font-weight: 400; color: var(--fnb-strong, inherit);
   background: transparent; border: 1px solid var(--fnb-line, #8885); border-radius: 3px; cursor: pointer;
