@@ -64,18 +64,30 @@ export function cellPaths() {
   const cells = JSON.parse(fs.readFileSync(p, 'utf-8'))
   const known = new Set(readManifest().map(e => `${e.kind}/${e.slug}`))
   const prod = process.env.NODE_ENV === 'production'
-  return Object.values(cells)
+  // Menu order (the order of the Mirrors list on /f/), so previous / next walk the list the way it reads.
+  const list = Object.values(cells)
     .filter(c => c.status !== 'parked' && (!prod || c.status === 'seen'))
-    .map(c => {
+    .sort((a, b) => a.menu.order - b.menu.order || a.id.localeCompare(b.id))
+  const REPO = 'https://github.com/mttfshr/f_/blob/main/'
+  return list.map((c, i) => {
       const links = []
-      if (c.note && known.has(`ideas/${c.note}`)) links.push(`[idea note](/f/ideas/${c.note}.html)`)
       if (c.reference && known.has(`reference/${c.reference}`)) links.push(`[reference doc](/f/reference/${c.reference}.html)`)
+      else if (known.has(`reference/${c.module}`)) links.push(`[reference doc](/f/reference/${c.module}.html)`)
+      if (c.note && known.has(`ideas/${c.note}`)) links.push(`[idea note](/f/ideas/${c.note}.html)`)
+      else if (known.has(`ideas/${c.module}`)) links.push(`[idea note](/f/ideas/${c.module}.html)`)
+      links.push(`[patcher](${REPO}${c.repo.patcher})`)
+      for (const m of c.repo.mirrors) links.push(`[${m.split('/').pop()}](${REPO}${m})`)
       const bullets = (c.controls || []).map(b => `- ${b}`).join('\n')
       const badge = c.status === 'seen' ? '' : `\n\n<p class="f-banner">Status: ${c.status} (not published yet)</p>`
-      const content = `<div class="prose fnb">\n\n# ${c.module}, live\n\n${c.blurb}\n\n` +
+      const prev = list[i - 1], next = list[i + 1]
+      const step = (x, arrow, label) => x ? `<a href="/f/cells/${x.id}.html">${label}</a>` : ''
+      const nav = `<p class="f-banner f-cellnav">${step(prev, '', '&larr; ' + (prev && prev.menu.display))}` +
+        `<span>${next ? '' : ''}</span>${step(next, '', next && next.menu.display + ' &rarr;')}</p>`
+      const top = `<p class="f-banner"><a href="/f/">&larr; f_ notebook</a> &middot; <a href="/f/#mirrors">Mirrors</a> &middot; ${c.menu.category}</p>\n\n`
+      const content = `<div class="prose fnb">\n\n${top}# ${c.module}, live\n\n${c.blurb}\n\n` +
         `The cell below steps the NumPy mirror that \`${c.module}\`'s tests are written against, in your browser. ` +
         `It is the NumPy mirror, not the Max patch, and it is not claimed to match the patch bit for bit.${badge}\n\n` +
-        `<FCell id="${c.id}" />\n\n${bullets}\n\n${links.join(' &middot; ')}\n\n</div>\n`
+        `<FCell id="${c.id}" />\n\n${bullets}\n\n${links.join(' &middot; ')}\n\n${nav}\n\n</div>\n`
       return { params: { id: c.id }, content }
     })
 }

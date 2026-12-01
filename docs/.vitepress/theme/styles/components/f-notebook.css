@@ -42,6 +42,65 @@ body:has(.fnb) {
 .prose.fnb .f-group h3 { margin: 0 0 0.3rem; padding: 0.35rem 0 0.4rem; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fnb-strong); border-bottom: 2px solid var(--fnb-strong); }
 .fnb .f-group { margin-bottom: 2rem; }
 .fnb .f-group .f-list li { padding: 0.4rem 0; }
-.fnb .f-group .f-links { white-space: nowrap; margin-left: 0.9em; }
+.fnb .f-group .f-links { margin-left: 0.9em; }
+.fnb .f-group .f-links a { white-space: nowrap; }
 .prose.fnb .f-group .f-links a { font-weight: 400; color: var(--fnb-muted); text-decoration: underline; text-decoration-color: var(--fnb-line); }
 .fnb .f-group .f-links a + a { margin-left: 0.8em; }
+
+/* previous / next at the foot of a cell page */
+.fnb .f-cellnav { display: flex; justify-content: space-between; margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--fnb-line); font-size: 0.8rem; }
+.fnb .f-cellnav a { color: var(--fnb-strong); text-decoration: none; }
+.fnb .f-cellnav a:hover { text-decoration: underline; }
+
+/* /f/status: the generated dashboard body (FStatus.vue). Colors are the notebook tokens; only the
+   warn / ok accents are its own. Everything is scoped to .fnb.fstatus so site element styles do not leak in. */
+.fnb.fstatus { --fs-warn: #b4570a; --fs-ok: #2d7a46; font-size: 0.875rem; line-height: 1.45; }
+html.dark .fnb.fstatus { --fs-warn: #e0953f; --fs-ok: #6cc08a; }
+.fnb.fstatus h1 { margin: 0 0 0.2rem; font-size: 1.4rem; color: var(--fnb-strong); }
+.fnb.fstatus .sub, .fnb.fstatus .mut { color: var(--fnb-muted); }
+.fnb.fstatus .sub { font-size: 0.75rem; margin-bottom: 0.8rem; }
+.fnb.fstatus a { color: var(--fnb-link); text-decoration: none; }
+.fnb.fstatus a:hover { text-decoration: underline; }
+.fnb.fstatus code { font-family: var(--font-mono); font-size: 0.75rem; padding: 1px 4px; border-radius: 3px; background: var(--fnb-tint); }
+.fnb.fstatus .focus { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.5rem; margin: 0.6rem 0 1rem; }
+.fnb.fstatus .focus > div { border: 1px solid var(--fnb-line); border-radius: 6px; padding: 0.55rem 0.7rem; font-size: 0.8rem; }
+.fnb.fstatus .fs-tabs { display: flex; gap: 0.25rem; align-items: center; border-bottom: 1px solid var(--fnb-line); padding-top: 0.4rem; }
+.fnb.fstatus .fs-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--fnb-muted); padding: 0.45rem 0.75rem; font: inherit; cursor: pointer; }
+.fnb.fstatus .fs-tabs button.on { color: var(--fnb-strong); border-color: var(--fnb-link); }
+.fnb.fstatus .fs-tabs input { margin: 0 0 0.3rem auto; padding: 0.3rem 0.55rem; width: 14rem; font: inherit; color: var(--fnb-text); background: transparent; border: 1px solid var(--fnb-line); border-radius: 4px; }
+.fnb.fstatus #tagbar { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--fnb-line); }
+.fnb.fstatus .tag { display: inline-block; font-size: 0.7rem; padding: 1px 7px; border-radius: 9px; background: var(--fnb-tint); color: var(--fnb-link); cursor: pointer; user-select: none; }
+.fnb.fstatus .tag i { font-style: normal; opacity: 0.6; margin-left: 3px; }
+.fnb.fstatus .tag.on { background: var(--fnb-link); color: var(--fnb-bg); }
+.fnb.fstatus #tagclear { font-size: 0.7rem; color: var(--fnb-muted); cursor: pointer; margin-left: 0.4rem; }
+.fnb.fstatus .tags { display: block; margin-top: 3px; }
+.fnb.fstatus .pane { display: none; }
+.fnb.fstatus .pane.on { display: block; }
+.fnb.fstatus h2 { margin: 1.6rem 0 0.5rem; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fnb-strong); border: 0; padding: 0; }
+.fnb.fstatus table { width: 100%; border-collapse: collapse; display: table; margin: 0; }
+.fnb.fstatus th, .fnb.fstatus td { text-align: left; padding: 0.4rem 0.5rem; border: 0; border-bottom: 1px solid var(--fnb-line); vertical-align: top; background: none; }
+.fnb.fstatus th { font-size: 0.72rem; font-weight: 500; color: var(--fnb-muted); }
+.fnb.fstatus tr.hide { display: none; }
+.fnb.fstatus .num { white-space: nowrap; }
+.fnb.fstatus .pill { display: inline-block; font-size: 0.68rem; padding: 1px 7px; border-radius: 9px; border: 1px solid var(--fnb-line); color: var(--fnb-muted); white-space: nowrap; }
+.fnb.fstatus .pill.warn { color: var(--fs-warn); border-color: var(--fs-warn); }
+.fnb.fstatus .pill.ok { color: var(--fs-ok); border-color: var(--fs-ok); }
+.fnb.fstatus .bar { display: inline-block; width: 70px; height: 6px; background: var(--fnb-line); border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+.fnb.fstatus .bar i { display: block; height: 100%; background: var(--fnb-link); border-radius: 3px; }
+.fnb.fstatus details summary { cursor: pointer; color: var(--fnb-muted); font-size: 0.75rem; }
+.fnb.fstatus details p, .fnb.fstatus details ul { margin: 0.4rem 0 0.1rem; }
+.fnb.fstatus .nolink { color: var(--fnb-text); }
+
+/* /f/ index: full width like /f/status. The intro text keeps a readable measure; the lists and the Mirrors
+   columns use the whole width. (Note pages keep the prose width.) */
+.prose.fnb.f-wide { max-width: none; }
+.prose.fnb.f-wide > p, .prose.fnb.f-wide > h1, .prose.fnb.f-wide > h2 + p { max-width: 80ch; }
+/* The summaries are 0.85rem, so 80ch of them is narrower than 80ch of body text; scale the cap to match the intro. */
+.prose.fnb.f-wide .f-sum { max-width: calc(80ch / 0.85); }
+
+/* Notes tabs (Ideas / Reference) on /f/: same look as the status page tabs. */
+.fnb .f-tabs { display: flex; gap: 0.25rem; align-items: center; border-bottom: 1px solid var(--fnb-line); margin: 0.5rem 0 0; }
+.fnb .f-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--fnb-muted); padding: 0.45rem 0.75rem; font: inherit; cursor: pointer; }
+.fnb .f-tabs button.on { color: var(--fnb-strong); border-color: var(--fnb-link); }
+.fnb .f-tabs button small { font-family: var(--font-mono); font-size: 0.68rem; margin-left: 0.3em; }
+.fnb .f-tabs input { margin: 0 0 0.3rem auto; padding: 0.3rem 0.6rem; width: 14rem; font: inherit; font-size: 0.85rem; color: var(--fnb-text); background: transparent; border: 1px solid var(--fnb-line); border-radius: 4px; }

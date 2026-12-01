@@ -4,9 +4,9 @@ title: f_ notebook
 
 <script setup>
 import { ref, computed } from 'vue'
-import { data as entries } from '../.vitepress/loaders/f-notebook.data.js'
+import { data as status } from '../.vitepress/loaders/f-status.data.js'
 import { data as cells } from '../.vitepress/loaders/f-cells.data.js'
-import FStatusBadge from '../.vitepress/components/f/FStatusBadge.vue'
+import FStatus from '../.vitepress/components/f/FStatus.vue'
 
 const marks = { vec: ' \u2207', tensor: ' \u24C9' }
 const groups = computed(() => {
@@ -18,33 +18,32 @@ const groups = computed(() => {
   }
   return out
 })
-const kind = ref('all')
-const q = ref('')
-const shown = computed(() => entries.filter(e =>
-  (kind.value === 'all' || e.kind === kind.value) &&
-  (!q.value || (e.title + ' ' + e.summary + ' ' + e.slug).toLowerCase().includes(q.value.toLowerCase()))))
-const counts = computed(() => ({
-  ideas: entries.filter(e => e.kind === 'ideas').length,
-  reference: entries.filter(e => e.kind === 'reference').length
-}))
 </script>
 
-<div class="prose fnb">
+<div class="prose fnb f-wide">
 
 # f_ notebook
 
-Studio research notes in progress. `f_` is a library of Max/Jitter modules for image and signal processing that's built to accompany the Vsynth package by Kevin Kripper. The modules in `f_` are meant to work in Vsynth-flavored signal chains.
+Studio research notes in progress. [`f_`](https://github.com/mttfshr/f_) is a library of [Max](https://cycling74.com/) modules for image and signal processing that's built to accompany the [Vsynth](https://kevinkripper.com/vsynth/) package by Kevin Kripper. The modules in `f_` are meant to work in Vsynth-flavored signal chains.
 
-This is its working notebook, published as it stands. The demos below use the same NumPy mirrors I use to build out GenExpr inside the modules, and they are shown here so you can get a sense of what the modules do. They are running at much lower frame rate here in the browser.
+This is its working notebook, published as it stands. The demos below use the same NumPy mirrors I use to build out GenExpr inside the modules, and they are shown here so you can get a sense of what the modules do.
 
-The demos and notes below are all derived directly from the code repo's working files, and are written with LLMs, mostly Claude and GLM. I don't expect any human to have the patience to read everything here, but I think they might be interesting to search through if you're interested in where the project is heading. There are also reference writeups here that might help your LLM understand Max and Vsynth concepts better.
+I've included links to the NumPy mirrors in case you want to fool around with those or use them for your own purposes.
+
+Also I've included links to the bpatchers you can grab. Generally if you have Max 9.x+ and Vsynth installed you should be able to drop them in to existing patchers and off you go, but there are some ins and outs with how they work. I've introduced a couple concepts into the signal chain -- eg float32 vecfields and tensor fields -- so you might want to explore [the repo's docs](https://github.com/mttfshr/f_/tree/main/docs) before you dive in.
+
+The demos and notes below are all derived directly from the [code repo's](https://github.com/mttfshr/f_) working files, and are written with LLMs, mostly Claude and GLM. I don't expect any human to have the patience to read everything here, but I think they might be interesting to search through if you're interested in where the project is heading. There are also reference writeups here that might help your LLM understand Max and Vsynth concepts better.
+
+Please dig around the repo if you are interested in the development workflow I'm using. APM users can grab the agent skills I wrote for this and instructions for that are in the [repo README](https://github.com/mttfshr/f_#skills).
+
+I've also tried to do a decent job citing my research sources and not violate any licenses. Especially since I'm using LLMs here I have tried say where I asked the LLM to derive something outright vs use an existing known technique.
 
 Status marks come from the notes themselves:
 🟢 built · 🟡 specced or mid-build · ⚪ concept only · 🔵 research note · 🧰 process. Nothing here is polished.
 
 ## Mirrors
 
-Each runs the module's NumPy mirror in your browser via Pyodide. It is not the Max patch. Grouped as in the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
+Each runs the module's NumPy mirror in your browser via Pyodide. They are running at much lower frame rate and resolution here in the browser. Grouped as in the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
 
 <div class="f-mirrors">
 <div v-for="g in groups" :key="g.name" class="f-group">
@@ -57,33 +56,21 @@ Each runs the module's NumPy mirror in your browser via Pyodide. It is not the M
         <a v-if="c.reference" :href="`/f/reference/${c.reference}.html`">reference</a>
         <a v-if="c.note" :href="`/f/ideas/${c.note}.html`">ideas</a>
       </small>
-      <div class="f-sum">{{ c.title.replace(/^f_[a-z0-9_]+: /, '').replace(/ \(NumPy mirror\)$/, '') }}</div>
+      <small class="f-links">
+        <a :href="c.patcher">patcher</a>
+        <a v-for="m in c.mirrors" :key="m.url" :href="m.url" :title="m.name">mirror.py</a>
+      </small>
+      <div class="f-sum">{{ c.desc || c.title.replace(/^f_[a-z0-9_]+: /, '').replace(/ \(NumPy mirror\)$/, '') }}</div>
     </li>
   </ul>
 </div>
 </div>
 
-- [Dashboard: status of every workstream, gate and idea](/f-notebook/dashboard.html) (generated from the f_ records; shows what the docs say, not verified status)
+## Status and notes
 
-## Notes
+Where the work stands, generated from the f_ records (it shows what the docs say, not verified status): what needs a decision, every module, workstream and idea note with its status, what is parked, and the reference notes that are not linked from the module list above.
 
-<div class="f-filter">
-  <select v-model="kind"><option value="all">all ({{ entries.length }})</option>
-    <option value="ideas">ideas ({{ counts.ideas }})</option>
-    <option value="reference">reference ({{ counts.reference }})</option></select>
-  <input v-model="q" placeholder="filter" />
-</div>
-
-<ul class="f-list">
-  <li v-for="e in shown" :key="e.kind + e.slug">
-    <FStatusBadge :emoji="e.status_emoji" :text="e.status_text" />
-    <a :href="`/f/${e.kind}/${e.slug}.html`"><b>{{ e.title }}</b></a>
-    <small> {{ e.kind }}</small>
-    <div class="f-sum">{{ e.summary }}</div>
-  </li>
-</ul>
-
-<p v-if="!entries.length"><em>No manifest yet: run <code>npm run f:sync</code> (needs the f_ repo next to this one).</em></p>
+<FStatus :html="status" />
 
 </div>
 

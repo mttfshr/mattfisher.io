@@ -54,6 +54,5 @@ data/inbox/processed/
 # f_ open notebook (scripts/sync-f-notebook.mjs)
 docs/.vitepress/f-notebook/
 docs/public/f-notebook/cells.json
-docs/public/f-notebook/dashboard.html
 docs/public/f-notebook/mirror/
 docs/public/f-pyodide/
