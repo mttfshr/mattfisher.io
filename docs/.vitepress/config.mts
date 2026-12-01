@@ -97,6 +97,14 @@ export default defineConfig({
     // Add middleware for API routes
     plugins: [
       {
+        // The DB lives outside docs/ (Vite's watch root), so loaders that
+        // `watch` it never hot-reload unless the file is added explicitly.
+        name: 'watch-db',
+        configureServer(server) {
+          server.watcher.add(resolve(__dirname, '../../data/mattfisher.db'))
+        }
+      },
+      {
         name: 'dev-api',
         configureServer(server) {
           server.middlewares.use(async (req, res, next) => {

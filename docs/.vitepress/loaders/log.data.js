@@ -30,6 +30,10 @@
  */
 
 import Database from 'better-sqlite3';
+import { fileURLToPath } from 'node:url';
+
+// Absolute path: relative paths resolve against this folder (breaks watch) or process cwd
+const DB_PATH = fileURLToPath(new URL('../../../data/mattfisher.db', import.meta.url));
 
 export default {
   /**
@@ -42,7 +46,7 @@ export default {
    * This is equivalent to import.meta.env.DEV in client code.
    */
   load() {
-    const db = new Database('data/mattfisher.db', { readonly: true });
+    const db = new Database(DB_PATH, { readonly: true });
 
     // Detect environment: 'development' or 'production'
     // In dev server: process.env.NODE_ENV === 'development'
@@ -98,5 +102,5 @@ export default {
    * Watch for changes to items table
    * Reload when database changes (useful in dev mode)
    */
-  watch: ['data/mattfisher.db']
+  watch: [DB_PATH]
 };
