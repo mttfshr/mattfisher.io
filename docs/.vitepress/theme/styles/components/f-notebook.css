@@ -35,3 +35,13 @@ body:has(.fnb) {
 .prose.fnb .f-list a:hover { text-decoration: underline; text-decoration-color: var(--fnb-muted); }
 .fnb .f-list small { font-family: var(--font-mono); font-size: 0.68rem; color: var(--fnb-muted); margin-left: 0.5em; }
 .fnb .f-sum { font-size: 0.85rem; line-height: 1.5; color: var(--fnb-muted); max-width: 68ch; margin: 0.15rem 0 0 1.7em; }
+
+/* Mirrors section on /f/: the menu groups flow into columns (as many as fit, at most 3); a group stays whole. */
+.fnb .f-mirrors { columns: 3 17rem; column-gap: 2.2rem; }
+.fnb .f-group { break-inside: avoid; margin-bottom: 1.4rem; }
+.prose.fnb .f-group h3 { margin: 0 0 0.3rem; padding: 0.35rem 0 0.4rem; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fnb-strong); border-bottom: 2px solid var(--fnb-strong); }
+.fnb .f-group { margin-bottom: 2rem; }
+.fnb .f-group .f-list li { padding: 0.4rem 0; }
+.fnb .f-group .f-links { white-space: nowrap; margin-left: 0.9em; }
+.prose.fnb .f-group .f-links a { font-weight: 400; color: var(--fnb-muted); text-decoration: underline; text-decoration-color: var(--fnb-line); }
+.fnb .f-group .f-links a + a { margin-left: 0.8em; }
