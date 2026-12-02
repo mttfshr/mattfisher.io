@@ -59,7 +59,7 @@
 
 <script setup>
 import { ref, computed, inject } from 'vue'
-import { useRouter, useRoute } from 'vitepress'
+import { useRouter, useRoute, useData } from 'vitepress'
 import { useSpatialControls } from '../../composables/useSpatialControls.js'
 import { data as collectionsData } from '../../loaders/collections.data.js'
 import {
@@ -76,7 +76,11 @@ import {
   HelpCircle,
   ChevronRight,
   Eye,
-  EyeOff
+  EyeOff,
+  House,
+  Film,
+  FlaskConical,
+  AtSign
 } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -115,6 +119,7 @@ const emit = defineEmits(['update:viewMode', 'update:metadataVisible'])
 const router = useRouter()
 const metadataAvailable = inject('globalMetadataAvailable', ref(true))
 const route = useRoute()
+const { theme } = useData()
 const spatialControls = useSpatialControls()
 
 const expandedSubmenu = ref(null)
@@ -211,45 +216,54 @@ const getAvailableViewsForContext = (section) => {
 const menuItems = computed(() => {
   const items = []
 
-  // 1. Sections (context-aware based on Create/Show mode)
-  const sectionsChildren = [
+  // 1. Public destinations: always visible, never tucked in a submenu
+  const onPath = (prefix) => route.path === prefix || route.path.startsWith(prefix + '/')
+  items.push(
+    {
+      id: 'home',
+      icon: House,
+      label: 'Home',
+      active: route.path === '/' || route.path === '/index.html',
+      action: () => router.go('/')
+    },
     {
       id: 'videos',
+      icon: Film,
       label: 'Videos',
+      active: onPath('/videos'),
       action: () => router.go('/videos/')
     },
     {
-      id: 'log',
-      label: 'Log',
-      action: () => router.go('/log/')
-    },
-    {
-      id: 'notes',
-      label: 'Notes',
-      action: () => router.go('/notes/')
-    },
-    {
       id: 'f',
+      icon: FlaskConical,
       label: 'f_ notebook',
+      active: onPath('/f'),
       action: () => router.go('/f/')
     }
-  ]
+  )
 
-  // Add Pins section in Create mode only
-  if (props.isCreateMode) {
-    sectionsChildren.push({
-      id: 'pins',
-      label: 'Pins',
-      action: () => router.go('/pins/')
+  if (theme.value.bluesky) {
+    items.push({
+      id: 'bluesky',
+      icon: AtSign,
+      label: 'Bluesky',
+      action: () => window.open(theme.value.bluesky, '_blank', 'noopener')
     })
   }
 
-  items.push({
-    id: 'sections',
-    icon: LayoutGrid,
-    label: 'Sections',
-    children: sectionsChildren
-  })
+  // Author-only sections (Create mode)
+  if (props.isCreateMode) {
+    items.push({
+      id: 'sections',
+      icon: LayoutGrid,
+      label: 'Sections',
+      children: [
+        { id: 'log', label: 'Log', action: () => router.go('/log/') },
+        { id: 'notes', label: 'Notes', action: () => router.go('/notes/') },
+        { id: 'pins', label: 'Pins', action: () => router.go('/pins/') }
+      ]
+    })
+  }
 
   // 2. Collections (always visible)
   if (collections.value.length > 0) {

@@ -1,7 +1,5 @@
 <template>
   <div class="custom-layout">
-    <SiteNav />
-
     <!-- Single full-width content area -->
     <main class="content-area">
       <Content />
@@ -9,14 +7,13 @@
 
     <!-- App Menu -->
     <AppMenu
-      v-if="isDev"
       :is-collection-page="isCollectionPage"
       :current-collection-slug="currentCollectionSlug"
       :view-mode="viewMode"
       :is-spatial-view="isSpatialView"
       :is-folio-view="isFolioView"
       :metadata-visible="metadataVisible"
-      :is-create-mode="true"
+      :is-create-mode="isDev"
       @update:view-mode="viewMode = $event"
       @update:metadata-visible="metadataVisible = $event"
     />
@@ -27,7 +24,6 @@
 import { computed, provide, ref, onMounted } from 'vue';
 import { useRoute, useData, Content } from 'vitepress';
 import AppMenu from '../components/navigation/AppMenu.vue';
-import SiteNav from '../components/navigation/SiteNav.vue';
 
 const isDev = import.meta.env.DEV;
 
@@ -98,7 +94,7 @@ provide('globalMetadataAvailable', metadataAvailable);
   min-height: 100vh;
   padding-right: 120px; /* Reserve space for FABStack */
   padding-left: 32px;
-  padding-top: 1rem;
+  padding-top: 2rem;
   padding-bottom: 4rem;
   box-sizing: border-box;
 }
