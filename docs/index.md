@@ -8,12 +8,13 @@ title: Home
 import { computed } from 'vue'
 import { data as items } from './.vitepress/loaders/items.data.js'
 import { data as status } from './.vitepress/loaders/f-status.data.js'
-import ItemThumbnailCard from './.vitepress/components/items/ItemThumbnailCard.vue'
+import VideoCard from './.vitepress/components/items/VideoCard.vue'
+import { groupProjects } from './.vitepress/utils/videoGroups.js'
 
 const projects = computed(() =>
-  items
-    .filter(i => i.type === 'video' && (i.data.tags || []).includes('status:finished'))
-    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+  groupProjects(items.filter(i => i.type === 'video'))
+    .flatMap(g => g.items)
+    .sort((a, b) => new Date(b.data.publish_date || b.created_at) - new Date(a.data.publish_date || a.created_at))
     .slice(0, 6)
 )
 </script>
@@ -25,7 +26,7 @@ Video synthesis and generative image work, and an open development notebook for 
 ## Videos
 
 <div class="home-strip">
-  <ItemThumbnailCard v-for="i in projects" :key="i.id" :item="i" :show-badge="false" />
+  <VideoCard v-for="i in projects" :key="i.id" :item="i" :show-date="false" />
 </div>
 
 [All videos: projects and sketches →](/videos/)
