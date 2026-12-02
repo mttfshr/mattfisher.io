@@ -32,15 +32,24 @@ export function useModalA11y(isOpen, contentRef, close) {
     }
   }
 
+  // Capture the trigger before any component code (flush 'pre') moves focus into the dialog
+  watch(isOpen, (open) => {
+    if (open && typeof document !== 'undefined') previouslyFocused = document.activeElement
+  }, { flush: 'pre', immediate: true })
+
   watch(isOpen, async (open) => {
     if (typeof document === 'undefined') return
     if (open) {
-      previouslyFocused = document.activeElement
       document.addEventListener('keydown', onKeydown, true)
       await nextTick()
       const el = contentRef.value
       if (el && !el.contains(document.activeElement)) {
-        (el.querySelector('[autofocus]') || el.querySelector(FOCUSABLE) || el).focus?.()
+        // Prefer an explicit autofocus, then the first field/control in the body (not the header's close button)
+        const target = el.querySelector('[autofocus]')
+          || el.querySelector(`.modal-body :is(input, textarea, select), .modal-body ${FOCUSABLE.split(', ').join(', .modal-body ')}`)
+          || el.querySelector(FOCUSABLE)
+          || el
+        target.focus?.()
       }
     } else {
       document.removeEventListener('keydown', onKeydown, true)
@@ -49,5 +58,10 @@ export function useModalA11y(isOpen, contentRef, close) {
     }
   }, { immediate: true, flush: 'post' })
 
-  onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown, true))
+  // The parent may unmount the modal instead of toggling `visible`: restore focus then too
+  onBeforeUnmount(() => {
+    document.removeEventListener('keydown', onKeydown, true)
+    previouslyFocused?.focus?.()
+    previouslyFocused = null
+  })
 }
