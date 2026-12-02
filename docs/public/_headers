@@ -1,0 +1,8 @@
+# Pyodide runtime + NumPy wheel: ~15 MB, identical for every mirror cell. Cache hard so
+# the browser fetches it once and later mirror pages skip even the revalidation round trip.
+/f-pyodide/*
+  Cache-Control: public, max-age=2592000, immutable
+
+# Mirror .py sources and the worker are small and change with the notebook; always revalidate.
+/f-notebook/*
+  Cache-Control: public, max-age=0, must-revalidate
