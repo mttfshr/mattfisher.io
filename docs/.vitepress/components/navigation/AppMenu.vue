@@ -251,36 +251,6 @@ const menuItems = computed(() => {
     })
   }
 
-  // Author-only sections (Create mode)
-  if (props.isCreateMode) {
-    items.push({
-      id: 'sections',
-      icon: LayoutGrid,
-      label: 'Sections',
-      children: [
-        { id: 'log', label: 'Log', action: () => router.go('/log/') },
-        { id: 'notes', label: 'Notes', action: () => router.go('/notes/') },
-        { id: 'pins', label: 'Pins', action: () => router.go('/pins/') }
-      ]
-    })
-  }
-
-  // 2. Collections (always visible)
-  if (collections.value.length > 0) {
-    items.push({
-      id: 'collections',
-      icon: Folders,
-      label: 'Collections',
-      children: collections.value.map(col => ({
-        id: `collection-${col.slug}`,
-        label: col.name,
-        active: col.slug === props.currentCollectionSlug,
-        // Navigate to spatial view by default
-        action: () => navigateToCollection(col.slug, 'spatial')
-      }))
-    })
-  }
-
   // 3. Admin (only in create mode)
   if (props.isCreateMode) {
     items.push({
