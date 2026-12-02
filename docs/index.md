@@ -28,18 +28,30 @@ Studio research notes in progress. [`f_`](https://github.com/mttfshr/f_) is a li
 
 ## Mirrors
 
-Each tile opens the module's NumPy mirror, running in your browser via Pyodide, with its controls, reference notes and links to the patcher and mirror source. They are running at much lower frame rate and resolution here in the browser. Grouped as in the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
+Each opens the module's NumPy mirror, running in your browser via Pyodide. They are running at much lower frame rate and resolution here in the browser. Grouped as in the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
 
 <div class="f-mirrors">
-<section v-for="g in groups" :key="g.name" class="f-group">
+<div v-for="g in groups" :key="g.name" class="f-group">
   <h3>{{ g.name }}</h3>
-  <div class="f-tiles">
-    <a v-for="c in g.items" :key="c.id" :href="`/f/cells/${c.id}.html`" class="f-tile" :title="c.desc">
-      <img :src="`/f-notebook/thumbs/${c.id}.png`" :alt="c.menu.display" loading="lazy" />
-      <span class="f-tname">{{ c.menu.display }}<small>{{ c.menu.kinds.map(k => marks[k]).join('') }}<template v-if="c.status !== 'seen'"> {{ c.status }}</template></small></span>
-    </a>
-  </div>
-</section>
+  <ul class="f-list f-thumbs">
+    <li v-for="c in g.items" :key="c.id">
+      <a :href="`/f/cells/${c.id}.html`" class="f-thumb"><img :src="`/f-notebook/thumbs/${c.id}.png`" :alt="c.menu.display" loading="lazy" /></a>
+      <div class="f-body">
+        <a :href="`/f/cells/${c.id}.html`"><b>{{ c.menu.display }}</b></a><small>{{ c.menu.kinds.map(k => marks[k]).join('') }}</small>
+        <small v-if="c.status !== 'seen'"> {{ c.status }}</small>
+        <small class="f-links" v-if="c.reference || c.note">
+          <a v-if="c.reference" :href="`/f/reference/${c.reference}.html`">reference</a>
+          <a v-if="c.note" :href="`/f/ideas/${c.note}.html`">ideas</a>
+        </small>
+        <small class="f-links">
+          <a :href="c.patcher">patcher</a>
+          <a v-for="m in c.mirrors" :key="m.url" :href="m.url" :title="m.name">mirror.py</a>
+        </small>
+        <div class="f-sum">{{ c.desc || c.title.replace(/^f_[a-z0-9_]+: /, '').replace(/ \(NumPy mirror\)$/, '') }}</div>
+      </div>
+    </li>
+  </ul>
+</div>
 </div>
 
 Status marks come from the notes themselves:

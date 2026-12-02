@@ -105,10 +105,9 @@ html.dark .fnb.fstatus { --fs-warn: #e0953f; --fs-ok: #6cc08a; }
 .fnb .f-tabs button small { font-family: var(--font-mono); font-size: 0.68rem; margin-left: 0.3em; }
 .fnb .f-tabs input { margin: 0 0 0.3rem auto; padding: 0.3rem 0.6rem; width: 14rem; font: inherit; font-size: 0.85rem; color: var(--fnb-text); background: transparent; border: 1px solid var(--fnb-line); border-radius: 4px; }
 
-/* Module tiles on the notebook home page */
-.fnb .f-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.9rem; }
-.prose.fnb a.f-tile { display: block; text-decoration: none; color: inherit; }
-.fnb .f-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 4px; background: #000; transition: opacity 0.15s; }
-.fnb .f-tile:hover img { opacity: 0.85; }
-.fnb .f-tname { display: block; padding-top: 0.35rem; font-size: 0.82rem; color: var(--fnb-strong); }
-.fnb .f-tname small { font-family: var(--font-mono); font-size: 0.68rem; color: var(--fnb-muted); margin-left: 0.4em; }
+/* Module thumbnails beside each list entry on the notebook home page */
+.fnb .f-thumbs li { display: flex; gap: 0.8rem; align-items: flex-start; }
+.fnb .f-thumb { flex: 0 0 84px; }
+.fnb .f-thumb img { width: 84px; height: 84px; object-fit: cover; display: block; border-radius: 3px; background: #000; transition: opacity 0.15s; }
+.fnb .f-thumb:hover img { opacity: 0.85; }
+.fnb .f-body { min-width: 0; }
