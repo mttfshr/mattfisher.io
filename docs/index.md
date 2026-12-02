@@ -52,16 +52,17 @@ Each opens the module's NumPy mirror, running in your browser via Pyodide. They 
     <li v-for="c in g.items" :key="c.id">
       <a :href="`/f/cells/${c.id}.html`" class="f-thumb"><img :src="`/f-notebook/thumbs/${c.id}.png`" :alt="c.menu.display" loading="lazy" /></a>
       <div class="f-body">
-        <a :href="`/f/cells/${c.id}.html`"><b>{{ c.menu.display }}</b></a><small>{{ c.menu.kinds.map(k => marks[k]).join('') }}</small>
-        <small v-if="c.status !== 'seen'"> {{ c.status }}</small>
-        <small class="f-links" v-if="c.reference || c.note">
+        <div class="f-head">
+          <a :href="`/f/cells/${c.id}.html`"><b>{{ c.menu.display.replace(/-/g, '\u2011') }}</b></a>
+          <small v-if="c.menu.kinds.length">{{ c.menu.kinds.map(k => marks[k]).join('').trim() }}</small>
+          <small v-if="c.status !== 'seen'">{{ c.status }}</small>
+        </div>
+        <div class="f-meta">
           <a v-if="c.reference" :href="`/f/reference/${c.reference}.html`">reference</a>
           <a v-if="c.note" :href="`/f/ideas/${c.note}.html`">ideas</a>
-        </small>
-        <small class="f-links">
           <a :href="c.patcher">patcher</a>
           <a v-for="m in c.mirrors" :key="m.url" :href="m.url" :title="m.name">mirror.py</a>
-        </small>
+        </div>
         <div class="f-sum">{{ c.desc || c.title.replace(/^f_[a-z0-9_]+: /, '').replace(/ \(NumPy mirror\)$/, '') }}</div>
       </div>
     </li>

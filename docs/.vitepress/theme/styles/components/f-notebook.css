@@ -111,3 +111,7 @@ html.dark .fnb.fstatus { --fs-warn: #e0953f; --fs-ok: #6cc08a; }
 .fnb .f-thumb img { width: 84px; height: 84px; object-fit: cover; display: block; border-radius: 3px; background: #000; transition: opacity 0.15s; }
 .fnb .f-thumb:hover img { opacity: 0.85; }
 .fnb .f-body { min-width: 0; }
+.fnb .f-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; line-height: 1.3; }
+.fnb .f-head small { margin-left: 0; }
+.fnb .f-meta { display: flex; flex-wrap: wrap; column-gap: 0.7rem; margin-top: 0.15rem; font-family: var(--font-mono); font-size: 0.68rem; }
+.prose.fnb .f-list .f-meta a { color: var(--fnb-muted); font-weight: 400; text-decoration: underline; text-decoration-color: var(--fnb-line); }
