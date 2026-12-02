@@ -15,7 +15,7 @@
       </div>
 
       <!-- Type icon badge -->
-      <div class="type-badge">
+      <div v-if="showBadge" class="type-badge">
         <component :is="typeIcon" class="type-icon" :size="20" :stroke-width="2" />
       </div>
     </div>
@@ -35,6 +35,11 @@ const props = defineProps({
   item: {
     type: Object,
     required: true
+  },
+  // Type icon overlay; pages that show a single type turn it off
+  showBadge: {
+    type: Boolean,
+    default: true
   }
 });
 

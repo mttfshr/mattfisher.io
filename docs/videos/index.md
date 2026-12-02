@@ -24,7 +24,7 @@ const sketches = computed(() => videos.value.filter(i => !has(i, 'status:finishe
 Longer edited works, mostly video synth pieces for music.
 
 <div class="video-grid projects">
-  <ItemThumbnailCard v-for="i in projects" :key="i.id" :item="i" />
+  <ItemThumbnailCard v-for="i in projects" :key="i.id" :item="i" :show-badge="false" />
 </div>
 
 ## Sketches
@@ -32,7 +32,7 @@ Longer edited works, mostly video synth pieces for music.
 Quick clips and work in progress.
 
 <div class="video-grid sketches">
-  <ItemThumbnailCard v-for="i in sketches" :key="i.id" :item="i" />
+  <ItemThumbnailCard v-for="i in sketches" :key="i.id" :item="i" :show-badge="false" />
 </div>
 
 </div>

@@ -25,7 +25,7 @@ Video synthesis and generative image work, and an open development notebook for 
 ## Videos
 
 <div class="home-strip">
-  <ItemThumbnailCard v-for="i in projects" :key="i.id" :item="i" />
+  <ItemThumbnailCard v-for="i in projects" :key="i.id" :item="i" :show-badge="false" />
 </div>
 
 [All videos: projects and sketches →](/videos/)
