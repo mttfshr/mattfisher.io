@@ -55,4 +55,5 @@ data/inbox/processed/
 docs/.vitepress/f-notebook/
 docs/public/f-notebook/cells.json
 docs/public/f-notebook/mirror/
+docs/public/f-notebook/thumbs/
 docs/public/f-pyodide/

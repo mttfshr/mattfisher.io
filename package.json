@@ -6,7 +6,7 @@
     "vault-to-db": "node scripts/vault-to-db.js",
     "watch-vault": "node scripts/watch-vault.js",
     "dev": "npm run vault-to-db && npm-run-all --parallel watch-vault dev:server",
-    "f:sync": "node scripts/sync-f-notebook.mjs",
+    "f:sync": "node scripts/sync-f-notebook.mjs && node scripts/render-f-thumbs.mjs",
     "dev:server": "npm run f:sync && vitepress dev docs",
     "build": "npm run vault-to-db && npm run f:sync && vitepress build docs",
     "preview": "vitepress preview docs",

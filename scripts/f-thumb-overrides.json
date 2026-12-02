@@ -1,0 +1,76 @@
+{
+ "channel_grader": {
+  "source": "rings"
+ },
+ "crossover": {
+  "source": "rings",
+  "params": {
+   "mid": 1.8,
+   "low": 0.3
+  }
+ },
+ "halftone": {
+  "source": "rings"
+ },
+ "hue_processor": {
+  "source": "rings"
+ },
+ "luma_processor": {
+  "source": "rings"
+ },
+ "vf_glow": {
+  "source": "rings"
+ },
+ "lens": {
+  "source": "rings"
+ },
+ "chladni": {
+  "params": {
+   "note": 72,
+   "view": "field"
+  }
+ },
+ "vf_advect": {
+  "frames": 80,
+  "source": "rings",
+  "params": {
+   "dt": 0.08,
+   "injection": 0.05,
+   "decay": 0.97
+  }
+ },
+ "vf_potential": {
+  "frames": 150,
+  "params": {
+   "dt": 0.05,
+   "strength": 1.6
+  }
+ },
+ "ks": {
+  "frames": 300,
+  "params": {
+   "gain": 4
+  }
+ },
+ "vf_lk": {
+  "frames": 60,
+  "params": {
+   "view": "luma",
+   "gain": 4
+  }
+ },
+ "vf_lbm": {
+  "frames": 400,
+  "params": {
+   "view": "macro",
+   "gain": 8,
+   "wind": 0.1
+  }
+ },
+ "dynamics": {
+  "source": "rings"
+ },
+ "vf_stamp": {
+  "source": "rings"
+ }
+}
