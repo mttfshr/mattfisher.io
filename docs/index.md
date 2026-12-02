@@ -26,6 +26,21 @@ const groups = computed(() => {
 
 Studio research notes in progress. [`f_`](https://github.com/mttfshr/f_) is a library of [Max](https://cycling74.com/) modules for image and signal processing that's built to accompany the [Vsynth](https://kevinkripper.com/vsynth/) package by Kevin Kripper. The modules in `f_` are meant to work in Vsynth-flavored signal chains.
 
+This is its working notebook, published as it stands. The demos below use the same NumPy mirrors I use to build out GenExpr inside the modules, and they are shown here so you can get a sense of what the modules do.
+
+I've included links to the NumPy mirrors in case you want to fool around with those or use them for your own purposes.
+
+Also I've included links to the bpatchers you can grab. Generally if you have Max 9.x+ and Vsynth installed you should be able to drop them in to existing patchers and off you go, but there are some ins and outs with how they work. I've introduced a couple concepts into the signal chain -- eg float32 vecfields and tensor fields -- so you might want to explore [the repo's docs](https://github.com/mttfshr/f_/tree/main/docs) before you dive in.
+
+The demos and notes below are all derived directly from the [code repo's](https://github.com/mttfshr/f_) working files, and are written with LLMs, mostly Claude and GLM. I don't expect any human to have the patience to read everything here, but I think they might be interesting to search through if you're interested in where the project is heading. There are also reference writeups here that might help your LLM understand Max and Vsynth concepts better.
+
+Please dig around the repo if you are interested in the development workflow I'm using. APM users can grab the agent skills I wrote for this and instructions for that are in the [repo README](https://github.com/mttfshr/f_#skills).
+
+I've also tried to do a decent job citing my research sources and not violate any licenses. Especially since I'm using LLMs here I have tried say where I asked the LLM to derive something outright vs use an existing known technique.
+
+Status marks come from the notes themselves:
+🟢 built · 🟡 specced or mid-build · ⚪ concept only · 🔵 research note · 🧰 process. Nothing here is polished.
+
 ## Mirrors
 
 Each opens the module's NumPy mirror, running in your browser via Pyodide. They are running at much lower frame rate and resolution here in the browser. Grouped as in the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
@@ -54,28 +69,11 @@ Each opens the module's NumPy mirror, running in your browser via Pyodide. They 
 </div>
 </div>
 
-Status marks come from the notes themselves:
-🟢 built · 🟡 specced or mid-build · ⚪ concept only · 🔵 research note · 🧰 process. Nothing here is polished.
-
 ## Status and notes
 
 Where the work stands, generated from the f_ records (it shows what the docs say, not verified status): what needs a decision, every module, workstream and idea note with its status, what is parked, and the reference notes that are not linked from the module list above.
 
 <FStatus :html="status" />
-
-## About this notebook
-
-This is its working notebook, published as it stands. The demos below use the same NumPy mirrors I use to build out GenExpr inside the modules, and they are shown here so you can get a sense of what the modules do.
-
-I've included links to the NumPy mirrors in case you want to fool around with those or use them for your own purposes.
-
-Also I've included links to the bpatchers you can grab. Generally if you have Max 9.x+ and Vsynth installed you should be able to drop them in to existing patchers and off you go, but there are some ins and outs with how they work. I've introduced a couple concepts into the signal chain -- eg float32 vecfields and tensor fields -- so you might want to explore [the repo's docs](https://github.com/mttfshr/f_/tree/main/docs) before you dive in.
-
-The demos and notes below are all derived directly from the [code repo's](https://github.com/mttfshr/f_) working files, and are written with LLMs, mostly Claude and GLM. I don't expect any human to have the patience to read everything here, but I think they might be interesting to search through if you're interested in where the project is heading. There are also reference writeups here that might help your LLM understand Max and Vsynth concepts better.
-
-Please dig around the repo if you are interested in the development workflow I'm using. APM users can grab the agent skills I wrote for this and instructions for that are in the [repo README](https://github.com/mttfshr/f_#skills).
-
-I've also tried to do a decent job citing my research sources and not violate any licenses. Especially since I'm using LLMs here I have tried say where I asked the LLM to derive something outright vs use an existing known technique.
 
 </div>
 
