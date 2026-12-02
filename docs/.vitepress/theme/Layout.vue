@@ -7,7 +7,6 @@
 
     <!-- App Menu -->
     <AppMenu
-      v-if="isDev"
       :is-collection-page="isCollectionPage"
       :current-collection-slug="currentCollectionSlug"
       :view-mode="viewMode"

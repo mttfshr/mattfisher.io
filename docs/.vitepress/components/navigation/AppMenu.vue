@@ -80,7 +80,9 @@ import {
   House,
   Film,
   FlaskConical,
-  AtSign
+  AtSign,
+  ListChecks,
+  CodeXml
 } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -224,7 +226,25 @@ const menuItems = computed(() => {
       icon: House,
       label: 'Home',
       active: route.path === '/' || route.path === '/index.html',
-      action: () => router.go('/')
+      action: () => jumpTo(null)
+    },
+    {
+      id: 'mirrors',
+      icon: LayoutGrid,
+      label: 'Mirrors',
+      action: () => jumpTo('mirrors')
+    },
+    {
+      id: 'status',
+      icon: ListChecks,
+      label: 'Status and notes',
+      action: () => jumpTo('status-and-notes')
+    },
+    {
+      id: 'repo',
+      icon: CodeXml,
+      label: 'f_ on GitHub',
+      action: () => window.open('https://github.com/mttfshr/f_', '_blank', 'noopener')
     }
   )
 
@@ -333,6 +353,18 @@ const menuItems = computed(() => {
 
   return items
 })
+
+// Home page sections: scroll when already there, else navigate to /#id
+function jumpTo(id) {
+  const onHome = route.path === '/' || route.path === '/index.html'
+  if (onHome) {
+    const el = id ? document.getElementById(id) : null
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
+  } else {
+    router.go(id ? `/#${id}` : '/')
+  }
+}
 
 function toggleSubmenu(itemId) {
   if (expandedSubmenu.value === itemId) {
