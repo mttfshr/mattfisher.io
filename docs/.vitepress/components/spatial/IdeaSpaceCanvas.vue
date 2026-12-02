@@ -1346,6 +1346,7 @@ watch(() => props.collectionId, (newId) => {
   position: relative;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
   overflow: hidden;
 }

@@ -393,13 +393,14 @@ function selectView(view) {
 
 <style scoped>
 .app-menu {
+  color-scheme: light dark;
   position: fixed;
   bottom: 1rem;
   right: 1rem;
   z-index: 2000;
   min-width: 200px;
   max-width: 240px;
-  background: rgba(255, 255, 255, 0.95);
+  background: light-dark(rgba(255, 255, 255, 0.95), rgba(26, 26, 26, 0.95));
   backdrop-filter: blur(12px);
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
@@ -409,6 +410,7 @@ function selectView(view) {
 .menu-content {
   padding: 0.5rem;
   max-height: calc(100vh - 2rem - 2rem);
+  max-height: calc(100dvh - 2rem - 2rem);
   overflow-y: auto;
 }
 
@@ -545,37 +547,10 @@ function selectView(view) {
 }
 
 /* Scrollbar styling */
-.menu-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.menu-content::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.menu-content::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-}
-
-.menu-content::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.15);
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .app-menu {
-    background: rgba(26, 26, 26, 0.95);
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .menu-content::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  .menu-content::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
+.menu-content {
+  color-scheme: light dark;
+  scrollbar-width: thin;
+  scrollbar-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.15)) transparent;
 }
 
 /* Mobile optimizations */

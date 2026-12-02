@@ -224,6 +224,7 @@ onUnmounted(() => {
 .item-detail-view {
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 1.25rem 2rem 3rem;
 }
 

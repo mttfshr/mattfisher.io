@@ -39,6 +39,7 @@
             :src="item.data.thumbnail"
             :alt="item.title || item.data.title || 'Item thumbnail'"
             loading="lazy"
+            decoding="async"
             @error="handleImageError"
           />
         </a>

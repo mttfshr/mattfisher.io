@@ -35,7 +35,8 @@ body {
 
 /* Focus states for accessibility */
 *:focus-visible {
-  outline: 2px solid var(--vibrant-focus);
+  /* !important: many components set `outline: none` on their own selectors; keyboard focus must stay visible */
+  outline: 2px solid var(--vibrant-focus) !important;
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }

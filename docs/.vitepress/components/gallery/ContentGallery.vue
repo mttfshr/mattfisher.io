@@ -66,7 +66,7 @@ function getCardComponent(type) {
 
 // Sort items chronologically (most recent first by default)
 const sortedItems = computed(() => {
-  const sorted = [...props.items].sort((a, b) => {
+  const sorted = props.items.toSorted((a, b) => {
     const dateA = new Date(a[props.sortBy] || a.created_at || a.date || 0);
     const dateB = new Date(b[props.sortBy] || b.created_at || b.date || 0);
 

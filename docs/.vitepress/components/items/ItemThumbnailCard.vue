@@ -8,6 +8,7 @@
         :alt="item.title"
         class="card-image"
         loading="lazy"
+        decoding="async"
         @error="handleImageError"
       />
       <div v-else class="card-placeholder">
@@ -65,6 +66,7 @@ function handleImageError() {
 
 <style scoped>
 .item-thumbnail-card {
+  container-type: inline-size;
   position: relative;
   display: block;
   background: var(--vp-c-bg-soft);
@@ -166,8 +168,8 @@ function handleImageError() {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* Responsive: sizes follow the card's own width, not the viewport */
+@container (max-width: 220px) {
   .type-badge {
     width: 28px;
     height: 28px;

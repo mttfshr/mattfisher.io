@@ -6,6 +6,7 @@
         :alt="item.title"
         class="interactive-preview__image"
         loading="lazy"
+        decoding="async"
       />
       <div class="interactive-preview__overlay">
         <Gamepad2 :size="40" class="interactive-preview__icon" />

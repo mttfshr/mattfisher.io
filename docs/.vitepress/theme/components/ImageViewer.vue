@@ -11,6 +11,8 @@
         :alt="item.data.alt_text"
         :width="item.data.width"
         :height="item.data.height"
+        fetchpriority="high"
+        decoding="async"
       />
     </a>
   </div>

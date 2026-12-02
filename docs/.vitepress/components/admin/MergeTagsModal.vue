@@ -1,9 +1,9 @@
 <template>
   <Transition name="fade">
     <div v-if="visible" class="modal-overlay" @click.self="$emit('close')">
-      <div class="modal-content">
+      <div class="modal-content" ref="modalRef" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
         <div class="modal-header">
-          <h2>Merge Tags</h2>
+          <h2 id="modal-title">Merge Tags</h2>
           <button @click="$emit('close')" class="close-button">
             <X :size="20" />
           </button>
@@ -80,6 +80,7 @@
 </template>
 
 <script setup>
+import { useModalA11y } from '../../composables/useModalA11y.js'
 import { ref, computed, watch } from 'vue'
 import { X, AlertTriangle } from 'lucide-vue-next'
 
@@ -95,6 +96,9 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close', 'merge'])
+
+const modalRef = ref(null)
+useModalA11y(() => props.visible, modalRef, () => emit('close'))
 
 const targetTag = ref('')
 

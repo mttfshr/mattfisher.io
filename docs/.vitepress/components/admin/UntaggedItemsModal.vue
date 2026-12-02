@@ -1,9 +1,9 @@
 <template>
   <Transition name="fade">
     <div v-if="visible" class="modal-overlay" @click.self="$emit('close')">
-      <div class="modal-content">
+      <div class="modal-content" ref="modalRef" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
         <div class="modal-header">
-          <h2>Untagged Items</h2>
+          <h2 id="modal-title">Untagged Items</h2>
           <button @click="$emit('close')" class="close-button">
             <component :is="actionIcons.close" :size="20" stroke-width="2.5" />
           </button>
@@ -81,6 +81,7 @@
 </template>
 
 <script setup>
+import { useModalA11y } from '../../composables/useModalA11y.js'
 import { ref, watch } from 'vue'
 import TagListInput from '../TagListInput.vue'
 import { useToast } from '../../composables/useToast.js'
@@ -96,6 +97,9 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close', 'refresh'])
+
+const modalRef = ref(null)
+useModalA11y(() => props.visible, modalRef, () => emit('close'))
 
 const items = ref([])
 const loading = ref(false)

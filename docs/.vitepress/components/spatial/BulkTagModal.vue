@@ -1,9 +1,9 @@
 <template>
   <Transition name="fade">
     <div v-if="visible" class="modal-overlay" @click.self="$emit('close')">
-      <div class="modal-content">
+      <div class="modal-content" ref="modalRef" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
         <div class="modal-header">
-          <h2>{{ mode === 'add' ? 'Add Tags' : 'Remove Tags' }}</h2>
+          <h2 id="modal-title">{{ mode === 'add' ? 'Add Tags' : 'Remove Tags' }}</h2>
           <button @click="$emit('close')" class="close-button" aria-label="Close">
             <X :size="20" />
           </button>
@@ -129,6 +129,7 @@
 </template>
 
 <script setup>
+import { useModalA11y } from '../../composables/useModalA11y.js'
 import { ref, computed, watch } from 'vue'
 import { X } from 'lucide-vue-next'
 import TagListInput from '../TagListInput.vue'
@@ -158,6 +159,9 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close', 'apply'])
+
+const modalRef = ref(null)
+useModalA11y(() => props.visible, modalRef, () => emit('close'))
 
 // State
 const tagsToAdd = ref([])

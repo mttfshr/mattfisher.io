@@ -207,26 +207,29 @@ function handleToggleHelp() {
 
 /* Control Panels */
 .control-panel {
-  background: white;
+  color-scheme: light dark;
+  background: light-dark(white, var(--vp-c-bg-soft));
   padding: 1rem;
   border-radius: 16px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .control-header {
+  color-scheme: light dark;
   font-size: 12px;
   font-weight: 600;
-  color: #666;
+  color: light-dark(#666, var(--vp-c-text-2));
   margin-bottom: 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .zoom-display {
+  color-scheme: light dark;
   text-align: center;
   font-size: 18px;
   font-weight: 600;
-  color: #333;
+  color: light-dark(#333, var(--vp-c-text-1));
   margin-bottom: 12px;
 }
 
@@ -286,13 +289,14 @@ function handleToggleHelp() {
 
 /* Option Buttons */
 .fab-option {
+  color-scheme: light dark;
   display: flex;
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
   border: none;
   border-radius: 28px;
-  background: white;
+  background: light-dark(white, var(--vp-c-bg-soft));
   color: var(--vp-c-text-1);
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -338,33 +342,6 @@ function handleToggleHelp() {
 .fab-menu-leave-from {
   opacity: 1;
   transform: translateY(0) scale(1);
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .control-panel,
-  .fab-option {
-    background: var(--vp-c-bg-soft);
-    color: var(--vp-c-text-1);
-  }
-
-  .fab-option:hover {
-    background: var(--vp-c-bg);
-  }
-
-  .control-header {
-    color: var(--vp-c-text-2);
-  }
-
-  .zoom-display {
-    color: var(--vp-c-text-1);
-  }
-
-  .search-input {
-    background: var(--vp-c-bg);
-    color: var(--vp-c-text-1);
-    border-color: var(--vp-c-divider);
-  }
 }
 
 /* Mobile adjustments */

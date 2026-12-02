@@ -188,21 +188,9 @@ const availableCollections = computed(() => {
 }
 
 /* Scrollbar styling */
-.fab-menu-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-.fab-menu-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.fab-menu-scroll::-webkit-scrollbar-thumb {
-  background: var(--vp-c-divider);
-  border-radius: 3px;
-}
-
-.fab-menu-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--vp-c-text-3);
+.fab-menu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vp-c-divider) transparent;
 }
 
 /* Menu transition */

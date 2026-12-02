@@ -7,6 +7,7 @@
       :height="item.data.height"
       class="image-preview__image"
       loading="lazy"
+      decoding="async"
     />
   </div>
 </template>

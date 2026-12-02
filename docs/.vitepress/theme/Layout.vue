@@ -86,6 +86,7 @@ provide('globalMetadataAvailable', metadataAvailable);
 .custom-layout {
   width: 100vw;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
 }
 
@@ -93,6 +94,7 @@ provide('globalMetadataAvailable', metadataAvailable);
 .content-area {
   width: 100vw;
   min-height: 100vh;
+  min-height: 100dvh;
   padding-right: 120px; /* Reserve space for FABStack */
   padding-left: 32px;
   padding-top: 2rem;

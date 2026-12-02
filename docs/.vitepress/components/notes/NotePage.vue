@@ -81,7 +81,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { useData } from 'vitepress';
 import { useDevMode } from '../../composables/useDevMode.js';
-import { marked } from 'marked';
+import { renderMarkdown } from '../../utils/sanitize.js';
 import { ArrowLeft } from 'lucide-vue-next';
 import NoteEditor from './NoteEditor.vue';
 
@@ -153,7 +153,7 @@ function getDescription() {
 // Render markdown content
 const renderedContent = computed(() => {
   const content = props.note.content || props.note.data.content || '';
-  return marked(content);
+  return renderMarkdown(content);
 });
 
 // Methods

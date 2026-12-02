@@ -1,5 +1,13 @@
 // .vitepress/theme/index.js
 import DefaultTheme from 'vitepress/theme'
+// Self-hosted fonts (latin subset): no third-party origin, no render-blocking stylesheet
+import '@fontsource/ibm-plex-sans/latin-300.css'
+import '@fontsource/ibm-plex-sans/latin-400.css'
+import '@fontsource/ibm-plex-sans/latin-500.css'
+import '@fontsource/ibm-plex-sans/latin-600.css'
+import '@fontsource/ibm-plex-sans/latin-300-italic.css'
+import '@fontsource/fira-code/latin-400.css'
+import '@fontsource/fira-code/latin-500.css'
 import './styles/base.css'
 import './styles/zones/vibrant.css'
 import './styles/zones/immersive.css'

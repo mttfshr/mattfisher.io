@@ -26,7 +26,7 @@
 
     <!-- Modal Dialog -->
     <div v-if="showModal" class="modal-overlay" @click="showModal = false">
-      <div class="modal-content" @click.stop>
+      <div class="modal-content" ref="modalRef" role="dialog" aria-modal="true" aria-label="Save collection" tabindex="-1" @click.stop>
         <div class="modal-header">
           <h3>Save as Collection</h3>
           <button @click="showModal = false" class="close-btn">
@@ -98,6 +98,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
 import { X } from 'lucide-vue-next';
+import { useModalA11y } from '../../composables/useModalA11y.js';
 import { collectionAPI } from '../../api/collectionAPI.js';
 import TagQueryBuilder from './TagQueryBuilder.vue';
 
@@ -109,6 +110,8 @@ const props = defineProps({
 });
 
 const showModal = ref(false);
+const modalRef = ref(null);
+useModalA11y(() => showModal.value, modalRef, () => { showModal.value = false; });
 const collectionName = ref('');
 const collectionSlug = ref('');
 const collectionDescription = ref('');

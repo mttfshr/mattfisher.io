@@ -8,6 +8,7 @@
   background: var(--vibrant-bg-base);
   color: var(--vibrant-text-secondary);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .zone-vibrant a { color: var(--vibrant-link); transition: color var(--transition-fast); }

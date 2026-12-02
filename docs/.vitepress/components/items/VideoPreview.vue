@@ -6,6 +6,7 @@
         :alt="item.title"
         class="video-preview__image"
         loading="lazy"
+        decoding="async"
       />
       <div class="video-preview__play-button">
         <Play :size="40" />

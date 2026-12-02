@@ -1,9 +1,9 @@
 <template>
   <Transition name="fade">
     <div v-if="visible" class="modal-overlay" @click.self="$emit('close')">
-      <div class="modal-content">
+      <div class="modal-content" ref="modalRef" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
         <div class="modal-header">
-          <h2>Rename Tag</h2>
+          <h2 id="modal-title">Rename Tag</h2>
           <button @click="$emit('close')" class="close-button">
             <X :size="20" />
           </button>
@@ -63,6 +63,7 @@
 </template>
 
 <script setup>
+import { useModalA11y } from '../../composables/useModalA11y.js'
 import { ref, computed, watch, nextTick } from 'vue'
 import { X, ArrowRight } from 'lucide-vue-next'
 import { normalizeTag, validateTag } from '../../utils/tagUtils.js'
@@ -79,6 +80,9 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close', 'rename'])
+
+const modalRef = ref(null)
+useModalA11y(() => props.visible, modalRef, () => emit('close'))
 
 const newTagName = ref('')
 const inputRef = ref(null)

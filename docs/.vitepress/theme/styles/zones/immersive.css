@@ -8,6 +8,7 @@
   background: var(--immersive-bg-base);
   color: var(--immersive-text-primary);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* Links in immersive zone - very subtle */

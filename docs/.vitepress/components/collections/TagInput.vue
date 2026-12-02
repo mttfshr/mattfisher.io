@@ -202,20 +202,9 @@ function selectTag(tag) {
 }
 
 /* Scrollbar styling */
-.suggestions::-webkit-scrollbar {
-  width: 6px;
+.suggestions {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vp-c-divider) transparent;
 }
 
-.suggestions::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.suggestions::-webkit-scrollbar-thumb {
-  background: var(--vp-c-divider);
-  border-radius: 3px;
-}
-
-.suggestions::-webkit-scrollbar-thumb:hover {
-  background: var(--vp-c-text-3);
-}
 </style>

@@ -41,8 +41,8 @@
 
         <!-- Result Content -->
         <div class="result-content">
-          <h4 class="result-title" v-html="result.title_snippet || result.title"></h4>
-          <p v-if="result.description_snippet" class="result-snippet" v-html="result.description_snippet"></p>
+          <h4 class="result-title" v-html="sanitizeSnippet(result.title_snippet || escapeHtml(result.title))"></h4>
+          <p v-if="result.description_snippet" class="result-snippet" v-html="sanitizeSnippet(result.description_snippet)"></p>
 
           <!-- Metadata -->
           <div class="result-meta">
@@ -77,6 +77,9 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { sanitizeSnippet } from '../../utils/sanitize.js'
+
+const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
 const props = defineProps({
   results: {
@@ -120,6 +123,7 @@ function handleResultLeave() {
   width: 0;
   max-width: 400px;
   max-height: calc(100vh - 200px);
+  max-height: calc(100dvh - 200px);
   overflow: hidden;
   background: white;
   border-radius: 8px;
@@ -136,6 +140,7 @@ function handleResultLeave() {
 .results-container {
   overflow-y: auto;
   max-height: calc(100vh - 220px);
+  max-height: calc(100dvh - 220px);
 }
 
 .result-item {
@@ -282,22 +287,9 @@ function handleResultLeave() {
 }
 
 /* Scrollbar styling */
-.results-container::-webkit-scrollbar {
-  width: 6px;
-}
-
-.results-container::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 3px;
-}
-
-.results-container::-webkit-scrollbar-thumb {
-  background: #ccc;
-  border-radius: 3px;
-}
-
-.results-container::-webkit-scrollbar-thumb:hover {
-  background: #999;
+.results-container {
+  scrollbar-width: thin;
+  scrollbar-color: #ccc #f1f1f1;
 }
 
 /* Responsive */

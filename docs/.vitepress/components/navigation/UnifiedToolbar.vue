@@ -282,7 +282,8 @@ function handleSearch(e) {
 }
 
 .toolbar-buttons {
-  background: rgba(255, 255, 255, 0.95);
+  color-scheme: light dark;
+  background: light-dark(rgba(255, 255, 255, 0.95), var(--vp-c-bg-soft));
   backdrop-filter: blur(8px);
   border-radius: 28px;
   padding: 0.5rem;
@@ -339,7 +340,8 @@ function handleSearch(e) {
 
 /* Toolbar Panel */
 .toolbar-panel {
-  background: white;
+  color-scheme: light dark;
+  background: light-dark(white, var(--vp-c-bg-soft));
   border-radius: 16px;
   padding: 1rem;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
@@ -356,9 +358,10 @@ function handleSearch(e) {
 }
 
 .panel-header {
+  color-scheme: light dark;
   font-size: 12px;
   font-weight: 600;
-  color: #666;
+  color: light-dark(#666, var(--vp-c-text-2));
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 0.5rem;
@@ -372,10 +375,11 @@ function handleSearch(e) {
 }
 
 .collection-item {
+  color-scheme: light dark;
   padding: 0.75rem 1rem;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  background: white;
+  background: light-dark(white, var(--vp-c-bg-soft));
   cursor: pointer;
   transition: all 0.2s;
   text-align: left;
@@ -403,13 +407,14 @@ function handleSearch(e) {
 }
 
 .view-option {
+  color-scheme: light dark;
   display: flex;
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  background: white;
+  background: light-dark(white, var(--vp-c-bg-soft));
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -442,10 +447,11 @@ function handleSearch(e) {
 
 /* Zoom Controls */
 .zoom-display {
+  color-scheme: light dark;
   text-align: center;
   font-size: 18px;
   font-weight: 600;
-  color: #333;
+  color: light-dark(#333, var(--vp-c-text-1));
   margin-bottom: 0.5rem;
 }
 
@@ -520,36 +526,6 @@ function handleSearch(e) {
 .panel-leave-from {
   opacity: 1;
   transform: translateY(0) scale(1);
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .toolbar-buttons,
-  .toolbar-panel,
-  .collection-item,
-  .view-option {
-    background: var(--vp-c-bg-soft);
-    color: var(--vp-c-text-1);
-  }
-
-  .collection-item,
-  .view-option {
-    border-color: var(--vp-c-divider);
-  }
-
-  .panel-header {
-    color: var(--vp-c-text-2);
-  }
-
-  .zoom-display {
-    color: var(--vp-c-text-1);
-  }
-
-  .search-input {
-    background: var(--vp-c-bg);
-    color: var(--vp-c-text-1);
-    border-color: var(--vp-c-divider);
-  }
 }
 
 /* Mobile adjustments */

@@ -1,11 +1,12 @@
 <template>
   <teleport to="body">
-    <div class="toast-container">
+    <div class="toast-container" role="region" aria-label="Notifications" aria-live="polite">
       <transition-group name="toast" tag="div">
         <div
           v-for="toast in toasts"
           :key="toast.id"
           :class="['toast', `toast-${toast.type}`]"
+          :role="toast.type === 'error' ? 'alert' : 'status'"
           @click="removeToast(toast.id)"
         >
           <!-- Icon -->
