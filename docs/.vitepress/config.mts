@@ -40,6 +40,10 @@ function getThumbnailUrl(item) {
 
 export default defineConfig({
   title: 'Matt Fisher',
+
+  // Videos section hidden for now: not built in production, still previewable in dev
+  srcExclude: process.env.NODE_ENV === 'production' ? ['videos/**'] : [],
+
   description: 'Personal website and creative portfolio',
 
   // Web fonts for contemporary art aesthetic
@@ -70,7 +74,6 @@ export default defineConfig({
 
   themeConfig: {
     nav: [
-      { text: 'Videos', link: '/videos/' },
       { text: 'f_', link: '/f/' }
     ],
 
