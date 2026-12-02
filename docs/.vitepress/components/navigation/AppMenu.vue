@@ -225,13 +225,6 @@ const menuItems = computed(() => {
       label: 'Home',
       active: route.path === '/' || route.path === '/index.html',
       action: () => router.go('/')
-    },
-    {
-      id: 'f',
-      icon: FlaskConical,
-      label: 'f_ notebook',
-      active: onPath('/f'),
-      action: () => router.go('/f/')
     }
   )
 

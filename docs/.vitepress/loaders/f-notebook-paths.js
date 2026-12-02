@@ -49,7 +49,7 @@ export function pathsFor(kind) {
     const md = fs.readFileSync(path.join(root, 'notes', kind, e.slug + '.md'), 'utf-8')
     // v-pre: the notes contain braces and angle brackets that Vue would try to compile.
     const body = `<div class="prose fnb">\n\n<div v-pre>\n\n${escapeAngles(rewriteLinks(md, kind, known))}\n\n</div>\n\n</div>\n`
-    const banner = `<p class="f-banner"><a href="/f/">&larr; f_ notebook</a> &middot; <code>${e.path}</code>` +
+    const banner = `<p class="f-banner"><a href="/">&larr; f_ notebook</a> &middot; <code>${e.path}</code>` +
       `</p>\n\n`
     return { params: { slug: e.slug }, content: banner + body }
   })
@@ -83,7 +83,7 @@ export function cellPaths() {
       const step = (x, arrow, label) => x ? `<a href="/f/cells/${x.id}.html">${label}</a>` : ''
       const nav = `<p class="f-banner f-cellnav">${step(prev, '', '&larr; ' + (prev && prev.menu.display))}` +
         `<span>${next ? '' : ''}</span>${step(next, '', next && next.menu.display + ' &rarr;')}</p>`
-      const top = `<p class="f-banner"><a href="/f/">&larr; f_ notebook</a> &middot; <a href="/f/#mirrors">Mirrors</a> &middot; ${c.menu.category}</p>\n\n`
+      const top = `<p class="f-banner"><a href="/">&larr; f_ notebook</a> &middot; <a href="/#mirrors">Mirrors</a> &middot; ${c.menu.category}</p>\n\n`
       const content = `<div class="prose fnb">\n\n${top}# ${c.module}, live\n\n${c.blurb}\n\n` +
         `The cell below steps the NumPy mirror that \`${c.module}\`'s tests are written against, in your browser. ` +
         `It is the NumPy mirror, not the Max patch, and it is not claimed to match the patch bit for bit.${badge}\n\n` +

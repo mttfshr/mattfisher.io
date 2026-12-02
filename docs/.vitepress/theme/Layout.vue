@@ -7,6 +7,7 @@
 
     <!-- App Menu -->
     <AppMenu
+      v-if="isDev"
       :is-collection-page="isCollectionPage"
       :current-collection-slug="currentCollectionSlug"
       :view-mode="viewMode"
@@ -26,6 +27,7 @@ import { useRoute, useData, Content } from 'vitepress';
 import AppMenu from '../components/navigation/AppMenu.vue';
 
 const isDev = import.meta.env.DEV;
+
 
 const route = useRoute();
 const { page } = useData();

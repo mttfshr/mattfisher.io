@@ -74,7 +74,6 @@ export default defineConfig({
 
   themeConfig: {
     nav: [
-      { text: 'f_', link: '/f/' }
     ],
 
     // Public profile link shown in the top bar (set when known)
