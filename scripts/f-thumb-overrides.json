@@ -72,5 +72,31 @@
  },
  "vf_stamp": {
   "source": "rings"
+ },
+ "wavetable": {
+  "params": {
+   "mode": "wavetable",
+   "polarity": "bipolar",
+   "freq": 3,
+   "position": 0.4,
+   "blend": 0.8,
+   "rotation": 20
+  }
+ },
+ "cmap": {
+  "source": "rings",
+  "frames": 120,
+  "params": {
+   "radius": 0.3,
+   "sweep": 0.2,
+   "decay": 0.99,
+   "inject": 0.1
+  }
+ },
+ "cores": {
+  "frames": 120,
+  "params": {
+   "view": "field"
+  }
  }
 }
