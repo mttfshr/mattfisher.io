@@ -55,6 +55,7 @@ export default defineConfig({
   // Ignore dead links during build (these pages don't exist yet)
   ignoreDeadLinks: [
     '/workbook/',
+    '/videos/',
     '/log/',
     '/notes/',
     '/pins/',
@@ -69,9 +70,12 @@ export default defineConfig({
 
   themeConfig: {
     nav: [
-      { text: 'Home', link: '/' },
+      { text: 'Videos', link: '/videos/' },
       { text: 'f_', link: '/f/' }
     ],
+
+    // Public profile link shown in the top bar (set when known)
+    bluesky: '',
 
     socialLinks: [
       // Add as needed during spec implementation

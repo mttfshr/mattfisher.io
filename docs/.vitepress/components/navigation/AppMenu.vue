@@ -214,9 +214,9 @@ const menuItems = computed(() => {
   // 1. Sections (context-aware based on Create/Show mode)
   const sectionsChildren = [
     {
-      id: 'workbook',
-      label: 'Workbook',
-      action: () => router.go('/workbook/')
+      id: 'videos',
+      label: 'Videos',
+      action: () => router.go('/videos/')
     },
     {
       id: 'log',
