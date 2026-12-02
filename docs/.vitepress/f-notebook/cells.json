@@ -1,0 +1,4703 @@
+{
+ "caustic": {
+  "id": "caustic",
+  "title": "f_caustic: caustic scatter (NumPy mirror)",
+  "module": "f_caustic",
+  "class": "P",
+  "adapter": "caustic.py",
+  "size": 128,
+  "params": {
+   "density": {
+    "label": "sample density",
+    "default": 2,
+    "min": 1,
+    "max": 4,
+    "step": 1
+   },
+   "scale": {
+    "label": "scale",
+    "default": 0.3,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "gain": {
+    "label": "gain",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "expo": {
+    "label": "expo",
+    "default": 0.7,
+    "min": 0.3,
+    "max": 1.5,
+    "step": 0.01
+   },
+   "mix_pct": {
+    "label": "mix_pct",
+    "default": 100.0,
+    "min": 0.0,
+    "max": 100.0,
+    "step": 1.0
+   },
+   "edge": {
+    "label": "edge",
+    "type": "choice",
+    "options": [
+     "off",
+     "wrap",
+     "mirror",
+     "clamp"
+    ],
+    "default": "wrap"
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "composite",
+     "caustic"
+    ],
+    "default": "composite"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "rings",
+   "second": {
+    "kind": "vecfield",
+    "default": "swirl"
+   }
+  },
+  "note": "f_caustic",
+  "reference": "f_caustic",
+  "blurb": "An optical caustic: a lattice of glass samples is displaced through a vector field and each deposits the source's light, so the bright folded sheets appear where rays pile up.",
+  "controls": [
+   "`sample density` is the lattice resolution: points per output pixel, both axes, like the module's fixed 2 points per pixel; higher numbers smooth the sheets and cost more.",
+   "`scale` is the propagation distance: how far each sample is pushed by the field before it lands; larger values fold the sheets over.",
+   "`gain` brightens the caustic layer before the tone curve.",
+   "`expo` is the tone-curve exponent; lower values compress the bright folds harder.",
+   "`mix_pct` crossfades from the bare source toward the composite of source plus caustic.",
+   "`edge` decides where a ray that lands outside the frame goes: off discards it with its light, wrap re-enters it, mirror reflects it, clamp piles it on the border.",
+   "`view` shows the composite or the isolated caustic layer.",
+   "The second input is the refracting field (vector field); try different fields to reshape the sheets."
+  ],
+  "status": "seen",
+  "bundle": [
+   "caustic.py",
+   "cellrun.py",
+   "gpu_sim.py",
+   "scatter_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_caustic.maxpat",
+   "mirrors": [
+    "tests/modules/caustic/scatter_mirror.py"
+   ]
+  },
+  "desc": "Optical caustic -- GPU forward scatter forming folded sheets; composited / isolated outlets",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Caustic",
+   "kinds": [
+    "vec"
+   ],
+   "order": 501
+  }
+ },
+ "cgl": {
+  "id": "cgl",
+  "title": "f_cgl: complex Ginzburg-Landau (NumPy mirror)",
+  "module": "f_cgl",
+  "class": "S",
+  "adapter": "cgl.py",
+  "size": 256,
+  "params": {
+   "c1": {
+    "label": "c1",
+    "default": 2.0,
+    "min": -3.0,
+    "max": 3.0,
+    "step": 0.05
+   },
+   "eps": {
+    "label": "eps",
+    "default": -1.0,
+    "min": -3.0,
+    "max": 1.0,
+    "step": 0.05
+   },
+   "rate": {
+    "label": "rate",
+    "default": 0.1,
+    "min": 0.01,
+    "max": 0.3,
+    "step": 0.01
+   }
+  },
+  "fixed": {
+   "L": 200.0
+  },
+  "inputs": null,
+  "reseed": true,
+  "note": "f_cgl",
+  "reference": "f_cgl",
+  "blurb": "A complex Ginzburg-Landau generator: a field of swirling phase that never settles.",
+  "controls": [
+   "`c1` and `eps` pick the regime (`c3` is derived from them, clamped to [-3, 2]).",
+   "`rate` is the time step per frame.",
+   "Reseed starts again from new noise."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "cgl.py",
+   "cgl_mirror.py",
+   "dft_mirror.py",
+   "gpu_sim.py",
+   "paths.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_cgl.maxpat",
+   "mirrors": [
+    "tests/modules/cgl/cgl_mirror.py"
+   ]
+  },
+  "desc": "Complex Ginzburg-Landau generator: self-sustaining color spirals and defects, vecfield outlet",
+  "menu": {
+   "category": "PDE",
+   "display": "Complex Ginzburg-Landau",
+   "kinds": [
+    "vec"
+   ],
+   "order": 101
+  }
+ },
+ "channel_grader": {
+  "id": "channel_grader",
+  "title": "f_channel_grader: lift/gamma/gain grading (NumPy mirror)",
+  "module": "f_channel_grader",
+  "class": "P",
+  "adapter": "channel_grader.py",
+  "size": 256,
+  "params": {
+   "r_lift": {
+    "label": "R lift",
+    "default": 0.0,
+    "min": -0.5,
+    "max": 0.5,
+    "step": 0.01
+   },
+   "r_gamma": {
+    "label": "R gamma",
+    "default": 0.0,
+    "min": -2.0,
+    "max": 2.0,
+    "step": 0.05
+   },
+   "r_gain": {
+    "label": "R gain",
+    "default": 0.0,
+    "min": -2.0,
+    "max": 2.0,
+    "step": 0.05
+   },
+   "g_lift": {
+    "label": "G lift",
+    "default": 0.0,
+    "min": -0.5,
+    "max": 0.5,
+    "step": 0.01
+   },
+   "g_gamma": {
+    "label": "G gamma",
+    "default": 0.0,
+    "min": -2.0,
+    "max": 2.0,
+    "step": 0.05
+   },
+   "g_gain": {
+    "label": "G gain",
+    "default": 0.0,
+    "min": -2.0,
+    "max": 2.0,
+    "step": 0.05
+   },
+   "b_lift": {
+    "label": "B lift",
+    "default": 0.35,
+    "min": -0.5,
+    "max": 0.5,
+    "step": 0.01
+   },
+   "b_gain": {
+    "label": "B gain",
+    "default": 0.5,
+    "min": -2.0,
+    "max": 2.0,
+    "step": 0.05
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "gradient"
+   ],
+   "default": "bars"
+  },
+  "reference": "f_channel_grader",
+  "blurb": "Film-style color grading: separate lift, gamma and gain stops for the red, green and blue bands.",
+  "controls": [
+   "Input select: bars shows clean color fields, rings and gradient show how the grade maps smooth values.",
+   "`R lift` moves the red band's black point (added before the clamp).",
+   "`R gamma` bends the red band's midtones, in stops (power of 1/2^stops).",
+   "`R gain` scales the red band's whites, in stops (2^stops).",
+   "`G lift` moves the green band's black point.",
+   "`G gamma` bends the green band's midtones, in stops.",
+   "`G gain` scales the green band's whites, in stops.",
+   "`B lift` moves the blue band's black point.",
+   "`B gain` scales the blue band's whites, in stops."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "channel_grader.py",
+   "channel_grader_mirror.py",
+   "gpu_sim.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_channel_grader.maxpat",
+   "mirrors": [
+    "tests/modules/channel_grader/channel_grader_mirror.py"
+   ]
+  },
+  "desc": "Per-channel color grading",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Channel Grader",
+   "kinds": [],
+   "order": 300
+  }
+ },
+ "chladni": {
+  "id": "chladni",
+  "title": "f_chladni: plate patterns (NumPy mirror)",
+  "module": "f_chladni",
+  "class": "G",
+  "adapter": "chladni.py",
+  "size": 256,
+  "params": {
+   "note": {
+    "label": "note",
+    "default": 60,
+    "min": 0,
+    "max": 127,
+    "step": 1
+   },
+   "amp": {
+    "label": "amp",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "dishradius": {
+    "label": "dish radius",
+    "default": 1.0,
+    "min": 0.1,
+    "max": 4.0,
+    "step": 0.05
+   },
+   "reflectamt": {
+    "label": "reflect",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "linesharpness": {
+    "label": "line sharpness",
+    "default": 10.0,
+    "min": 0.1,
+    "max": 60.0,
+    "step": 0.1
+   },
+   "spread": {
+    "label": "spread",
+    "default": 0.18,
+    "min": 0.1,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "linear",
+     "snap"
+    ],
+    "default": "snap"
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "lines",
+     "field",
+     "energy"
+    ],
+    "default": "lines"
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_chladni",
+  "blurb": "A circular Chladni plate: one resonant mode of a vibrating membrane, drawn as nodal lines, gradient field, or raw energy.",
+  "controls": [
+   "`note` (MIDI 0-127) picks the dominant plate mode via its Bessel zero; each note has its own pattern.",
+   "`amp` scales the field's brightness before the nodal lines and energy are drawn.",
+   "`dish radius` scales the plate radius, tightening or widening the figure.",
+   "`reflect` adds a boundary reflection wave, sharpening structure near the rim.",
+   "`line sharpness` makes the nodal lines thinner and crisper when higher.",
+   "`spread` widens (higher) or narrows (lower) the resonance falloff in snap mode.",
+   "`mode` linear blends adjacent modes smoothly; snap locks to one resonance with a Gaussian falloff.",
+   "`view` shows the nodal lines, the unit-gradient field toward antinodes, or the raw modal energy.",
+   "No time: the pattern changes only when a slider moves."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "chladni.py",
+   "chladni_mirror.py",
+   "gpu_sim.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_chladni.maxpat",
+   "mirrors": [
+    "tests/modules/chladni/chladni_mirror.py"
+   ]
+  },
+  "desc": "Chladni plate modal synthesis visualizer (Bessel modes); audio companion patch included",
+  "menu": {
+   "category": "Patterns",
+   "display": "Chladni",
+   "kinds": [
+    "vec"
+   ],
+   "order": 0
+  }
+ },
+ "cmap": {
+  "id": "cmap",
+  "title": "f_cmap: complex-map feedback (NumPy mirror)",
+  "module": "f_cmap",
+  "class": "F",
+  "adapter": "cmap.py",
+  "size": 256,
+  "params": {
+   "rate": {
+    "label": "rate",
+    "default": 0.0159,
+    "min": 0.0,
+    "max": 0.08,
+    "step": 0.0005
+   },
+   "radius": {
+    "label": "radius",
+    "default": 0.15,
+    "min": 0.0,
+    "max": 0.5,
+    "step": 0.005
+   },
+   "sweep": {
+    "label": "sweep",
+    "default": 0.1,
+    "min": 0.0,
+    "max": 0.3,
+    "step": 0.01
+   },
+   "power": {
+    "label": "power",
+    "default": 2,
+    "min": 2,
+    "max": 6,
+    "step": 1
+   },
+   "decay": {
+    "label": "decay",
+    "default": 0.97,
+    "min": 0.8,
+    "max": 1.0,
+    "step": 0.005
+   },
+   "inject": {
+    "label": "inject",
+    "default": 0.05,
+    "min": 0.0,
+    "max": 0.3,
+    "step": 0.005
+   },
+   "bounds": {
+    "label": "off map",
+    "type": "choice",
+    "options": [
+     "source",
+     "black",
+     "wrap"
+    ],
+    "default": "source"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "moving",
+    "rings",
+    "noise",
+    "bars",
+    "gradient"
+   ],
+   "default": "moving"
+  },
+  "note": "f_cmap_feedback",
+  "blurb": "A feedback pull: each frame reads the previous frame through a complex-power map that drifts with a rotating offset, while the live source bleeds back in, so images smear into spiraling trails.",
+  "controls": [
+   "`rate` turns the offset around the complex plane over time (turns per frame); 0 freezes the pull.",
+   "`radius` sets the offset's size, which shifts where the pull reads outside the pixel.",
+   "`sweep` breathes the radius once per turn of the rate.",
+   "`power` is the complex-map exponent; higher powers fold the image into more arms.",
+   "`decay` fades the accumulated history each frame toward the source.",
+   "`inject` is how much live source bleeds into the frame each step.",
+   "`off map` chooses what fills pixels whose pulled position falls outside the frame: the source, black, or a wrapped torus read.",
+   "Input picks the texture the frame reads through the pull."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "cmap.py",
+   "cmap_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_cmap.maxpat",
+   "mirrors": [
+    "tests/modules/cmap/cmap_mirror.py"
+   ]
+  },
+  "desc": "Complex-map feedback pull (z^n + w) for live input",
+  "menu": {
+   "category": "Not in the menu",
+   "display": "cmap",
+   "kinds": [],
+   "order": 9999
+  }
+ },
+ "cores": {
+  "id": "cores",
+  "title": "f_cores: defect cores of a spinning field (NumPy mirror)",
+  "module": "f_cores",
+  "class": "S",
+  "adapter": "cores.py",
+  "size": 192,
+  "params": {
+   "size": {
+    "label": "mark size",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 3.0,
+    "step": 0.01
+   },
+   "soft": {
+    "label": "soft",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "charge": {
+    "label": "charge",
+    "type": "choice",
+    "options": [
+     "both",
+     "plus",
+     "minus"
+    ],
+    "default": "both"
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "marks",
+     "signed",
+     "field"
+    ],
+    "default": "marks"
+   },
+   "eps": {
+    "label": "field eps",
+    "default": -1.0,
+    "min": -2.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "c1": {
+    "label": "field c1",
+    "default": 2.0,
+    "min": 0.5,
+    "max": 4.0,
+    "step": 0.01
+   },
+   "rate": {
+    "label": "field rate",
+    "default": 0.1,
+    "min": 0.02,
+    "max": 0.3,
+    "step": 0.01
+   },
+   "steps": {
+    "label": "field steps per frame",
+    "default": 2,
+    "min": 1,
+    "max": 6,
+    "step": 1
+   }
+  },
+  "fixed": {
+   "L": 200.0
+  },
+  "reseed": true,
+  "reference": "f_cores",
+  "blurb": "Finds the center of each swirl in a simulated Complex Ginzburg-Landau field and puts a dot on it.",
+  "controls": [
+   "`mark size` sets the radius of each dot as a percent of the frame height (it stops growing past 16 texels, as in the module).",
+   "`soft` sets the edge softness of the dots; 0 is a hard disc.",
+   "`charge` shows both dot colors, only the counterclockwise swirls (plus), or only the clockwise ones (minus).",
+   "`view` switches between the white marks, the plus/minus colored signed marks, and the field the marks come from.",
+   "`field eps`, `field c1` and `field rate` shape the simulated Ginzburg-Landau field itself: more chaos means more cores.",
+   "`steps per frame` advances the field several solver steps per displayed frame so it evolves at a watchable speed.",
+   "Reseed starts the field again from new noise.",
+   "The readout line shows the raw core count the detector finds."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "cgl_mirror.py",
+   "cores.py",
+   "cores_count_mirror.py",
+   "cores_mirror.py",
+   "dft_mirror.py",
+   "gpu_sim.py",
+   "paths.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_cores.maxpat",
+   "mirrors": [
+    "tests/modules/cores/cores_count_mirror.py",
+    "tests/modules/cores/cores_mirror.py"
+   ]
+  },
+  "desc": "Marks swirl centers of a vecfield with dots and counts them as control signals",
+  "menu": {
+   "category": "Adapters",
+   "display": "Cores",
+   "kinds": [
+    "vec"
+   ],
+   "order": 801
+  }
+ },
+ "crossover": {
+  "id": "crossover",
+  "title": "f_crossover: three-band split (NumPy mirror)",
+  "module": "f_crossover",
+  "class": "P",
+  "adapter": "crossover.py",
+  "size": 128,
+  "params": {
+   "lowx": {
+    "label": "low x",
+    "default": 8.0,
+    "min": 5.0,
+    "max": 128.0,
+    "step": 1.0
+   },
+   "highx": {
+    "label": "high x",
+    "default": 32.0,
+    "min": 5.0,
+    "max": 128.0,
+    "step": 1.0
+   },
+   "low": {
+    "label": "low",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 4.0,
+    "step": 0.05
+   },
+   "mid": {
+    "label": "mid",
+    "default": 0.25,
+    "min": 0.0,
+    "max": 4.0,
+    "step": 0.05
+   },
+   "high": {
+    "label": "high",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 4.0,
+    "step": 0.05
+   },
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "eq",
+     "split"
+    ],
+    "default": "eq"
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "processed",
+     "low",
+     "mid",
+     "high",
+     "bands"
+    ],
+    "default": "processed"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "bars"
+  },
+  "reference": "f_crossover",
+  "blurb": "Splits the image into low, mid and high spatial-frequency bands, like an audio crossover, and lets you gain each band.",
+  "controls": [
+   "`low x` sets the low/mid crossover in cycles per frame width (stripes at that count split half and half).",
+   "`high x` sets the mid/high crossover in the same units; it must exceed low x for a nonempty mid band.",
+   "`low` is the gain on the low band: 1 unchanged, 0 removed, 4 four times.",
+   "`mid` is the gain on the mid band.",
+   "`high` is the gain on the high band.",
+   "`mode` picks the composite: split is the plain sum (equals the input at gain 1), eq is the gained sum clamped to 0 to 1.",
+   "`norm` on adds 0.5 to the mid and high bands so their negative half survives display.",
+   "`view` selects what is shown: the composite, one band, or all three at once (low red, mid green, high blue).",
+   "Input select: pick the image the crossover splits (bars, rings, noise, moving, gradient)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "crossover.py",
+   "crossover_mirror.py",
+   "gpu_sim.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_crossover.maxpat",
+   "mirrors": [
+    "tests/modules/crossover/crossover_mirror.py"
+   ]
+  },
+  "desc": "Splits an image by spatial frequency into low, mid and high bands; band gains, Split sum or EQ mix, Norm",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Crossover",
+   "kinds": [],
+   "order": 301
+  }
+ },
+ "droste": {
+  "id": "droste",
+  "title": "f_droste: spiral zoom (NumPy mirror)",
+  "module": "f_droste",
+  "class": "P",
+  "adapter": "droste.py",
+  "size": 256,
+  "params": {
+   "zoom": {
+    "label": "zoom",
+    "default": 2.0,
+    "min": 1.1,
+    "max": 16.0,
+    "step": 0.1
+   },
+   "speed": {
+    "label": "speed",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 4.0,
+    "step": 0.1
+   },
+   "n_arms": {
+    "label": "arms",
+    "default": 1.0,
+    "min": 1.0,
+    "max": 16.0,
+    "step": 1.0
+   },
+   "twist": {
+    "label": "twist",
+    "default": 1.0,
+    "min": -8.0,
+    "max": 8.0,
+    "step": 0.05
+   },
+   "rotation": {
+    "label": "rotation",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 0.5,
+    "step": 0.005
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "rings",
+    "bars",
+    "moving",
+    "noise"
+   ],
+   "default": "rings"
+  },
+  "reference": "f_droste",
+  "blurb": "A log-polar transform that wraps the input into an endlessly recursive spiral: the picture zooms inward forever along twisting spiral arms.",
+  "controls": [
+   "`zoom` sets the zoom depth per cycle; higher values tile tighter rings.",
+   "`speed` advances the zoom phase with time, scrolling the spiral inward (0 holds it still).",
+   "`arms` sets how many copies of the image wrap around each ring.",
+   "`twist` shears zoom against angle, turning the rings into spirals; the sign sets the hand.",
+   "`rotation` spins the whole pattern (half a cycle per side: a full 0..1 returns to the same image).",
+   "The input select picks the texture fed to the transform."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "droste.py",
+   "droste_mirror.py",
+   "gpu_sim.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_droste.maxpat",
+   "mirrors": [
+    "tests/modules/droste/droste_mirror.py"
+   ]
+  },
+  "desc": "Log-polar spiral transform -- Droste / Escher-style recursive zoom",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Droste",
+   "kinds": [],
+   "order": 200
+  }
+ },
+ "dynamics": {
+  "id": "dynamics",
+  "title": "f_dynamics: dynamics processor (NumPy mirror)",
+  "module": "f_dynamics",
+  "class": "F",
+  "adapter": "dynamics.py",
+  "size": 256,
+  "params": {
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "slew",
+     "peak",
+     "gate",
+     "comp"
+    ],
+    "default": "gate"
+   },
+   "attack": {
+    "label": "attack ms",
+    "default": 10.0,
+    "min": 0.0,
+    "max": 250.0,
+    "step": 1.0
+   },
+   "release": {
+    "label": "release ms",
+    "default": 250.0,
+    "min": 0.0,
+    "max": 1000.0,
+    "step": 5.0
+   },
+   "threshold": {
+    "label": "threshold",
+    "default": 0.4,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "knee": {
+    "label": "knee",
+    "default": 0.1,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "ratio": {
+    "label": "ratio",
+    "default": 4.0,
+    "min": 1.0,
+    "max": 20.0,
+    "step": 0.1
+   },
+   "hold": {
+    "label": "hold ms",
+    "default": 100.0,
+    "min": 0.0,
+    "max": 500.0,
+    "step": 5.0
+   },
+   "makeup": {
+    "label": "makeup",
+    "default": 1.0,
+    "min": 0.5,
+    "max": 4.0,
+    "step": 0.05
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "moving",
+   "second": {
+    "kind": "image",
+    "sources": [
+     "bars",
+     "rings",
+     "noise",
+     "moving",
+     "gradient"
+    ],
+    "default": "noise"
+   }
+  },
+  "reference": "f_dynamics",
+  "blurb": "Follows the image the way an audio dynamics processor follows a signal: slew limiting, peak hold, noise gating, and compression on pixel luma.",
+  "controls": [
+   "`mode` picks the detector behavior: slew (one-pole rise/fall per channel), peak hold, gate/expander, or compressor/limiter.",
+   "`attack ms` sets how fast the follower or gain rises (0 means instant).",
+   "`release ms` sets how fast it falls back (0 means instant).",
+   "`threshold` is the luma level the gate and compressor act around (slew and peak ignore it).",
+   "`knee` widens the compressor threshold into a soft knee.",
+   "`ratio` is the gate expansion and compressor slope.",
+   "`hold ms` keeps the gate open and holds peaks before they release.",
+   "`makeup` boosts the compressor output after gain reduction.",
+   "The input menu selects the followed image; the second image is the sidechain the gate and compressor listen to when set."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "dynamics.py",
+   "dynamics_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_dynamics.maxpat",
+   "mirrors": [
+    "tests/modules/dynamics/dynamics_mirror.py"
+   ]
+  },
+  "desc": "Per-pixel dynamics in ms: slew, gate, peak hold, compressor with sidechain inlet; temporal",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Dynamics",
+   "kinds": [],
+   "order": 302
+  }
+ },
+ "fluid": {
+  "id": "fluid",
+  "title": "f_vf_fluid: incompressible flow solver (NumPy mirror)",
+  "module": "f_vf_fluid",
+  "class": "S",
+  "adapter": "fluid.py",
+  "size": 256,
+  "params": {
+   "force": {
+    "label": "force",
+    "default": 0.1,
+    "min": 0.0,
+    "max": 0.2,
+    "step": 0.005
+   },
+   "dt": {
+    "label": "speed",
+    "default": 0.01,
+    "min": 0.0,
+    "max": 0.05,
+    "step": 0.001
+   },
+   "viscosity": {
+    "label": "viscosity",
+    "default": 0.085,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "drag": {
+    "label": "drag",
+    "default": 0.2,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "drift": {
+    "label": "drift",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "steps": {
+    "label": "steps per frame",
+    "default": 3,
+    "min": 1,
+    "max": 6,
+    "step": 1
+   },
+   "gain": {
+    "label": "velocity gain",
+    "default": 2.0,
+    "min": 0.5,
+    "max": 6.0,
+    "step": 0.1
+   },
+   "dgain": {
+    "label": "display gain",
+    "default": 2.0,
+    "min": 0.5,
+    "max": 6.0,
+    "step": 0.1
+   }
+  },
+  "fixed": {
+   "project": 1.0
+  },
+  "inputs": {
+   "kind": "vecfield",
+   "sources": [
+    "swirl",
+    "moving",
+    "shear",
+    "uniform",
+    "curlnoise"
+   ],
+   "default": "curlnoise"
+  },
+  "reseed": true,
+  "buttons": [
+   {
+    "id": "strike",
+    "label": "Strike"
+   }
+  ],
+  "reference": "f_vf_fluid",
+  "blurb": "A spectral fluid solver: a force field stirs an incompressible swirl flow that keeps moving after the stir stops.",
+  "controls": [
+   "`force` is how strongly the source field stirs the flow each frame (velocity gained per frame at full scale).",
+   "`speed` is the self-advection time step; faster makes the flow move further per frame. It does not change smoothing.",
+   "`viscosity` smooths the flow each frame (0 = off, 1 = honey); most of the useful range is in the lower part of the dial.",
+   "`drag` damps the whole flow uniformly; raise it if the field builds up too fast.",
+   "`drift` controls how much frame-wide uniform current is allowed to build up; 1 = free to build, 0 = zeroed every frame, swirls unaffected.",
+   "`steps per frame` runs several solver steps per displayed frame so the flow evolves faster.",
+   "`velocity gain` scales the velocity before the encode's limiter, so bigger gain means more, faster-moving swirls in the display.",
+   "`display gain` brightens the color mapping of the field only (the solver is untouched).",
+   "`Strike` injects a short random vortex-pair impulse that the flow then carries itself (the source selection also feeds a stir every frame).",
+   "The input select picks the force field that steers the solver; the module stays at rest without one.",
+   "Reseed starts again from a new seeded set of initial vortices."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "dft_mirror.py",
+   "fluid.py",
+   "fluid_mirror.py",
+   "gpu_sim.py",
+   "paths.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_fluid.maxpat",
+   "mirrors": [
+    "tests/modules/fluid/fluid_mirror.py"
+   ]
+  },
+  "desc": "Incompressible-flow solver -- force vecfield in, evolving velocity field out; feed it to advect / warp / glow",
+  "menu": {
+   "category": "PDE",
+   "display": "Fluid",
+   "kinds": [
+    "vec"
+   ],
+   "order": 102
+  }
+ },
+ "halftone": {
+  "id": "halftone",
+  "title": "f_halftone: halftone screening (NumPy mirror)",
+  "module": "f_halftone",
+  "class": "P",
+  "adapter": "halftone.py",
+  "size": 256,
+  "params": {
+   "screen": {
+    "label": "screen",
+    "type": "choice",
+    "options": [
+     "dot",
+     "line",
+     "threshold",
+     "bayer",
+     "random"
+    ],
+    "default": "dot"
+   },
+   "plate_mode": {
+    "label": "plates",
+    "type": "choice",
+    "options": [
+     "channels",
+     "single"
+    ],
+    "default": "channels"
+   },
+   "pitch": {
+    "label": "pitch",
+    "default": 0.012,
+    "min": 0.009,
+    "max": 0.08,
+    "step": 0.001
+   },
+   "angle": {
+    "label": "angle",
+    "default": 45.0,
+    "min": 0.0,
+    "max": 90.0,
+    "step": 1.0
+   },
+   "softness": {
+    "label": "softness",
+    "default": 0.1,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "shape": {
+    "label": "shape",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "jitter": {
+    "label": "jitter",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "level": {
+    "label": "level",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "gradient"
+   ],
+   "default": "bars"
+  },
+  "reseed": true,
+  "reference": "f_halftone",
+  "blurb": "Turns the image into halftone marks: rotated dot or line lattices, ordered Bayer or random dither, per color channel or one combined plate.",
+  "controls": [
+   "`screen` picks the screen: rotated dot or line lattice, hard threshold, or Bayer / Random dither (Blue needs a shipped threshold file the cell bundle does not carry).",
+   "`plates` channels screens each color channel as its own plate (color separation); single screens the brightest channel once, color normalized.",
+   "`pitch` is the screen pitch in frame heights; dot and line are floored by the mirror at 0.009.",
+   "`angle` sets the third plate's angle in degrees (the one the single path uses); the other two plates stay at 15 and 75.",
+   "`softness` widens the mark edges; soft edges blend gray, 0 gives hard marks.",
+   "`shape` morphs the dot spot from a round area to a square.",
+   "`jitter` moves each dot off its lattice cell by a hashed amount.",
+   "`level` is the cutoff for the threshold screen (ignored by the other screens).",
+   "Input select picks the source picture: bars, rings or a gradient.",
+   "Reseed changes the seed, which moves the Random dither hash and the jittered dots."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "halftone.py",
+   "halftone_mirror.py",
+   "jxf.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_halftone.maxpat",
+   "mirrors": [
+    "tests/modules/halftone/halftone_mirror.py"
+   ]
+  },
+  "desc": "Tone to dots, lines or dithers at a fixed angle per plate; plates also out one by one, gray or color",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Halftone",
+   "kinds": [],
+   "order": 304
+  }
+ },
+ "hue_processor": {
+  "id": "hue_processor",
+  "title": "f_hue_processor: hue-band processor (NumPy mirror)",
+  "module": "f_hue_processor",
+  "class": "P",
+  "adapter": "hue_processor.py",
+  "size": 256,
+  "params": {
+   "hue_center": {
+    "label": "hue center",
+    "default": 120.0,
+    "min": 0.0,
+    "max": 360.0,
+    "step": 1.0
+   },
+   "hue_lower": {
+    "label": "hue lower",
+    "default": 36.0,
+    "min": 0.0,
+    "max": 180.0,
+    "step": 1.0
+   },
+   "hue_upper": {
+    "label": "hue upper",
+    "default": 156.0,
+    "min": 0.0,
+    "max": 180.0,
+    "step": 1.0
+   },
+   "edge_falloff": {
+    "label": "edge falloff",
+    "default": 10.0,
+    "min": 0.0,
+    "max": 90.0,
+    "step": 0.5
+   },
+   "sat_amt": {
+    "label": "sat amount",
+    "default": -0.5,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "lum_shift": {
+    "label": "lum shift",
+    "default": 0.0,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "hue_shift": {
+    "label": "hue shift",
+    "default": 0.0,
+    "min": -180.0,
+    "max": 180.0,
+    "step": 1.0
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "gradient"
+   ],
+   "default": "bars"
+  },
+  "reference": "f_hue_processor",
+  "blurb": "Isolates a hue band in the image and applies saturation, brightness, and hue-rotation changes only inside it, leaving grays untouched.",
+  "controls": [
+   "`hue center` places the center of the processed hue band, in degrees.",
+   "`hue lower` extends the flat-top band below the center, in degrees.",
+   "`hue upper` extends the flat-top band above the center, in degrees.",
+   "`edge falloff` smooths each band boundary; 0 gives a hard edge, in degrees.",
+   "`sat amount` desaturates (-1) or boosts (+1) saturation inside the band.",
+   "`lum shift` brightens or darkens pixels inside the band.",
+   "`hue shift` rotates the hue of pixels inside the band, in degrees.",
+   "Input select: bars shows the color range best; rings and gradient show band shape and the gray gate."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "hue_processor.py",
+   "hue_processor_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_hue_processor.maxpat",
+   "mirrors": [
+    "tests/modules/hue_processor/hue_processor_mirror.py"
+   ]
+  },
+  "desc": "Hue-selective processing",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Hue Processor",
+   "kinds": [],
+   "order": 305
+  }
+ },
+ "ks": {
+  "id": "ks",
+  "title": "f_ks: Kuramoto-Sivashinsky (NumPy mirror)",
+  "module": "f_ks",
+  "class": "S",
+  "adapter": "ks.py",
+  "size": 192,
+  "params": {
+   "rate": {
+    "label": "rate",
+    "default": 0.5,
+    "min": 0.05,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "sharp": {
+    "label": "sharp",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "gain": {
+    "label": "gain",
+    "default": 1.5,
+    "min": 1.0,
+    "max": 8.0,
+    "step": 0.1
+   },
+   "steps": {
+    "label": "steps per frame",
+    "default": 3,
+    "min": 1,
+    "max": 6,
+    "step": 1
+   }
+  },
+  "fixed": {
+   "L": 50.0
+  },
+  "inputs": null,
+  "reseed": true,
+  "reference": "f_ks",
+  "blurb": "The Kuramoto-Sivashinsky equation: a chaotic, self-organizing field of ridges that keeps rearranging itself.",
+  "controls": [
+   "`rate` scales the time step of each solver step (the mirror caps it at a stability ceiling).",
+   "`sharp` blends the display toward a crisp two-level look.",
+   "`gain` scales the field before display only (the solver is untouched); the pattern starts faint and grows.",
+   "`steps per frame` runs several solver steps per displayed frame, so the pattern evolves faster.",
+   "Reseed starts again from new noise."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "dft_mirror.py",
+   "gpu_sim.py",
+   "ks.py",
+   "ks_mirror.py",
+   "paths.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_ks.maxpat",
+   "mirrors": [
+    "tests/modules/ks/ks_mirror.py"
+   ]
+  },
+  "desc": "Kuramoto-Sivashinsky generator: a self-sustaining chaotic pattern, solved on the GPU",
+  "menu": {
+   "category": "PDE",
+   "display": "Kuramoto-Sivashinsky",
+   "kinds": [],
+   "order": 103
+  }
+ },
+ "lens": {
+  "id": "lens",
+  "title": "f_lens: filmic lens (NumPy mirror)",
+  "module": "f_lens",
+  "class": "P",
+  "adapter": "lens.py",
+  "size": 128,
+  "params": {
+   "aberration": {
+    "label": "aberration",
+    "default": 0.4,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "distortion": {
+    "label": "distortion",
+    "default": 0.3,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "transmission": {
+    "label": "transmission",
+    "default": 0.6,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "ghost": {
+    "label": "ghost",
+    "default": 0.4,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "halation": {
+    "label": "halation",
+    "default": 0.6,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "halation_threshold": {
+    "label": "halation threshold",
+    "default": 0.7,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   }
+  },
+  "fixed": {
+   "ghost_count": 3,
+   "ghost_spacing": 0.3
+  },
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings"
+   ],
+   "default": "bars"
+  },
+  "reference": "f_lens",
+  "note": "f_lens",
+  "blurb": "A filmic imperfect lens: radial distortion, chromatic aberration, vignette, ghost images and warm halation glow.",
+  "controls": [
+   "`aberration` separates the red and blue channels radially (chromatic fringing); negative flips the lead side.",
+   "`distortion` bends the image barrel (negative) or pincushion (positive) toward the edges.",
+   "`transmission` darkens and warms the edges (vignette); negative overshoots into a bright reverse vignette.",
+   "`ghost` adds attenuated, color-fringed offset copies of the source along the distortion vector.",
+   "`halation` adds a warm glow around regions brighter than the threshold.",
+   "`halation threshold` sets the luma gate point where the glow blooms.",
+   "Input select: bars shows color fringing and vignette best; rings show distortion and ghosts."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "lens.py",
+   "lens_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_lens.maxpat",
+   "mirrors": [
+    "tests/modules/lens/lens_mirror.py"
+   ]
+  },
+  "desc": "Filmic lens -- aberration, distortion, transmission, ghost images, halation, spatial modulation",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Lens",
+   "kinds": [],
+   "order": 201
+  }
+ },
+ "luma_processor": {
+  "id": "luma_processor",
+  "title": "f_luma_processor: selective luma grading (NumPy mirror)",
+  "module": "f_luma_processor",
+  "class": "P",
+  "adapter": "luma_processor.py",
+  "size": 256,
+  "params": {
+   "low_mid": {
+    "label": "low/mid",
+    "default": 0.33,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "mid_high": {
+    "label": "mid/high",
+    "default": 0.66,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "edge_falloff": {
+    "label": "edge falloff",
+    "default": 0.1,
+    "min": 0.0,
+    "max": 0.5,
+    "step": 0.01
+   },
+   "sat_amt": {
+    "label": "saturation",
+    "default": 0.6,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "lum_shift": {
+    "label": "luma shift",
+    "default": 0.0,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "hue_shift": {
+    "label": "hue shift",
+    "default": 0.0,
+    "min": -180.0,
+    "max": 180.0,
+    "step": 1.0
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "gradient"
+   ],
+   "default": "bars"
+  },
+  "reference": "f_luma_processor",
+  "blurb": "Isolates a luma band between two breakpoints and shifts only that band's saturation, brightness and hue, leaving the rest of the image untouched.",
+  "controls": [
+   "`low/mid` sets the lower breakpoint of the luma band that gets processed.",
+   "`mid/high` sets the upper breakpoint of the luma band; the two breakpoints are sorted, so the order does not matter.",
+   "`edge falloff` softens the band's boundaries (a smoothstep ramp on each edge).",
+   "`saturation` adds to the band's saturation (clamped to 0-1); negative values gray it out, positive values vivify it.",
+   "`luma shift` adds to the band's brightness (clamped to 0-1).",
+   "`hue shift` rotates the band's hue in degrees (wraps around).",
+   "The input select chooses the texture to grade: bars (color), rings, or a gradient."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "luma_processor.py",
+   "luma_processor_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_luma_processor.maxpat",
+   "mirrors": [
+    "tests/modules/luma_processor/luma_processor_mirror.py"
+   ]
+  },
+  "desc": "Luminance-selective processing",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Luma Processor",
+   "kinds": [],
+   "order": 306
+  }
+ },
+ "mobius": {
+  "id": "mobius",
+  "title": "f_mobius: rotate / zoom / inversion (NumPy mirror)",
+  "module": "f_mobius",
+  "class": "P",
+  "adapter": "mobius.py",
+  "size": 256,
+  "params": {
+   "cx": {
+    "label": "center x",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "cy": {
+    "label": "center y",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "rotate": {
+    "label": "rotate",
+    "default": 0.25,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "zoom": {
+    "label": "zoom",
+    "default": 0.75,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "invert": {
+    "label": "invert",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "rings",
+    "bars"
+   ],
+   "default": "rings"
+  },
+  "reference": "f_mobius",
+  "blurb": "Warps the input image around a center point: rotate, logarithmic zoom, and a blend toward a 1/z circular inversion.",
+  "controls": [
+   "`center x` sets the pivot's horizontal position; the center is also the point the inversion pulls out to infinity.",
+   "`center y` sets the pivot's vertical position.",
+   "`rotate` turns the whole frame around that center; 0 to 1 is one full revolution.",
+   "`zoom` scales logarithmically, 0.5 = no zoom; below it zooms in, above it zooms out.",
+   "`invert` blends the rotate+zoom result toward a 1/z inversion of the offset from the center.",
+   "Input select: the source image fed through the transform (rings shows the geometry best, bars the color)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "mobius.py",
+   "mobius_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_mobius.maxpat",
+   "mirrors": [
+    "tests/modules/mobius/mobius_mirror.py"
+   ]
+  },
+  "desc": "Mobius transformation UV-space processor",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Mobius",
+   "kinds": [],
+   "order": 202
+  }
+ },
+ "nematic": {
+  "id": "nematic",
+  "title": "f_nematic: Active nematic (NumPy mirror)",
+  "module": "f_nematic",
+  "class": "S",
+  "adapter": "nematic.py",
+  "size": 128,
+  "params": {
+   "zeta": {
+    "label": "activity",
+    "default": 2.0,
+    "min": 0.0,
+    "max": 4.0,
+    "step": 0.05
+   },
+   "align": {
+    "label": "align",
+    "default": 0.0,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "gamma": {
+    "label": "friction",
+    "default": 0.4,
+    "min": 0.1,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "rate": {
+    "label": "rate",
+    "default": 0.2,
+    "min": 0.0,
+    "max": 0.2,
+    "step": 0.005
+   },
+   "steps": {
+    "label": "steps per frame",
+    "default": 2,
+    "min": 1,
+    "max": 4,
+    "step": 1
+   },
+   "look": {
+    "label": "look",
+    "default": 30.0,
+    "min": 0.0,
+    "max": 180.0,
+    "step": 1.0
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "schlieren",
+     "tensor",
+     "packed"
+    ],
+    "default": "schlieren"
+   },
+   "source": {
+    "label": "source",
+    "type": "choice",
+    "options": [
+     "solver",
+     "kinem"
+    ],
+    "default": "solver"
+   }
+  },
+  "fixed": {
+   "L": 64.0
+  },
+  "inputs": null,
+  "reseed": true,
+  "reference": "f_nematic",
+  "blurb": "An active nematic liquid crystal: rodlike molecules stir the fluid they sit in, so pairs of defects nucleate, glide and annihilate in a pattern that never settles.",
+  "controls": [
+   "`activity` is the active stress: below about 0.3 the pattern relaxes away; higher values give more, faster-moving defects.",
+   "`align` is flow alignment; with a nonzero value its sign matters (more or fewer defects).",
+   "`friction` is the flow damping: low gives long swirls, high a calmer, more ordered texture.",
+   "`rate` is the time step per solver step, capped by activity for stability.",
+   "`steps per frame` runs several solver steps per displayed frame so the pattern does not crawl.",
+   "`look` rotates the crossed polarizer of the schlieren image.",
+   "`view` shows the classic schlieren picture, or the module's tensor outlets as hue maps.",
+   "`source` switches between the live solver and an analytic field of orbiting +/-1/2 defect pairs (deterministic).",
+   "Reseed starts again from fresh noise; the pattern takes several seconds to order."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "nematic.py",
+   "nematic_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_nematic.maxpat",
+   "mirrors": [
+    "tests/modules/nematic/nematic_mirror.py"
+   ]
+  },
+  "desc": "Active-nematic demo source, no input: raw, packed and schlieren tensor-field outlets",
+  "menu": {
+   "category": "PDE",
+   "display": "Nematic",
+   "kinds": [
+    "tensor"
+   ],
+   "order": 105
+  }
+ },
+ "ngon": {
+  "id": "ngon",
+  "title": "f_ngon: Kaleidoscope Fold (NumPy mirror)",
+  "module": "f_ngon",
+  "class": "P",
+  "adapter": "ngon.py",
+  "size": 256,
+  "params": {
+   "n_mirrors": {
+    "label": "n mirrors",
+    "default": 6.0,
+    "min": 2.0,
+    "max": 18.0,
+    "step": 1.0
+   },
+   "rotation": {
+    "label": "rotation",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "scale": {
+    "label": "scale",
+    "default": 1.0,
+    "min": 0.25,
+    "max": 2.0,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "rings",
+    "bars"
+   ],
+   "default": "bars"
+  },
+  "note": "f_ngon",
+  "reference": "f_ngon",
+  "blurb": "A kaleidoscope fold of the input: coordinates reflect across two mirror lines until they land in a wedge, so the frame gains 2n-fold symmetry.",
+  "controls": [
+   "`n mirrors` sets the wedge width pi/n: the frame shows 2n-fold symmetry and an n=6 default gives a 12-gon.",
+   "`rotation` turns the mirror axes, radians; a full turn is the identity.",
+   "`scale` zooms the folded coordinate (divides by scale); larger values push the source outward.",
+   "The input selector picks the source texture: rings show the geometry, bars show the color."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "ngon.py",
+   "ngon_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_ngon.maxpat",
+   "mirrors": [
+    "tests/modules/ngon/ngon_mirror.py"
+   ]
+  },
+  "desc": "Regular N-gon generator / mask, live-modulatable vertex count",
+  "menu": {
+   "category": "Patterns",
+   "display": "Ngon",
+   "kinds": [],
+   "order": 4
+  }
+ },
+ "particles": {
+  "id": "particles",
+  "title": "f_particles: particles in a field (NumPy mirror)",
+  "module": "f_particles",
+  "class": "S",
+  "adapter": "particles.py",
+  "size": 128,
+  "params": {
+   "push": {
+    "label": "push",
+    "type": "choice",
+    "options": [
+     "field",
+     "descend",
+     "ascend"
+    ],
+    "default": "field"
+   },
+   "speed": {
+    "label": "speed",
+    "default": 0.3,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "inertia": {
+    "label": "inertia",
+    "default": 0.85,
+    "min": 0.0,
+    "max": 0.99,
+    "step": 0.01
+   },
+   "respawn": {
+    "label": "respawn",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 20.0,
+    "step": 0.1
+   },
+   "ease": {
+    "label": "ease",
+    "default": 0.1,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "gain": {
+    "label": "gain",
+    "default": 1.0,
+    "min": 0.1,
+    "max": 4.0,
+    "step": 0.05
+   },
+   "steps": {
+    "label": "steps per frame",
+    "default": 2,
+    "min": 1,
+    "max": 4,
+    "step": 1
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "vecfield",
+   "sources": [
+    "swirl",
+    "shear",
+    "uniform",
+    "curlnoise",
+    "moving"
+   ],
+   "default": "swirl"
+  },
+  "reseed": true,
+  "reference": "f_particles",
+  "blurb": "Scatters 16,384 dots and moves each one along a field every frame, so they gather where the field leads. The display splats the particle positions into an image; that splat is adapter display math, not a mirrored stage.",
+  "controls": [
+   "`push` chooses what drives the dots: `field` rides the input vector field; `descend` slides down the input's R channel taken as a scalar; `ascend` climbs toward its bright level.",
+   "`speed` is the step per frame, as a percent of the frame height.",
+   "`inertia` is how long each dot's velocity keeps its previous direction; higher values coast and overshoot.",
+   "`respawn` re-places this percent of the dots at their seed positions each frame, loosening the piles.",
+   "`ease` only matters in `descend` and `ascend`: the push shrinks near the dark (or bright) attractor level.",
+   "`gain` brightens the density image only; the particle motion is untouched.",
+   "`steps per frame` runs several update steps per displayed frame, so the dots evolve faster.",
+   "The input select picks which synthetic field the dots follow; the display shows the field beneath the dots.",
+   "Reseed returns every dot to a new seed scatter."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "particles.py",
+   "particles_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_particles.maxpat",
+   "mirrors": [
+    "tests/modules/particles/particles_mirror.py"
+   ]
+  },
+  "desc": "Particles pushed by a vecfield or a scalar's slope, drawn as density",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Particles",
+   "kinds": [
+    "vec"
+   ],
+   "order": 504
+  }
+ },
+ "poincare": {
+  "id": "poincare",
+  "title": "f_poincare: hyperbolic tessellation (NumPy mirror)",
+  "module": "f_poincare",
+  "class": "G",
+  "adapter": "poincare.py",
+  "size": 128,
+  "params": {
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "a",
+     "b"
+    ],
+    "default": "a"
+   },
+   "p": {
+    "label": "p",
+    "default": 4,
+    "min": 3,
+    "max": 10,
+    "step": 1
+   },
+   "q": {
+    "label": "q",
+    "default": 5,
+    "min": 3,
+    "max": 10,
+    "step": 1
+   },
+   "tile_scale": {
+    "label": "tile scale",
+    "default": 0.26,
+    "min": 0.05,
+    "max": 0.5,
+    "step": 0.01
+   },
+   "iters": {
+    "label": "iters",
+    "default": 16,
+    "min": 4,
+    "max": 48,
+    "step": 1
+   },
+   "rim_fade": {
+    "label": "rim fade",
+    "default": 0.99,
+    "min": 0.2,
+    "max": 0.99,
+    "step": 0.01
+   },
+   "cam_x": {
+    "label": "camera x",
+    "default": 0.15,
+    "min": -0.9,
+    "max": 0.9,
+    "step": 0.01
+   },
+   "cam_y": {
+    "label": "camera y",
+    "default": 0.0,
+    "min": -0.9,
+    "max": 0.9,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_poincare",
+  "note": "f_poincare",
+  "blurb": "Folds the Poincare disk by a regular {p,q} tiling group, drawing the settled point as a UV tile; mode b uses a wedge fold.",
+  "controls": [
+   "`mode` picks the fold: a inverts the whole tile in the p edge circles, b reflects into a wedge first.",
+   "`p` sets the number of sides of each tile (its clamped rounded value is what folds).",
+   "`q` sets how many tiles meet at each vertex; the mirror clamps invalid pairs to the nearest hyperbolic one.",
+   "`tile scale` sets how much of each settled tile the camera shows (smaller tiles in, more repeats).",
+   "`iters` is how many fold steps run per frame; low values leave the fold unfinished.",
+   "`rim fade` darkens the outer ring of the disk.",
+   "`camera x` moves the viewing point sideways inside the disk, warping and unrolling the tiling.",
+   "`camera y` moves the viewing point vertically inside the disk."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "poincare.py",
+   "poincare_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_poincare.maxpat",
+   "mirrors": [
+    "tests/modules/poincare/poincare_mirror.py"
+   ]
+  },
+  "desc": "Poincare disk tiling: folds a texture into a hyperbolic {p,q} tiling, Whole or Sliver, with a camera",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Poincare",
+   "kinds": [],
+   "order": 203
+  }
+ },
+ "quasi": {
+  "id": "quasi",
+  "title": "f_quasi: quasicrystal zoom (NumPy mirror)",
+  "module": "f_quasi",
+  "class": "G",
+  "adapter": "quasi.py",
+  "size": 256,
+  "params": {
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "banded",
+     "vecfield",
+     "scalar"
+    ],
+    "default": "banded"
+   },
+   "bands": {
+    "label": "bands",
+    "default": 5.0,
+    "min": 1.0,
+    "max": 12.0,
+    "step": 0.1
+   },
+   "density": {
+    "label": "density",
+    "default": 4.0,
+    "min": 1.0,
+    "max": 12.0,
+    "step": 0.1
+   },
+   "envelope": {
+    "label": "envelope",
+    "default": 0.5,
+    "min": 0.25,
+    "max": 0.7,
+    "step": 0.01
+   },
+   "angle": {
+    "label": "angle",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 180.0,
+    "step": 1.0
+   },
+   "zoom_rate": {
+    "label": "zoom rate",
+    "default": 0.002,
+    "min": -0.02,
+    "max": 0.02,
+    "step": 0.001
+   },
+   "drift_rate": {
+    "label": "drift rate",
+    "default": 0.001,
+    "min": -0.02,
+    "max": 0.02,
+    "step": 0.001
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_quasi",
+  "blurb": "A five-fold quasicrystal plane-wave pattern that zooms forever without changing character, like a Shepard tone in space.",
+  "controls": [
+   "`view` selects the display: the banded contour look, the vector field as color, or the raw potential as gray.",
+   "`bands` sets the contour count of the banded look.",
+   "`density` is the base spatial frequency in cycles per frame height: finer or coarser texture.",
+   "`envelope` mixes more or fewer scales into the pattern; narrow emphasizes one scale.",
+   "`angle` rotates the five wave directions together, in degrees.",
+   "`gain` scales the vector-field display strength.",
+   "`zoom rate` advances the pattern scale automatically, in octaves per frame (the module's zoom clock; one octave wraps seamlessly). Negative zooms out.",
+   "`drift rate` animates the wave phase automatically, in turns per frame (the module's drift clock); one full turn returns to the identical frame."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "quasi.py",
+   "quasi_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_quasi.maxpat",
+   "mirrors": [
+    "tests/modules/quasi/quasi_mirror.py"
+   ]
+  },
+  "desc": "Shepard-zoom quasicrystal generator: endless zoom, banded pattern; gradient vecfield and potential outlets",
+  "menu": {
+   "category": "Patterns",
+   "display": "Quasi",
+   "kinds": [
+    "vec"
+   ],
+   "order": 5
+  }
+ },
+ "separate": {
+  "id": "separate",
+  "title": "f_separate: spot-color plates (NumPy mirror)",
+  "module": "f_separate",
+  "class": "P",
+  "adapter": "separate.py",
+  "size": 192,
+  "params": {
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "composite",
+     "plate 1",
+     "plate 2",
+     "plate 3"
+    ],
+    "default": "composite"
+   },
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "unmix",
+     "nearest",
+     "project"
+    ],
+    "default": "unmix"
+   },
+   "inks": {
+    "label": "inks",
+    "type": "choice",
+    "options": [
+     "1",
+     "2",
+     "3"
+    ],
+    "default": "3"
+   },
+   "gain": {
+    "label": "gain",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "hue1": {
+    "label": "ink 1 hue",
+    "default": 15,
+    "min": 0.0,
+    "max": 360.0,
+    "step": 1.0
+   },
+   "hue2": {
+    "label": "ink 2 hue",
+    "default": 180,
+    "min": 0.0,
+    "max": 360.0,
+    "step": 1.0
+   },
+   "hue3": {
+    "label": "ink 3 hue",
+    "default": 267,
+    "min": 0.0,
+    "max": 360.0,
+    "step": 1.0
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings"
+   ],
+   "default": "bars"
+  },
+  "reference": "f_separate",
+  "blurb": "Splits the image into up to three spot-color plates, one per ink, plus a composite of the plates summed.",
+  "controls": [
+   "`view` shows the composite (the plates summed and clamped) or one ink's plate, colored by that ink.",
+   "`mode` sets how each pixel's coverage is decided: unmix is a joint least-squares fit, nearest sends each pixel wholly to the closest ink or black, project solves each ink on its own.",
+   "`inks` sets how many of the three inks are active; unused plates are black.",
+   "`gain` scales all three inks' coverage before the clamp; above 1 saturates a plate faster without exceeding its ink color.",
+   "`ink 1 hue` sets ink 1's color; saturation 1 and lightness 0.5 stay at the module's default.",
+   "`ink 2 hue` sets ink 2's color; saturation 1 and lightness 0.3 stay at the module's default.",
+   "`ink 3 hue` sets ink 3's color; saturation 1 and lightness 0.5 stay at the module's default.",
+   "The input selector picks bars (color bands) or rings (concentric color)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "separate.py",
+   "separate_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_separate.maxpat",
+   "mirrors": [
+    "tests/modules/separate/separate_mirror.py"
+   ]
+  },
+  "desc": "Splits an image into up to three spot-color plates of additive HSL inks, plus their composite",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Separate",
+   "kinds": [],
+   "order": 307
+  }
+ },
+ "sirds": {
+  "id": "sirds",
+  "title": "f_sirds: SIRDS stereogram (NumPy mirror)",
+  "module": "f_sirds",
+  "class": "P",
+  "adapter": "sirds.py",
+  "size": 128,
+  "params": {
+   "depth_factor": {
+    "label": "depth factor",
+    "default": 0.15,
+    "min": -0.3,
+    "max": 0.3,
+    "step": 0.01
+   },
+   "anim": {
+    "label": "pattern anim",
+    "default": 0.3,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "gain": {
+    "label": "pattern gain",
+    "default": 1.0,
+    "min": 0.2,
+    "max": 2.0,
+    "step": 0.05
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "scalar",
+   "sources": [
+    "blobs",
+    "ramp",
+    "noise"
+   ],
+   "default": "blobs"
+  },
+  "reference": "f_sirds",
+  "blurb": "A single-image random-dot stereogram: a dot-pattern texture is displaced strip by strip by the depth map, and fused in the viewer's eyes the flat image shows a 3D shape.",
+  "controls": [
+   "`depth factor` scales how far each strip's dots are pushed horizontally by the depth map (sign flips the direction).",
+   "`pattern anim` slides the dot pattern sideways a little each frame, which helps the eyes hold the fusion.",
+   "`pattern gain` sets the dot contrast about mid-gray.",
+   "Input source picks the depth map: `blobs` (3-D islands), `ramp` (a smooth depth wedge), `noise` (rough depth)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sirds.py",
+   "sirds_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_sirds.maxpat",
+   "mirrors": [
+    "tests/modules/sirds/sirds_mirror.py"
+   ]
+  },
+  "desc": "Single Image Random Dot Stereogram -- real-time strips; a depth texture displaces a repeating pattern",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "SIRDS",
+   "kinds": [],
+   "order": 204
+  }
+ },
+ "stereo": {
+  "id": "stereo",
+  "title": "f_stereo: Rotating globe (NumPy mirror)",
+  "module": "f_stereo",
+  "class": "P",
+  "adapter": "stereo.py",
+  "size": 256,
+  "params": {
+   "lon": {
+    "label": "lon",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "lat": {
+    "label": "lat",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "spin": {
+    "label": "spin",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 0.5,
+    "step": 0.01
+   },
+   "proj": {
+    "label": "proj",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "circ": {
+    "label": "shape",
+    "type": "choice",
+    "options": [
+     "circle",
+     "full"
+    ],
+    "default": "circle"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings"
+   ],
+   "default": "bars"
+  },
+  "reference": "f_stereo",
+  "blurb": "Wraps any texture onto a rotating sphere and shows it as a circular image: orthographic at proj 0, stereographic at proj 1.",
+  "controls": [
+   "`lon` spins the globe on its vertical axis (one full revolution across the range).",
+   "`lat` tilts the pole toward or away from the viewer; 0.5 is the equatorial view.",
+   "`spin` rolls the picture around the viewing axis, independent of the globe rotation; the range covers a half turn.",
+   "`proj` blends the projection: 0 is orthographic (natural globe), 1 is stereographic (edges expanded).",
+   "`shape` picks the circle output or the full projected rectangle including the corners.",
+   "Input select: bars shows color wrapping, rings show the geometry of the projection."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "stereo.py",
+   "stereo_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_stereo.maxpat",
+   "mirrors": [
+    "tests/modules/stereo/stereo_mirror.py"
+   ]
+  },
+  "desc": "Stereographic projection display layer",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Stereo",
+   "kinds": [],
+   "order": 205
+  }
+ },
+ "tf_aniso_blur": {
+  "id": "tf_aniso_blur",
+  "title": "f_tf_aniso_blur: structure-aligned blur (NumPy mirror)",
+  "module": "f_tf_aniso_blur",
+  "class": "P",
+  "adapter": "tf_aniso_blur.py",
+  "size": 128,
+  "params": {
+   "length": {
+    "label": "length",
+    "default": 16.0,
+    "min": 2.0,
+    "max": 48.0,
+    "step": 1.0
+   },
+   "s_scale": {
+    "label": "energy scale",
+    "default": 0.5,
+    "min": 0.1,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "w_gate": {
+    "label": "width gate",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "floor": {
+    "label": "floor",
+    "default": 0.25,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "s_dec": {
+    "label": "decode strength",
+    "default": 6.0,
+    "min": 1.0,
+    "max": 40.0,
+    "step": 0.1
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "aniso",
+     "plain"
+    ],
+    "default": "aniso"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "tensor",
+   "sources": [
+    "rings",
+    "noise"
+   ],
+   "default": "rings",
+   "second": {
+    "kind": "image",
+    "default": "noise"
+   }
+  },
+  "reference": "f_tf_aniso_blur",
+  "blurb": "A coherence-enhancing smoother: blurs along the local structure axis from a tensor field, keeping edges and grain while direction-less speckle averages away.",
+  "controls": [
+   "`length` is the kernel semi-length in pixels along the structure axis; the effect grows with it.",
+   "`energy scale` gates how much tensor energy extends the blur (W = min(1, lambda1 * this)).",
+   "`width gate` shapes how fast the kernel elongates with coherence (0 = always circular).",
+   "`floor` keeps a minimum isotropic fraction everywhere (1 = fully isotropic; A/B vs the plain view).",
+   "`decode strength` undoes the gain the delivered tensor carries; its value in Max pairs with tensormap's own strength dial.",
+   "View switches between the structure-aligned blur and a plain isotropic blur at the same length for comparison.",
+   "Input select picks the tensor source (rings shows geometry, noise is near-isotropic); the second image input is the content being smoothed.",
+   "If the second image input is unselected, the tensor texture itself feeds both inlets (the denoise-mode default hand connection of the reference doc)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "tf_aniso_blur.py",
+   "tf_aniso_blur_mirror.py",
+   "tf_tensormap_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_tf_aniso_blur.maxpat",
+   "mirrors": [
+    "tests/modules/tf_aniso_blur/tf_aniso_blur_mirror.py"
+   ]
+  },
+  "desc": "Structure-aligned smoother: blurs along the tensor axis, isotropic fallback where no direction",
+  "menu": {
+   "category": "Tensor Effects",
+   "display": "Aniso Blur",
+   "kinds": [
+    "tensor"
+   ],
+   "order": 700
+  }
+ },
+ "tf_axisflow": {
+  "id": "tf_axisflow",
+  "title": "f_tf_axisflow: edge flow (NumPy mirror)",
+  "module": "f_tf_axisflow",
+  "class": "P",
+  "adapter": "tf_axisflow.py",
+  "size": 256,
+  "params": {
+   "angle": {
+    "label": "angle",
+    "default": 0.0,
+    "min": -180.0,
+    "max": 180.0,
+    "step": 1.0
+   },
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "along",
+     "across"
+    ],
+    "default": "along"
+   },
+   "gain": {
+    "label": "gain",
+    "default": 1.0,
+    "min": -4.0,
+    "max": 4.0,
+    "step": 0.1
+   },
+   "gate": {
+    "label": "gate",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "flow",
+     "source"
+    ],
+    "default": "flow"
+   },
+   "refsrc": {
+    "label": "reference",
+    "type": "choice",
+    "options": [
+     "angle",
+     "field"
+    ],
+    "default": "angle"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "rings",
+   "second": {
+    "kind": "vecfield",
+    "sources": [
+     "swirl",
+     "shear",
+     "uniform",
+     "curlnoise"
+    ],
+    "default": "swirl"
+   }
+  },
+  "reference": "f_tf_axisflow",
+  "blurb": "Projects a reference direction onto image edges: turns an axis (no sign) into a signed vecfield with no seam. Flow follows edges parallel to the angle and fades where edges cross it.",
+  "controls": [
+   "`Angle` is the reference direction: flow is full strength where an edge runs parallel to it and fades smoothly to zero where an edge is perpendicular to it.",
+   "`Mode` picks along the edge (default) or across it, i.e. the gradient direction.",
+   "`Gain` signs and scales the flow; negative reverses it. It also doubles as a length limit past the encodable range.",
+   "`Gate` at 1 scales the flow by the tensormap's coherence, so flat or noisy areas stay still; 0 ignores it.",
+   "`Reference` chooses a constant direction (`angle`) or the second input, a per-pixel vecfield whose sign the flow follows; that field is not normalized, so it also acts as a spatial gain map.",
+   "`View` shows the resulting vecfield or the source image.",
+   "The input select picks the image the edges are read from."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "tf_axisflow.py",
+   "tf_axisflow_mirror.py",
+   "tf_tensormap_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_tf_axisflow.maxpat",
+   "mirrors": [
+    "tests/modules/tf_axisflow/tf_axisflow_mirror.py"
+   ]
+  },
+  "desc": "Tensor map axis to a seam-free vecfield: flow along or across image edges",
+  "menu": {
+   "category": "Adapters",
+   "display": "Axis Flow",
+   "kinds": [
+    "vec",
+    "tensor"
+   ],
+   "order": 800
+  }
+ },
+ "tf_glyph": {
+  "id": "tf_glyph",
+  "title": "f_tf_glyph: tensor glyphs (NumPy mirror)",
+  "module": "f_tf_glyph",
+  "class": "P",
+  "adapter": "tf_glyph.py",
+  "size": 256,
+  "params": {
+   "grid": {
+    "label": "grid",
+    "default": 24,
+    "min": 2,
+    "max": 64,
+    "step": 1
+   },
+   "scale": {
+    "label": "glyph scale",
+    "default": 0.8,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "thickness": {
+    "label": "thickness",
+    "default": 0.15,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "softness": {
+    "label": "softness",
+    "default": 0.1,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "gate": {
+    "label": "gate",
+    "default": 0.05,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "max_aspect": {
+    "label": "max aspect",
+    "default": 8.0,
+    "min": 1.0,
+    "max": 32.0,
+    "step": 0.1
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "tensor",
+   "sources": [
+    "rings",
+    "noise"
+   ],
+   "default": "rings",
+   "second": {
+    "kind": "image",
+    "default": "bars"
+   }
+  },
+  "reference": "f_tf_glyph",
+  "blurb": "One oriented ellipse per grid cell over the local structure tensor: where structure is, which way it runs, and how anisotropic it is.",
+  "controls": [
+   "`grid` sets the lattice of cells across the frame; glyphs draw at one sample per cell.",
+   "`glyph scale` sets each glyph's radius relative to its cell (1.0 = glyphs touch).",
+   "`thickness` sets the ring stroke weight as a fraction of the radius.",
+   "`softness` sets the edge falloff of the stroke, independent of thickness.",
+   "`gate` is the minimum trace a cell needs before anything is drawn there.",
+   "`max aspect` clamps how elongated a glyph can get from near-degenerate tensors.",
+   "Input select picks the tensor source (rings shows geometry, noise tests isotropy); the second image input tints the glyphs by luma-modulated ink."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "tf_glyph.py",
+   "tf_glyph_mirror.py",
+   "tf_tensormap_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_tf_glyph.maxpat",
+   "mirrors": [
+    "tests/modules/tf_glyph/tf_glyph_mirror.py"
+   ]
+  },
+  "desc": "Tensor glyph view: one oriented ellipse per cell from the raw tensor (also the debug tool)",
+  "menu": {
+   "category": "Tensor Effects",
+   "display": "Glyph",
+   "kinds": [
+    "tensor"
+   ],
+   "order": 701
+  }
+ },
+ "tf_hatch": {
+  "id": "tf_hatch",
+  "title": "f_tf_hatch: streamline hatching (NumPy mirror)",
+  "module": "f_tf_hatch",
+  "class": "P",
+  "adapter": "tf_hatch.py",
+  "size": 128,
+  "params": {
+   "density": {
+    "label": "density",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "contrast": {
+    "label": "contrast",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "length": {
+    "label": "length",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "grain": {
+    "label": "grain",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "line": {
+    "label": "line",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "steps": {
+    "label": "steps per side",
+    "default": 8,
+    "min": 1,
+    "max": 16,
+    "step": 1
+   },
+   "angle": {
+    "label": "angle offset",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "cohfloor": {
+    "label": "coherence floor",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   }
+  },
+  "fixed": {
+   "floor": 0.0
+  },
+  "inputs": {
+   "kind": "tensor",
+   "sources": [
+    "rings",
+    "noise"
+   ],
+   "default": "rings"
+  },
+  "reference": "f_tf_hatch",
+  "blurb": "Marches short streamlines along the structure axis of a tensor field and dabs sparse noise blobs along them: directional engraving strokes.",
+  "controls": [
+   "`density` sets how often the noise lattice lights up, so denser strokes; 0 is nearly empty.",
+   "`contrast` stretches the stroke field around its mean, dim strokes to saturated.",
+   "`length` scales how far each streamline marches each way from its pixel.",
+   "`grain` scales the noise cell size: small value = fine speckle, large = coarse blobs.",
+   "`line` blends the smooth stroke field into a hard engraved-line threshold.",
+   "`steps per side` caps the march distance (steps x half-length); fewer steps is faster.",
+   "`angle offset` rotates the stroke axis from the structure axis.",
+   "`coherence floor` ends strokes where the field is undirected and fades those regions to black.",
+   "The input select picks the tensor source: rings (geometry) or noise (texture)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "tf_hatch.py",
+   "tf_hatch_mirror.py",
+   "tf_tensormap_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_tf_hatch.maxpat",
+   "mirrors": [
+    "tests/modules/tf_hatch/tf_hatch_mirror.py"
+   ]
+  },
+  "desc": "Streamline (LIC) renderer: strokes follow the tensor axis; optional texture inlet for the marks",
+  "menu": {
+   "category": "Tensor Effects",
+   "display": "Hatch",
+   "kinds": [
+    "tensor"
+   ],
+   "order": 702
+  }
+ },
+ "tf_sharpen": {
+  "id": "tf_sharpen",
+  "title": "f_tf_sharpen: eigengap sharpen (NumPy mirror)",
+  "module": "f_tf_sharpen",
+  "class": "P",
+  "adapter": "tf_sharpen.py",
+  "size": 256,
+  "params": {
+   "sharpen": {
+    "label": "sharpen",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 4.0,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "tensor",
+   "sources": [
+    "rings",
+    "noise"
+   ],
+   "default": "rings"
+  },
+  "reference": "f_tf_sharpen",
+  "blurb": "A tensor-field contrast dial: scales the eigengap of each pixel's tensor while the trace is held fixed, committing hesitant edges (above 1) or relaxing toward isotropy (below 1).",
+  "controls": [
+   "`sharpen` is the gap multiplier gamma: 0 is the exact isotropic tensor with the trace preserved, 1 is passthrough, above 1 exaggerates anisotropy toward line-like tensors.",
+   "Source selects the tensor input: rings (structure tensor of concentric rings) or noise."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "tf_sharpen.py",
+   "tf_sharpen_mirror.py",
+   "tf_tensormap_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_tf_sharpen.maxpat",
+   "mirrors": [
+    "tests/modules/tf_sharpen/tf_sharpen_mirror.py"
+   ]
+  },
+  "desc": "Eigengap exaggerator/relaxer: contrast dial on anisotropy; axis untouched, trace fixed",
+  "menu": {
+   "category": "Tensor Fields",
+   "display": "Sharpen",
+   "kinds": [
+    "tensor"
+   ],
+   "order": 602
+  }
+ },
+ "tf_smooth": {
+  "id": "tf_smooth",
+  "title": "f_tf_smooth: tensor inertia (NumPy mirror)",
+  "module": "f_tf_smooth",
+  "class": "F",
+  "adapter": "tf_smooth.py",
+  "size": 256,
+  "params": {
+   "release": {
+    "label": "release",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 0.99,
+    "step": 0.01
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "outlet0",
+     "outlet1"
+    ],
+    "default": "outlet0"
+   }
+  },
+  "inputs": {
+   "kind": "tensor",
+   "sources": [
+    "rings",
+    "noise"
+   ],
+   "default": "rings"
+  },
+  "reference": "f_tf_smooth",
+  "blurb": "Temporal inertia for the tensor field: each pixel's structure tensor becomes a released average of what it has been seeing, so per-frame gradient jitter settles into a stable field while real motion still tracks through.",
+  "controls": [
+   "`release` sets the feedback memory: 0 is fully reactive (the raw tensor passes through), higher values settle the field longer (0.5 halves any residual every frame, 0.99 is near-frozen).",
+   "`view` switches the display between the raw tensor outlets (outlet 0) and the packed form (cos 2theta, sin 2theta, trace, coherence).",
+   "The input select chooses which image the tensor source is derived from: rings or noise."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "tf_smooth.py",
+   "tf_smooth_mirror.py",
+   "tf_tensormap_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_tf_smooth.maxpat",
+   "mirrors": [
+    "tests/modules/tf_smooth/tf_smooth_mirror.py"
+   ]
+  },
+  "desc": "One-pole temporal tensor smoother (inertia) \u2014 stabilizes structure-tensor fields across frames",
+  "menu": {
+   "category": "Tensor Fields",
+   "display": "Smooth",
+   "kinds": [
+    "tensor"
+   ],
+   "order": 601
+  }
+ },
+ "tf_tensormap": {
+  "id": "tf_tensormap",
+  "title": "f_tf_tensormap: structure tensor (NumPy mirror)",
+  "module": "f_tf_tensormap",
+  "class": "P",
+  "adapter": "tf_tensormap.py",
+  "size": 256,
+  "params": {
+   "strength": {
+    "label": "strength",
+    "default": 12.0,
+    "min": 1.0,
+    "max": 1000.0,
+    "step": 1.0,
+    "scale": "log"
+   },
+   "radius": {
+    "label": "radius",
+    "default": 3.0,
+    "min": 0.0,
+    "max": 8.0,
+    "step": 1.0
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "rings",
+    "bars",
+    "noise",
+    "moving"
+   ],
+   "default": "rings"
+  },
+  "reference": "f_tf_tensormap",
+  "blurb": "Derives a structure tensor from any texture: at each pixel an orientation line, how strong the local gradient is, and how one-directional (coherent) it is.",
+  "controls": [
+   "`strength` scales the raw tensor terms and the trace before the display clips; raise it on smooth or coarse textures so the tensor is not all near zero.",
+   "`radius` is the box-smoothing radius (in texels); 0 turns smoothing off, and larger radii average direction over wider neighborhoods.",
+   "The input select picks the texture the tensor is computed from: rings shows geometry cleanly, bars show edges between colors, noise shows mixed directions, moving animates the edges."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "tf_tensormap.py",
+   "tf_tensormap_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_tf_tensormap.maxpat",
+   "mirrors": [
+    "tests/modules/tf_tensormap/tf_tensormap_mirror.py"
+   ]
+  },
+  "desc": "Structure tensor: raw tensor (outlet 0), packed direction/trace/coherence (outlet 1)",
+  "menu": {
+   "category": "Tensor Fields",
+   "display": "Tensormap",
+   "kinds": [
+    "tensor"
+   ],
+   "order": 600
+  }
+ },
+ "vf_advect": {
+  "id": "vf_advect",
+  "title": "f_vf_advect: fluid advection trail (NumPy mirror)",
+  "module": "f_vf_advect",
+  "class": "F",
+  "adapter": "vf_advect.py",
+  "size": 192,
+  "params": {
+   "dt": {
+    "label": "dt",
+    "default": 0.02,
+    "min": 0.0,
+    "max": 0.2,
+    "step": 0.005
+   },
+   "decay": {
+    "label": "decay",
+    "default": 0.97,
+    "min": 0.8,
+    "max": 1.05,
+    "step": 0.005
+   },
+   "injection": {
+    "label": "injection",
+    "default": 0.02,
+    "min": 0.0,
+    "max": 0.2,
+    "step": 0.005
+   },
+   "gain": {
+    "label": "gain",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 4.0,
+    "step": 0.05
+   },
+   "mix": {
+    "label": "mix",
+    "default": 100.0,
+    "min": 0.0,
+    "max": 100.0,
+    "step": 1.0
+   },
+   "trail": {
+    "label": "trail",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 9.0,
+    "step": 0.1
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "composite",
+     "advected",
+     "gradient"
+    ],
+    "default": "composite"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "moving",
+    "bars",
+    "rings",
+    "noise",
+    "gradient"
+   ],
+   "default": "moving",
+   "second": {
+    "kind": "vecfield",
+    "default": "swirl"
+   }
+  },
+  "buttons": [
+   {
+    "id": "clear",
+    "label": "Clear"
+   }
+  ],
+  "reference": "f_vf_advect",
+  "blurb": "Fluid-style advection: the source is washed backward along a vector field frame by frame, leaving spreading trails.",
+  "controls": [
+   "`Input source` picks the texture carried by the flow (a moving image at the start).",
+   "`Second input` picks the vector field the flow follows (a swirl at the start).",
+   "`dt` is the displacement step per frame (in texture units, 0 to 0.2 \u2014 the Max dials top out lower but the mirror accepts this range): larger values move the flow faster.",
+   "`decay` sets frame retention: below 1 the trails fade, near 1 they persist, above 1 they amplify.",
+   "`injection` is how much source bleeds into the flow each frame.",
+   "`gain` scales the accumulated flow before the wet/dry blend.",
+   "`mix` is the wet/dry crossfade between the raw source and the advected flow.",
+   "`trail` multiplies how long the fade takes (stretches the same decay over more frames; 0 is the classic loop).",
+   "`view` shows the composite output, the advected result before the mix, or the flow-field gradient.",
+   "Clear resets the feedback state to black."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_advect.py",
+   "vf_advect_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_advect.maxpat",
+   "mirrors": [
+    "tests/modules/vf_advect/vf_advect_mirror.py"
+   ]
+  },
+  "desc": "Temporal fluid advection via f_vecfield -- accumulates flow across frames; decay >1.0 is excitable",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Advect",
+   "kinds": [
+    "vec"
+   ],
+   "order": 500
+  }
+ },
+ "vf_ch": {
+  "id": "vf_ch",
+  "title": "f_vf_ch: Cahn-Hilliard phase blend (NumPy mirror)",
+  "module": "f_vf_ch",
+  "class": "S",
+  "adapter": "vf_ch.py",
+  "size": 256,
+  "params": {
+   "coarsen": {
+    "label": "coarsen",
+    "default": 0.3,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "inject": {
+    "label": "inject",
+    "default": 0.3,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "dt": {
+    "label": "advection",
+    "default": 0.01,
+    "min": 0.0,
+    "max": 0.05,
+    "step": 0.005
+   },
+   "iface": {
+    "label": "edge width",
+    "default": 4.0,
+    "min": 1.5,
+    "max": 12.0,
+    "step": 0.1
+   },
+   "mix": {
+    "label": "mix",
+    "default": 50.0,
+    "min": 0.0,
+    "max": 100.0,
+    "step": 1.0
+   },
+   "pull": {
+    "label": "balance",
+    "default": 0.3,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "fill": {
+    "label": "fill",
+    "default": 0.0,
+    "min": -0.6,
+    "max": 0.6,
+    "step": 0.05
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "phase",
+     "velocity"
+    ],
+    "default": "phase"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "vecfield",
+   "sources": [
+    "swirl",
+    "moving",
+    "shear",
+    "uniform",
+    "curlnoise"
+   ],
+   "default": "moving",
+   "second": {
+    "kind": "image",
+    "default": "moving"
+   }
+  },
+  "reseed": true,
+  "note": "f_vf_ch",
+  "blurb": "A Cahn-Hilliard phase field decides pixel by pixel which of two flows shows. The phases bead into droplets, coalesce, and keep a crisp boundary instead of smearing; bright parts of the image deposit one phase.",
+  "controls": [
+   "`coarsen` is how fast the phases pull together into bigger blobs (mobility, cubic in the dial); 0 means the pattern is only carried, never re-formed.",
+   "`inject` is how strongly bright parts of the second input deposit phase B (rate cubic in the dial).",
+   "`advection` is how far the pattern is carried by the blended flow each frame; 0 freezes it in place.",
+   "`edge width` sets the width of the boundary between the phases, in solver texels: small is crisp, large is a soft blend zone.",
+   "`mix` biases which flow the picture moves like: 0 everything moves like phase A, 100 like phase B, 50 the phase field decides.",
+   "`balance` relaxes the overall amount of phase B toward `fill`, mostly visible over long runs with a held-on source; 0 turns it off.",
+   "`fill` is the mean phase at reset and the balance point: negative is mostly phase A, positive mostly phase B.",
+   "`view` shows the phase pattern (dark one phase, light the other) or the blended velocity as color by direction, value by speed.",
+   "The input select picks velocity phase A (swirl, shear, uniform, curl noise, or a moving swirl); the paired second input is the image that injects phase B.",
+   "Reseed starts again from new noise: the pattern begins faint and separates into droplets over the first dozen or so frames."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "dft_mirror.py",
+   "fluid_mirror.py",
+   "gpu_sim.py",
+   "paths.py",
+   "sources.py",
+   "vf_ch.py",
+   "vf_ch_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_ch.maxpat",
+   "mirrors": [
+    "tests/modules/vf_ch/vf_ch_mirror.py"
+   ]
+  },
+  "desc": "Blends two velocity vecfields (two Fluids) via a Cahn-Hilliard phase field; blended vecfield and phase out",
+  "menu": {
+   "category": "PDE",
+   "display": "Cahn-Hilliard",
+   "kinds": [
+    "vec"
+   ],
+   "order": 100
+  }
+ },
+ "vf_erode": {
+  "id": "vf_erode",
+  "title": "f_vf_erode: water-ink erosion (NumPy mirror)",
+  "module": "f_vf_erode",
+  "class": "S",
+  "adapter": "vf_erode.py",
+  "size": 128,
+  "params": {
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "ink",
+     "thickness"
+    ],
+    "default": "ink"
+   },
+   "flow": {
+    "label": "flow",
+    "default": 0.4,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "lift": {
+    "label": "lift",
+    "default": 0.7,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "settle": {
+    "label": "settle",
+    "default": 0.19,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "flood": {
+    "label": "flood",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 4.0,
+    "step": 0.05
+   },
+   "feed": {
+    "label": "feed",
+    "default": 0.05,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "fade": {
+    "label": "fade",
+    "default": 0.02,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "steps": {
+    "label": "steps per frame",
+    "default": 2,
+    "min": 1,
+    "max": 6,
+    "step": 1
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "vecfield",
+   "sources": [
+    "swirl",
+    "shear",
+    "uniform",
+    "curlnoise",
+    "moving"
+   ],
+   "default": "swirl",
+   "second": {
+    "kind": "image",
+    "default": "rings"
+   }
+  },
+  "reseed": true,
+  "buttons": [
+   {
+    "id": "strike",
+    "label": "Strike"
+   }
+  ],
+  "reference": "f_vf_erode",
+  "blurb": "A water-and-pigment solver: the picture is wet onto the paper, a flow field pushes the water, and ink pools in the lows and drains from the highs.",
+  "controls": [
+   "`view` switches between the ink composite (outlet 0) and the thickness of the pigment on the paper (outlet 1).",
+   "`flow` runs the water downhill; on the flat frame it mainly shapes how far the wash spreads.",
+   "`lift` is how readily running water picks pigment off the paper (a square curve, 0.7 means the old 0.9 rate).",
+   "`settle` is how readily slow water puts pigment back down (a cubic curve), so less ink is carried far.",
+   "`flood` is the water depth a wetting adds; Strike re-wets with this much water.",
+   "`feed` keeps re-depositing the picture each step, so an animated second input continuously repaints; 0 is the wet-once wash.",
+   "`fade` returns pooled ink above what the picture holds toward the picture (only acts while feed is above 0).",
+   "`steps per frame` runs several solver steps per displayed frame; the wash dries in a few hundred steps, so this speeds it up.",
+   "The first input selects the flow field that pushes the water; the second is the picture being washed. Reseed re-wets.",
+   "Strike re-wets the current picture: fresh water, the paper pigment replaced."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "sources.py",
+   "vf_erode.py",
+   "vf_erode_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_erode.maxpat",
+   "mirrors": [
+    "tests/modules/vf_erode/vf_erode_mirror.py"
+   ]
+  },
+  "desc": "Ink that pools like a wash: a terrain and a vecfield steer water that lifts and drops a picture's pigment",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Erode",
+   "kinds": [],
+   "order": 303
+  }
+ },
+ "vf_glow": {
+  "id": "vf_glow",
+  "title": "f_vf_glow: field-aligned glow (NumPy mirror)",
+  "module": "f_vf_glow",
+  "class": "P",
+  "adapter": "vf_glow.py",
+  "size": 256,
+  "params": {
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "composite",
+     "glow"
+    ],
+    "default": "composite"
+   },
+   "radius": {
+    "label": "radius",
+    "default": 0.04,
+    "min": 0.0,
+    "max": 0.2,
+    "step": 0.001
+   },
+   "falloff": {
+    "label": "falloff",
+    "default": 0.002,
+    "min": 0.0,
+    "max": 0.05,
+    "step": 0.0005
+   },
+   "gain": {
+    "label": "gain",
+    "default": 0.8,
+    "min": 0.0,
+    "max": 1.5,
+    "step": 0.01
+   },
+   "mix": {
+    "label": "mix",
+    "default": 80.0,
+    "min": 0.0,
+    "max": 100.0,
+    "step": 1.0
+   },
+   "color_mix": {
+    "label": "color mix",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "direction": {
+    "label": "direction",
+    "type": "choice",
+    "options": [
+     "bidir",
+     "forward",
+     "backward"
+    ],
+    "default": "bidir"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings"
+   ],
+   "default": "bars",
+   "second": {
+    "kind": "vecfield",
+    "default": "swirl"
+   }
+  },
+  "reference": "f_vf_glow",
+  "blurb": "Averages the source along the local vecfield direction with Gaussian weights: an anisotropic glow that turns with the field instead of radiating evenly.",
+  "controls": [
+   "`view` shows the composite (source plus glow mixed in) or the isolated glow layer alone.",
+   "`radius` is the UV step per accumulation step at full field strength; higher spreads the glow further before it blurs into streaks.",
+   "`falloff` is the Gaussian weight coefficient across the 48 accumulation steps; higher tightens the glow, 0 makes all steps equal.",
+   "`gain` scales the glow into the composite.",
+   "`mix` crossfades the composite from the plain source toward the source plus glow; 0 shows no glow.",
+   "`color mix` blends the glow from full color toward a neutral white (luma) glow.",
+   "`direction` picks bidirectional accumulation, forward only (trail), or backward only (lead) along the field.",
+   "The input select picks the source image; the field arriving on the second input shapes where the glow spreads."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_glow.py",
+   "vf_glow_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_glow.maxpat",
+   "mirrors": [
+    "tests/modules/vf_glow/vf_glow_mirror.py"
+   ]
+  },
+  "desc": "Bloom along a vecfield's local direction -- halos, trails, feathered edges; composite / glow-layer outlets",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Glow",
+   "kinds": [
+    "vec"
+   ],
+   "order": 503
+  }
+ },
+ "vf_lbm": {
+  "id": "vf_lbm",
+  "title": "f_vf_lbm: Lattice Boltzmann wake (NumPy mirror)",
+  "module": "f_vf_lbm",
+  "class": "S",
+  "adapter": "vf_lbm.py",
+  "size": 256,
+  "params": {
+   "visc": {
+    "label": "viscosity",
+    "default": 1.97,
+    "min": 1.0,
+    "max": 1.98,
+    "step": 0.01
+   },
+   "wind": {
+    "label": "wind",
+    "default": 0.08,
+    "min": 0.02,
+    "max": 0.1,
+    "step": 0.005
+   },
+   "tilt": {
+    "label": "tilt",
+    "default": 0.0,
+    "min": -30.0,
+    "max": 30.0,
+    "step": 1.0
+   },
+   "gain": {
+    "label": "gain",
+    "default": 3.0,
+    "min": 0.5,
+    "max": 8.0,
+    "step": 0.1
+   },
+   "radius": {
+    "label": "obstacle size",
+    "default": 0.12,
+    "min": 0.03,
+    "max": 0.25,
+    "step": 0.01
+   },
+   "steps": {
+    "label": "steps per frame",
+    "default": 2,
+    "min": 1,
+    "max": 4,
+    "step": 1
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "encode",
+     "macro"
+    ],
+    "default": "encode"
+   }
+  },
+  "fixed": {
+   "obstacle_x": 0.3
+  },
+  "inputs": null,
+  "reseed": true,
+  "buttons": [
+   {
+    "id": "strike",
+    "label": "Reset flow"
+   }
+  ],
+  "reference": "f_vf_lbm",
+  "blurb": "A lattice Boltzmann channel flow that blows around a round obstacle and sheds a K\u00e1rm\u00e1n vortex street.",
+  "controls": [
+   "`viscosity` sets the BGK relaxation rate (low = thick and smooth, high = thin and nearly turbulent; the top is the stability limit).",
+   "`wind` is the inflow speed in lattice units; slow to start, sheds best around 0.08.",
+   "`tilt` angles the inflow in degrees (positive toward the top); it sweeps in from the left over time.",
+   "`gain` scales the displayed velocity before the 0.5-centered encode.",
+   "`obstacle size` sets the radius of the disc mask on the solver lattice.",
+   "`steps per frame` runs several solver steps per displayed frame, since the wake is slow to develop (shedding needs roughly 10k solver steps).",
+   "`view` switches between the FR-008 velocity encode and a plain RG macro-velocity view.",
+   "Reset flow restarts the state from the seeded inflow equilibrium."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "vf_lbm.py",
+   "vf_lbm_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_lbm.maxpat",
+   "mirrors": [
+    "tests/modules/vf_lbm/vf_lbm_mirror.py"
+   ]
+  },
+  "desc": "Lattice Boltzmann channel flow around a mask-shaped obstacle; velocity vecfield out",
+  "menu": {
+   "category": "PDE",
+   "display": "Lattice Boltzmann",
+   "kinds": [
+    "vec"
+   ],
+   "order": 104
+  }
+ },
+ "vf_lk": {
+  "id": "vf_lk",
+  "title": "f_vf_lk: Lucas-Kanade optical flow (NumPy mirror)",
+  "module": "f_vf_lk",
+  "class": "F",
+  "adapter": "vf_lk.py",
+  "size": 192,
+  "params": {
+   "gain": {
+    "label": "gain",
+    "default": 1.0,
+    "min": -10.0,
+    "max": 10.0,
+    "step": 0.1
+   },
+   "scale": {
+    "label": "scale",
+    "default": 0.004,
+    "min": 0.0,
+    "max": 0.05,
+    "step": 0.001
+   },
+   "mask_hi": {
+    "label": "mask hi",
+    "default": 0.03,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "decay": {
+    "label": "decay",
+    "default": 0.9,
+    "min": 0.0,
+    "max": 1.5,
+    "step": 0.01
+   },
+   "injection": {
+    "label": "injection",
+    "default": 0.3,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "reach": {
+    "label": "reach",
+    "default": 0.01,
+    "min": 0.0,
+    "max": 0.1,
+    "step": 0.001
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "accumulated",
+     "fresh confidence",
+     "luma"
+    ],
+    "default": "accumulated"
+   },
+   "view_gain": {
+    "label": "view gain",
+    "default": 2.0,
+    "min": 0.5,
+    "max": 8.0,
+    "step": 0.1
+   }
+  },
+  "fixed": {
+   "mask_lo": 0.0
+  },
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "moving",
+    "bars",
+    "rings",
+    "noise",
+    "gradient"
+   ],
+   "default": "moving"
+  },
+  "reference": "f_vf_lk",
+  "blurb": "Lucas-Kanade optical flow: estimates per-pixel motion between frames from local gradients, reports a confidence, and fills aperture-problem gaps along the ambiguous axis.",
+  "controls": [
+   "`gain` scales the flow vectors; negative inverts the direction.",
+   "`scale` is the central-difference step for the spatial gradients.",
+   "`mask hi` sets the high edge of the confidence gate: determinant at or above it passes at full strength, near-zero determinant reads as no-flow.",
+   "`decay` is how much of last frame's accumulated field persists.",
+   "`injection` is how strongly each frame's fresh solve blends into the accumulator.",
+   "`reach` is the tap spacing of the directional fill along low-confidence stripes; 0 turns it off.",
+   "`view` picks the display: the accumulated vecfield, the raw determinant confidence, or the source luma.",
+   "`view gain` brightens the flow display only; the field itself is untouched.",
+   "The input select picks the source texture the flow is computed from; `moving` (a drifting disc and bar) is the source with real motion."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_lk.py",
+   "vf_lk_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_lk.maxpat",
+   "mirrors": [
+    "tests/modules/vf_lk/vf_lk_mirror.py"
+   ]
+  },
+  "desc": "Lucas-Kanade optical flow from source motion -- confidence-gated, with aperture-problem fill; two outlets",
+  "menu": {
+   "category": "\u2207 Fields",
+   "display": "Lucas Kanade",
+   "kinds": [
+    "vec"
+   ],
+   "order": 401
+  }
+ },
+ "vf_potential": {
+  "id": "vf_potential",
+  "title": "f_vf_potential: potential field integrator (NumPy mirror)",
+  "module": "f_vf_potential",
+  "class": "F",
+  "adapter": "vf_potential.py",
+  "size": 256,
+  "params": {
+   "dt": {
+    "label": "dt",
+    "default": 0.035,
+    "min": 0.001,
+    "max": 0.05,
+    "step": 0.001
+   },
+   "decay": {
+    "label": "decay",
+    "default": 0.98,
+    "min": 0.8,
+    "max": 1.0,
+    "step": 0.005
+   },
+   "strength": {
+    "label": "strength",
+    "default": 1.2,
+    "min": 0.3,
+    "max": 1.6,
+    "step": 0.01
+   },
+   "src_color": {
+    "label": "tint",
+    "default": 0.8,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "vecfield",
+   "sources": [
+    "moving",
+    "swirl",
+    "curlnoise",
+    "shear",
+    "uniform"
+   ],
+   "default": "moving",
+   "second": {
+    "kind": "image",
+    "default": "noise"
+   }
+  },
+  "reference": "f_vf_potential",
+  "blurb": "Accumulates a vecfield's strength over time with ping-pong feedback, drawing bright trails and isolines wherever the field has been strong, ready to feed f_weave's scalar inlet.",
+  "controls": [
+   "`dt` is the accumulation step per frame: larger tracks the field faster.",
+   "`decay` fades the accumulated memory each frame: lower fades faster, higher remembers longer.",
+   "`strength` scales the output and is part of the feedback loop, so above 1 the potential runs up to its clamp.",
+   "`tint` mixes the color input into the output instead of plain white (a dark red tint shortens the trail, since the feedback reads the red channel).",
+   "Input select picks the vecfield being integrated (the color input is a second, separate source)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_potential.py",
+   "vf_potential_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_potential.maxpat",
+   "mirrors": [
+    "tests/modules/vf_potential/vf_potential_mirror.py"
+   ]
+  },
+  "desc": "Scalar potential-field integrator -- accumulates vecfield magnitude over time; feeds f_weave's scalar inlets",
+  "menu": {
+   "category": "Adapters",
+   "display": "Potential",
+   "kinds": [
+    "vec"
+   ],
+   "order": 803
+  }
+ },
+ "vf_repulse": {
+  "id": "vf_repulse",
+  "title": "f_vf_repulse: texture repulsion field (NumPy mirror)",
+  "module": "f_vf_repulse",
+  "class": "P",
+  "adapter": "vf_repulse.py",
+  "size": 256,
+  "params": {
+   "gain": {
+    "label": "gain",
+    "default": 4.0,
+    "min": -10.0,
+    "max": 10.0,
+    "step": 0.1
+   },
+   "reach": {
+    "label": "reach",
+    "default": 0.1,
+    "min": 0.0,
+    "max": 0.5,
+    "step": 0.01
+   },
+   "threshold": {
+    "label": "threshold",
+    "default": 0.3,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "cancel",
+     "max",
+     "abs add",
+     "turbulent"
+    ],
+    "default": "cancel"
+   },
+   "disp": {
+    "label": "disp gain",
+    "default": 1.0,
+    "min": 0.2,
+    "max": 4.0,
+    "step": 0.1
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "vec",
+     "magnitude"
+    ],
+    "default": "vec"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings"
+   ],
+   "default": "bars"
+  },
+  "reference": "f_vf_repulse",
+  "blurb": "Turns any texture into a repulsion vector field: 16 ring samples per pixel push away from bright regions. Choice of four accumulation modes.",
+  "controls": [
+   "`gain` scales the field magnitude; negative values attract instead of repel.",
+   "`reach` is the ring sample radius in normalized UV; larger rings push from farther away.",
+   "`threshold` sets the luma level above which a region repels; negative values repel from dark regions.",
+   "`mode` picks how the sixteen samples combine: cancel (opposing pushes neutralize), max (strongest sample wins), abs add (magnitudes reinforce), turbulent (curl injected in stagnation zones).",
+   "`view` picks the display: hue-arrows (vec) or field strength as gray.",
+   "`disp gain` scales the arrow display only (both the vec and the magnitude views), not the field math.",
+   "The source select switches between color bars (color) and rings (geometry)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_repulse.py",
+   "vf_repulse_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_repulse.maxpat",
+   "mirrors": [
+    "tests/modules/vf_repulse/vf_repulse_mirror.py"
+   ]
+  },
+  "desc": "Texture-driven repulsion vecfield -- 16-sample ring accumulation, luma threshold, four accumulation modes",
+  "menu": {
+   "category": "\u2207 Fields",
+   "display": "Repulse",
+   "kinds": [
+    "vec"
+   ],
+   "order": 402
+  }
+ },
+ "vf_resonate": {
+  "id": "vf_resonate",
+  "title": "f_vf_resonate: vector-field resonance (NumPy mirror)",
+  "module": "f_vf_resonate",
+  "class": "P",
+  "adapter": "vf_resonate.py",
+  "size": 128,
+  "params": {
+   "kernel": {
+    "label": "kernel",
+    "type": "choice",
+    "options": [
+     "resonant",
+     "comb"
+    ],
+    "default": "resonant"
+   },
+   "walk": {
+    "label": "walk",
+    "type": "choice",
+    "options": [
+     "straight",
+     "streamline"
+    ],
+    "default": "straight"
+   },
+   "radius": {
+    "label": "radius",
+    "default": 0.25,
+    "min": 0.05,
+    "max": 0.3,
+    "step": 0.005
+   },
+   "taps": {
+    "label": "taps",
+    "default": 16,
+    "min": 4,
+    "max": 24,
+    "step": 1
+   },
+   "freq": {
+    "label": "freq",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 12.0,
+    "step": 0.1
+   },
+   "decay": {
+    "label": "decay",
+    "default": 2.0,
+    "min": 0.0,
+    "max": 6.0,
+    "step": 0.05
+   },
+   "color": {
+    "label": "color",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings"
+   ],
+   "default": "rings",
+   "second": {
+    "kind": "vecfield",
+    "sources": [
+     "swirl",
+     "shear",
+     "uniform",
+     "curlnoise",
+     "moving"
+    ],
+    "default": "swirl"
+   }
+  },
+  "reference": "f_vf_resonate",
+  "blurb": "Re-samples the image along a vector-field walk, weights the taps like a resonant filter, and adds the result back as a ringing layer.",
+  "controls": [
+   "`kernel` picks the tap weights: resonant (a damped cosine band across the reach) or comb (geometrically decaying echoes).",
+   "`walk` picks the tap positions: straight (one field read, taps along a line) or streamline (the field is re-read at every step, so the reach follows the flow).",
+   "`radius` sets how far the reach extends, normalized to the frame.",
+   "`taps` is the number of resamples along the reach (kept low here so the mirror stays quick).",
+   "`freq` is the oscillation of the resonant envelope, in cycles per reach (lowpass at 0; clamped below the tap count).",
+   "`decay` damps the resonant envelope toward the end of the reach.",
+   "`color` fades the layer from full color toward Rec. 709 luma.",
+   "Input select picks the test image (bars shows color, rings shows geometry); the second input is always a vector field (swirl, shear, curl noise) that steers the reach."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_resonate.py",
+   "vf_resonate_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_resonate.maxpat",
+   "mirrors": [
+    "tests/modules/vf_resonate/vf_resonate_mirror.py"
+   ]
+  },
+  "desc": "Resonant filter along a vecfield: edges shed fading ripples; composite / signed-layer outlets",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Resonate",
+   "kinds": [
+    "vec"
+   ],
+   "order": 506
+  }
+ },
+ "vf_stamp": {
+  "id": "vf_stamp",
+  "title": "f_vf_stamp: gated stamp (NumPy mirror)",
+  "module": "f_vf_stamp",
+  "class": "P",
+  "adapter": "vf_stamp.py",
+  "size": 192,
+  "params": {
+   "gate": {
+    "label": "gate",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "threshold": {
+    "label": "threshold",
+    "default": 0.05,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "softness": {
+    "label": "softness",
+    "default": 0.1,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "amount": {
+    "label": "amount",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 4.0,
+    "step": 0.05
+   },
+   "force": {
+    "label": "force",
+    "default": 1.0,
+    "min": 0.5,
+    "max": 2.0,
+    "step": 0.05
+   },
+   "rim": {
+    "label": "rim",
+    "default": 0.015,
+    "min": 0.005,
+    "max": 0.15,
+    "step": 0.001
+   },
+   "release": {
+    "label": "release frames",
+    "default": 8.0,
+    "min": 0.0,
+    "max": 120.0,
+    "step": 1.0
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "mix",
+     "ink",
+     "vec"
+    ],
+    "default": "mix"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "moving",
+    "noise"
+   ],
+   "default": "bars"
+  },
+  "reference": "f_vf_stamp",
+  "blurb": "A gated stamp: while pressed, the stamp texture's color goes out as ink and, from its own edge, a push outward (or around, as a swirl).",
+  "controls": [
+   "`gate` holds the stamp button down (the module's gate inlet; the notebook has no held press, so it is a slider). At 0 the outputs go neutral.",
+   "`threshold` sets the stamp's luma above which it covers; low, so saturated colors stamp.",
+   "`softness` widens the mask's edge in luma; it does nothing to a hard-edged stamp.",
+   "`amount` scales the ink strength.",
+   "`force` scales the push strength from the stamp's own edge.",
+   "`rim` sets the push's width around the stamp's edge, in frame widths (as texels, so coarse at small sizes); wider also reaches farther.",
+   "`release frames` sets how fast the ink and push fade when the gate drops.",
+   "`view` shows ink with a push highlight, ink alone, or the impulse vecfield.",
+   "Strike retriggers a press for one frame: a tap's release tail.",
+   "The source picker chooses the stamp texture; the moving source paints a trail while held."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_stamp.py",
+   "vf_stamp_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_stamp.maxpat",
+   "mirrors": [
+    "tests/modules/vf_stamp/vf_stamp_mirror.py"
+   ]
+  },
+  "desc": "Gated stamp: a texture and a held press give ink and an impulse vecfield (radial, swirl or masked inlet)",
+  "menu": {
+   "category": "Adapters",
+   "display": "Stamp",
+   "kinds": [
+    "vec"
+   ],
+   "order": 805
+  }
+ },
+ "vf_streak": {
+  "id": "vf_streak",
+  "title": "f_vf_streak: directional smear (NumPy mirror)",
+  "module": "f_vf_streak",
+  "class": "P",
+  "adapter": "vf_streak.py",
+  "size": 128,
+  "params": {
+   "length": {
+    "label": "length",
+    "default": 0.15,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "falloff": {
+    "label": "falloff",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.5,
+    "step": 0.01
+   },
+   "gain": {
+    "label": "gain",
+    "default": 0.6,
+    "min": 0.0,
+    "max": 1.5,
+    "step": 0.01
+   },
+   "mix": {
+    "label": "mix",
+    "default": 100.0,
+    "min": 0.0,
+    "max": 100.0,
+    "step": 1.0
+   },
+   "color_shift": {
+    "label": "color shift",
+    "default": 0.8,
+    "min": 0.0,
+    "max": 3.0,
+    "step": 0.01
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "composite",
+     "streak layer"
+    ],
+    "default": "composite"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings"
+   ],
+   "default": "rings",
+   "second": {
+    "kind": "vecfield",
+    "default": "swirl"
+   }
+  },
+  "reference": "f_vf_streak",
+  "blurb": "Smears the image along a vector field's streamlines: fast regions streak further, slow regions stay sharp, with optional chromatic separation.",
+  "controls": [
+   "`length` sets how far the trace walks along the field (UV units), so longer values smear further.",
+   "`falloff` weights later steps down: 0 is a uniform directional blur, higher is a trailing smear that fades.",
+   "`gain` scales the streak layer's brightness when it is blended into the source.",
+   "`mix` is the wet/dry crossfade toward the fully composited state (source + streak x gain).",
+   "`color shift` separates red and blue channels in opposite directions along the streak, like chromatic aberration.",
+   "`view` shows either the composite with the source or the isolated streak layer.",
+   "Input selects the image (bars or rings); the vector field second input is fixed to a swirl."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_streak.py",
+   "vf_streak_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_streak.maxpat",
+   "mirrors": [
+    "tests/modules/vf_streak/vf_streak_mirror.py"
+   ]
+  },
+  "desc": "Directional blur via f_vecfield -- accumulates along streamlines; composite / isolated streak outlets",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Streak",
+   "kinds": [
+    "vec"
+   ],
+   "order": 507
+  }
+ },
+ "vf_vortex": {
+  "id": "vf_vortex",
+  "title": "f_vf_vortex: vortex / sink field (NumPy mirror)",
+  "module": "f_vf_vortex",
+  "class": "G",
+  "adapter": "vf_vortex.py",
+  "size": 256,
+  "params": {
+   "cx": {
+    "label": "center x",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "cy": {
+    "label": "center y",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "convergence": {
+    "label": "convergence",
+    "default": 0.5,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "curl": {
+    "label": "curl",
+    "default": 0.5,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "falloff": {
+    "label": "falloff",
+    "default": 2.0,
+    "min": 0.0,
+    "max": 10.0,
+    "step": 0.1
+   },
+   "bypass": {
+    "label": "bypass",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "gain": {
+    "label": "display gain",
+    "default": 1.0,
+    "min": 0.25,
+    "max": 4.0,
+    "step": 0.05
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_vf_vortex",
+  "blurb": "A fixed-point vector field that slides between sink, spiral, pure rotation, spiral source and source.",
+  "controls": [
+   "`center x`, `center y` place the fixed point; off-center and off-screen points are valid.",
+   "`convergence` is the inward pull: positive sinks toward the center, negative spreads outward.",
+   "`curl` rotates the field: positive spins counter-clockwise, negative clockwise; combined with convergence it makes spiral sinks or spiral sources.",
+   "`falloff` is the exponential decay rate from the center: 0 gives a uniform field, higher values tighten the vortex.",
+   "`bypass` blends the field toward neutral gray (0.5, 0.5), the f_vecfield zero vector.",
+   "`display gain` brightens the color mapping of the field only (the field is untouched).",
+   "No inputs: this cell renders its own fixed-point field (the module's control inlet only)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "vf_vortex.py",
+   "vf_vortex_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_vortex.maxpat",
+   "mirrors": [
+    "tests/modules/vf_vortex/vf_vortex_mirror.py"
+   ]
+  },
+  "desc": "Single fixed-point vortex field -- convergence, curl, position, 4 mod inlets",
+  "menu": {
+   "category": "\u2207 Fields",
+   "display": "Vortex",
+   "kinds": [
+    "vec"
+   ],
+   "order": 403
+  }
+ },
+ "vf_vortex_multi": {
+  "id": "vf_vortex_multi",
+  "title": "f_vf_vortex_multi: three-site vortex field (NumPy mirror)",
+  "module": "f_vf_vortex_multi",
+  "class": "G",
+  "adapter": "vf_vortex_multi.py",
+  "size": 256,
+  "params": {
+   "s1_conv": {
+    "label": "site 1 convergence",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "s1_curl": {
+    "label": "site 1 curl",
+    "default": 0.0,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "s2_cx": {
+    "label": "site 2 x",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "s2_conv": {
+    "label": "site 2 convergence",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "s2_curl": {
+    "label": "site 2 curl",
+    "default": 0.0,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "s3_conv": {
+    "label": "site 3 convergence",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "s3_curl": {
+    "label": "site 3 curl",
+    "default": 0.0,
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "falloff": {
+    "label": "falloff",
+    "default": 2.0,
+    "min": 0.0,
+    "max": 10.0,
+    "step": 0.1
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_vf_vortex_multi",
+  "blurb": "Three independent vortex sinks sum into one vecfield: converge, spin each site, and pull them together with falloff.",
+  "controls": [
+   "`site 1 convergence` sets the inward pull of the upper-left site; site 1's position is fixed at (0.3, 0.3).",
+   "`site 1 curl` overlays rotation on site 1; negative spins the other way.",
+   "`site 2 x` slides the center site toward site 1 or site 3; overlapping sites reinforce into one bright zone.",
+   "`site 2 convergence` sets the center site's inward pull (its y is fixed at 0.5).",
+   "`site 2 curl` sets the center site's spin direction and strength.",
+   "`site 3 convergence` sets the lower-right site's inward pull (its position is fixed at (0.7, 0.7)).",
+   "`site 3 curl` sets the lower-right site's spin direction and strength.",
+   "`falloff` shrinks (high) or widens (low) every site's zone of influence."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "vf_vortex_multi.py",
+   "vf_vortex_multi_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_vortex_multi.maxpat",
+   "mirrors": [
+    "tests/modules/vf_vortex_multi/vf_vortex_multi_mirror.py"
+   ]
+  },
+  "desc": "Three-site additive vortex field -- per-site position/conv/curl, 4 global mod inlets",
+  "menu": {
+   "category": "\u2207 Fields",
+   "display": "Vortex Multi",
+   "kinds": [
+    "vec"
+   ],
+   "order": 404
+  }
+ },
+ "wavetable": {
+  "id": "wavetable",
+  "title": "f_wavetable: visual wavetable oscillator (NumPy mirror)",
+  "module": "f_wavetable",
+  "class": "G",
+  "adapter": "wavetable.py",
+  "size": 256,
+  "params": {
+   "freq": {
+    "label": "frequency",
+    "default": 6.0,
+    "min": 1.0,
+    "max": 24.0,
+    "step": 0.5
+   },
+   "position": {
+    "label": "position",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "blend": {
+    "label": "blend",
+    "default": 0.25,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "harmonics": {
+    "label": "harmonics",
+    "default": 32,
+    "min": 1,
+    "max": 64,
+    "step": 1
+   },
+   "rotation": {
+    "label": "rotation",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 90.0,
+    "step": 1.0
+   },
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "wavetable",
+     "additive"
+    ],
+    "default": "additive"
+   },
+   "polarity": {
+    "label": "polarity",
+    "type": "choice",
+    "options": [
+     "unipolar",
+     "bipolar"
+    ],
+    "default": "unipolar"
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_wavetable",
+  "blurb": "A visual oscillator: scans a wavetable of wave shapes across the screen, with phase modulation, pulse-width warp and additive synthesis modes.",
+  "controls": [
+   "`frequency` sets how many wave cycles span the screen width.",
+   "`position` scans along the table's frames (sine, triangle, saw, pulse; harmonic profiles in additive mode); it also drifts slowly on its own.",
+   "`blend` crossfades between the table and a reversed copy of it, so the frame order reverses across the scan.",
+   "`harmonics` (additive mode) sets how many sine partials are summed.",
+   "`rotation` rotates the phase gradient across the screen.",
+   "`mode` picks between the wavetable read and additive sine summation.",
+   "`polarity` remaps the output to 0.5 + 0.5 v (bipolar)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "viz.py",
+   "wavetable.py",
+   "wavetable_mirror.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_wavetable.maxpat",
+   "mirrors": [
+    "tests/modules/wavetable/wavetable_mirror.py"
+   ]
+  },
+  "desc": "Texture-table waveform generator: scan, blend, additive, FM/PM/PWM; Accumulate: per-pixel phase",
+  "menu": {
+   "category": "Patterns",
+   "display": "Wavetable",
+   "kinds": [],
+   "order": 8
+  }
+ },
+ "wc": {
+  "id": "wc",
+  "title": "f_wc: form-constant web (NumPy mirror)",
+  "module": "f_wc",
+  "class": "S",
+  "adapter": "wc.py",
+  "size": 128,
+  "params": {
+   "depth": {
+    "label": "depth",
+    "default": 0.6,
+    "min": 0.0,
+    "max": 1.5,
+    "step": 0.05
+   },
+   "period": {
+    "label": "period",
+    "default": 147.0,
+    "min": 30.0,
+    "max": 600.0,
+    "step": 1.0
+   },
+   "grain": {
+    "label": "grain",
+    "default": 1.0,
+    "min": 0.5,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "gain": {
+    "label": "pulse gain",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.01
+   },
+   "mix": {
+    "label": "pulse mix",
+    "default": 0.5,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "steps": {
+    "label": "steps per frame",
+    "default": 2,
+    "min": 1,
+    "max": 4,
+    "step": 1
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "retinal",
+     "unwrapped"
+    ],
+    "default": "retinal"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "rings"
+  },
+  "reseed": true,
+  "note": "f_wc",
+  "reference": "f_wc",
+  "blurb": "A Wilson-Cowan excitatory/inhibitory solver shown through a log-polar retinal map: the silky form-constant web of tunnels, spirals and honeycombs, kept alive by a square-wave pulse.",
+  "controls": [
+   "`depth` is the pulse depth, the excitability added to the excitatory field each half-period; 0.6 is the source, higher kills the web, 0 fades it out.",
+   "`period` is the pulse's square-wave period in frames; shorter pulses drive harder, longer ones breathe slower.",
+   "`grain` spaces the blur taps: under 1 finer wormier stripes, over 1 bigger softer cells (over 1.5 a moire, kept on purpose).",
+   "`pulse gain` scales the input image's brightness before it becomes the pulse (no effect at mix 0).",
+   "`pulse mix` blends the input image's luma with the internal square wave: 0 internal wave only, 1 image only.",
+   "`steps per frame` runs several solver steps per displayed frame so the web forms and evolves sooner.",
+   "`view` switches between the retinal log-polar map and the unwrapped cortical grid (periodic, for wrapping downstream).",
+   "Input: the image's luma is the external pulse. Rings are the natural starting image; the web grows out of its bright bands.",
+   "Reseed starts from fresh noise; reset is slow on purpose, the pattern takes hundreds of frames to form."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "sources.py",
+   "viz.py",
+   "wc.py",
+   "wc_parity_mirror.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_wc.maxpat",
+   "mirrors": [
+    "tests/modules/wc/wc_parity_mirror.py"
+   ]
+  },
+  "desc": "Wilson-Cowan form-constant generator: fixed 1024\u00b2 solver, retinal map; a texture pulses it",
+  "menu": {
+   "category": "PDE",
+   "display": "Wilson-Cowan",
+   "kinds": [],
+   "order": 107
+  }
+ }
+}

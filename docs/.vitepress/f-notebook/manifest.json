@@ -1,0 +1,1811 @@
+[
+ {
+  "title": "CV → Trigger Module Inventory",
+  "summary": "Catalog what exists on-system for converting continuous audio signals (CV) into discrete routing commands. Goal: design the matrix message protocol around what these modules naturally output, not the other way around.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "CV_TRIGGER_INVENTORY",
+  "path": "ideas/CV_TRIGGER_INVENTORY.md"
+ },
+ {
+  "title": "Ideas Index",
+  "summary": "Maintenance note: this index isn't auto-generated. When you add, retire, or substantially move a file in ideas/, update its entry here too.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "INDEX",
+  "path": "ideas/INDEX.md"
+ },
+ {
+  "title": "Audio-inspired ideas that act on images",
+  "summary": "Audio ideas map onto images along four axes: time (each pixel is a signal sampled once per frame), space (a row, or a line along a vecfield, is a signal; spatial frequency is pitch), value (luma is amplitude) and analysis (audio descriptors computed on textures).",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Nothing here was built or tried in Max.",
+  "kind": "ideas",
+  "slug": "audio_inspired_visual",
+  "path": "ideas/audio_inspired_visual.md"
+ },
+ {
+  "title": "Axes of investigation: a lens for finding new things to explore",
+  "summary": "Three poles, not two: a derived structure is neither written by hand nor self-made.",
+  "status_emoji": "🔵",
+  "status_text": "🔵 framing note. Nothing is decided, built or tried in Max.",
+  "kind": "ideas",
+  "slug": "axes_of_investigation",
+  "path": "ideas/axes_of_investigation.md"
+ },
+ {
+  "title": "Idea: build_patcher.py schema gaps — downstream-target params, panel_toggle",
+  "summary": "Surfaced while regenerating f_lens.maxpat from .specify/f_lens/definition.py during the v2 ghost-images build. A structural diff between the live shipped patcher and the regenerated output showed the regeneration would have silently dropped two real, working UI features — not because anything...",
+  "status_emoji": "",
+  "status_text": "Mostly DONE 2026-07-15 (same day) — see Resolution below. Kept as a record of the original problem and one still-open piece. Addendum 2026-09-29 (bottom) adds four more gaps (3–6) hit by f_vf_fluid, none started.",
+  "kind": "ideas",
+  "slug": "build_patcher_schema_gaps",
+  "path": "ideas/build_patcher_schema_gaps.md"
+ },
+ {
+  "title": "ceyron_simulation_scripts_notes",
+  "summary": "",
+  "status_emoji": "",
+  "status_text": "first-pass notes, read but not yet discussed against > production code in detail (no scratch patches, no architecture > decisions made). Flagging what's worth a real session.",
+  "kind": "ideas",
+  "slug": "ceyron_simulation_scripts_notes",
+  "path": "ideas/ceyron_simulation_scripts_notes.md"
+ },
+ {
+  "title": "Circular Screen — Ideas & Research",
+  "summary": "The circular screen (6' or 8' diameter projection surface) is a first-class design constraint for the f package — not just a display target but a formal and mathematical starting point. The governing idea: circles are the domain, not an approximation of something else.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "circular_screen",
+  "path": "ideas/circular_screen.md"
+ },
+ {
+  "title": "f_cores: what comes next (five steps, captured 2026-11-29)",
+  "summary": "f_cores (a shared reader that marks the swirl centers, called defects in physics, of a signed 2D field) is built, benched on the GPU and looked at live by Matt:",
+  "status_emoji": "⚪",
+  "status_text": "⚪ planned, nothing started. Captured by Claude (offline) on 2026-11-29 from a conversation with Matt, right after f_cores was committed (ba67aa4, built 6bcc797). Matt chose to capture all five for the next session; he has not picked an orde",
+  "kind": "ideas",
+  "slug": "cores_next_steps",
+  "path": "ideas/cores_next_steps.md"
+ },
+ {
+  "title": "Cross-synthesis: audio's two-signal tools applied to two textures",
+  "summary": "Cross-synthesis means one signal supplies a property and the other supplies the material. In audio the property is a spectral envelope or a phase, the material is a carrier. Here both are textures, and \"spectrum\" has two possible meanings that this note keeps apart:",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. An ideas note, not a spec. Nothing here was built, run or measured.",
+  "kind": "ideas",
+  "slug": "cross_synthesis",
+  "path": "ideas/cross_synthesis.md"
+ },
+ {
+  "title": "Discrete-item module family: design framework",
+  "summary": "Captured 2026-06-27. Emerged from comparative analysis of f_grain, f_masonry, f_weave.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "discrete_item_family",
+  "path": "ideas/discrete_item_family.md"
+ },
+ {
+  "title": "f_droste singularity region — emergent visual behavior",
+  "summary": "During f_stipple e2e testing, observed a persistent shadow shape in the center of droste output when stipple is used as source. The shape is stable, always present, and changes character depending on the source texture fed into droste.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "droste_singularity",
+  "path": "ideas/droste_singularity.md"
+ },
+ {
+  "title": "Dry/wet/gain reframe + \"novel field only\" outlet heuristic",
+  "summary": "Matt raised four related questions about modules that take a texture + vecfield inlet and currently produce composite/isolated outlet pairs (f_vf_glow, f_vf_chroma, f_vf_prism, f_vf_streak, f_caustic, plus the differently-shaped f_mobius/f_droste/f_lens/ f_vf_warp):",
+  "status_emoji": "",
+  "status_text": "Captured 2026-07-11, discussion only — no pilot module chosen yet, nothing implemented. Deliberately stopped before picking a target so the discovery itself didn't get lost waiting on a pilot decision.",
+  "kind": "ideas",
+  "slug": "dry_wet_gain_and_novel_field_outlet",
+  "path": "ideas/dry_wet_gain_and_novel_field_outlet.md"
+ },
+ {
+  "title": "DSP-less control modules: audio-tool ideas without the audio engine",
+  "summary": "The vector subsystem (patchers/vector/, read offline 2026-11-24) is the opposite case: audio-rate XY signals, DSP by design, and a 192 kHz interface recommended. Control modules built here stay DSP-less and can still drive its parameters by message.",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Nothing here was built or tried in Max.",
+  "kind": "ideas",
+  "slug": "dspless_control_modules",
+  "path": "ideas/dspless_control_modules.md"
+ },
+ {
+  "title": "Entrainment — Research Territory & Design Brief",
+  "summary": "Mapping the space of light/frequency-based altered state induction: historical lineages, mechanisms, measured neural correlates, and design implications for f patchers and presentation contexts.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "entrainment",
+  "path": "ideas/entrainment.md"
+ },
+ {
+  "title": "f_a_breath_phase — respiratory phase/character input utility",
+  "summary": "An input utility that reads the wearer's breathing pattern from some external sensor and uses it to modulate the phase of a generator's internal cycle — sitting upstream of GL modules the way f_vf_fieldmap sits upstream of vecfield consumers. Not a vecfield producer itself; more like a...",
+  "status_emoji": "",
+  "status_text": "idea only, not specced, not scheduled. Captured from a pure ideation session (2026-07-12) that explicitly had no clear next step. Renamed from f_breath_phase on 2026-07-27 when the f_a audio-module prefix was established. Tier names and int",
+  "kind": "ideas",
+  "slug": "f_a_breath_phase",
+  "path": "ideas/f_a_breath_phase.md"
+ },
+ {
+  "title": "Idea: a build process for f_a (audio) modules",
+  "summary": "Both f_a_purr and f_a_ripple have reached the same open question in their plan.mds: Phase 4 (production build) has \"no definition.py equivalent... for f_a modules yet.\" Surfaced explicitly while deciding what \"finishable\" means for f_a_ripple — worth scoping the question once, here, rather than...",
+  "status_emoji": "",
+  "status_text": "Scoped, not started. Follow-up project, not blocking f_a_ripple or f_a_purr.",
+  "kind": "ideas",
+  "slug": "f_a_build_process",
+  "path": "ideas/f_a_build_process.md"
+ },
+ {
+  "title": "f_a_purr — Parametric Purr Synthesis Engine",
+  "summary": "A fully parametric cat-purr audio engine. Not sample playback, not looping — a synthesis model built from purr acoustics, producing a purr that never repeats and evolves across three timescales.",
+  "status_emoji": "",
+  "status_text": "Layers 0–2, 4 + resonator built and verified in scratch. Q1, Q3 (partial), Q5 resolved; Q2, Q4, Q6, Q7 open.",
+  "kind": "ideas",
+  "slug": "f_a_purr",
+  "path": "ideas/f_a_purr.md"
+ },
+ {
+  "title": "f_a_purr — realism research",
+  "summary": "Agrees with tasks.md T032 (inhale/exhale deltas: literature disagrees), T033 (no chest/tract resonance numbers published) and T034 (no purr-specific synthesis model exists). New: actual measured magnitudes for breath timing, a flow-reversal amplitude account, and the voice-synthesis literature...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 research note supporting ideas/f_a_purr.md; nothing here is verified by ear (2026-11-28, Claude, offline, from the note's own header).",
+  "kind": "ideas",
+  "slug": "f_a_purr_realism_research",
+  "path": "ideas/f_a_purr_realism_research.md"
+ },
+ {
+  "title": "f_a_spectral_ripple — Cross-Frequency De-Correlating Modulation",
+  "summary": "A Max generator for the cross-frequency de-correlating stimulus modulation described in Yukhnovich et al. (2025) — a broadband harmonic carrier with a dynamic spectral ripple applied to one octave band, where the ripple's spectral modulation rate itself varies sinusoidally over time, so that no...",
+  "status_emoji": "",
+  "status_text": "Phase 2 (scratch verification) complete. T1–T7 all passed — see scratch-test log. T7b (PM in pfft~) and T8 (cross-frequency correlation check) not started. Paper, data deposit, and full MATLAB stimulus code all read; five paper-vs-code disc",
+  "kind": "ideas",
+  "slug": "f_a_spectral_ripple",
+  "path": "ideas/f_a_spectral_ripple.md"
+ },
+ {
+  "title": "f_adapt — temporal adaptation, novelty and band-pass for plain textures (working name)",
+  "summary": "Per-pixel temporal memory on any texture, with the difference from memory as the usable output: static structure fades, change pops. The webgpgpu vision/ pages (2024 WebGL2 tests plus the Vision_00x series) build a small family of these. They share one core (an exponential memory) and differ in...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Drafted 2026-10-23 from the webgpgpu mining run (webgpgpu-ideas-1). Not specced, not tried in Max.",
+  "kind": "ideas",
+  "slug": "f_adapt",
+  "path": "ideas/f_adapt.md"
+ },
+ {
+  "title": "Idea: anamorphic vecfield displace/distort module (name TBD)",
+  "summary": "Originally planned as part of f_lens v2 (see .specify/f_lens/spec.md git history / plan.md ADR-6 for the full discussion). Pulled out after a design conversation established:",
+  "status_emoji": "",
+  "status_text": "Idea — graduated out of f_lens v2 scope, not yet named, not specced",
+  "kind": "ideas",
+  "slug": "f_anamorph_unnamed",
+  "path": "ideas/f_anamorph_unnamed.md"
+ },
+ {
+  "title": "f_apollonian",
+  "summary": "Apollonian gasket — a circle-packing fractal generated by iterated circle inversion. Closely related to hyperbolic tiling (see ideas/f_poincare.md): specific gaskets (Ford circles) are the circle-packing shadow of a hyperbolic tessellation by the modular group. Not a random pairing — at least...",
+  "status_emoji": "",
+  "status_text": "Planned — not yet specced Last updated: 2026-07-07",
+  "kind": "ideas",
+  "slug": "f_apollonian",
+  "path": "ideas/f_apollonian.md"
+ },
+ {
+  "title": "f_apollonian_reference_glsl",
+  "summary": "",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_apollonian_reference_glsl",
+  "path": "ideas/f_apollonian_reference_glsl.md"
+ },
+ {
+  "title": "f_ca — discrete cellular automata generator (working name)",
+  "summary": "f has continuous pattern generators (f_ks, and f_wc once built) but no discrete-state automaton. One generator with a rule menu, rather than one module per rule (the library's general-tool taste):",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Drafted 2026-10-23 from the webgpgpu mining run (webgpgpu-ideas-1). Not specced, not tried in Max.",
+  "kind": "ideas",
+  "slug": "f_ca",
+  "path": "ideas/f_ca.md"
+ },
+ {
+  "title": "f_caustic — Future Directions",
+  "summary": "",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_caustic",
+  "path": "ideas/f_caustic.md"
+ },
+ {
+  "title": "f_cgl — complex Ginzburg–Landau generator (working name)",
+  "summary": "f_ks works for demos because it is self-sustaining (no forcing), never settles, and has one intuitive scale dial. The complex Ginzburg–Landau equation (CGLE) is its parent: Kuramoto derived KS as the phase-only limit of CGLE-type dynamics. So it is the nearest relative that looks different, not...",
+  "status_emoji": "🟡",
+  "status_text": "🟡 built and benched, not closed (per .specify/plan.md, 2026-11-28; record .specify/f_cgl/tasks.md). Written as: ⚪ concept only. Captured 2026-11-27 (Claude offline, docs only) after Matt named f_ks as a favorite for demo patches and asked w",
+  "kind": "ideas",
+  "slug": "f_cgl",
+  "path": "ideas/f_cgl.md"
+ },
+ {
+  "title": "f_cmap — iterated complex-map feedback pull (working name)",
+  "summary": "Ping-pong a texture and, every frame, replace each pixel with the old image sampled at its position pushed through a complex map plus an animated offset. History accumulates, so motion winds up into filaments and spirals that a one-shot warp cannot make. Two maps in the webgpgpu examples (source...",
+  "status_emoji": "",
+  "status_text": "⏸ PAUSED 2026-10-27 (Phases 0-1 built; Matt did not get the look in Max; .specify/plan.md Paused section). Specced 2026-10-26 (.specify/f_cmap/{spec,tasks}.md). Revised 2026-10-26 after discussion with Matt (performing with live input; no c",
+  "kind": "ideas",
+  "slug": "f_cmap_feedback",
+  "path": "ideas/f_cmap_feedback.md"
+ },
+ {
+  "title": "f_conformal_fill (working name)",
+  "summary": "Conformally map a hyperbolic (or other) tessellation onto an arbitrary bitmap shape, not just the closed-form disk/half-plane models f_poincare uses. The paper's own example: fitting a tessellation to a cat-silhouette boundary.",
+  "status_emoji": "",
+  "status_text": "Captured, not specced — genuinely new architectural category for this project Last updated: 2026-07-09 — split out of f_poincare discussion, prompted by \"Conformal Models of the Hyperbolic Plane\" (roguetemple.com/z/hyper/papers/conformal.pd",
+  "kind": "ideas",
+  "slug": "f_conformal_fill",
+  "path": "ideas/f_conformal_fill.md"
+ },
+ {
+  "title": "f_cymascope — Bpatcher Spec",
+  "summary": "Originally conceived as a direct visualizer — FDTD wave simulation producing visual output. That framing has been superseded.",
+  "status_emoji": "",
+  "status_text": "Concept — not yet built",
+  "kind": "ideas",
+  "slug": "f_cymascope",
+  "path": "ideas/f_cymascope.md"
+ },
+ {
+  "title": "f_defects_spike — does a winding-number readout beat thresholding |A| on f_cgl?",
+  "summary": "f_cgl makes spiral cores that nucleate and annihilate (up to 174 at once in the NumPy spike, per docs/f-reference/f_cgl.md), and nothing reads them back out. Is a defect reader, a stage that outputs where the cores are and which way each one winds, worth building, or is thresholded |A| already...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 spike plan, all three offline and bench steps run 2026-11-28 (Claude, with Matt's go in chat; the bench was open): the f_cgl NumPy tier, the f_nematic NumPy tier, and the Max codebox tier. Results below. Not done: the live look (tier 3, M",
+  "kind": "ideas",
+  "slug": "f_defects_spike",
+  "path": "ideas/f_defects_spike.md"
+ },
+ {
+  "title": "f_deflicker — a downstream De-flicker utility",
+  "summary": "A utility module that holds an input's overall brightness near its usual level, frame by frame, so whole-frame pumping and flashing flatten while the image's spatial structure is untouched. One main dial, De-flicker (0 = pass-through, 1 = fully held). Useful after any source that breathes as a...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only, not started. Captured 2026-10-25 (Matt: \"deflicker seems like it could become a generally useful downstream utility\").",
+  "kind": "ideas",
+  "slug": "f_deflicker",
+  "path": "ideas/f_deflicker.md"
+ },
+ {
+  "title": "f_dither_grain (name TBD) — idea",
+  "summary": "Parametric dithering reframed as a f_grain-family processor: instead of smooth blending between two (or more) arbitrary hues, a jittered grain field decides, per-cell, which hue wins — using the same threshold-vs-scalar mechanism as classic ordered dithering, but applied to hue selection rather...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_dither_grain",
+  "path": "ideas/f_dither_grain.md"
+ },
+ {
+  "title": "f_excitable — excitable-media generator (working name)",
+  "summary": "An excitable medium has a resting state, a threshold and a recovery period. A kick above threshold sends a wave; waves annihilate on collision and curl into spirals at broken ends. The look is distinct from the continuous oscillator waves of f_cgl: sharp fronts, a refractory tail, no overlap. It...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from ideas/visualpde_survey.md. Equations are observed in VisualPDE's presets.js; behavior in Max is inferred. Nothing tried. Priority 3 in the survey: the novelty is lower tha",
+  "kind": "ideas",
+  "slug": "f_excitable",
+  "path": "ideas/f_excitable.md"
+ },
+ {
+  "title": "f_gabor — oriented band-pass and quadrature energy (working name)",
+  "summary": "A tunable orientation-and-scale channel for live video: convolve the frame with a Gabor kernel (Gaussian-windowed sinusoid) and show the result. The vision/ pages build it up in stages, and each stage is a mode:",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Drafted 2026-10-23 from the webgpgpu mining run (webgpgpu-ideas-1). Not specced, not tried in Max.",
+  "kind": "ideas",
+  "slug": "f_gabor",
+  "path": "ideas/f_gabor.md"
+ },
+ {
+  "title": "f_grain — size_mod inlet (scoped design, ready to build)",
+  "summary": "New mod sample blends in at this point, e.g.:",
+  "status_emoji": "",
+  "status_text": "designed, not built — small and self-contained",
+  "kind": "ideas",
+  "slug": "f_grain_size_mod",
+  "path": "ideas/f_grain_size_mod.md"
+ },
+ {
+  "title": "f_gs — Gray-Scott generator (working name)",
+  "summary": "Reaction-diffusion is the biggest missing family in f (docs/f-reference/pattern_formation_orientation.md: \"Not yet in f\"). Gray-Scott is its most recognizable member: spots that divide, worms, mazes, gliders and pulsating solitons from two species and two parameters. It self-sustains once...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from ideas/visualpde_survey.md. Equations and parameters are observed in VisualPDE's sim/scripts/RD/presets.js (local clone /Users/matt/Github/visual-pde). Everything about how",
+  "kind": "ideas",
+  "slug": "f_gs",
+  "path": "ideas/f_gs.md"
+ },
+ {
+  "title": "f Helpfile Content Audit — 2026-10-13",
+  "summary": "The 2026-10-13 sizing fix repaired 17 .maxhelp files whose preview bpatcher box was hardcoded to f_vf_vortex's footprint (154x91), cropping their UI. That fix is layout-only. This is a separate pass applying skills/module-preflight/SKILL.md's Part 2 judgment gate — digest framing,...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_helpfile_content_audit_2026-10-13",
+  "path": "ideas/f_helpfile_content_audit_2026-10-13.md"
+ },
+ {
+  "title": "f_lens — Future Directions",
+  "summary": "",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_lens",
+  "path": "ideas/f_lens.md"
+ },
+ {
+  "title": "Splitting tilt-shift out of f_lens — from GPU Gems Ch. 23 (Depth of Field)",
+  "summary": "Sparked by reading GPU Gems Ch. 23 (Demers) against f_lens, which surfaced a placement question Matt had already been mulling independently of the chapter — not reaching for f_lens in practice, traced to tilt-shift being a structurally separate mechanism bolted onto the module rather than...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_lens_tiltshift_split",
+  "path": "ideas/f_lens_tiltshift_split.md"
+ },
+ {
+  "title": "Loop-to-cycle converter (working name) — looped video as a WFG-like phase signal",
+  "summary": "A WFG (waveform generator) at 60Hz completes one full cycle per second of screen traversal — think of that cycle unrolled into frames: it's functionally a loop. Run that logic backwards: can a looped video clip be treated as if it were a saved WFG cycle? If so, the same phase- domain operations...",
+  "status_emoji": "",
+  "status_text": "idea only, not specced, not scheduled. Captured 2026-07-26 from a chat conversation, not yet cross-checked against Vsynth internals in Max.",
+  "kind": "ideas",
+  "slug": "f_loop_to_cycle",
+  "path": "ideas/f_loop_to_cycle.md"
+ },
+ {
+  "title": "f_lumia — animated refraction-glass caustics (Lumia-style)",
+  "summary": "Thomas Wilfred's Lumia (Clavilux lineage; see the color-organs passage in entrainment.md, which sets it aside as a different project from entrainment) has several implementations. The one this note targets is physical optics: a gobo or laser sent through an irregular glass substrate (often...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Nothing here has been scratch-tested; every claim about how existing modules behave comes from docs/f-reference/module-inventory.md, not from the per-module docs or a live patch. Verify before building on any of it.",
+  "kind": "ideas",
+  "slug": "f_lumia",
+  "path": "ideas/f_lumia.md"
+ },
+ {
+  "title": "f_mosh — datamosh look without a codec (working name)",
+  "summary": "A compression mistake that keeps the motion of one shot and the pixels of another. At a cut, the new shot's movement drags the old shot's image around: faces melt into the next scene, a band member \"breaks through the frame\" and tears the pixels along. Hold the same motion and it blooms: pixels...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ Idea. Not a gate.",
+  "kind": "ideas",
+  "slug": "f_mosh",
+  "path": "ideas/f_mosh.md"
+ },
+ {
+  "title": "f_nematic: an oriented-texture generator that outputs a tensor (working name)",
+  "summary": "Every module in the f_tf family reads structure out of an image: the only producer is f_tf_tensormap, a structure tensor of a scalar texture. ideas/f_tf_backlog.md lists producers from non-image sources (f_tf_jacobian, f_tf_motion, f_tf_hessian, f_tf_authored), but none of them is emergent: they...",
+  "status_emoji": "🟡",
+  "status_text": "🟡 level A built and benched, not closed (per .specify/plan.md, 2026-11-28; record .specify/f_nematic/tasks.md). Written as: ⚪ concept; NumPy spike run 2026-11-27, see \"Spike result\" below (levels B and C simulated, tensor emission checked i",
+  "kind": "ideas",
+  "slug": "f_nematic",
+  "path": "ideas/f_nematic.md"
+ },
+ {
+  "title": "f_nematic_sphere: a nematic on a sphere, and the hairy-ball constraint (concept)",
+  "summary": "No spike, no spec, no gate row, no change to f_nematic. If this is picked up, the first step is reading Zhang et al. 2016 (Nat. Commun. 7:13483) and Alaimo et al. 2017 (Sci. Rep. 7:5211), which need to be supplied (Nature's site refused an automated fetch), then a NumPy check of option 2 or 3...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only, 2026-11-27 (Claude offline, docs only). Nothing built, simulated or tried in Max. Matt asked for this note and said f_nematic itself is to be left alone; this does not reopen .specify/f_nematic/. Names are placeholders.",
+  "kind": "ideas",
+  "slug": "f_nematic_sphere",
+  "path": "ideas/f_nematic_sphere.md"
+ },
+ {
+  "title": "f_ngon",
+  "summary": "A live, parametrically modulatable N-gon generator/shape mask. Currently Vsynth has no simple way to get a clean regular polygon (pentagon, hexagon, etc.) with a live-modulatable vertex count -- the existing shape generator is limited. This fills that gap directly.",
+  "status_emoji": "🟢",
+  "status_text": "🟢 built; its record is .specify/stable/f_ngon/ (2026-11-28 (Claude, offline, from where the record sits in .specify/; not re-verified)). Written as: Planned, not yet specced. Discovered: 2026-07-09, as a byproduct of f_poincare Phase 0 (kal",
+  "kind": "ideas",
+  "slug": "f_ngon",
+  "path": "ideas/f_ngon.md"
+ },
+ {
+  "title": "f_particles_spike — can a persistent particle layer, pushed by a vecfield and drawn back as a density, run in a Vsynth chain?",
+  "summary": "Every module so far reads objects OUT of a field (f_cores) or moves a field's own content (f_vf_advect). Can a set of persistent particles live in the chain: a position state that survives from frame to frame, is pushed by an incoming vecfield, and is drawn back into a texture as a density? The...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 spike plan, decisions D1 to D7 accepted 2026-11-29, tier 1 (NumPy) run 2026-11-29: no stop rule triggered; tier 2: T2.1 and T2.2 run live, GPU path fits the 4 ms budget at 262k particles (about 1.8 ms), T2.3 not run; written 2026-11-29 (C",
+  "kind": "ideas",
+  "slug": "f_particles_spike",
+  "path": "ideas/f_particles_spike.md"
+ },
+ {
+  "title": "f_peaks_spike — can local maxima and minima of a scalar field be read out as clean objects?",
+  "summary": "f_cores reads one kind of object out of a field: the points where a signed 2-vector field winds. Does the same reader idea work for a scalar field: mark each local maximum (and, as the second channel, each local minimum) as an object, with a clean count, on the scalar fields this library already...",
+  "status_emoji": "🟡",
+  "status_text": "🟡 tier 1 (NumPy) run 2026-11-29, result section below: stop rule 2 triggered on f_vf_ch (see \"Where the stop rules stand\"); decisions D1 to D6 accepted 2026-11-29; written 2026-11-29 (Claude, offline, at Matt's go: \"Start item 4, write the ",
+  "kind": "ideas",
+  "slug": "f_peaks_spike",
+  "path": "ideas/f_peaks_spike.md"
+ },
+ {
+  "title": "f_perona — Perona-Malik diffusion filter (working name)",
+  "summary": "Perona-Malik is edge-preserving smoothing by nonlinear diffusion: smooth flat regions, leave edges. Every other PDE candidate generates; this one takes a texture in, which matches most of the library (processors, not generators). It also has a time axis, so the same module can run as a slow...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only, overlap not fully checked. Captured 2026-11-28 (Claude offline, docs only) from ideas/visualpde_survey.md, where it was the one candidate that is an image processor, not a generator. The equation is observed in VisualPDE's p",
+  "kind": "ideas",
+  "slug": "f_perona",
+  "path": "ideas/f_perona.md"
+ },
+ {
+  "title": "f_poincare",
+  "summary": "Poincaré disk model of hyperbolic geometry rendered as a UV-space processor. The Poincaré disk maps the entire hyperbolic plane into a unit disk — tiling is perfect and infinite, with no seams, because the boundary of the disk is at infinity. Dense kaleidoscopic patterns with infinite refinement...",
+  "status_emoji": "🟢",
+  "status_text": "🟢 built; its record is .specify/stable/f_poincare/ (2026-11-28 (Claude, offline, from where the record sits in .specify/; not re-verified)). Written as: Planned, not yet specced. Last updated: 2026-07-07 — see ideas/f_apollonian.md for a cl",
+  "kind": "ideas",
+  "slug": "f_poincare",
+  "path": "ideas/f_poincare.md"
+ },
+ {
+  "title": "What f_poincare taught us for f_apollonian and f_conformal_fill",
+  "summary": "Nothing here tests half-plane or other models, a non-disk generating set, N-matrix tracking, the Apollonian packing itself, or any solve. f_poincare is closed-form per pixel; the harmonic solve is untouched.",
+  "status_emoji": "🔵",
+  "status_text": "🔵 lessons note from the f_poincare build, for f_apollonian and f_conformal_fill; no module of its own (2026-11-28, Claude, offline, from the note's own header).",
+  "kind": "ideas",
+  "slug": "f_poincare_lessons",
+  "path": "ideas/f_poincare_lessons.md"
+ },
+ {
+  "title": "Print styles: a vocabulary of print behaviours as composable f modules",
+  "summary": "The physical behaviours of print (ink spread, mottle, dropout, edge pooling, halftone screens, line work, misregistration, overprint, paper) are a vocabulary, not the goal (Matt, 2026-11-08). The family is a set of composable operators named for those behaviours. They can reproduce specific...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_print_styles",
+  "path": "ideas/f_print_styles.md"
+ },
+ {
+  "title": "f_quasi — Shepard-zoom quasicrystal generator with gradient outlet (working name)",
+  "summary": "A stateless, self-sufficient interference-pattern generator, plus three rendering modes that all hang off one by-product of its inner loop.",
+  "status_emoji": "🟢",
+  "status_text": "🟢 SHIPPED 2026-10-26 as f_quasi (reference: docs/f-reference/f_quasi.md; specced 2026-10-23 as .specify/stable/f_quasi/spec.md). Drafted from the webgpgpu mining run (webgpgpu-ideas-1). The Relief and Slope-hue looks (modes 1 and 2 below) w",
+  "kind": "ideas",
+  "slug": "f_quasi",
+  "path": "ideas/f_quasi.md"
+ },
+ {
+  "title": "f_raster — Resolution as Parameter",
+  "summary": "A processor that treats resolution as an expressive variable rather than a fixed technical constraint. Downsample an input texture to a target resolution, then upsample back — with independent control over the downsample ratio and the upsample interpolation mode. The result is deliberate...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_raster",
+  "path": "ideas/f_raster.md"
+ },
+ {
+  "title": "f_rd_stepper_spike — can a real-space explicit PDE stepper run in a pix chain?",
+  "summary": "f_ks, f_cgl and f_wave_field are spectral solvers (DFT passes, 256² float32). The reaction-diffusion candidates are naturally real-space explicit: one Laplacian stencil plus a pointwise reaction per substep, in a ping-pong. The library has no module like that. Is it affordable, and at what grid...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 spike plan, not run. Captured 2026-11-28 (Claude offline, docs only). It gates f_gs, f_excitable, f_turing and (loosely) f_perona. Numbers below are derived from VisualPDE preset constants, not measured. No spike has been run, no Max benc",
+  "kind": "ideas",
+  "slug": "f_rd_stepper_spike",
+  "path": "ideas/f_rd_stepper_spike.md"
+ },
+ {
+  "title": "f_sharmonics",
+  "summary": "Spherical harmonics visualizer — the topologically honest version of f_chladni for the circular screen. Where f_chladni uses Bessel functions radially and Fourier modes angularly (the flat-plate circular harmonic decomposition), f_sharmonics uses spherical Bessel functions radially and Y_l^m...",
+  "status_emoji": "",
+  "status_text": "Planned — not yet specced Last updated: 2026-06-09",
+  "kind": "ideas",
+  "slug": "f_sharmonics",
+  "path": "ideas/f_sharmonics.md"
+ },
+ {
+  "title": "One solver, several outlets: a design note for demo-source generators",
+  "summary": "A solver holds one state. It could hand downstream modules several faces of that state at once, each shaped for a different kind of consumer, so a demoer plugs one generator into many modules. The library already does this for some generators:",
+  "status_emoji": "🔵",
+  "status_text": "🔵 design sketch, not a spec. Captured 2026-11-27 (Claude offline, docs only), at Matt's request, after he asked what a new module near f_ks could look like if its job is to be good demo input. Nothing built or tried in Max. Facts about f_ch",
+  "kind": "ideas",
+  "slug": "f_solver_outlets",
+  "path": "ideas/f_solver_outlets.md"
+ },
+ {
+  "title": "f_sparkle — parametric sparkles from a brightness threshold",
+  "summary": "One module, tex in → tex out: pixels brighter than a threshold grow sparkles. The kind of sparkle is a parameter (cross, star, glint, burst, disc, dust), and how far a pixel clears the threshold (its headroom) sets how big and bright its sparkle is, and optionally which kind it gets. So one dial...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only, nothing built or tested. Everything below about cost and look is inferred, not measured.",
+  "kind": "ideas",
+  "slug": "f_sparkle",
+  "path": "ideas/f_sparkle.md"
+ },
+ {
+  "title": "f_splitscreen — split the frame into up to four regions, one texture each",
+  "summary": "A compositing module that divides the frame with one or two dividing lines and shows a different texture in each region. The split positions are live params, so a split can be dragged, modulated by an LFO or animated.",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Nothing built, specced or run.",
+  "kind": "ideas",
+  "slug": "f_splitscreen",
+  "path": "ideas/f_splitscreen.md"
+ },
+ {
+  "title": "f_swift — Swift-Hohenberg generator (working name)",
+  "summary": "Swift-Hohenberg is the standard model of stripe and hexagon pattern onset: a stationary instability with a preferred wavelength, capped by a nonlinearity. It is the real-valued sibling of the amplitude equations behind f_cgl (the Ginzburg-Landau envelope of an SH pattern,...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from ideas/visualpde_survey.md. Equation forms are observed in VisualPDE's presets.js; the reuse of the f_ks and f_cgl machinery is inferred. Nothing tried, specced or benched.",
+  "kind": "ideas",
+  "slug": "f_swift",
+  "path": "ideas/f_swift.md"
+ },
+ {
+  "title": "f_tensorfield — tensor field family hub",
+  "summary": "Prompted by vector_field_math_concepts.md #9: a vector answers \"which way\"; a tensor answers \"which way, and how much does that mean here\". Some phenomena, unoriented line fields chief among them, are not vector-field problems at all. A structure tensor is an unoriented line field with...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_tensorfield",
+  "path": "ideas/f_tensorfield.md"
+ },
+ {
+  "title": "Texture sampler (working name) — an MPC-style sampler for video, textures and fields",
+  "summary": "Max has no single \"video sampler\" object, but the pieces exist: something to capture and hold frames, something to trigger playback at a chosen position, rate and direction, and a control layer (pads, choke groups, envelopes) on top. This note asks what that looks like as f modules, and, the...",
+  "status_emoji": "",
+  "status_text": "idea only, not specced, not scheduled. Captured 2026-10-18 from a chat question (\"does Max have the video equivalent of an audio sampler, like a software MPC?\"). The mechanisms below come from general Max/Jitter knowledge plus the repo's ow",
+  "kind": "ideas",
+  "slug": "f_texture_sampler",
+  "path": "ideas/f_texture_sampler.md"
+ },
+ {
+  "title": "f_tf_backlog — tensor-family candidates that are not built",
+  "summary": "Verdict vocabulary (from the triage): defer / merged / view / idea. Nothing was killed: the platform audit found no shipped duplicate of anything in the catalog.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_tf_backlog",
+  "path": "ideas/f_tf_backlog.md"
+ },
+ {
+  "title": "f_tf_research — evidence base for the tensor family",
+  "summary": "Could this idea be done correctly by collapsing the tensor to a vecfield or a scalar first? If yes, it is a view, not tensor-native: flag it, and do not count it toward justifying the type. Three kinds of thing pass the test:",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_tf_research",
+  "path": "ideas/f_tf_research.md"
+ },
+ {
+  "title": "f_turing — Turing kinetics menu (working name)",
+  "summary": "The classic two-species activator-inhibitor systems (Brusselator, Gierer-Meinhardt, Schnakenberg) make spots, stripes and labyrinths when the inhibitor diffuses much faster than the activator (a Turing instability). They share one stepper and differ only in two reaction terms and a few...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from ideas/visualpde_survey.md. Kinetics and parameters are observed in VisualPDE's presets.js; the stability figures are derived from them (marked) and nothing was run. Priori",
+  "kind": "ideas",
+  "slug": "f_turing",
+  "path": "ideas/f_turing.md"
+ },
+ {
+  "title": "f_util_analysis — texture analysis utility family",
+  "summary": "These utilities give a Vsynth patch awareness of its own visual content. The output is not a display or a texture — it's a control signal derived from what the system is currently rendering.",
+  "status_emoji": "",
+  "status_text": "Ideation — not yet specced individually. f_util_profile is furthest along; f_util_envelope is a companion utility. Others are named but not yet developed.",
+  "kind": "ideas",
+  "slug": "f_util_analysis",
+  "path": "ideas/f_util_analysis.md"
+ },
+ {
+  "title": "f_util_audio_spectra",
+  "summary": "Audio spectral character extractor — takes audio in and outputs several derived control signals simultaneously, each capturing a different perceptual quality of the spectral moment. Wraps the filtercoeff~/cascade~ → per-band avg~ → derived signal math pipeline behind a clean interface with...",
+  "status_emoji": "",
+  "status_text": "Idea — not yet specced",
+  "kind": "ideas",
+  "slug": "f_util_audio_spectra",
+  "path": "ideas/f_util_audio_spectra.md"
+ },
+ {
+  "title": "f_util_compound_dial",
+  "summary": "A custom jsui widget with two concentric interactive rings — inner ring controls one parameter, outer ring controls a second. Purely a display/interaction compaction: the two parameters are fully independent, each emitting its own named message downstream. The widget doesn't create a new signal...",
+  "status_emoji": "",
+  "status_text": "Concept — not yet specced. Blocked on UI density discovery phase.",
+  "kind": "ideas",
+  "slug": "f_util_compound_dial",
+  "path": "ideas/f_util_compound_dial.md"
+ },
+ {
+  "title": "f_util_envelope: a scalar conditioner",
+  "summary": "Why scalar: the LFO's float stream (ideas/vsynth_lfo_expansion.md), the analysis utilities' outputs and audio followers all produce scalars. One conditioner serves all three.",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only, nothing specced or built.",
+  "kind": "ideas",
+  "slug": "f_util_envelope",
+  "path": "ideas/f_util_envelope.md"
+ },
+ {
+  "title": "Mod-texture assignment convention",
+  "summary": "A module exposes a small fixed number of mod texture inlets (2 as the working default), and what those textures drive is set in the UI at runtime rather than fixed by which inlet you patched into. Assignment lives inside the module, not in an external routing util.",
+  "status_emoji": "",
+  "status_text": "discussed to a conclusion 2026-07-29, not yet specced. No code written. Some claims verified directly against f_masonry and src/ during that discussion (marked verified); the rest is inference and still needs checking. SUPERSEDED AS THE LEA",
+  "kind": "ideas",
+  "slug": "f_util_mod_texture",
+  "path": "ideas/f_util_mod_texture.md"
+ },
+ {
+  "title": "f_util_row_engine",
+  "summary": "f_util_vary found a shape that works: a table of rows owned by a js engine, a view that scripts one bpatcher per row, and the table saved through the host's presets. Several utilities already in the docs or the ideas folder are the same table with different columns. One shared engine, with each...",
+  "status_emoji": "",
+  "status_text": "Idea, parked. Not a gate. Revisit when a second row-table utility is wanted.",
+  "kind": "ideas",
+  "slug": "f_util_row_engine",
+  "path": "ideas/f_util_row_engine.md"
+ },
+ {
+  "title": "f_util_scoped_presets",
+  "summary": "While scoping f_misregister (ideas/f_print_styles.md, Stage 4) the point was made that Vsynth already has offset, rotation, displacement, sample-and-hold, noise and delay, so a misregistration module would mostly duplicate a chain. What a chain cannot give is one coherent control surface: a...",
+  "status_emoji": "",
+  "status_text": "Idea. Experiment 1 (below) is the next step; its result decides everything else.",
+  "kind": "ideas",
+  "slug": "f_util_scoped_presets",
+  "path": "ideas/f_util_scoped_presets.md"
+ },
+ {
+  "title": "f_util_vary",
+  "summary": "The f_misregister experiment (scratch/experiments/misregister_chain/, local) showed that rigid offset, rotation, wobble and ghosting come from existing Vsynth modules plus a small js \"press\" (Matt, live, 2026-11-10: works as designed, save and recall work). The gap he named was per-plate...",
+  "status_emoji": "🟢",
+  "status_text": "🟢 built; its record is .specify/stable/f_util_vary/ (2026-11-28 (Claude, offline, from where the record sits in .specify/; not re-verified)). Written as: Idea. Companion to ideas/f_util_scoped_presets.md (the base layer) and ideas/f_print_s",
+  "kind": "ideas",
+  "slug": "f_util_vary",
+  "path": "ideas/f_util_vary.md"
+ },
+ {
+  "title": "f_vecfield — Vector Field Family",
+  "summary": "Producers: f_vf_vortex, f_vf_vortex_multi, f_vf_fieldmap. Consumers: f_caustic, f_vf_warp, f_vf_streak. Type contract: float32, RG=XY, 0.5=zero vector.",
+  "status_emoji": "",
+  "status_text": "Architecture settled. Type contract in docs/f-reference/f_vecfield_type.md. Core producers and consumers built.",
+  "kind": "ideas",
+  "slug": "f_vecfield",
+  "path": "ideas/f_vecfield.md"
+ },
+ {
+  "title": "f_vf_ch — blend two flows by an immiscible phase field",
+  "summary": "Matt framed the family of looks 2026-10-27. How each is served:",
+  "status_emoji": "🟢",
+  "status_text": "🟢 built 2026-10-27/28 and live-checked by Matt (2026-10-28: two f_vf_fluid at different viscosity \"in good shape\", defaults kept). Name confirmed by Matt (it began as f_vf_phase; f_vf_emulsion was the other candidate). Module: src/f_vf_ch/,",
+  "kind": "ideas",
+  "slug": "f_vf_ch",
+  "path": "ideas/f_vf_ch.md"
+ },
+ {
+  "title": "f_vf_channelmap (working name) — direct channel-to-vecfield reinterpretation",
+  "summary": "A vecfield-originator utility that reinterprets two existing channels of any incoming texture directly as vector x/y components, rather than deriving a vecfield through gradient computation the way f_vf_fieldmap does. Zero-computation reinterpretation: pick a channel for X, pick a channel for Y,...",
+  "status_emoji": "",
+  "status_text": "idea only, not specced, not scheduled. Surfaced 2026-07-17 mid-session while scratch-testing the frame-diff → f_vf_fieldmap approach for f_vf_lk. Not naming-locked.",
+  "kind": "ideas",
+  "slug": "f_vf_channelmap",
+  "path": "ideas/f_vf_channelmap.md"
+ },
+ {
+  "title": "f_vf_emulsion (working name) — two materials in one flow",
+  "summary": "Matt, on f_vf_fluid in use: all the onscreen fluid behaves the same way — it is all the same fluid. What if you wanted to mix fluids of differing viscosities or characters?",
+  "status_emoji": "",
+  "status_text": "idea only, not specced, not scheduled. Surfaced 2026-09-29 in conversation, immediately after f_vf_fluid reached its Phase 4 checkpoint. Not naming-locked. Would be a fork of f_vf_fluid, not a v2 of it — see \"Why a separate module\".",
+  "kind": "ideas",
+  "slug": "f_vf_emulsion",
+  "path": "ideas/f_vf_emulsion.md"
+ },
+ {
+  "title": "f_vf_glass — animated glass height field → f_vecfield",
+  "summary": "The light-through-glass work (f_lumia.md, optics_map.md) modeled glass as a height field: its slope deflects light, its curvature focuses it. Everything downstream (warp, caustic, dispersion, streak) reads the same vecfield, the gradient of that height. Today that field has to be assembled from...",
+  "status_emoji": "",
+  "status_text": "ON HOLD (2026-10-06, Matt). Vsynth already ships smooth, morphing sources (vs_noise, vs_chemical_osc, low-pass filters); revisit only if they fall short as glass. Concept — not yet built. Nothing here is tested; \"measured\" below means measu",
+  "kind": "ideas",
+  "slug": "f_vf_glass",
+  "path": "ideas/f_vf_glass.md"
+ },
+ {
+  "title": "f_vf_lk — Idea",
+  "summary": "Estimates the motion field between two consecutive frames of an input texture and outputs it as an f_vecfield. Turns any animated texture into its own flow field — the field reflects where image content is moving, not an analytically defined geometry.",
+  "status_emoji": "",
+  "status_text": "Concept — cheap frame-diff approximation tested and ruled out (structural reason, see below); real Lucas-Kanade-style optical flow is the only remaining path if this gets built, not yet specced",
+  "kind": "ideas",
+  "slug": "f_vf_lk",
+  "path": "ideas/f_vf_lk.md"
+ },
+ {
+  "title": "f_vf_mix — Idea",
+  "summary": "Blends or combines two f_vecfield textures into one. Infrastructure module — fills the gap that currently prevents combining independently parameterized fields before feeding a consumer.",
+  "status_emoji": "",
+  "status_text": "Concept — not yet built",
+  "kind": "ideas",
+  "slug": "f_vf_mix",
+  "path": "ideas/f_vf_mix.md"
+ },
+ {
+  "title": "f_vf_seeds",
+  "summary": "Captured 2026-06-27. Emerged from discrete-item family comparative analysis.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_vf_seeds",
+  "path": "ideas/f_vf_seeds.md"
+ },
+ {
+  "title": "f_vf_smear",
+  "summary": "True spatially-continuous directional blur along field streamlines — the effect f_vf_streak approximates but doesn't fully achieve at longer lengths. At 8 steps, f_vf_streak's discrete sampling becomes visible as overlapping exposures. f_vf_smear addresses this.",
+  "status_emoji": "",
+  "status_text": "Idea — single-pass version limited; full realization requires multipass. Last updated: 2026-06-09.",
+  "kind": "ideas",
+  "slug": "f_vf_smear",
+  "path": "ideas/f_vf_smear.md"
+ },
+ {
+  "title": "f_vf_stamp (was f_splat) — a gated stamp: ink texture plus impulse vecfield",
+  "summary": "f_vf_fluid plus f_vf_advect already move and smear ink once it exists, and f_vf_vortex gives a force at a point. What nothing does (searched the reference docs and ideas, not exhaustively) is produce one event: a drop that arrives at an instant, at a place, with a size, as both",
+  "status_emoji": "🟢",
+  "status_text": "🟢 built 2026-11-05 (docs/f-reference/f_vf_stamp.md; record in .specify/f_vf_stamp/). This note keeps the design history; where it differs, the reference doc wins. Raised 2026-10-27 with Matt as the missing \"drop of ink\" piece for the ink-in",
+  "kind": "ideas",
+  "slug": "f_vf_stamp",
+  "path": "ideas/f_vf_stamp.md"
+ },
+ {
+  "title": "f_vf_temporal_smooth — vecfield inertia/lag module",
+  "summary": "Apply the same pass/state accumulation architecture f_vf_advect uses for color to a vecfield instead — a module that takes any f_vecfield in and outputs a temporally-smoothed version with adjustable inertia/lag (same shape as a one-pole lowpass, but per-vector rather than per-pixel color).",
+  "status_emoji": "",
+  "status_text": "Parked idea, not started. Surfaced 2026-07-11 while scoping f_vf_advect's 3rd outlet (see ideas/dry_wet_gain_and_novel_field_outlet.md, finding 7).",
+  "kind": "ideas",
+  "slug": "f_vf_temporal_smooth",
+  "path": "ideas/f_vf_temporal_smooth.md"
+ },
+ {
+  "title": "f_vf_wilson_cowan (idea — built 2026-10-23 as the FFT-chain f_wc_fft, SUPERSEDED 2026-10-25 by f_wc, see ideas/f_wc.md; archived spec .specify/superseded/f_wc_fft/spec.md)",
+  "summary": "Vecfield producer based on the Wilson-Cowan neural mass model (https://en.wikipedia.org/wiki/Wilson%E2%80%93Cowan_model): two coupled scalar fields (excitatory E, inhibitory I) evolving under sigmoid nonlinearity + local excitation / lateral inhibition coupling. Classic...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_vf_wilson_cowan",
+  "path": "ideas/f_vf_wilson_cowan.md"
+ },
+ {
+  "title": "f_wave_field — wave and oscillator fields (working name f_wave)",
+  "summary": "A temporal generator whose state is a field that propagates: drop an impulse (or let a source texture drive it) and rings expand, reflect and interfere. Three related webgpgpu techniques give three modes of one module:",
+  "status_emoji": "🟡",
+  "status_text": "🟡 specced 2026-10-23 as .specify/f_wave_field/spec.md (working name f_wave_field). Drafted from the webgpgpu mining run (webgpgpu-ideas-1). Not tried in Max.",
+  "kind": "ideas",
+  "slug": "f_wave_field",
+  "path": "ideas/f_wave_field.md"
+ },
+ {
+  "title": "f_wc — render-resolution Wilson-Cowan labyrinth (formerly f_formconstants; replaces f_wc_fft)",
+  "summary": "The Ermentrout-Cowan / Rule noise-and-blur Wilson-Cowan model run AT RENDER RESOLUTION, following the webgpgpu Example-10 pipeline:",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "f_wc",
+  "path": "ideas/f_wc.md"
+ },
+ {
+  "title": "f_wc_fft support items from webgpgpu (noise drive, reference, habituation, retinotopic stage)",
+  "summary": "Michael Rule's Wilson-Cowan pages (wilson_cowan/wilson_cowan_gpu.html and examples/wilson_cowan_examples/) are what unblocked f_wc_fft on 2026-10-23. The mining run read them as ordinary examples, and four reusable pieces came out.",
+  "status_emoji": "🟢",
+  "status_text": "🟢 shipped 2026-10-23. Drafted 2026-10-23 from the webgpgpu mining run (webgpgpu-ideas-1). Companion to f_vf_wilson_cowan.md and .specify/superseded/f_wc_fft/. Habituation (item 3) shipped as the habituation dial (gate G5, tasks.md Phase 4);",
+  "kind": "ideas",
+  "slug": "f_wc_from_webgpgpu",
+  "path": "ideas/f_wc_from_webgpgpu.md"
+ },
+ {
+  "title": "f_weave",
+  "summary": "f_weave must be implemented as a distance field rather than a boundary transition. This is a hard requirement, not a preference, for two reasons.",
+  "status_emoji": "",
+  "status_text": "Built — see src/f_weave/ and docs/f-reference/f_weave.md; the orientation A/B (2026-10-13, field_amount/fix_blend) and the vecfield inlet were removed 2026-11-01. Body below is a dated design capture.",
+  "kind": "ideas",
+  "slug": "f_weave",
+  "path": "ideas/f_weave.md"
+ },
+ {
+  "title": "f_weave — orientation response to vecfield input",
+  "summary": "Commit 68addf8 (G-weave-scope Q1, ideas/f_weave_scope_questions.md). The vecfield only rotated coordinates a connected scalar replaces, so it did nothing when the scalar inlets were in use; a field warp is f_vf_warp downstream. This file is kept as the record of the A/B and its result; nothing...",
+  "status_emoji": "",
+  "status_text": "RESOLVED 2026-10-13 (Matt), since superseded (above)",
+  "kind": "ideas",
+  "slug": "f_weave_orientation_blend",
+  "path": "ideas/f_weave_orientation_blend.md"
+ },
+ {
+  "title": "f_weave: uniqueness, utility and character (open questions)",
+  "summary": "Raised by Matt after the three-inlet rebuild (commits 018d93a..0677173): much of what f_weave now does could be had by making straight marks and warping them with a vecfield. Part 1 is that discussion. Part 2 (added the same morning) is the larger aim: arrive at a module whose uniqueness and...",
+  "status_emoji": "",
+  "status_text": "OPEN, captured 2026-11-01 for Matt to think about when he has time",
+  "kind": "ideas",
+  "slug": "f_weave_scope_questions",
+  "path": "ideas/f_weave_scope_questions.md"
+ },
+ {
+  "title": "Field and object: the bridge, starting with emergent objects",
+  "summary": "Many systems can be described two ways. The field view is a value at every position. The object view is a list of things with positions, a kind, and a lifetime. A field system often contains an object system inside it: the objects are what the field's structure is made of. The bridge has three...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from a conversation with Matt that began with \"PDEs versus waveform generators\" and moved to \"what if we are not talking about fields?\". Nothing here was built, run or tried in",
+  "kind": "ideas",
+  "slug": "field_object_bridge",
+  "path": "ideas/field_object_bridge.md"
+ },
+ {
+  "title": "Gallery playback without the personal laptop",
+  "summary": "Not on an Arduino. An Arduino is a microcontroller (no OS, kilobytes of RAM, no GPU), and Max itself runs only on macOS and Windows. The f library is also the hardest kind of Max to move: it is Jitter on the GPU (jit.gl.pix codeboxes, jit.world, GL3), so even Max's own export routes, which are...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 research note, not a module proposal. Not a gate.",
+  "kind": "ideas",
+  "slug": "gallery_playback_hardware",
+  "path": "ideas/gallery_playback_hardware.md"
+ },
+ {
+  "title": "A GenExpr interpreter: is it worth it?",
+  "summary": "Today a mirror (tests/modules//...mirror.py, tests/lib/gpu_sim.py) is a hand translation of a codebox into NumPy. Tier 1 checks the mirror against independent ground truth; tier 2 (the bench) diffs the real codebox on the GPU against the mirror. See \"The idea, and what it does and doesn't prove\"...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 analysis note, no decision. Question from Matt: what would the relative level of effort and the benefits of writing a GenExpr interpreter be, and is it worth thinking about?",
+  "kind": "ideas",
+  "slug": "genexpr_interpreter",
+  "path": "ideas/genexpr_interpreter.md"
+ },
+ {
+  "title": "genjit abstraction library",
+  "summary": "GenExpr supports calling .genjit abstraction files as functions from within a codebox — the file just needs to be on the Max search path. This opens the door to a shared library of reusable Gen functions across f modules.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "genjit_abstraction_library",
+  "path": "ideas/genjit_abstraction_library.md"
+ },
+ {
+  "title": "Glow profile shaping and temporal afterimage — from GPU Gems Ch. 21 (Real-Time Glow)",
+  "summary": "Sparked by reading GPU Gems Ch. 21 (James/O'Rorke) against f_vf_glow. Three independently portable ideas, none requiring the chapter's headline algorithm — richer than a one-liner, so given its own file per the established pattern.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "glow_profile_and_afterimage",
+  "path": "ideas/glow_profile_and_afterimage.md"
+ },
+ {
+  "title": "Radial \"god ray\" accumulation — from GPU Gems 3 Ch. 13 (Volumetric Light Scattering as a Post-Process)",
+  "summary": "Sparked by reading GPU Gems 3 Ch. 13 (Mitchell) against the f_vf_glow/ f_vf_streak/f_vf_vortex family.",
+  "status_emoji": "",
+  "status_text": "tabled — real finding, composition not a new module",
+  "kind": "ideas",
+  "slug": "godray_radial_accumulation",
+  "path": "ideas/godray_radial_accumulation.md"
+ },
+ {
+  "title": "GPU Gems — Research Backlog",
+  "summary": "Full text freely available online: https://developer.nvidia.com/gpugems/gpugems Three volumes: GPU Gems, GPU Gems 2, GPU Gems 3.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "gpu_gems_research",
+  "path": "ideas/gpu_gems_research.md"
+ },
+ {
+  "title": "Incremental Gaussian tap computation — from GPU Gems 3 Ch. 40",
+  "summary": "Sparked by reading GPU Gems 3 Ch. 40 (Turkowski, \"Incremental Computation of the Gaussian\") against f_vf_glow's 48-tap loop and f_vf_prism's 11-tap Gaussian blur.",
+  "status_emoji": "",
+  "status_text": "tabled — real, small, well-scoped optimization",
+  "kind": "ideas",
+  "slug": "incremental_gaussian_taps",
+  "path": "ideas/incremental_gaussian_taps.md"
+ },
+ {
+  "title": "Line/edge antialiasing — from GPU Gems 2 Ch. 22 (Fast Prefiltered Lines)",
+  "summary": "CPU edge-function rasterizer setup, conservative line rasterization, and a 1D LUT texture for prefiltered line coverage. This is rasterizer- pipeline machinery with no landing spot in f — f_weave has no line primitives to rasterize, just an analytic per-pixel distance to a periodic pattern...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "line_edge_antialiasing",
+  "path": "ideas/line_edge_antialiasing.md"
+ },
+ {
+  "title": "LUT curves and color-control coverage — from GPU Gems Ch. 22 (Color Controls)",
+  "summary": "Sparked by reading GPU Gems Ch. 22 (Bjorke) against f_channel_grader and f_tone_curve. Checked actual codeboxes, not just module names/README descriptions — the names turned out to be slightly misleading.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "lut_curve_and_color_controls",
+  "path": "ideas/lut_curve_and_color_controls.md"
+ },
+ {
+  "title": "M4L layout: what we would do differently, and what to borrow",
+  "summary": "The architecture question (how textures cross devices) is in vsynth_as_m4l_research.md. Layout is independent: it applies to any f module whether or not it ever becomes an .amxd, because most of the changes make a panel easier to use in a Live-like workflow.",
+  "status_emoji": "🔵",
+  "status_text": "🔵 layout research from general knowledge, unchecked against Live; gates G-m4l and G-ui-density (2026-11-28, Claude, offline, from the note's own header and .specify/gates.md).",
+  "kind": "ideas",
+  "slug": "m4l_ui_design",
+  "path": "ideas/m4l_ui_design.md"
+ },
+ {
+  "title": "Media artifacts map: the signal path from capture to screen",
+  "summary": "Optics asks what light does. This axis asks what did each stage of a signal path do to the picture. The stages, in order:",
+  "status_emoji": "🔵",
+  "status_text": "🔵 map / framing note, not a spec. Nothing here is decided, built or tried in Max.",
+  "kind": "ideas",
+  "slug": "media_artifacts_map",
+  "path": "ideas/media_artifacts_map.md"
+ },
+ {
+  "title": "Mod-depth UI — density vs. legibility vs. clickability",
+  "summary": "Sharpened further mid-session: the actual performance context is performing in the dark — UI has to be large/unambiguous enough to see and hit reliably under those conditions, not just visually tidy.",
+  "status_emoji": "",
+  "status_text": "Brainstorm session, 2026-09-20, paused mid-thread (Matt: \"put a pin in this... I'll look at how some Max4Live devices handle this type of UI problem\"). Nothing decided, nothing built. This is an instance of the long-open UI density / contro",
+  "kind": "ideas",
+  "slug": "mod_depth_ui_density",
+  "path": "ideas/mod_depth_ui_density.md"
+ },
+ {
+  "title": "Module taxonomy standardization — generator/processor/source distinction",
+  "summary": "build_patcher.py's mod_inlets mechanism turned out to mean two genuinely different things depending on the module:",
+  "status_emoji": "",
+  "status_text": "Noted, not started. Captured 2026-07-04 during f_vf_seeds' build_patcher.py inlet bugfix — deliberately deferred rather than solved in the moment, per Matt's call: \"we're stuck in semantics... let's fix this module and make a note to standa",
+  "kind": "ideas",
+  "slug": "module_taxonomy_standardization",
+  "path": "ideas/module_taxonomy_standardization.md"
+ },
+ {
+  "title": "Named mod textures — tagged texture messages on a single inlet",
+  "summary": "If it holds it likely supersedes large parts of ideas/f_util_mod_texture.md — see \"Relationship to the assignment convention\" below.",
+  "status_emoji": "",
+  "status_text": "CORE MECHANISM VERIFIED. Raised by Matt 2026-07-29. T1 (round-trip), T2 (two tagged streams sharing one inlet), and T3 (no staleness on reselect) all passed live in Max 2026-09-17 — see \"Verification plan\" for the scratch patch and results.",
+  "kind": "ideas",
+  "slug": "named_mod_textures",
+  "path": "ideas/named_mod_textures.md"
+ },
+ {
+  "title": "Optics map — the light-transport group of f modules",
+  "summary": "The menu's \"Optical\" category holds only f_lens and f_vf_prism; f_caustic, f_vf_chroma, f_vf_glow and f_vf_streak sit in ∇ Processors because the menu groups by vecfield-ness. The optics concept runs across menu categories. It lines up with what light does from source to viewer:",
+  "status_emoji": "🔵",
+  "status_text": "🔵 map / research note, not a spec. Nothing here is decided. Built from docs/f-reference/module-inventory.md and the ideas/ files, not from the per-module docs or live patches, so any \"Have\" may turn out thinner than the one-liner suggests. ",
+  "kind": "ideas",
+  "slug": "optics_map",
+  "path": "ideas/optics_map.md"
+ },
+ {
+  "title": "Phenomena survey: what else could f emulate or model?",
+  "summary": "Companion notes: f_cgl.md (the first candidate, with follow-up threads) and docs/f-reference/pattern_formation_orientation.md (the field and its vocabulary).",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Captured 2026-11-27 (Claude offline, docs only) from a conversation with Matt that began with f_ks being a favorite for demo patches. Every item is from memory: nothing here was looked up, prototyped or tried in Max, and ove",
+  "kind": "ideas",
+  "slug": "phenomena_survey",
+  "path": "ideas/phenomena_survey.md"
+ },
+ {
+  "title": "f — Scratchpad",
+  "summary": "Active loose threads, open questions, and half-formed notes. When an idea has enough shape to stand alone, graduate it to a dedicated ideas/ file.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "scratchpad",
+  "path": "ideas/scratchpad.md"
+ },
+ {
+  "title": "Idea: breaking the grid — seed distribution beyond grid+jitter",
+  "summary": "Status: captured, not started. Flagged 2026-06-29 during f_vf_seeds shape-tex architecture session.",
+  "status_emoji": "",
+  "status_text": "captured, not started. Flagged 2026-06-29 during f_vf_seeds shape-tex architecture session.",
+  "kind": "ideas",
+  "slug": "seed_distribution_beyond_grid",
+  "path": "ideas/seed_distribution_beyond_grid.md"
+ },
+ {
+  "title": "Shared operators across tensor and vecfield: can one module take either?",
+  "summary": "Possible and cheap for a narrow class of operators; wrong as a general design principle.",
+  "status_emoji": "",
+  "status_text": "analysis only. Nothing built, specced or run. Read for this note: README, HANDOFF, .specify/plan.md, docs/f-reference/{f_tensor_type,f_vecfield_type,f_tf_smooth, f_tf_sharpen,f_tf_glyph}.md, ideas/{f_tf_research,f_vf_mix,f_vf_temporal_smoot",
+  "kind": "ideas",
+  "slug": "shared_tensor_vecfield_operators",
+  "path": "ideas/shared_tensor_vecfield_operators.md"
+ },
+ {
+  "title": "Stochastic \"uncertainty\" perturbation for hand-drawn character — from GPU Gems 2 Ch. 15 (Blueprint Rendering and \"Sketchy Drawings\")",
+  "summary": "Sparked by reading GPU Gems 2 Ch. 15 (Nienhaus/Dollner) against f_weave. Narrow, single-idea finding — general enough across the discrete-item and line-rendering family that it's worth its own note rather than living only against one module.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "sketchy_uncertainty_perturbation",
+  "path": "ideas/sketchy_uncertainty_perturbation.md"
+ },
+ {
+  "title": "slab chain architecture (stub)",
+  "summary": "Status: RETIRED 2026-10-12 — no remaining justification (see Conclusion in \"Why this exists\"). Kept as the decision record.",
+  "status_emoji": "",
+  "status_text": "RETIRED 2026-10-12 — no remaining justification (see Conclusion in \"Why this exists\"). Kept as the decision record.",
+  "kind": "ideas",
+  "slug": "slab_chain_architecture",
+  "path": "ideas/slab_chain_architecture.md"
+ },
+ {
+  "title": "Spectral rainbow color-mapping — from GPU Gems Ch. 8 (Diffraction)",
+  "summary": "Sparked by reading GPU Gems Ch. 8 (\"Simulating Diffraction,\" Stam) against f_vf_prism. Narrower in scope than the Voronoi/bombing question — this is a single portable technique, not an open architecture fork, but real enough to be worth its own file rather than a backlog one-liner.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "spectral_rainbow_colormap",
+  "path": "ideas/spectral_rainbow_colormap.md"
+ },
+ {
+  "title": "UI and design concepts for f panels (toward a design skill)",
+  "summary": "Touches gate G-ui-density (.specify/gates.md: \"Direction for UI density / control-surface design\", decider Matt). That gate is the same question this file works on; if a direction lands here, the gate row is where it gets recorded.",
+  "status_emoji": "",
+  "status_text": "OPEN for discussion, started 2026-11-01. Nothing here is decided, except the widget-role rules in \"Rules Matt has confirmed\" (2026-11-22).",
+  "kind": "ideas",
+  "slug": "ui_design_concepts",
+  "path": "ideas/ui_design_concepts.md"
+ },
+ {
+  "title": "Variable frame rate / time-scale control — can breath or an oscillator drive the frame rate?",
+  "summary": "Yes for going slower, no for going faster than the display, and \"frame rate\" hides two different things worth keeping apart:",
+  "status_emoji": "",
+  "status_text": "idea only, not specced, not scheduled. Captured 2026-10-18 from a chat question (\"is it possible to have a free-running frame rate, e.g. for the breath control idea, controlling the frame rate with breathing or something oscillating?\"). The",
+  "kind": "ideas",
+  "slug": "variable_framerate",
+  "path": "ideas/variable_framerate.md"
+ },
+ {
+  "title": "Vecfield-aware UV warps (f_mobius, f_droste)",
+  "summary": "f_mobius and f_droste resample whatever is piped into their inlet with a generic sample(). If a vecfield (f_vf) goes through them, its R/G values are carried to the new pixel position unchanged: the field value is never rotated or scaled to match the local transform, although the transform does...",
+  "status_emoji": "",
+  "status_text": "Parked. Captured only: on 2026-10-20 Matt asked for this to go into an ideas file and for nothing to be done now. Spec: .specify/f_mobius_vecfield/spec.md (Draft, 2026-10-10; not built, not scheduled). Plan pointer: plan.md, Still open 5. D",
+  "kind": "ideas",
+  "slug": "vecfield_aware_uv_warps",
+  "path": "ideas/vecfield_aware_uv_warps.md"
+ },
+ {
+  "title": "Vector Field Math — Concepts Worth Exploring",
+  "summary": "The article's index section: a source/sink has index +1, a saddle has index −1 (more generally (−1)^k for a saddle with k contracting dimensions). f_vf_vortex_multi already places sites with independent convergence/curl, which implicitly picks an index per site, but nothing exposes \"index\" as a...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "vector_field_math_concepts",
+  "path": "ideas/vector_field_math_concepts.md"
+ },
+ {
+  "title": "VisualPDE survey: what it holds, what overlaps f, and a PDE menu section",
+  "summary": "Done 2026-11-27 (Matt's go; commits 54eeae8, fe7c1a2): a PDE category after Patterns holds Cahn-Hilliard (f_vf_ch), Complex Ginzburg-Landau (f_cgl, built the same day), Fluid (f_vf_fluid), Kuramoto-Sivashinsky, Lattice Boltzmann (f_vf_lbm), Nematic, Wave Field and Wilson-Cowan. f_vf_lk and...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 research note, not a spec. Written 2026-11-27 (Claude offline, docs only) from a read of a local clone at /Users/matt/Github/visual-pde (the repo behind visualpde.com/explore) plus src/f_modules/menu.py, docs/f-reference/module-inventory.",
+  "kind": "ideas",
+  "slug": "visualpde_survey",
+  "path": "ideas/visualpde_survey.md"
+ },
+ {
+  "title": "Voronoi placement vs. texture-bombing overlap — open design question",
+  "summary": "Sparked by reading GPU Gems Ch. 20 (Glanville, \"Texture Bombing\"), flagged as high-priority in ideas/gpu_gems_research.md. Captures a discussion session — no code written, nothing decided yet.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "voronoi_vs_texture_bombing",
+  "path": "ideas/voronoi_vs_texture_bombing.md"
+ },
+ {
+  "title": "Vorticity confinement and the shape of f_vf_advect's approximation — from GPU Gems Ch. 38 (Fast Fluid Dynamics)",
+  "summary": "Sparked by reading GPU Gems Ch. 38 (Harris, based on Stam's stable-fluids method) against f_vf_advect. One confirmation, one honest gap, one concretely portable addition — richer than a backlog one-liner.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "vorticity_confinement",
+  "path": "ideas/vorticity_confinement.md"
+ },
+ {
+  "title": "Vsynth as Max for Live devices: scope and LOE (first pass)",
+  "summary": "What would it take to refactor Vsynth (Kevin Kripper's package; f is the extension layer on top) as a set of Max for Live devices, and how big is it?",
+  "status_emoji": "🔵",
+  "status_text": "🔵 desk research, first pass; effort figures are inferred, not measured; gate G-m4l (2026-11-28, Claude, offline, from the note's own header and .specify/gates.md).",
+  "kind": "ideas",
+  "slug": "vsynth_as_m4l_research",
+  "path": "ideas/vsynth_as_m4l_research.md"
+ },
+ {
+  "title": "Vsynth Capability Gaps — Strategic Analysis",
+  "summary": "f_util_profile establishes the GPU→CPU readback pattern. The analysis family (f_util_envelope, centroid, variance, motion energy) is named and prioritised in ideas/f_util_analysis.md. f_util_audio_spectra covers the audio→control side. Infrastructure is in place; remaining utilities need...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "vsynth_gaps",
+  "path": "ideas/vsynth_gaps.md"
+ },
+ {
+  "title": "Expanding the Vsynth LFO (Live LFO and Slink as references)",
+  "summary": "What it does not have: sync to anything, phase offset, depth, offset, smoothing, retrigger, bipolar, random shapes, or a display. Everything else in this note is about those gaps.",
+  "status_emoji": "🟡",
+  "status_text": "🟡 f_lfo specced 2026-11-23 (.specify/f_lfo/spec.md, Draft, not clarified); nothing built.",
+  "kind": "ideas",
+  "slug": "vsynth_lfo_expansion",
+  "path": "ideas/vsynth_lfo_expansion.md"
+ },
+ {
+  "title": "Public Walkthrough & Capture Pipeline",
+  "summary": "The mattfisher.io Folio view (ADR-012; still implemented as WorkbookViewer in docs/.vitepress/components/workbook/, a holdover from before the rename) is a full-screen slideshow over a collection: items are peers, sorted reverse-chronologically, paged with prev/next. Sound/post/note renderers...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only — discussed, not built, most of it not yet decided. Emerged from a session on refactoring mattfisher.io (/Users/matt/Github/mattfisher.io) toward something much simpler, and from noticing that the site's current shape doesn't",
+  "kind": "ideas",
+  "slug": "walkthrough_and_capture",
+  "path": "ideas/walkthrough_and_capture.md"
+ },
+ {
+  "title": "Web Shim Candidates",
+  "summary": "Running list of existing projects that could serve as a bridge — full framework or just reference architecture — for getting f/Vsynth-style GPU visual synthesis running in a browser. Started 2026-08-04, prompted by wanting to show demo patches on mattfisher.io. Not evaluated or scored yet — just...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "web_shim_candidates",
+  "path": "ideas/web_shim_candidates.md"
+ },
+ {
+  "title": "webgpgpu small maybes — five small additions",
+  "summary": "Example_26_statistical_mipmap builds a hand-rolled mipmap inside one texture: each pixel combines four coarser taps, averaging means and variances and adding the variance of the means (scaled by RESCALE = 8). Whole-frame mean, variance and standard deviation as control numbers lets a patch react...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Drafted 2026-10-23 from the webgpgpu mining run (webgpgpu-ideas-1). Each item is small and independent; none is specced or tried.",
+  "kind": "ideas",
+  "slug": "webgpgpu_small_maybes",
+  "path": "ideas/webgpgpu_small_maybes.md"
+ },
+ {
+  "title": "Wind as Interface — Sensing a Wind-Deformed Dome",
+  "summary": "A sewn, inflated, pressurized structure isn't a fixed shape — seams, fabric stretch, and wind mean the real surface never holds still and was never going to match a clean mathematical dome anyway. The geometric-correction toolkit (Tissot's indicatrix, Jacobian-driven anti-aliasing, metric-based...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "ideas",
+  "slug": "wind_as_interface",
+  "path": "ideas/wind_as_interface.md"
+ },
+ {
+  "title": "XRAY package: which objects bear on the current f work?",
+  "summary": "Yes, but few, and mostly as scratch-patch and precompute tools rather than as parts of shipped modules. Three tie directly to questions already written down in the repo:",
+  "status_emoji": "",
+  "status_text": "PARKED (Matt, 2026-10-18 14:33): he has tried water before and found it underwhelming, so the whole note is shelved. Not scheduled; nothing waits on it. Analysis only. Nothing built, specced, or run in Max. Read for this note: README, HANDO",
+  "kind": "ideas",
+  "slug": "xray_package_candidates",
+  "path": "ideas/xray_package_candidates.md"
+ },
+ {
+  "title": "Discrete-item module conventions",
+  "summary": "Design conventions shared across f_grain, f_masonry, f_weave, and f_vf_seeds. See ideas/discrete_item_family.md for the full architectural framework.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "discrete_item_conventions",
+  "path": "docs/f-reference/discrete_item_conventions.md"
+ },
+ {
+  "title": "f_a_decorrelate — Patch Reference (As-Built DSP)",
+  "summary": "Cross-frequency de-correlating modulation as a processor: audio in, de-correlated audio out. Applies the same modulation matrix as f_a_ripple (the Yukhnovich et al. 2025 stimulus) to an arbitrary input via pfft~ — per-bin gain (AM) or per-bin phase rotation (PM) — instead of generating its own...",
+  "status_emoji": "",
+  "status_text": "Built and shipped to package/patchers/ 2026-10-12 (hand-built f_a_decorrelate.maxpat + f_a_decorrelate_inner.maxpat); registration done. First f_a processor still awaits the build_patcher.py audio archetype",
+  "kind": "reference",
+  "slug": "f_a_decorrelate",
+  "path": "docs/f-reference/f_a_decorrelate.md"
+ },
+ {
+  "title": "f_a_ripple — Patch Reference (As-Built DSP)",
+  "summary": "A parametric generator of the cross-frequency de-correlating stimulus from Yukhnovich et al. (2025): a broadband harmonic carrier with a dynamic spectral ripple applied to one octave band, where the ripple's own rate of change varies sinusoidally so that no pair of frequencies holds a stable...",
+  "status_emoji": "",
+  "status_text": "⚠ Unfinished. DSP is built and confirmed working (2026-09-16); the UI is plain flonums and there is no helpfile. Shipped in package/patchers/ as a hand-built prototype, not in the f_modules menu.",
+  "kind": "reference",
+  "slug": "f_a_ripple",
+  "path": "docs/f-reference/f_a_ripple.md"
+ },
+ {
+  "title": "f_caustic",
+  "summary": "An optical caustic processor. Takes a light-source image and a vecfield (the refracting medium) and redistributes the source's brightness according to the field: a lattice of points (\"glass samples\") is displaced through the field and each deposits a small bilinear splat of the source's color,...",
+  "status_emoji": "",
+  "status_text": "Working. One path: a GPU forward scatter (\"sheets\"). The module originally had a second mode (a backward-gather \"soft\" path) and a detail quality ladder; both were removed 2026-10-10 -- Matt found no reason to run anything but the heaviest ",
+  "kind": "reference",
+  "slug": "f_caustic",
+  "path": "docs/f-reference/f_caustic.md"
+ },
+ {
+  "title": "f_cgl",
+  "summary": "A complex Ginzburg-Landau generator on the GPU: dA/dt = A + (1 + i c1) lap A - (1 + i c3)|A|² A, a complex field A (two floats per texel) on a periodic grid, evolving forever with no forcing. Spiral waves, defects that nucleate and annihilate, and, in a narrow band, a smooth phase turbulence...",
+  "status_emoji": "",
+  "status_text": "Built and benched on the GPU (Claude ran, Matt's go, 2026-11-27); first live look passed (Matt, 2026-11-27, \"look passes\" in chat, T025; the settings looked at were not recorded); T034 (views) and T042 (outlet 2) are still open. README mark",
+  "kind": "reference",
+  "slug": "f_cgl",
+  "path": "docs/f-reference/f_cgl.md"
+ },
+ {
+  "title": "f_channel_grader — Bpatcher Spec",
+  "summary": "Per-channel color grading using lift/gamma/gain controls on R, G, B, and Master channels. A standard film-style grading model: lift sets the black point, gamma adjusts midtones, gain sets the white point.",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_channel_grader",
+  "path": "docs/f-reference/f_channel_grader.md"
+ },
+ {
+  "title": "f_chladni — Bpatcher Reference (As-Built)",
+  "summary": "Single-resonance audio-to-vecfield transducer. A note (MIDI 0–127) selects one dominant Chladni mode out of 8, amp scales output brightness. Physically faithful to a real Chladni plate — driven at one frequency at a time, not an 8-band superposition — which gives the pattern identity per mode...",
+  "status_emoji": "",
+  "status_text": "Working — three outlets confirmed in Max",
+  "kind": "reference",
+  "slug": "f_chladni",
+  "path": "docs/f-reference/f_chladni.md"
+ },
+ {
+  "title": "f_chladni_audio — Patch Reference (As-Built)",
+  "summary": "The README row, f_chladni.md (\"Companion Patches\") and .specify/f_chladni/ all describe this patch as sigmund~ pitch → note, peakamp~ → amp. The shipped patch contains neither sigmund~ nor peakamp~. It is the superseded eight-band filterbank version: it emits m0amp … m7amp messages, one...",
+  "status_emoji": "",
+  "status_text": "⚠ Unverified, and out of step with f_chladni (see the contract mismatch below). Hand-built; in package/patchers/, not in the f_modules menu.",
+  "kind": "reference",
+  "slug": "f_chladni_audio",
+  "path": "docs/f-reference/f_chladni_audio.md"
+ },
+ {
+  "title": "f_cores",
+  "summary": "In plain terms: a pattern that swirls has points it swirls around, and the module puts a dot on each. Examples:",
+  "status_emoji": "",
+  "status_text": "The marks were built 2026-11-28 to 2026-11-29. The count outlets (2 to 5) were merged in on 2026-11-29 (Matt: \"merge it\"; first built as a separate f_cores_count, since retired). Later the same day (Matt: count and rate floats, pulses bangs",
+  "kind": "reference",
+  "slug": "f_cores",
+  "path": "docs/f-reference/f_cores.md"
+ },
+ {
+  "title": "f_crossover",
+  "summary": "Splits an image by spatial frequency, the way an audio crossover splits a signal: a high band (fine detail), a mid band and a low band (broad shapes). In Split mode the processed outlet is their sum, which equals the input, and the Low, Mid and High dials are gains on the three band outlets; in...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_crossover",
+  "path": "docs/f-reference/f_crossover.md"
+ },
+ {
+  "title": "f_droste — Bpatcher Spec",
+  "summary": "Log-polar spiral transform producing Droste / Escher-style recursive zoom effects. Maps the input texture through a log-polar coordinate transformation; by varying zoom and rotation continuously, the image appears to zoom infinitely inward along a spiral path.",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_droste",
+  "path": "docs/f-reference/f_droste.md"
+ },
+ {
+  "title": "f_dynamics",
+  "summary": "Audio-style dynamics for textures: every pixel gets its own envelope follower, gate or compressor, with attack, hold and release measured in milliseconds across draws. It is a temporal module (it remembers the last frame), so it changes the time behavior of any chain it sits in.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_dynamics",
+  "path": "docs/f-reference/f_dynamics.md"
+ },
+ {
+  "title": "f_grain — Bpatcher Spec",
+  "summary": "Stochastic grain field with per-grain displacement and luma gating. Generates a field of randomized grains whose position, size, and shape are driven by a voronoi hash field; the input texture's luminance (via luma_gate) only modulates the grains' intensity, and their color is randomized per...",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_grain",
+  "path": "docs/f-reference/f_grain.md"
+ },
+ {
+  "title": "f_halftone",
+  "summary": "Turns tone into marks: dots, lines or a dither, at a fixed screen angle per plate. It is the second stage of the print-styles family (ideas/f_print_styles.md), after f_separate. Print is a vocabulary here, for screens and projection: nothing in it aims at matching a real press.",
+  "status_emoji": "",
+  "status_text": "Built 2026-11-13 to 2026-11-14. Tier 1, codebox bench, module bench and contract bench green (Verification below). Every live look passed (Matt, 2026-11-13 / 14: T030, T031, T032, T036, T039). All preliminary gates confirmed by Matt 2026-11",
+  "kind": "reference",
+  "slug": "f_halftone",
+  "path": "docs/f-reference/f_halftone.md"
+ },
+ {
+  "title": "f_hue_processor — Bpatcher Spec",
+  "summary": "Hue-selective processing. Isolates a flat-topped hue band — centered on hue_center, extending hue_lower degrees below and hue_upper degrees above, with a edge_falloff-degree smoothstep at each boundary — and applies saturation, luminance, and hue-rotation adjustments only within that band. A...",
+  "status_emoji": "",
+  "status_text": "Working, with a known open UI bug (see Loose Threads)",
+  "kind": "reference",
+  "slug": "f_hue_processor",
+  "path": "docs/f-reference/f_hue_processor.md"
+ },
+ {
+  "title": "f_ks",
+  "summary": "A 2D Kuramoto-Sivashinsky generator, solved on the GPU: a self-sustaining chaotic pattern (cells, ridges, spiral-ish defects) that keeps evolving with no input and never settles. Nothing needs to drive it. It is the library's only generator with memory and chaos: f_chladni is a fixed modal...",
+  "status_emoji": "",
+  "status_text": "Built and benched; tier-3 tuning (output mapping, rate feel, name) still open. README lists it with no ⚠.",
+  "kind": "reference",
+  "slug": "f_ks",
+  "path": "docs/f-reference/f_ks.md"
+ },
+ {
+  "title": "f_lens — Bpatcher Spec",
+  "summary": "A filmic lens processor simulating the experiential qualities of an imperfect physical lens — evocative, not physically-accurate optics. Combines radially-symmetric aberration/distortion/transmission (vignette), texture-driven modulation, a surface-emboss displacement inlet, inter-reflection...",
+  "status_emoji": "",
+  "status_text": "Working. v2 (ghost images, halation) shipped and verified in Max 2026-07-15/16. The tilt-shift stage was removed 2026-09-23 (see Moved out below).",
+  "kind": "reference",
+  "slug": "f_lens",
+  "path": "docs/f-reference/f_lens.md"
+ },
+ {
+  "title": "f_lfo",
+  "summary": "A CPU low-frequency oscillator for control work. Its main job is to stream a float that drives other parameters; the same value also leaves a second outlet as a 1x1 float32 texture, so it can stand in for vs_lfo on a modulation inlet. The value is computed in a Max js object, so there is no GPU...",
+  "status_emoji": "",
+  "status_text": "the math passes an offline Node check; the patcher, the texture outlet, the display and the feel have been looked at in Max only in part (see \"Status\").",
+  "kind": "reference",
+  "slug": "f_lfo",
+  "path": "docs/f-reference/f_lfo.md"
+ },
+ {
+  "title": "f_luma_processor — Bpatcher Spec",
+  "summary": "Luminance-selective processing. Isolates a luma range within the input texture and applies saturation, luminance shift, and hue shift within that range. The luma selection band is set by low_mid and mid_high breakpoints.",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_luma_processor",
+  "path": "docs/f-reference/f_luma_processor.md"
+ },
+ {
+  "title": "f_masonry — Bpatcher Spec",
+  "summary": "A parametric masonry texture generator — courses (horizontal bands), bond (bricks per course), mortar (gap width), offset (stagger between courses), and per-course drift/animation. Ranges from crisp mechanical regularity (running bond brick, ashlar stone) to organic broken-course structure....",
+  "status_emoji": "",
+  "status_text": "Working Renamed from f_weave (2026-05-30). Note: a separate, later f_weave module now exists in the library under a new name/concept — do not conflate the two.",
+  "kind": "reference",
+  "slug": "f_masonry",
+  "path": "docs/f-reference/f_masonry.md"
+ },
+ {
+  "title": "f_mobius — Bpatcher Spec",
+  "summary": "A UV-space processor applying a Möbius-family transformation to the sampling coordinates of an incoming texture — the texture itself is unchanged, but where each pixel samples from moves according to the transform. Möbius transformations map circles to circles and preserve angles, so at the...",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_mobius",
+  "path": "docs/f-reference/f_mobius.md"
+ },
+ {
+  "title": "f_nematic",
+  "summary": "An active nematic generator, solved on the GPU: a field of rodlike molecules (a liquid crystal) that push the fluid around them. The state is the Q-tensor (two real components, with the order parameter S going to zero at a defect). Comet-shaped +1/2 defects self-propel, defects nucleate and...",
+  "status_emoji": "",
+  "status_text": "Built through Phase 3 and benched (stages, whole chain and module, GPU against the NumPy mirror); Matt has looked live at the stroke direction (f_tf_hatch follows the director) and that the pattern keeps moving (2026-11-27). Dial ranges, th",
+  "kind": "reference",
+  "slug": "f_nematic",
+  "path": "docs/f-reference/f_nematic.md"
+ },
+ {
+  "title": "f_ngon",
+  "summary": "A kaleidoscope fold of the input texture with a live-modulatable mirror count. Each pixel's coordinate is folded by repeated reflection across two mirror lines (at angle 0 and at π / n_mirrors) until it lies in the fundamental wedge, and the source texture is sampled there. The result has...",
+  "status_emoji": "",
+  "status_text": "Shipped but not confirmed: no spec, README marks it \"not yet confirmed or documented\". Tier-1 mirror landed 2026-10-20 (T002); the module's fate (T001) is still open. Has a helpfile (package/help/f_ngon.maxhelp).",
+  "kind": "reference",
+  "slug": "f_ngon",
+  "path": "docs/f-reference/f_ngon.md"
+ },
+ {
+  "title": "f_particles",
+  "summary": "It scatters a fixed crowd of 262,144 dots (particles) over the frame and moves each one a little every frame, pushed by a field you patch in. The dots keep their positions from frame to frame, so they gather where the field leads them and stay there. The result is drawn as a density picture and...",
+  "status_emoji": "",
+  "status_text": "Built 2026-11-29. Update stage bench 14/14, functional module bench 6/6, composite bench 10/10 (three rows rerun alone), scatter record 8/8, contract bench 2/2 (the last run after the panel and inlet changes: tests/logs/20261129-222948-benc",
+  "kind": "reference",
+  "slug": "f_particles",
+  "path": "docs/f-reference/f_particles.md"
+ },
+ {
+  "title": "f_poincare",
+  "summary": "Tiles the input texture across the hyperbolic plane. Each output pixel is a point in the Poincare disk. It is folded by reflections in geodesic circles until it lands in a fixed fundamental domain of a regular {p,q} tiling (p-sided tiles, q meeting at each vertex), and the texture is sampled at...",
+  "status_emoji": "",
+  "status_text": "Built 2026-11-07. Mirror 21/21, GPU benches 9/9 (codebox) and 2/2 (module), live contract bench 2/2, live looks passed (Matt, 2026-11-06 and 2026-11-07); defaults and ranges confirmed by Matt 2026-11-07. Not yet through the stable preflight",
+  "kind": "reference",
+  "slug": "f_poincare",
+  "path": "docs/f-reference/f_poincare.md"
+ },
+ {
+  "title": "f_quasi",
+  "summary": "A Shepard-zoom quasicrystal generator: a sum of cosine plane waves at five directions (36° apart) over seven octaves, with the octave weights a Gaussian in log2 scale. Because the weight envelope is fixed in absolute scale, advancing Zoom by one octave only swaps which octave is loudest, so the...",
+  "status_emoji": "",
+  "status_text": "Built, benched and live-checked (Matt, 2026-10-26: the built module, \"ship it\"). The defaults are first-look values, not a tuned set; the open items are under Known issues.",
+  "kind": "reference",
+  "slug": "f_quasi",
+  "path": "docs/f-reference/f_quasi.md"
+ },
+ {
+  "title": "f_separate",
+  "summary": "Splits a color image into up to three spot-color plates, one per ink, on its own outlet. It is the first stage of the print-styles family (ideas/f_print_styles.md). Print is a vocabulary here, for screens and projection: nothing in it aims at matching a real press.",
+  "status_emoji": "",
+  "status_text": "Built 2026-11-08. Tier 1 and both benches green (Verification below). Tuning looks passed, live by Matt 2026-11-08 (T030, T031). Revised 2026-11-14 (Matt): three inks by default, outlet 0 the composite and 1 to 3 the plates (as f_halftone),",
+  "kind": "reference",
+  "slug": "f_separate",
+  "path": "docs/f-reference/f_separate.md"
+ },
+ {
+  "title": "f_sirds — Bpatcher Spec",
+  "summary": "Single Image Random Dot Stereogram (SIRDS) generator. Strip-based real-time construction per Policarpo, \"Real-Time Stereograms,\" GPU Gems Ch. 41 (2004). A grayscale depth texture drives horizontal pixel displacement of a repeating pattern texture; when correctly converged, the viewer perceives a...",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_sirds",
+  "path": "docs/f-reference/f_sirds.md"
+ },
+ {
+  "title": "f_stereo",
+  "summary": "Stereographic projection display layer. Maps any flat texture onto a rotating sphere and projects the result as a circular image.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_stereo",
+  "path": "docs/f-reference/f_stereo.md"
+ },
+ {
+  "title": "f_stipple — Bpatcher Spec",
+  "summary": "A 2D hash field rendered as stipple — no mark geometry, no course structure, pure field operation. Dual-mode: source mode (inlet 0 unconnected) generates a standalone black-and-white stipple texture from parameters alone; processor mode (texture present on inlet 0) uses the incoming texture to...",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_stipple",
+  "path": "docs/f-reference/f_stipple.md"
+ },
+ {
+  "title": "f_tensor - Tensor Field Type Contract",
+  "summary": "The encoding contract for textures produced by the f_tf family. Sibling of docs/f-reference/f_vecfield_type.md. Neither tensor outlet is an f_vecfield and must not be labeled or wired as one.",
+  "status_emoji": "",
+  "status_text": "one producer (f_tf_tensormap), one bridge (f_tf_axisflow), and the raw-tensor modules in Family members below",
+  "kind": "reference",
+  "slug": "f_tensor_type",
+  "path": "docs/f-reference/f_tensor_type.md"
+ },
+ {
+  "title": "f_texrouter — Bpatcher Spec",
+  "summary": "4×4 texture routing matrix with a preset system. Routes up to 4 input textures to up to 4 output slots via a 16-cell matrix (cells 0–15). Presets allow named configurations to be stored and recalled. Bypass semantics differ from processor bpatchers: bypass = freeze (hold last routed frame), not...",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_texrouter",
+  "path": "docs/f-reference/f_texrouter.md"
+ },
+ {
+  "title": "f_tf_aniso_blur",
+  "summary": "Two texture inlets: the tensor drives the kernel, the source is the content to smooth. Feed both the same texture (the default hand connection) for edge-preserving denoise; feed different textures for the expressive chain (a kernel field decoupled from the smoothed content).",
+  "status_emoji": "",
+  "status_text": "Draft — codebox tier-2 bench and tier-3 live judgment pending",
+  "kind": "reference",
+  "slug": "f_tf_aniso_blur",
+  "path": "docs/f-reference/f_tf_aniso_blur.md"
+ },
+ {
+  "title": "f_tf_axisflow",
+  "summary": "Turns f_tf_tensormap outlet 1 into an ordinary signed vecfield, so sign-sensitive consumers (f_vf_advect, f_vf_warp, f_caustic, f_vf_fluid, f_vf_potential...) can follow image structure.",
+  "status_emoji": "",
+  "status_text": "Built 2026-10-16; mirror and bench tests green, live-checked with f_vf_advect. Helpfile written 2026-10-18, given a source chain 2026-11-06. 2026-10-17: gain made signed and an optional per-pixel reference-vecfield inlet added (mirror 24/24",
+  "kind": "reference",
+  "slug": "f_tf_axisflow",
+  "path": "docs/f-reference/f_tf_axisflow.md"
+ },
+ {
+  "title": "f_tf_glyph",
+  "summary": "The tensor family's universal debug view: one closed-form glyph per grid cell over the raw tensor, oriented along the local structure axis, with aspect from the eigenvalue ratio and presence gated on trace. A field of oriented marks that reads immediately as \"this is where structure is, which...",
+  "status_emoji": "",
+  "status_text": "Draft — tier-3 live judgment pending (helpfile judgment gate included). Tier-1 mirror green (14/14, 2026-10-17); tier-2 bench green 6/6 (2026-10-17); defaults provisional (tasks TG020); variant menu / debug tints unresolved for v2 (gates op",
+  "kind": "reference",
+  "slug": "f_tf_glyph",
+  "path": "docs/f-reference/f_tf_glyph.md"
+ },
+ {
+  "title": "f_tf_hatch",
+  "summary": "A per-pixel streamline renderer (line integral convolution) built to make a tensor field's coherence and topology visible. For every pixel it walks a bounded number of steps in both directions along the local structure axis decoded from an incoming structure tensor, adding up a sparse noise...",
+  "status_emoji": "",
+  "status_text": "v2 built 2026-10-29; tier 1 (NumPy mirror, 24/24) and tier 2 (GPU bench vs the mirror, 13/13, 2026-10-30) green; tier 3 live looks passed (the blob strokes, the stroke-texture inlet, Coh Floor). The dial defaults are still provisional. (v1,",
+  "kind": "reference",
+  "slug": "f_tf_hatch",
+  "path": "docs/f-reference/f_tf_hatch.md"
+ },
+ {
+  "title": "f_tf_sharpen",
+  "summary": "An eigengap exaggerator/relaxer. Per pixel it decodes the incoming raw tensor to its eigenvalues, scales the gap between them by γ while holding the trace fixed, and re-encodes the same raw outlet-0 contract:",
+  "status_emoji": "",
+  "status_text": "Draft — tier-3 live judgment pending (owner-gated; tier-1 mirror green 15/15 and tier-2 bench green 6/6, 2026-10-17).",
+  "kind": "reference",
+  "slug": "f_tf_sharpen",
+  "path": "docs/f-reference/f_tf_sharpen.md"
+ },
+ {
+  "title": "f_tf_smooth",
+  "summary": "A temporal tensor smoother (\"inertia\") for the f_tensor family. It feeds the raw structure tensor back onto itself across frames:",
+  "status_emoji": "",
+  "status_text": "Draft — codebox tier-2 bench and tier-3 live judgment pending",
+  "kind": "reference",
+  "slug": "f_tf_smooth",
+  "path": "docs/f-reference/f_tf_smooth.md"
+ },
+ {
+  "title": "f_tf_tensormap",
+  "summary": "Derives a structure tensor from any scalar-dominant texture: at each pixel, a 2x2 symmetric matrix describing the local gradient orientation, how strong it is, and how one-directional it is. It is the tensor-field family's analog of f_vf_fieldmap: same input shape (noise, luma, f_grain,...",
+  "status_emoji": "",
+  "status_text": "Built 2026-10-16; mirror and bench tests green, live-checked on noise. Helpfile built (2026-10-16).",
+  "kind": "reference",
+  "slug": "f_tf_tensormap",
+  "path": "docs/f-reference/f_tf_tensormap.md"
+ },
+ {
+  "title": "f_tone_curve — Bpatcher Spec",
+  "summary": "Quick tonal shaping: brighten or darken shadows, mids and highlights separately. Each pixel's luma (Rec. 601) picks its band, and the band's dial is added equally to R, G and B, then clamped to 0-1; alpha passes through. The low_mid and mid_high breakpoints define the band boundaries (set on the...",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_tone_curve",
+  "path": "docs/f-reference/f_tone_curve.md"
+ },
+ {
+  "title": "f_util_matrix_2",
+  "summary": "A modulation routing matrix — the f equivalent of a Eurorack CV matrix. Sits between modulation sources (textures) and a consumer f bpatcher: takes N texture inlets, presents a jsui grid of source rows × param columns, and outputs the same N textures pass-through plus scalar modulation messages...",
+  "status_emoji": "",
+  "status_text": "Draft per .specify/f_util_matrix/spec.md (\"discovery phase required before Phase 2\") — a .maxpat exists in patchers/, but design-level open questions (D001–D004 below) may not be resolved. Not yet listed in README.md's patch table; found un",
+  "kind": "reference",
+  "slug": "f_util_matrix_2",
+  "path": "docs/f-reference/f_util_matrix_2.md"
+ },
+ {
+  "title": "f_util_profile",
+  "summary": "CPU-side dual-axis luminance profiler. Reads an incoming GL texture and outputs two independent 1D luminance profiles as GL textures — one per horizontal band (rows), one per vertical band (columns).",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_util_profile",
+  "path": "docs/f-reference/f_util_profile.md"
+ },
+ {
+  "title": "f_util_vary",
+  "summary": "Control-side variation tool (draft utility). A transparent wire for control messages with statistical variation added per destination, per parameter. It touches no textures: it knows nothing about its targets and only moves scalars.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_util_vary",
+  "path": "docs/f-reference/f_util_vary.md"
+ },
+ {
+  "title": "f_vecfield — Vector Field Type Contract",
+  "summary": "A type contract for the f_vecfield texture format. Any patch that produces or consumes a vector field texture must conform to this contract. The contract is independent of which patch produced the field — consumers do not need to know the source.",
+  "status_emoji": "",
+  "status_text": "Draft — f_vf_vortex and f_vf_vortex_multi complete; consumer contracts (f_caustic, f_lens field inlet) pending",
+  "kind": "reference",
+  "slug": "f_vecfield_type",
+  "path": "docs/f-reference/f_vecfield_type.md"
+ },
+ {
+  "title": "f_vf_advect",
+  "summary": "Temporal fluid advection. Each frame, samples the source texture backward along the vecfield and feeds it through a one-frame feedback loop — content injected into the field spreads, advects, and dissipates across many frames rather than being displaced once. Unlike f_vf_streak/f_vf_warp...",
+  "status_emoji": "",
+  "status_text": "Complete",
+  "kind": "reference",
+  "slug": "f_vf_advect",
+  "path": "docs/f-reference/f_vf_advect.md"
+ },
+ {
+  "title": "f_vf_ch",
+  "summary": "An oil-and-water light show for velocity fields. Two upstream velocity vecfields, normally two f_vf_fluid modules set to different viscosity, each own one phase. A persistent phase field φ decides, pixel by pixel, which flow shows: φ = −1 is flow A, φ = +1 is flow B, in between is a convex mix....",
+  "status_emoji": "",
+  "status_text": "Complete (live-checked by Matt 2026-10-28; defaults kept)",
+  "kind": "reference",
+  "slug": "f_vf_ch",
+  "path": "docs/f-reference/f_vf_ch.md"
+ },
+ {
+  "title": "f_vf_chroma",
+  "summary": "Vecfield-driven rainbow streak. At each pixel, marches step-by-step along the vecfield's direction vector, and at each step samples the source luma as a gate and accumulates a synthesized rainbow color — a hue-swept streak laid down along field geometry rather than a fixed radial center: vortex...",
+  "status_emoji": "",
+  "status_text": "Working — not yet listed in README.md's patch table; found undocumented during a docs audit (2026-07-05)",
+  "kind": "reference",
+  "slug": "f_vf_chroma",
+  "path": "docs/f-reference/f_vf_chroma.md"
+ },
+ {
+  "title": "f_vf_erode",
+  "summary": "A solver, not a filter. A picture goes in; on a wetting it becomes pigment lying on the paper and the frame is flooded. Water then runs over a terrain (inlet 1) pushed by a vecfield (inlet 2). Fast water lifts pigment off the paper and carries it. Slow and shallow water puts it back down, and...",
+  "status_emoji": "",
+  "status_text": "Built, benched and looked at live 2026-11-10. Benches green: codebox 17/17, module 5/5, tier 1 11/11. Live look (Matt, chat, 2026-11-10, at all defaults, with Feed raised on an animated input): \"looks amazing\". Helpfile, panel layout and me",
+  "kind": "reference",
+  "slug": "f_vf_erode",
+  "path": "docs/f-reference/f_vf_erode.md"
+ },
+ {
+  "title": "f_vf_fieldmap",
+  "summary": "Converts any scalar texture into an f_vecfield texture by computing the spatial gradient via central difference. Output encodes the gradient direction at each pixel as an f_vecfield — float32, RG = XY gradient direction, 0.5 = zero vector.",
+  "status_emoji": "",
+  "status_text": "Complete",
+  "kind": "reference",
+  "slug": "f_vf_fieldmap",
+  "path": "docs/f-reference/f_vf_fieldmap.md"
+ },
+ {
+  "title": "f_vf_flow",
+  "summary": "Vecfield generator (it was designed to feed f_weave's vecfield inlet, which was retired 2026-11-01; it feeds any vecfield consumer, for example f_vf_warp). It needs a texture on inlet 0: the texture's red channel (its luminance, if the texture is gray) sets the flow direction at each pixel,...",
+  "status_emoji": "",
+  "status_text": "Working — listed in README.md's patch table; maintenance-audited 2026-10-12. Re-typed 2026-11-01 (Matt): it is a processor, not a dual (see below). Bypass moved to bypass_gate 2026-11-06.",
+  "kind": "reference",
+  "slug": "f_vf_flow",
+  "path": "docs/f-reference/f_vf_flow.md"
+ },
+ {
+  "title": "f_vf_fluid",
+  "summary": "A spectral (FFT) incompressible-flow velocity solver. A force vecfield goes in; an evolving velocity vecfield comes out. Each frame the flow carries itself along (self-advection), takes in the force, is made divergence-free, and is damped by viscosity and drag. The result is a persistent,...",
+  "status_emoji": "",
+  "status_text": "Complete",
+  "kind": "reference",
+  "slug": "f_vf_fluid",
+  "path": "docs/f-reference/f_vf_fluid.md"
+ },
+ {
+  "title": "f_vf_glow",
+  "summary": "Averages source texture samples along the local field direction with Gaussian weights, producing a directional glow shaped by the field topology. Unlike radially symmetric bloom, the glow is anisotropic — it follows field geometry, producing halos that turn with vortex arms, trail along gradient...",
+  "status_emoji": "",
+  "status_text": "Complete — gain/mix rollout applied 2026-07-12; doc checked line by line against the shipped patcher and codebox 2026-11-06 (stable preflight, offline by Claude)",
+  "kind": "reference",
+  "slug": "f_vf_glow",
+  "path": "docs/f-reference/f_vf_glow.md"
+ },
+ {
+  "title": "f_vf_lbm",
+  "summary": "A 2D Lattice Boltzmann channel-flow solver (D2Q9, BGK collision) around an obstacle. A mask texture goes in (white = obstacle), a steady wind blows left to right, and the velocity vecfield of the wake comes out. Feed the outlet to the vecfield inlet of f_vf_advect, f_vf_warp, f_vf_streak,...",
+  "status_emoji": "",
+  "status_text": "Verified by use (Matt, 2026-10-21; README ⚠ removed). Three Max benches are still unrun and the tilt dial has not been run in Max (see Known issues). Menu entry: Lattice Boltzmann, in ∇ Fields (the menu was regrouped 2026-10-22).",
+  "kind": "reference",
+  "slug": "f_vf_lbm",
+  "path": "docs/f-reference/f_vf_lbm.md"
+ },
+ {
+  "title": "f_vf_lk (Lucas Kanade)",
+  "summary": "Real Lucas-Kanade optical flow: estimates per-pixel motion (u,v) between consecutive frames of a source texture, output as a standard f_vecfield. Unlike the cheaper frame-difference approximation this replaced, it's a genuine local least-squares solve over a small spatial window, with a real...",
+  "status_emoji": "",
+  "status_text": "Functional, with known honest limitations (see Notes)",
+  "kind": "reference",
+  "slug": "f_vf_lk",
+  "path": "docs/f-reference/f_vf_lk.md"
+ },
+ {
+  "title": "f_vf_potential",
+  "summary": "Scalar potential-field integrator. Takes a vecfield and accumulates its magnitude over time via ping-pong feedback (same two-jit.gl.pix-in-one-bpatcher pattern as f_vf_advect: an identity pass stage holds the previous frame, a state stage accumulates). Output is a scalar (grayscale; the internal...",
+  "status_emoji": "",
+  "status_text": "Working; maintenance-audited 2026-10-12, stable preflight 2026-11-06",
+  "kind": "reference",
+  "slug": "f_vf_potential",
+  "path": "docs/f-reference/f_vf_potential.md"
+ },
+ {
+  "title": "f_vf_prism",
+  "summary": "Field-driven spectral/prism separation. For each pixel and each channel it looks up the source at a position displaced back along the vecfield by reach, so what it finds lands downstream as an echo. G follows the field; R and B are rotated off it by +spread and -spread radians. Each channel is...",
+  "status_emoji": "",
+  "status_text": "Working — listed in README.md's patch table; maintenance-audited 2026-10-12; stable preflight 2026-11-06 (offline by Claude, see .specify/stable/f_vf_prism/tasks.md)",
+  "kind": "reference",
+  "slug": "f_vf_prism",
+  "path": "docs/f-reference/f_vf_prism.md"
+ },
+ {
+  "title": "f_vf_repulse",
+  "summary": "Texture-driven repulsion vecfield. For each pixel, samples 16 evenly-spaced points around a ring at radius reach and accumulates vectors pointing away from bright (above threshold) regions into a single f_vecfield output. Single-pass, stateless per frame — no feedback, no multipass propagation....",
+  "status_emoji": "",
+  "status_text": "Complete (scratch-verified 2026-06-18; audit and build sign-off still open per spec.md)",
+  "kind": "reference",
+  "slug": "f_vf_repulse",
+  "path": "docs/f-reference/f_vf_repulse.md"
+ },
+ {
+  "title": "f_vf_resonate",
+  "summary": "Filters the source along the field direction with the weights of an audio filter, run in space instead of time. Each pixel gathers taps source samples along a line (or a streamline) and weights them with either",
+  "status_emoji": "",
+  "status_text": "Built and benched 2026-11-25 (Claude offline plus live bench runs with Matt's go); the Straight-vs-Streamline look passed live (Matt, 2026-11-25, T053). Panel layout is provisional (G-ui-density). Cost measured 2026-11-25 (T073, below). Doc",
+  "kind": "reference",
+  "slug": "f_vf_resonate",
+  "path": "docs/f-reference/f_vf_resonate.md"
+ },
+ {
+  "title": "f_vf_seeds — Bpatcher Spec",
+  "summary": "Placement and orientation engine for discrete marks. Stable seed points distributed across the frame (jittered grid, hash-stable), each rendered by sampling an external shape texture in seed-local UV space, oriented by a vecfield sampled at that seed's position. No internal mark geometry — shape...",
+  "status_emoji": "",
+  "status_text": "Working",
+  "kind": "reference",
+  "slug": "f_vf_seeds",
+  "path": "docs/f-reference/f_vf_seeds.md"
+ },
+ {
+  "title": "f_vf_split",
+  "summary": "Splits an f_vecfield's X and Y channels out to two separate grayscale outlets — the R channel (X component) to out0, the G channel (Y component) to out1. A small utility for feeding a vecfield's individual axes into consumers that expect plain scalar textures (e.g. jit.gl.bfg-style scalar-only...",
+  "status_emoji": "",
+  "status_text": "Working — listed in README.md's patch table (the 2026-07-05 audit note \"not yet listed\" is outdated); maintenance-audited 2026-10-12",
+  "kind": "reference",
+  "slug": "f_vf_split",
+  "path": "docs/f-reference/f_vf_split.md"
+ },
+ {
+  "title": "f_vf_stamp",
+  "summary": "A stamp: the missing drop of ink. A texture says where and what colour, a held press says when. While Stamp is held, the stamp's shape flows out as ink and as a push; release and it stops.",
+  "status_emoji": "",
+  "status_text": "Built 2026-11-05. Benches green, live looks passed (Matt, chat, 2026-11-05: \"passes - seems to be working really well\"; no dial, range or default changed).",
+  "kind": "reference",
+  "slug": "f_vf_stamp",
+  "path": "docs/f-reference/f_vf_stamp.md"
+ },
+ {
+  "title": "f_vf_streak",
+  "summary": "Accumulates source texture samples along vecfield streamlines, producing a directional smear of the source image aligned with the field geometry. Fast-moving regions streak further; slow or zero regions stay relatively sharp. Two outlets: a composite (source + streak layer) and the isolated...",
+  "status_emoji": "",
+  "status_text": "Complete — gain/mix rollout applied 2026-07-12 (see Notes)",
+  "kind": "reference",
+  "slug": "f_vf_streak",
+  "path": "docs/f-reference/f_vf_streak.md"
+ },
+ {
+  "title": "f_vf_vortex",
+  "summary": "Generates a single fixed-point vector field encoded as an f_vecfield texture — float32, RG = XY direction, 0.5 = zero vector. The field topology is continuously variable between sink, spiral sink, center (pure rotation), spiral source, and source via two independent params.",
+  "status_emoji": "",
+  "status_text": "Complete",
+  "kind": "reference",
+  "slug": "f_vf_vortex",
+  "path": "docs/f-reference/f_vf_vortex.md"
+ },
+ {
+  "title": "f_vf_vortex_multi",
+  "summary": "Three-site additive vortex field generator — sums three independent f_vf_vortex-style fields (each with its own position, convergence, and curl, sharing one global falloff) into a single f_vecfield texture. Drop-in replacement for f_vf_vortex wherever multi-focal caustic/optical effects are...",
+  "status_emoji": "",
+  "status_text": "Complete",
+  "kind": "reference",
+  "slug": "f_vf_vortex_multi",
+  "path": "docs/f-reference/f_vf_vortex_multi.md"
+ },
+ {
+  "title": "f_vf_vorticity — Bpatcher Spec",
+  "summary": "A standalone vecfield-to-vecfield processor implementing vorticity confinement (GPU Gems 1, Ch. 38, S:38.5.1 — Harris/Stam). Consumes an f_vecfield, computes its vorticity (curl), and adds a corrective force — perpendicular to the gradient of vorticity — back into the field. Restores fine-scale...",
+  "status_emoji": "",
+  "status_text": "shippable (Matt, 2026-10-21; judged by use, not re-verified by a bench). The 2026-07-06 note below is history.",
+  "kind": "reference",
+  "slug": "f_vf_vorticity",
+  "path": "docs/f-reference/f_vf_vorticity.md"
+ },
+ {
+  "title": "f_vf_warp",
+  "summary": "Warps a source texture's UV coordinates using an f_vecfield texture. At each pixel, samples the vector field, remaps the XY vector from [0,1] to [-1,1], scales by gain, and displaces the UV before sampling the source texture. mix_pct crossfades the composite outlet between the source and the...",
+  "status_emoji": "",
+  "status_text": "Complete",
+  "kind": "reference",
+  "slug": "f_vf_warp",
+  "path": "docs/f-reference/f_vf_warp.md"
+ },
+ {
+  "title": "f_wave_field",
+  "summary": "A spectral wave field: ripples, rings and plate waves on a 256 × 256 periodic sheet. The waves travel, interfere, decay, wrap around the frame or die at absorbing borders. Unlike f_chladni (a fixed standing figure), f_ks (chaos) and f_vf_fluid (flow), it propagates interfering waves, and it...",
+  "status_emoji": "",
+  "status_text": "Built; redesigned 2026-11-04 (outline strike, LFO inlet, held press). Live look passed (Matt, 2026-11-04 22:59, his word only: which sub-checks he looked at is not recorded). Offline mirror and both live benches green 2026-11-04. The ⚠ was ",
+  "kind": "reference",
+  "slug": "f_wave_field",
+  "path": "docs/f-reference/f_wave_field.md"
+ },
+ {
+  "title": "f_wavetable",
+  "summary": "A waveform generator whose waveform is a texture. One cycle of the wave is read along the x axis of a table, a stack of frames lies along y, and the result draws as stripes (aspect-correct, rotatable) the way vs_wfg_3 does. It is a generator: with nothing patched it draws stripes from a built-in...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_wavetable",
+  "path": "docs/f-reference/f_wavetable.md"
+ },
+ {
+  "title": "f_wc",
+  "summary": "A faithful port of Michael Rule's WC_Example_10_fullscreen.html webgpgpu page: a Wilson-Cowan excitatory/inhibitory solver on a fixed 1024 × 1024 float32 grid, shown through the bare complex-log retinal map, so the pattern reads as the fine, silky \"form constant\" web of a visual hallucination...",
+  "status_emoji": "",
+  "status_text": "Built, benched and live-checked through Phase D (Matt confirmed the live defaults 2026-10-25). Phase 0 (constants measured), Phase R (the parity rebuild) and Phase D (performance controls) are closed (control set approved 2026-10-25; T064 d",
+  "kind": "reference",
+  "slug": "f_wc",
+  "path": "docs/f-reference/f_wc.md"
+ },
+ {
+  "title": "f_weave",
+  "summary": "Parametric line-mark texture generator. Structure is a family of parallel lines running in a direction set by angle, with soft marks placed at continuous intervals along each line. Lines are defined as continuous distance fields (fract-based), never grid-quantized — this is the key architectural...",
+  "status_emoji": "",
+  "status_text": "Working — listed in README.md's patch table (the 2026-07-05 audit note \"not yet listed\" is outdated). Maintenance-audited 2026-10-12. The vecfield inlet and its field_amount/fix_blend dials (orientation-blend A/B, 2026-10-13, ideas/f_weave_",
+  "kind": "reference",
+  "slug": "f_weave",
+  "path": "docs/f-reference/f_weave.md"
+ },
+ {
+  "title": "f Library: Characteristics and Example Data Flow",
+  "summary": "What the f library does, per family, with the pipeline characteristic that defines it and a data flow that demonstrates the characteristic at its best. Module behavior per docs/f-reference/module-inventory.md; type contracts per f_vecfield_type.md, f_tensor_type.md, discrete_item_conventions.md....",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "library-characteristics",
+  "path": "docs/f-reference/library-characteristics.md"
+ },
+ {
+  "title": "f Module Inventory",
+  "summary": "Stateless, texture→texture, no geometric displacement. Reach for these when the effect is about what color a pixel is, not where it samples from.",
+  "status_emoji": "",
+  "status_text": "Drafted 2026-09-20 from docs/f-reference/.md. Checked 2026-11-25 against package/patchers/ (module names, and inlet/outlet counts in the I/O table); fixes from that check are listed in docs/INDEX.md. Not checked: descriptions, temporal flag",
+  "kind": "reference",
+  "slug": "module-inventory",
+  "path": "docs/f-reference/module-inventory.md"
+ },
+ {
+  "title": "Pattern formation and spatiotemporal chaos: orientation for f generators",
+  "summary": "(Equations per docs/f-reference/module-inventory.md, not rechecked against the code.)",
+  "status_emoji": "",
+  "status_text": "Written 2026-11-27 (Claude offline, from general knowledge, for Matt). Not verified. The only claims checked against a source are tagged [page]: the Wikipedia article \"Ginzburg–Landau equation\", fetched 2026-11-27, which covers the GL equat",
+  "kind": "reference",
+  "slug": "pattern_formation_orientation",
+  "path": "docs/f-reference/pattern_formation_orientation.md"
+ }
+]
