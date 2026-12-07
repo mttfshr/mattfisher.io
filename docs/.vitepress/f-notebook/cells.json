@@ -515,8 +515,8 @@
  },
  "cores": {
   "id": "cores",
-  "title": "f_cores: defect cores of a spinning field (NumPy mirror)",
-  "module": "f_cores",
+  "title": "f_singularities: defect cores of a spinning field (NumPy mirror)",
+  "module": "f_singularities",
   "class": "S",
   "adapter": "cores.py",
   "size": 192,
@@ -588,7 +588,7 @@
    "L": 200.0
   },
   "reseed": true,
-  "reference": "f_cores",
+  "reference": "f_singularities",
   "blurb": "Finds the center of each swirl in a simulated Complex Ginzburg-Landau field and puts a dot on it.",
   "controls": [
    "`mark size` sets the radius of each dot as a percent of the frame height (it stops growing past 16 texels, as in the module).",
@@ -605,28 +605,28 @@
    "cellrun.py",
    "cgl_mirror.py",
    "cores.py",
-   "cores_count_mirror.py",
-   "cores_mirror.py",
    "dft_mirror.py",
    "gpu_sim.py",
    "paths.py",
+   "singularities_count_mirror.py",
+   "singularities_mirror.py",
    "viz.py"
   ],
   "repo": {
-   "patcher": "package/patchers/f_cores.maxpat",
+   "patcher": "package/patchers/f_singularities.maxpat",
    "mirrors": [
-    "tests/modules/cores/cores_count_mirror.py",
-    "tests/modules/cores/cores_mirror.py"
+    "tests/modules/singularities/singularities_count_mirror.py",
+    "tests/modules/singularities/singularities_mirror.py"
    ]
   },
   "desc": "Marks swirl centers of a vecfield with dots and counts them as control signals",
   "menu": {
    "category": "Adapters",
-   "display": "Cores",
+   "display": "Singularities",
    "kinds": [
     "vec"
    ],
-   "order": 801
+   "order": 803
   }
  },
  "crossover": {
@@ -3852,7 +3852,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 803
+   "order": 802
   }
  },
  "vf_repulse": {

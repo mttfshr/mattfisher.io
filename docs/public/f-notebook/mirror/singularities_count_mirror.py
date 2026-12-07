@@ -1,17 +1,17 @@
-"""cores_count_mirror.py -- NumPy mirror of the count chain of f_cores (count stages of f_cores, merged 2026-11-29; spec .specify/stable/f_cores/count/spec.md D3 to D7).
+"""singularities_count_mirror.py -- NumPy mirror of the count chain of f_singularities (count stages of f_singularities, merged 2026-11-29; spec .specify/stable/f_singularities/count/spec.md D3 to D7).
 
 float32, stage for stage, as the planned pix chain will be:
-  detect   the f_cores detector (tests/modules/cores/cores_mirror.py), plus + minus as one 0/1 float
+  detect   the f_singularities detector (tests/modules/singularities/singularities_mirror.py), plus + minus as one 0/1 float
   sums     each stage sums a k by k block per output texel into a ceil(h/k) by ceil(w/k) texture; reads past the
            edge are 0 (a SUM, never an average, so the count is an exact integer at any size)
-  counter  (cores_count.js) up / down from the net change against the previous count, rate = abs(change), unsmoothed
+  counter  (singularities_count.js) up / down from the net change against the previous count, rate = abs(change), unsmoothed
 
 Bug hooks for the mutation check: "avg" (average stages, rescaled at the end: an.mean's shape), "drop_edge" (the
 partial block at an odd edge is dropped).
 """
 import numpy as np
 
-from cores_mirror import F32, detect  # noqa: E402
+from singularities_mirror import F32, detect  # noqa: E402
 
 def stage_sizes(h, w, k):
     """Texture sizes after each sum stage, ending at (1, 1)."""

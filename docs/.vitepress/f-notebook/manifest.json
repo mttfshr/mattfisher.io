@@ -63,10 +63,10 @@
   "path": "ideas/circular_screen.md"
  },
  {
-  "title": "f_cores: what comes next (five steps, captured 2026-11-29)",
-  "summary": "f_cores (a shared reader that marks the swirl centers, called defects in physics, of a signed 2D field) is built, benched on the GPU and looked at live by Matt:",
+  "title": "f_singularities: what comes next (five steps, captured 2026-11-29)",
+  "summary": "f_singularities (a shared reader that marks the swirl centers, called defects in physics, of a signed 2D field) is built, benched on the GPU and looked at live by Matt:",
   "status_emoji": "⚪",
-  "status_text": "⚪ planned, nothing started. Captured by Claude (offline) on 2026-11-29 from a conversation with Matt, right after f_cores was committed (ba67aa4, built 6bcc797). Matt chose to capture all five for the next session; he has not picked an orde",
+  "status_text": "⚪ planned, nothing started. Captured by Claude (offline) on 2026-11-29 from a conversation with Matt, right after f_singularities was committed (ba67aa4, built 6bcc797). Matt chose to capture all five for the next session; he has not picked",
   "kind": "ideas",
   "slug": "cores_next_steps",
   "path": "ideas/cores_next_steps.md"
@@ -406,7 +406,7 @@
  },
  {
   "title": "f_particles_spike — can a persistent particle layer, pushed by a vecfield and drawn back as a density, run in a Vsynth chain?",
-  "summary": "Every module so far reads objects OUT of a field (f_cores) or moves a field's own content (f_vf_advect). Can a set of persistent particles live in the chain: a position state that survives from frame to frame, is pushed by an incoming vecfield, and is drawn back into a texture as a density? The...",
+  "summary": "Every module so far reads objects OUT of a field (f_singularities) or moves a field's own content (f_vf_advect). Can a set of persistent particles live in the chain: a position state that survives from frame to frame, is pushed by an incoming vecfield, and is drawn back into a texture as a...",
   "status_emoji": "🔵",
   "status_text": "🔵 spike plan, decisions D1 to D7 accepted 2026-11-29, tier 1 (NumPy) run 2026-11-29: no stop rule triggered; tier 2: T2.1 and T2.2 run live, GPU path fits the 4 ms budget at 262k particles (about 1.8 ms), T2.3 not run; written 2026-11-29 (C",
   "kind": "ideas",
@@ -415,7 +415,7 @@
  },
  {
   "title": "f_peaks_spike — can local maxima and minima of a scalar field be read out as clean objects?",
-  "summary": "f_cores reads one kind of object out of a field: the points where a signed 2-vector field winds. Does the same reader idea work for a scalar field: mark each local maximum (and, as the second channel, each local minimum) as an object, with a clean count, on the scalar fields this library already...",
+  "summary": "f_singularities reads one kind of object out of a field: the points where a signed 2-vector field winds. Does the same reader idea work for a scalar field: mark each local maximum (and, as the second channel, each local minimum) as an object, with a clean count, on the scalar fields this library...",
   "status_emoji": "🟡",
   "status_text": "🟡 tier 1 (NumPy) run 2026-11-29, result section below: stop rule 2 triggered on f_vf_ch (see \"Where the stop rules stand\"); decisions D1 to D6 accepted 2026-11-29; written 2026-11-29 (Claude, offline, at Matt's go: \"Start item 4, write the ",
   "kind": "ideas",
@@ -882,6 +882,15 @@
   "path": "ideas/incremental_gaussian_taps.md"
  },
  {
+  "title": "jit_vision: what could the Vision package (jit.vis.) do for f, and which spikes would find out?",
+  "summary": "Vision turns a camera or movie frame into semantic data on the CPU: hand and body landmarks, face meshes and blendshapes, a person mask, a depth map, labeled regions, boxes, text. f is a GPU texture chain with no semantic input at all. Where does one meet the other, and is the meeting a module,...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 research and spike plan, nothing decided, nothing built, nothing run in Max. Facts about the objects are in docs/max-reference/jit_vision.md (read that first; items there marked inferred stay inferred here). Every decision below is Matt's",
+  "kind": "ideas",
+  "slug": "jit_vision",
+  "path": "ideas/jit_vision.md"
+ },
+ {
   "title": "Line/edge antialiasing — from GPU Gems 2 Ch. 22 (Fast Prefiltered Lines)",
   "summary": "CPU edge-function rasterizer setup, conservative line rasterization, and a 1D LUT texture for prefiltered line coverage. This is rasterizer- pipeline machinery with no landing spot in f — f_weave has no line primitives to rasterize, just an analytic per-pixel distance to a periodic pattern...",
   "status_emoji": "",
@@ -945,6 +954,15 @@
   "path": "ideas/named_mod_textures.md"
  },
  {
+  "title": "Notebook chains: running several NumPy mirrors as one signal chain",
+  "summary": "The notebook presents one mirror per cell. What is the delta to presenting longer signal chains?",
+  "status_emoji": "🟡",
+  "status_text": "🟡 one offline spike run (notebook_chains_spike.py); no chain runner, no page, nothing decided. Gate: P-web-shim (the open notebook).",
+  "kind": "ideas",
+  "slug": "notebook_chains",
+  "path": "ideas/notebook_chains.md"
+ },
+ {
   "title": "Optics map — the light-transport group of f modules",
   "summary": "The menu's \"Optical\" category holds only f_lens and f_vf_prism; f_caustic, f_vf_chroma, f_vf_glow and f_vf_streak sit in ∇ Processors because the menu groups by vecfield-ness. The optics concept runs across menu categories. It lines up with what light does from source to viewer:",
   "status_emoji": "🔵",
@@ -961,6 +979,15 @@
   "kind": "ideas",
   "slug": "phenomena_survey",
   "path": "ideas/phenomena_survey.md"
+ },
+ {
+  "title": "Point readers and what to do with them downstream (from f_singularities: a general pattern, and cores-to-vortices as the first case)",
+  "summary": "f_singularities is one instance of a pattern: a stateless stage that looks at a field and says where the interesting things are. The detector differs per case (winding for cores, a stencil for peaks, a structure tensor for corners); what leaves the module is one of a small set of forms. The...",
+  "status_emoji": "⚪",
+  "status_text": "⚪ concept only. Written 2026-12-05 (Claude, offline, docs only) from a conversation with Matt that began with \"can the singularities from f_singularities drive vortices whose curl we control?\" and widened to \"what is the general use of a mo",
+  "kind": "ideas",
+  "slug": "point_readers_downstream",
+  "path": "ideas/point_readers_downstream.md"
  },
  {
   "title": "f — Scratchpad",
@@ -1015,6 +1042,15 @@
   "kind": "ideas",
   "slug": "spectral_rainbow_colormap",
   "path": "ideas/spectral_rainbow_colormap.md"
+ },
+ {
+  "title": "TouchDesigner operator survey: what it suggests f is missing",
+  "summary": "Seven families that only connect within themselves, with converters between them: TOP (2D images), CHOP (numeric channels: motion, audio, control), SOP (3D geometry), POP (point data with attributes, the newest family), DAT (text and tables), MAT (materials), COMP (containers, 3D objects, UI...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 survey, no decisions beyond the two Matt made on 2026-12-06 (below).",
+  "kind": "ideas",
+  "slug": "touchdesigner_gap_survey",
+  "path": "ideas/touchdesigner_gap_survey.md"
  },
  {
   "title": "UI and design concepts for f panels (toward a design skill)",
@@ -1101,7 +1137,7 @@
   "title": "Expanding the Vsynth LFO (Live LFO and Slink as references)",
   "summary": "What it does not have: sync to anything, phase offset, depth, offset, smoothing, retrigger, bipolar, random shapes, or a display. Everything else in this note is about those gaps.",
   "status_emoji": "🟡",
-  "status_text": "🟡 f_lfo specced 2026-11-23 (.specify/f_lfo/spec.md, Draft, not clarified); nothing built.",
+  "status_text": "🟡 f_lfo specced 2026-11-23 (.specify/stable/f_lfo/spec.md, Draft, not clarified); nothing built.",
   "kind": "ideas",
   "slug": "vsynth_lfo_expansion",
   "path": "ideas/vsynth_lfo_expansion.md"
@@ -1191,7 +1227,7 @@
   "title": "f_cgl",
   "summary": "A complex Ginzburg-Landau generator on the GPU: dA/dt = A + (1 + i c1) lap A - (1 + i c3)|A|² A, a complex field A (two floats per texel) on a periodic grid, evolving forever with no forcing. Spiral waves, defects that nucleate and annihilate, and, in a narrow band, a smooth phase turbulence...",
   "status_emoji": "",
-  "status_text": "Built and benched on the GPU (Claude ran, Matt's go, 2026-11-27); first live look passed (Matt, 2026-11-27, \"look passes\" in chat, T025; the settings looked at were not recorded); T034 (views) and T042 (outlet 2) are still open. README mark",
+  "status_text": "Built and benched on the GPU (Claude ran, Matt's go, 2026-11-27); first live look passed (Matt, 2026-11-27, \"look passes\" in chat, T025; the settings looked at were not recorded); T034 (views, Gradient informative on PT) and T042 (outlet 1 ",
   "kind": "reference",
   "slug": "f_cgl",
   "path": "docs/f-reference/f_cgl.md"
@@ -1222,15 +1258,6 @@
   "kind": "reference",
   "slug": "f_chladni_audio",
   "path": "docs/f-reference/f_chladni_audio.md"
- },
- {
-  "title": "f_cores",
-  "summary": "In plain terms: a pattern that swirls has points it swirls around, and the module puts a dot on each. Examples:",
-  "status_emoji": "",
-  "status_text": "The marks were built 2026-11-28 to 2026-11-29. The count outlets (2 to 5) were merged in on 2026-11-29 (Matt: \"merge it\"; first built as a separate f_cores_count, since retired). Later the same day (Matt: count and rate floats, pulses bangs",
-  "kind": "reference",
-  "slug": "f_cores",
-  "path": "docs/f-reference/f_cores.md"
  },
  {
   "title": "f_crossover",
@@ -1344,7 +1371,7 @@
   "title": "f_nematic",
   "summary": "An active nematic generator, solved on the GPU: a field of rodlike molecules (a liquid crystal) that push the fluid around them. The state is the Q-tensor (two real components, with the order parameter S going to zero at a defect). Comet-shaped +1/2 defects self-propel, defects nucleate and...",
   "status_emoji": "",
-  "status_text": "Built through Phase 3 and benched (stages, whole chain and module, GPU against the NumPy mirror); Matt has looked live at the stroke direction (f_tf_hatch follows the director) and that the pattern keeps moving (2026-11-27). Dial ranges, th",
+  "status_text": "Built through Phase 3 and benched (stages, whole chain and module, GPU against the NumPy mirror); Matt has looked live at the stroke direction (f_tf_hatch follows the director) and that the pattern keeps moving (2026-11-27), and, with the K",
   "kind": "reference",
   "slug": "f_nematic",
   "path": "docs/f-reference/f_nematic.md"
@@ -1393,6 +1420,15 @@
   "kind": "reference",
   "slug": "f_separate",
   "path": "docs/f-reference/f_separate.md"
+ },
+ {
+  "title": "f_singularities",
+  "summary": "In plain terms: a pattern that swirls has points it swirls around, and the module puts a dot on each. Examples:",
+  "status_emoji": "",
+  "status_text": "The marks were built 2026-11-28 to 2026-11-29. The count outlets (2 to 5) were merged in on 2026-11-29 (Matt: \"merge it\"; first built as a separate f_singularities_count, since retired). Later the same day (Matt: count and rate floats, puls",
+  "kind": "reference",
+  "slug": "f_singularities",
+  "path": "docs/f-reference/f_singularities.md"
  },
  {
   "title": "f_sirds — Bpatcher Spec",
@@ -1501,6 +1537,15 @@
   "kind": "reference",
   "slug": "f_tf_tensormap",
   "path": "docs/f-reference/f_tf_tensormap.md"
+ },
+ {
+  "title": "f_timemap",
+  "summary": "It keeps the last 121 frames of the picture and lets every pixel choose how old a frame to show. A second texture, the time map, makes the choice: black shows now, white shows Depth frames ago. A left-to-right ramp gives a slit scan (time spread across the picture); noise, shapes or another...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-06. Module bench and contract bench pass (tests/logs/20261206-201826-bench.log), cost measured (tests/logs/20261206-202847-bench.log). Matt saw it live the same day: the ramp from a texture behaves as wanted and Depth 120 runs",
+  "kind": "reference",
+  "slug": "f_timemap",
+  "path": "docs/f-reference/f_timemap.md"
  },
  {
   "title": "f_tone_curve — Bpatcher Spec",
