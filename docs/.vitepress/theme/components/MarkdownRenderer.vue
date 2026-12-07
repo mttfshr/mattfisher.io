@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 
@@ -11,8 +11,14 @@ const props = defineProps({
   content: String
 });
 
+// DOMPurify needs a DOM, which the server render at build time does not have, so the
+// content renders in the browser only (empty on the server and during hydration).
+const mounted = ref(false);
+onMounted(() => { mounted.value = true; });
+
 const renderedHtml = computed(() => {
-  const rawHtml = marked.parse(props.content);
+  if (!mounted.value) return '';
+  const rawHtml = marked.parse(props.content || '');
   return DOMPurify.sanitize(rawHtml, {
     ALLOWED_TAGS: ['p', 'a', 'strong', 'em', 'code', 'pre', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'hr', 'br', 'img'],
     ALLOWED_ATTR: ['href', 'class', 'src', 'alt', 'title']
