@@ -255,7 +255,7 @@ const menuItems = computed(() => {
     {
       id: 'home',
       icon: House,
-      label: 'Home',
+      label: 'Matt Fisher',
       active: route.path === '/' || route.path === '/index.html',
       action: () => jumpTo(null)
     },
