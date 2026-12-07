@@ -45,5 +45,10 @@
  "vf_vortex_multi": "954875e4ac84d4c4732ee6bb1308b6d15400aafe",
  "wavetable": "f21ef8f4459da83b9cd798a71258e078ff44df16",
  "wc": "1e7eb636d2d7be7798a574b45c14d308c3c88301",
- "timemap": "ed9809fd9b6b751bbf2680c63ac8fd65f44c40a2"
+ "timemap": "ed9809fd9b6b751bbf2680c63ac8fd65f44c40a2",
+ "tone_curve": "d544581ffd6d6e43705d132e53ae6e8ce2dc19d6",
+ "vf_fieldmap": "c75c769a919b221f8df6eabad3bb8a927efb5635",
+ "vf_flow": "068eaaf9fb930ff700283c383a1fccb72fd9985c",
+ "vf_split": "339c34a7e367df66e48e7fdf229f82958224dc3b",
+ "vf_warp": "887a217ad2cbebf1e27c3fe3ea58ff8f9f3aa7f9"
 }

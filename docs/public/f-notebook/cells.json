@@ -3135,6 +3135,103 @@
    "order": 206
   }
  },
+ "tone_curve": {
+  "id": "tone_curve",
+  "title": "f_tone_curve: shadows, mids, highlights (NumPy mirror)",
+  "module": "f_tone_curve",
+  "class": "P",
+  "adapter": "tone_curve.py",
+  "size": 192,
+  "params": {
+   "shadows": {
+    "label": "shadows",
+    "default": 0.3,
+    "min": -1,
+    "max": 1,
+    "step": 0.01
+   },
+   "midtones": {
+    "label": "midtones",
+    "default": 0.0,
+    "min": -1,
+    "max": 1,
+    "step": 0.01
+   },
+   "highlights": {
+    "label": "highlights",
+    "default": -0.3,
+    "min": -1,
+    "max": 1,
+    "step": 0.01
+   },
+   "low_mid": {
+    "label": "low/mid",
+    "default": 0.33,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "mid_high": {
+    "label": "mid/high",
+    "default": 0.67,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "edge_falloff": {
+    "label": "falloff",
+    "default": 0.1,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "gradient",
+    "bars",
+    "rings",
+    "noise",
+    "moving"
+   ],
+   "default": "gradient"
+  },
+  "blurb": "Lifts or lowers shadows, mids and highlights separately, with movable crossovers.",
+  "controls": [
+   "`shadows` adds to pixels below the low/mid crossover.",
+   "`midtones` adds to pixels between the crossovers.",
+   "`highlights` adds to pixels above the mid/high crossover.",
+   "`low/mid` and `mid/high` move the crossovers.",
+   "`falloff` softens the band edges.",
+   "The source picker chooses the input.",
+   "Moving all three lifts together shifts the whole picture."
+  ],
+  "status": "seen",
+  "reference": "f_tone_curve",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "tone_curve.py",
+   "tone_curve_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_tone_curve.maxpat",
+   "mirrors": [
+    "tests/modules/tone_curve/tone_curve_mirror.py"
+   ]
+  },
+  "desc": "Lifts or lowers shadows, mids and highlights separately, with movable crossovers; not a curve editor",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Tone Curve",
+   "kinds": [],
+   "order": 308
+  }
+ },
  "vf_advect": {
   "id": "vf_advect",
   "title": "f_vf_advect: fluid advection trail (NumPy mirror)",
@@ -3507,6 +3604,154 @@
    "display": "Erode",
    "kinds": [],
    "order": 303
+  }
+ },
+ "vf_fieldmap": {
+  "id": "vf_fieldmap",
+  "title": "f_vf_fieldmap: gradient to vecfield (NumPy mirror)",
+  "module": "f_vf_fieldmap",
+  "class": "P",
+  "adapter": "vf_fieldmap.py",
+  "size": 192,
+  "params": {
+   "gain": {
+    "label": "gain",
+    "default": 4.0,
+    "min": -10,
+    "max": 10,
+    "step": 0.1
+   },
+   "scale": {
+    "label": "scale",
+    "default": 0.02,
+    "min": -0.05,
+    "max": 0.05,
+    "step": 0.001
+   },
+   "rotate": {
+    "label": "rotate",
+    "default": 0,
+    "min": -180,
+    "max": 180,
+    "step": 1
+   },
+   "thresh": {
+    "label": "thresh",
+    "default": 0.0,
+    "min": -2,
+    "max": 2,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "scalar",
+   "sources": [
+    "blobs",
+    "noise",
+    "ramp"
+   ],
+   "default": "blobs"
+  },
+  "blurb": "Turns a scalar texture into a vecfield by taking its gradient (shown as hue for direction, brightness for strength).",
+  "controls": [
+   "`gain` scales the gradient.",
+   "`scale` is the step between the samples compared.",
+   "`rotate` turns every vector, in degrees.",
+   "`thresh` blanks the field where the source is darker than this.",
+   "The source picker chooses the input texture."
+  ],
+  "status": "seen",
+  "reference": "f_vf_fieldmap",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_fieldmap.py",
+   "vf_fieldmap_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_fieldmap.maxpat",
+   "mirrors": [
+    "tests/modules/vf_fieldmap/vf_fieldmap_mirror.py"
+   ]
+  },
+  "desc": "Scalar texture to vecfield via central difference gradient -- primary source: jit.gl.bfg",
+  "menu": {
+   "category": "Adapters",
+   "display": "Fieldmap",
+   "kinds": [
+    "vec"
+   ],
+   "order": 801
+  }
+ },
+ "vf_flow": {
+  "id": "vf_flow",
+  "title": "f_vf_flow: texture to direction field (NumPy mirror)",
+  "module": "f_vf_flow",
+  "class": "P",
+  "adapter": "vf_flow.py",
+  "size": 192,
+  "params": {
+   "angle": {
+    "label": "angle",
+    "default": 0.0,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "spread": {
+    "label": "spread",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "scalar",
+   "sources": [
+    "noise",
+    "blobs",
+    "ramp"
+   ],
+   "default": "noise"
+  },
+  "blurb": "The texture's red channel sets a flow angle; the output is a vecfield (shown as hue for direction).",
+  "controls": [
+   "`angle` sets the base direction (0 to 1 is a full circle).",
+   "`spread` sets how far the texture turns it.",
+   "The source picker chooses the input texture.",
+   "Hue is direction.",
+   "Every vector has length 1, so brightness stays full."
+  ],
+  "status": "seen",
+  "reference": "f_vf_flow",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_flow.py",
+   "vf_flow_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_flow.maxpat",
+   "mirrors": [
+    "tests/modules/vf_flow/vf_flow_mirror.py"
+   ]
+  },
+  "desc": "Texture-driven direction field -- the red channel sets the flow angle; feeds any vecfield consumer",
+  "menu": {
+   "category": "\u2207 Fields",
+   "display": "Flow",
+   "kinds": [
+    "vec"
+   ],
+   "order": 400
   }
  },
  "vf_glow": {
@@ -4157,6 +4402,79 @@
    "order": 506
   }
  },
+ "vf_split": {
+  "id": "vf_split",
+  "title": "f_vf_split: vecfield to X and Y (NumPy mirror)",
+  "module": "f_vf_split",
+  "class": "P",
+  "adapter": "vf_split.py",
+  "size": 192,
+  "params": {
+   "bipolar": {
+    "label": "range",
+    "type": "choice",
+    "options": [
+     "unipolar",
+     "bipolar"
+    ],
+    "default": "unipolar"
+   },
+   "view": {
+    "label": "outlet",
+    "type": "choice",
+    "options": [
+     "X",
+     "Y"
+    ],
+    "default": "X"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "vecfield",
+   "sources": [
+    "swirl",
+    "shear",
+    "uniform",
+    "curlnoise",
+    "moving"
+   ],
+   "default": "swirl"
+  },
+  "blurb": "Splits a vecfield's X and Y channels into two grayscale outputs.",
+  "controls": [
+   "`range` passes the stored 0 to 1 values, or remaps to -1 to 1 (negative values show black here).",
+   "`outlet` picks X or Y.",
+   "The source picker chooses the vecfield.",
+   "Mid gray is zero in unipolar.",
+   "In bipolar, black covers zero and below."
+  ],
+  "status": "seen",
+  "reference": "f_vf_split",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_split.py",
+   "vf_split_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_split.maxpat",
+   "mirrors": [
+    "tests/modules/vf_split/vf_split_mirror.py"
+   ]
+  },
+  "desc": "Splits an f_vecfield's X/Y channels to two separate grayscale outlets, unipolar or bipolar",
+  "menu": {
+   "category": "Adapters",
+   "display": "Split",
+   "kinds": [
+    "vec"
+   ],
+   "order": 804
+  }
+ },
  "vf_stamp": {
   "id": "vf_stamp",
   "title": "f_vf_stamp: gated stamp (NumPy mirror)",
@@ -4573,6 +4891,95 @@
     "vec"
    ],
    "order": 404
+  }
+ },
+ "vf_warp": {
+  "id": "vf_warp",
+  "title": "f_vf_warp: bend by a vecfield (NumPy mirror)",
+  "module": "f_vf_warp",
+  "class": "P",
+  "adapter": "vf_warp.py",
+  "size": 192,
+  "params": {
+   "gain": {
+    "label": "gain",
+    "default": 0.2,
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01
+   },
+   "mix_pct": {
+    "label": "mix %",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "composite",
+     "warped"
+    ],
+    "default": "composite"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "bars",
+   "second": {
+    "kind": "vecfield",
+    "sources": [
+     "swirl",
+     "shear",
+     "uniform",
+     "curlnoise",
+     "moving"
+    ],
+    "default": "swirl"
+   }
+  },
+  "blurb": "Bends a source texture by a vecfield, one offset read per pixel.",
+  "controls": [
+   "`gain` sets the warp depth.",
+   "`mix %` crossfades source and warped on the composite outlet.",
+   "`view` picks the outlet.",
+   "The first source picker chooses the picture.",
+   "The second picker chooses the vecfield."
+  ],
+  "status": "seen",
+  "reference": "f_vf_warp",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_warp.py",
+   "vf_warp_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_warp.maxpat",
+   "mirrors": [
+    "tests/modules/vf_warp/vf_warp_mirror.py"
+   ]
+  },
+  "desc": "Bends a source texture by a vecfield, one offset read per pixel -- the plainest field distortion",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Warp",
+   "kinds": [
+    "vec"
+   ],
+   "order": 508
   }
  },
  "wavetable": {

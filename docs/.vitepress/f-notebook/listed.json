@@ -132,18 +132,6 @@
   }
  },
  {
-  "module": "f_tone_curve",
-  "desc": "Lifts or lowers shadows, mids and highlights separately, with movable crossovers; not a curve editor",
-  "patcher": "package/patchers/f_tone_curve.maxpat",
-  "reference": "f_tone_curve",
-  "menu": {
-   "category": "Color / Tone",
-   "display": "Tone Curve",
-   "kinds": [],
-   "order": 308
-  }
- },
- {
   "module": "f_util_matrix_2",
   "desc": "Modulation routing matrix (2-source MVP) -- textures in, scalar per-param routing messages out; draft status",
   "patcher": "package/patchers/f_util_matrix_2.maxpat",
@@ -180,34 +168,6 @@
   }
  },
  {
-  "module": "f_vf_fieldmap",
-  "desc": "Scalar texture to vecfield via central difference gradient -- primary source: jit.gl.bfg",
-  "patcher": "package/patchers/f_vf_fieldmap.maxpat",
-  "reference": "f_vf_fieldmap",
-  "menu": {
-   "category": "Adapters",
-   "display": "Fieldmap",
-   "kinds": [
-    "vec"
-   ],
-   "order": 801
-  }
- },
- {
-  "module": "f_vf_flow",
-  "desc": "Texture-driven direction field -- the red channel sets the flow angle; feeds any vecfield consumer",
-  "patcher": "package/patchers/f_vf_flow.maxpat",
-  "reference": "f_vf_flow",
-  "menu": {
-   "category": "\u2207 Fields",
-   "display": "Flow",
-   "kinds": [
-    "vec"
-   ],
-   "order": 400
-  }
- },
- {
   "module": "f_vf_prism",
   "desc": "Vecfield-driven prism separation -- brightness-gated RGB displacement; composite, isolated, vecfield outlets",
   "patcher": "package/patchers/f_vf_prism.maxpat",
@@ -236,20 +196,6 @@
   }
  },
  {
-  "module": "f_vf_split",
-  "desc": "Splits an f_vecfield's X/Y channels to two separate grayscale outlets, unipolar or bipolar",
-  "patcher": "package/patchers/f_vf_split.maxpat",
-  "reference": "f_vf_split",
-  "menu": {
-   "category": "Adapters",
-   "display": "Split",
-   "kinds": [
-    "vec"
-   ],
-   "order": 804
-  }
- },
- {
   "module": "f_vf_vorticity",
   "desc": "Vorticity confinement (\"curl amp\"): adds back the fine swirl a vecfield's curl implies; shows via f_vf_advect",
   "patcher": "package/patchers/f_vf_vorticity.maxpat",
@@ -261,20 +207,6 @@
     "vec"
    ],
    "order": 405
-  }
- },
- {
-  "module": "f_vf_warp",
-  "desc": "Bends a source texture by a vecfield, one offset read per pixel -- the plainest field distortion",
-  "patcher": "package/patchers/f_vf_warp.maxpat",
-  "reference": "f_vf_warp",
-  "menu": {
-   "category": "\u2207 Effects",
-   "display": "Warp",
-   "kinds": [
-    "vec"
-   ],
-   "order": 508
   }
  },
  {
