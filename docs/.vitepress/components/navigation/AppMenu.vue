@@ -6,8 +6,8 @@
 -->
 
 <template>
-  <nav class="app-menu">
-    <div class="menu-content">
+  <nav class="app-menu" :class="{ collapsed }">
+    <div v-show="!collapsed" id="app-menu-content" class="menu-content">
       <!-- Menu Items -->
       <template v-for="item in menuItems" :key="item.id">
         <!-- Simple Action Item -->
@@ -54,11 +54,24 @@
         </div>
       </template>
     </div>
+
+    <button
+      type="button"
+      class="menu-fab"
+      :aria-expanded="!collapsed"
+      aria-controls="app-menu-content"
+      :aria-label="collapsed ? 'Open menu' : 'Collapse menu'"
+      :title="collapsed ? 'Open menu' : 'Collapse menu'"
+      @click="toggleCollapsed"
+    >
+      <Menu v-if="collapsed" :size="22" :stroke-width="2" />
+      <ChevronDown v-else :size="18" :stroke-width="2" />
+    </button>
   </nav>
 </template>
 
 <script setup>
-import { ref, computed, inject } from 'vue'
+import { ref, computed, inject, onMounted } from 'vue'
 import { useRouter, useRoute, useData } from 'vitepress'
 import { useSpatialControls } from '../../composables/useSpatialControls.js'
 import { data as collectionsData } from '../../loaders/collections.data.js'
@@ -82,7 +95,9 @@ import {
   FlaskConical,
   AtSign,
   ListChecks,
-  CodeXml
+  CodeXml,
+  Menu,
+  ChevronDown
 } from 'lucide-vue-next'
 
 const props = defineProps({
@@ -125,6 +140,22 @@ const { theme } = useData()
 const spatialControls = useSpatialControls()
 
 const expandedSubmenu = ref(null)
+
+// Collapsed to a button. The choice is remembered; without one, narrow screens start collapsed.
+const COLLAPSED_KEY = 'app-menu-collapsed'
+const collapsed = ref(false)
+
+onMounted(() => {
+  const saved = localStorage.getItem(COLLAPSED_KEY)
+  collapsed.value = saved === null
+    ? window.matchMedia('(max-width: 768px)').matches
+    : saved === 'true'
+})
+
+function toggleCollapsed() {
+  collapsed.value = !collapsed.value
+  localStorage.setItem(COLLAPSED_KEY, String(collapsed.value))
+}
 
 // Collections data
 const collections = computed(() => collectionsData?.collections || [])
@@ -407,10 +438,41 @@ function selectView(view) {
   border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
+.app-menu.collapsed {
+  min-width: 0;
+  border-radius: 50%;
+}
+
+.menu-fab {
+  width: 100%;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  border-radius: 0 0 12px 12px;
+  cursor: pointer;
+  color: var(--vp-c-text-2);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-fab:hover {
+  background: rgba(74, 144, 226, 0.08);
+  color: var(--vp-c-text-1);
+}
+
+.app-menu.collapsed .menu-fab {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  color: var(--vp-c-text-1);
+}
+
 .menu-content {
   padding: 0.5rem;
-  max-height: calc(100vh - 2rem - 2rem);
-  max-height: calc(100dvh - 2rem - 2rem);
+  max-height: calc(100vh - 2rem - 2.25rem - 2rem);
+  max-height: calc(100dvh - 2rem - 2.25rem - 2rem);
   overflow-y: auto;
 }
 
@@ -555,7 +617,7 @@ function selectView(view) {
 
 /* Mobile optimizations */
 @media (max-width: 768px) {
-  .app-menu {
+  .app-menu:not(.collapsed) {
     min-width: 180px;
     max-width: 200px;
   }
