@@ -34,6 +34,7 @@ if (fs.existsSync(path.join(fRepo, 'build/export_notebook.py'))) {
 if (fs.existsSync(src)) {
   fs.mkdirSync(siteData, { recursive: true })
   fs.copyFileSync(path.join(src, 'manifest.json'), path.join(siteData, 'manifest.json'))
+  fs.copyFileSync(path.join(src, 'listed.json'), path.join(siteData, 'listed.json'))
   copyDir(path.join(src, 'notes'), path.join(siteData, 'notes'))
   fs.mkdirSync(pub, { recursive: true })
   fs.copyFileSync(path.join(src, 'cells.json'), path.join(pub, 'cells.json'))

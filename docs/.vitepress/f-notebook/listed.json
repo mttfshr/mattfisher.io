@@ -1,0 +1,306 @@
+[
+ {
+  "module": "f_a_decorrelate",
+  "desc": "\u26a0 De-correlating modulation processor (audio in \u2192 out, pfft~); rebuilt 2026-11-16, not yet heard",
+  "patcher": "package/patchers/f_a_decorrelate.maxpat",
+  "reference": "f_a_decorrelate",
+  "menu": {
+   "category": "Audio",
+   "display": "Decorrelate",
+   "kinds": [],
+   "order": 1000
+  }
+ },
+ {
+  "module": "f_a_purr",
+  "desc": "\u26a0 Cat-purr generator with a breath phase out (audio, gen~); built 2026-11-16, not yet heard",
+  "patcher": "package/patchers/f_a_purr.maxpat",
+  "reference": null,
+  "menu": {
+   "category": "Audio",
+   "display": "Purr",
+   "kinds": [],
+   "order": 1001
+  }
+ },
+ {
+  "module": "f_a_ripple",
+  "desc": "\u26a0 De-correlating ripple stimulus generator (audio, gen~); rebuilt 2026-11-16, not yet heard in Max",
+  "patcher": "package/patchers/f_a_ripple.maxpat",
+  "reference": "f_a_ripple",
+  "menu": {
+   "category": "Audio",
+   "display": "Ripple",
+   "kinds": [],
+   "order": 1002
+  }
+ },
+ {
+  "module": "f_chladni_audio",
+  "desc": "Eight-band audio analyzer sending m0amp-m7amp; f_chladni now takes note/amp instead",
+  "patcher": "package/patchers/f_chladni_audio.maxpat",
+  "reference": "f_chladni_audio",
+  "menu": {
+   "category": "Not in the menu",
+   "display": "chladni_audio",
+   "kinds": [],
+   "order": 9999
+  }
+ },
+ {
+  "module": "f_grain",
+  "desc": "Stochastic grain field with per-grain displacement and luma gating",
+  "patcher": "package/patchers/f_grain.maxpat",
+  "reference": "f_grain",
+  "menu": {
+   "category": "Patterns",
+   "display": "Grain",
+   "kinds": [],
+   "order": 1
+  }
+ },
+ {
+  "module": "f_lfo",
+  "desc": "CPU LFO: a float and a 1x1 texture out; 5 shapes, skew, steps, window, curve, Hz rate; display",
+  "patcher": "package/patchers/f_lfo.maxpat",
+  "reference": "f_lfo",
+  "menu": {
+   "category": "Patterns",
+   "display": "LFO",
+   "kinds": [],
+   "order": 2
+  }
+ },
+ {
+  "module": "f_masonry",
+  "desc": "Parametric masonry texture -- courses, bond, mortar, drift, color",
+  "patcher": "package/patchers/f_masonry.maxpat",
+  "reference": "f_masonry",
+  "menu": {
+   "category": "Patterns",
+   "display": "Masonry",
+   "kinds": [],
+   "order": 3
+  }
+ },
+ {
+  "module": "f_modules",
+  "desc": "Module menu -- pick a module to add it as a bpatcher; \u2207 marks vecfield categories, Tensor ones",
+  "patcher": "package/patchers/f_modules.maxpat",
+  "reference": null,
+  "menu": {
+   "category": "Not in the menu",
+   "display": "modules",
+   "kinds": [],
+   "order": 9999
+  }
+ },
+ {
+  "module": "f_search",
+  "desc": "Module search -- type a name, click a match (or press Return) to add it as a bpatcher; not yet seen in Max",
+  "patcher": "package/patchers/f_search.maxpat",
+  "reference": null,
+  "menu": {
+   "category": "Not in the menu",
+   "display": "search",
+   "kinds": [],
+   "order": 9999
+  }
+ },
+ {
+  "module": "f_stipple",
+  "desc": "2D hash field stipple texture",
+  "patcher": "package/patchers/f_stipple.maxpat",
+  "reference": "f_stipple",
+  "menu": {
+   "category": "Patterns",
+   "display": "Stipple",
+   "kinds": [],
+   "order": 7
+  }
+ },
+ {
+  "module": "f_texrouter",
+  "desc": "4x4 texture routing matrix with preset system",
+  "patcher": "package/patchers/f_texrouter.maxpat",
+  "reference": "f_texrouter",
+  "menu": {
+   "category": "Routing / Mod",
+   "display": "Tex Router",
+   "kinds": [],
+   "order": 903
+  }
+ },
+ {
+  "module": "f_tone_curve",
+  "desc": "Lifts or lowers shadows, mids and highlights separately, with movable crossovers; not a curve editor",
+  "patcher": "package/patchers/f_tone_curve.maxpat",
+  "reference": "f_tone_curve",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Tone Curve",
+   "kinds": [],
+   "order": 308
+  }
+ },
+ {
+  "module": "f_util_matrix_2",
+  "desc": "Modulation routing matrix (2-source MVP) -- textures in, scalar per-param routing messages out; draft status",
+  "patcher": "package/patchers/f_util_matrix_2.maxpat",
+  "reference": "f_util_matrix_2",
+  "menu": {
+   "category": "Routing / Mod",
+   "display": "Matrix 2",
+   "kinds": [],
+   "order": 900
+  }
+ },
+ {
+  "module": "f_util_profile",
+  "desc": "CPU-side dual-axis luminance profiler -- outputs row/column profile textures for modulation",
+  "patcher": "package/patchers/f_util_profile.maxpat",
+  "reference": "f_util_profile",
+  "menu": {
+   "category": "Routing / Mod",
+   "display": "Profile",
+   "kinds": [],
+   "order": 901
+  }
+ },
+ {
+  "module": "f_util_vary",
+  "desc": "Control utility -- varies named control values per destination (amount, chance, groups, wobble)",
+  "patcher": "package/patchers/f_util_vary.maxpat",
+  "reference": "f_util_vary",
+  "menu": {
+   "category": "Routing / Mod",
+   "display": "Vary",
+   "kinds": [],
+   "order": 902
+  }
+ },
+ {
+  "module": "f_vf_fieldmap",
+  "desc": "Scalar texture to vecfield via central difference gradient -- primary source: jit.gl.bfg",
+  "patcher": "package/patchers/f_vf_fieldmap.maxpat",
+  "reference": "f_vf_fieldmap",
+  "menu": {
+   "category": "Adapters",
+   "display": "Fieldmap",
+   "kinds": [
+    "vec"
+   ],
+   "order": 801
+  }
+ },
+ {
+  "module": "f_vf_flow",
+  "desc": "Texture-driven direction field -- the red channel sets the flow angle; feeds any vecfield consumer",
+  "patcher": "package/patchers/f_vf_flow.maxpat",
+  "reference": "f_vf_flow",
+  "menu": {
+   "category": "\u2207 Fields",
+   "display": "Flow",
+   "kinds": [
+    "vec"
+   ],
+   "order": 400
+  }
+ },
+ {
+  "module": "f_vf_prism",
+  "desc": "Vecfield-driven prism separation -- brightness-gated RGB displacement; composite, isolated, vecfield outlets",
+  "patcher": "package/patchers/f_vf_prism.maxpat",
+  "reference": "f_vf_prism",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Prism",
+   "kinds": [
+    "vec"
+   ],
+   "order": 505
+  }
+ },
+ {
+  "module": "f_vf_seeds",
+  "desc": "Discrete mark placement and orientation from a vecfield and shape tex -- Voronoi-style seeds with overlap",
+  "patcher": "package/patchers/f_vf_seeds.maxpat",
+  "reference": "f_vf_seeds",
+  "menu": {
+   "category": "Patterns",
+   "display": "Seeds",
+   "kinds": [
+    "vec"
+   ],
+   "order": 6
+  }
+ },
+ {
+  "module": "f_vf_split",
+  "desc": "Splits an f_vecfield's X/Y channels to two separate grayscale outlets, unipolar or bipolar",
+  "patcher": "package/patchers/f_vf_split.maxpat",
+  "reference": "f_vf_split",
+  "menu": {
+   "category": "Adapters",
+   "display": "Split",
+   "kinds": [
+    "vec"
+   ],
+   "order": 804
+  }
+ },
+ {
+  "module": "f_vf_vorticity",
+  "desc": "Vorticity confinement (\"curl amp\"): adds back the fine swirl a vecfield's curl implies; shows via f_vf_advect",
+  "patcher": "package/patchers/f_vf_vorticity.maxpat",
+  "reference": "f_vf_vorticity",
+  "menu": {
+   "category": "\u2207 Fields",
+   "display": "Vorticity",
+   "kinds": [
+    "vec"
+   ],
+   "order": 405
+  }
+ },
+ {
+  "module": "f_vf_warp",
+  "desc": "Bends a source texture by a vecfield, one offset read per pixel -- the plainest field distortion",
+  "patcher": "package/patchers/f_vf_warp.maxpat",
+  "reference": "f_vf_warp",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Warp",
+   "kinds": [
+    "vec"
+   ],
+   "order": 508
+  }
+ },
+ {
+  "module": "f_wave_field",
+  "desc": "Spectral wave field: held outline strike, LFO inlet, tunable dispersion; luma and gradient out",
+  "patcher": "package/patchers/f_wave_field.maxpat",
+  "reference": "f_wave_field",
+  "menu": {
+   "category": "PDE",
+   "display": "Wave Field",
+   "kinds": [
+    "vec"
+   ],
+   "order": 106
+  }
+ },
+ {
+  "module": "f_weave",
+  "desc": "Parametric distance-field line texture with per-line phase variation; optional across and along inlets",
+  "patcher": "package/patchers/f_weave.maxpat",
+  "reference": "f_weave",
+  "menu": {
+   "category": "Patterns",
+   "display": "Weave",
+   "kinds": [],
+   "order": 9
+  }
+ }
+]

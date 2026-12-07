@@ -9,23 +9,31 @@ import { fileURLToPath } from 'node:url'
 const REPO = 'https://github.com/mttfshr/f_/blob/main/'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const file = path.resolve(here, '../f-notebook/cells.json')
+const listedFile = path.resolve(here, '../f-notebook/listed.json')
 const manifestFile = path.resolve(here, '../f-notebook/manifest.json')
 
 export default {
-  watch: [file, manifestFile],
+  watch: [file, listedFile, manifestFile],
   load() {
     if (!fs.existsSync(file)) return []
     // The cell's own reference/note slug wins, else the module name (f_<module>.md); a link is offered only when the note is on the site (same test as the cell page).
     const known = new Set(fs.existsSync(manifestFile)
       ? JSON.parse(fs.readFileSync(manifestFile, 'utf-8')).map(e => `${e.kind}/${e.slug}`) : [])
     const prod = process.env.NODE_ENV === 'production'
-    return Object.values(JSON.parse(fs.readFileSync(file, 'utf-8')))
+    const shown = Object.values(JSON.parse(fs.readFileSync(file, 'utf-8')))
       .filter(c => c.status !== 'parked' && (!prod || c.status === 'seen'))
       .map(c => ({ id: c.id, module: c.module, title: c.title, desc: c.desc || '', status: c.status, menu: c.menu,
         reference: [c.reference, c.module].find(x => x && known.has(`reference/${x}`)) || null,
         patcher: REPO + c.repo.patcher,
         mirrors: c.repo.mirrors.map(m => ({ name: m.split('/').pop(), url: REPO + m })),
         note: [c.note, c.module].find(x => x && known.has(`ideas/${x}`)) || null }))
-      .sort((a, b) => a.menu.order - b.menu.order || a.id.localeCompare(b.id))
+    // Modules without a published cell are listed too, with no demo (demo: false).
+    const have = new Set(shown.map(c => c.module))
+    const listed = (fs.existsSync(listedFile) ? JSON.parse(fs.readFileSync(listedFile, 'utf-8')) : [])
+      .filter(m => !have.has(m.module))
+      .map(m => ({ id: m.module, demo: false, module: m.module, title: m.module, desc: m.desc, status: 'seen', menu: m.menu,
+        reference: m.reference, patcher: REPO + m.patcher, mirrors: [],
+        note: known.has(`ideas/${m.module}`) ? m.module : null }))
+    return [...shown, ...listed].sort((a, b) => a.menu.order - b.menu.order || a.id.localeCompare(b.id))
   }
 }

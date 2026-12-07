@@ -41,17 +41,19 @@ Please dig around the repo if you are interested in the development workflow I'm
 
 ## Mirrors
 
-Each opens the module's NumPy mirror. They are running at much lower resolution here in the browser. Groupings below reflect the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
+Each with a picture opens the module's NumPy mirror; the ones marked "no demo" run only in Max. They are running at much lower resolution here in the browser. Groupings below reflect the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
 
 <div class="f-mirrors">
 <div v-for="g in groups" :key="g.name" class="f-group">
   <h3>{{ g.name }}</h3>
   <ul class="f-list f-thumbs">
     <li v-for="c in g.items" :key="c.id">
-      <a :href="`/f/cells/${c.id}.html`" class="f-thumb"><img :src="`/f-notebook/thumbs/${c.id}.png`" :alt="c.menu.display" loading="lazy" /></a>
+      <span v-if="c.demo === false" class="f-thumb f-nodemo">no demo</span>
+      <a v-else :href="`/f/cells/${c.id}.html`" class="f-thumb"><img :src="`/f-notebook/thumbs/${c.id}.png`" :alt="c.menu.display" loading="lazy" /></a>
       <div class="f-body">
         <div class="f-head">
-          <a :href="`/f/cells/${c.id}.html`"><b>{{ c.menu.display.replace(/-/g, '\u2011') }}</b></a>
+          <b v-if="c.demo === false">{{ c.menu.display.replace(/-/g, '\u2011') }}</b>
+          <a v-else :href="`/f/cells/${c.id}.html`"><b>{{ c.menu.display.replace(/-/g, '\u2011') }}</b></a>
           <small v-if="c.menu.kinds.length">{{ c.menu.kinds.map(k => marks[k]).join('').trim() }}</small>
           <small v-if="c.status !== 'seen'">{{ c.status }}</small>
         </div>
