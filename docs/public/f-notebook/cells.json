@@ -1692,6 +1692,107 @@
    "order": 306
   }
  },
+ "masonry": {
+  "id": "masonry",
+  "title": "f_masonry: courses and bricks (NumPy mirror)",
+  "module": "f_masonry",
+  "class": "G",
+  "adapter": "masonry.py",
+  "size": 192,
+  "params": {
+   "courses": {
+    "label": "courses",
+    "default": 8,
+    "min": 1,
+    "max": 40,
+    "step": 1
+   },
+   "bond": {
+    "label": "bond",
+    "default": 5,
+    "min": 1,
+    "max": 40,
+    "step": 1
+   },
+   "offset": {
+    "label": "offset",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "mortar": {
+    "label": "mortar",
+    "default": 0.12,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "width": {
+    "label": "width",
+    "default": 0.85,
+    "min": 0,
+    "max": 2,
+    "step": 0.01
+   },
+   "roundness": {
+    "label": "round",
+    "default": 0,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "drift": {
+    "label": "drift",
+    "default": 0.5,
+    "min": 0,
+    "max": 4,
+    "step": 0.01
+   },
+   "brick_color": {
+    "label": "brick color",
+    "default": 0.6,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "blurb": "Lays rows of bricks, with stagger, gaps, rounding, drift and per-brick color.",
+  "controls": [
+   "`courses` sets the number of rows.",
+   "`bond` sets the number of bricks per row.",
+   "`offset` staggers each row.",
+   "`mortar` sets the gap.",
+   "`width` sets brick height within its row.",
+   "`round` goes from rectangles to ovals.",
+   "`drift` moves bricks along their row.",
+   "`brick color` tints bricks one by one."
+  ],
+  "status": "seen",
+  "reference": "f_masonry",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "masonry.py",
+   "masonry_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_masonry.maxpat",
+   "mirrors": [
+    "tests/modules/masonry/masonry_mirror.py"
+   ]
+  },
+  "desc": "Parametric masonry texture -- courses, bond, mortar, drift, color",
+  "menu": {
+   "category": "Patterns",
+   "display": "Masonry",
+   "kinds": [],
+   "order": 3
+  }
+ },
  "mobius": {
   "id": "mobius",
   "title": "f_mobius: rotate / zoom / inversion (NumPy mirror)",
@@ -5538,6 +5639,136 @@
     "vec"
    ],
    "order": 508
+  }
+ },
+ "wave_field": {
+  "id": "wave_field",
+  "title": "f_wave_field: strike a sheet of waves (NumPy mirror)",
+  "module": "f_wave_field",
+  "class": "S",
+  "adapter": "wave_field.py",
+  "size": 128,
+  "params": {
+   "speed": {
+    "label": "speed",
+    "default": 0.25,
+    "min": 0.02,
+    "max": 1,
+    "step": 0.01
+   },
+   "damping": {
+    "label": "damping",
+    "default": 0.3,
+    "min": 0.001,
+    "max": 4,
+    "step": 0.001
+   },
+   "dispersion": {
+    "label": "dispersion",
+    "default": 1,
+    "min": 0.5,
+    "max": 2,
+    "step": 0.01
+   },
+   "edge": {
+    "label": "edge",
+    "default": 0,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "gain": {
+    "label": "gain",
+    "default": 4,
+    "min": 0.1,
+    "max": 12,
+    "step": 0.1
+   },
+   "strikes": {
+    "label": "strikes",
+    "type": "choice",
+    "options": [
+     "repeating",
+     "button only"
+    ],
+    "default": "repeating"
+   },
+   "where": {
+    "label": "where",
+    "type": "choice",
+    "options": [
+     "center point",
+     "picture outlines"
+    ],
+    "default": "center point"
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "height",
+     "vecfield"
+    ],
+    "default": "height"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "rings",
+    "bars",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "rings"
+  },
+  "buttons": [
+   {
+    "id": "strike",
+    "label": "Strike"
+   }
+  ],
+  "blurb": "A periodic sheet of waves that rings when struck, either at the center or on the outlines of a picture.",
+  "controls": [
+   "`speed` sets how fast waves travel.",
+   "`damping` sets how fast they die away.",
+   "`dispersion` goes from water-like (0.5) through plain waves (1) to a plate (2).",
+   "`edge` absorbs waves at the border; 0 wraps them around.",
+   "`gain` sets the display contrast.",
+   "`strikes` repeats the strike or waits for the button.",
+   "`where` picks the strike shape. With a picture it also pushes the sheet.",
+   "`view` picks the outlet.",
+   "Strike hits the sheet once.",
+   "The source picker chooses the picture."
+  ],
+  "status": "seen",
+  "reference": "f_wave_field",
+  "bundle": [
+   "cellrun.py",
+   "dft_mirror.py",
+   "gpu_sim.py",
+   "paths.py",
+   "sources.py",
+   "viz.py",
+   "wave_field.py",
+   "wave_field_mirror.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_wave_field.maxpat",
+   "mirrors": [
+    "tests/modules/wave_field/wave_field_mirror.py"
+   ]
+  },
+  "desc": "Spectral wave field: held outline strike, LFO inlet, tunable dispersion; luma and gradient out",
+  "menu": {
+   "category": "PDE",
+   "display": "Wave Field",
+   "kinds": [
+    "vec"
+   ],
+   "order": 106
   }
  },
  "wavetable": {

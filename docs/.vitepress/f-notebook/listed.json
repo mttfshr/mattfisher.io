@@ -60,18 +60,6 @@
   }
  },
  {
-  "module": "f_masonry",
-  "desc": "Parametric masonry texture -- courses, bond, mortar, drift, color",
-  "patcher": "package/patchers/f_masonry.maxpat",
-  "reference": "f_masonry",
-  "menu": {
-   "category": "Patterns",
-   "display": "Masonry",
-   "kinds": [],
-   "order": 3
-  }
- },
- {
   "module": "f_modules",
   "desc": "Module menu -- pick a module to add it as a bpatcher; \u2207 marks vecfield categories, Tensor ones",
   "patcher": "package/patchers/f_modules.maxpat",
@@ -141,20 +129,6 @@
    "display": "Vary",
    "kinds": [],
    "order": 902
-  }
- },
- {
-  "module": "f_wave_field",
-  "desc": "Spectral wave field: held outline strike, LFO inlet, tunable dispersion; luma and gradient out",
-  "patcher": "package/patchers/f_wave_field.maxpat",
-  "reference": "f_wave_field",
-  "menu": {
-   "category": "PDE",
-   "display": "Wave Field",
-   "kinds": [
-    "vec"
-   ],
-   "order": 106
   }
  }
 ]
