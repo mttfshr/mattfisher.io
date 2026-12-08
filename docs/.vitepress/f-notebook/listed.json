@@ -96,18 +96,6 @@
   }
  },
  {
-  "module": "f_stipple",
-  "desc": "2D hash field stipple texture",
-  "patcher": "package/patchers/f_stipple.maxpat",
-  "reference": "f_stipple",
-  "menu": {
-   "category": "Patterns",
-   "display": "Stipple",
-   "kinds": [],
-   "order": 7
-  }
- },
- {
   "module": "f_texrouter",
   "desc": "4x4 texture routing matrix with preset system",
   "patcher": "package/patchers/f_texrouter.maxpat",
