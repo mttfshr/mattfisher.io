@@ -170,17 +170,5 @@
    ],
    "order": 106
   }
- },
- {
-  "module": "f_weave",
-  "desc": "Parametric distance-field line texture with per-line phase variation; optional across and along inlets",
-  "patcher": "package/patchers/f_weave.maxpat",
-  "reference": "f_weave",
-  "menu": {
-   "category": "Patterns",
-   "display": "Weave",
-   "kinds": [],
-   "order": 9
-  }
  }
 ]
