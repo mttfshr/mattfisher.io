@@ -50,5 +50,8 @@
  "vf_fieldmap": "c75c769a919b221f8df6eabad3bb8a927efb5635",
  "vf_flow": "068eaaf9fb930ff700283c383a1fccb72fd9985c",
  "vf_split": "339c34a7e367df66e48e7fdf229f82958224dc3b",
- "vf_warp": "887a217ad2cbebf1e27c3fe3ea58ff8f9f3aa7f9"
+ "vf_warp": "887a217ad2cbebf1e27c3fe3ea58ff8f9f3aa7f9",
+ "grain": "670f4a157262a7f436d3ceca171166e7a6d109c4",
+ "vf_prism": "62aff0c210dac97c011ab7bde6358441ba4a3967",
+ "vf_vorticity": "f2a517fb7f7d8ff57b5b0e0c38e3f61c807dd735"
 }

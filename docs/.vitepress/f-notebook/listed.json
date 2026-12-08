@@ -48,18 +48,6 @@
   }
  },
  {
-  "module": "f_grain",
-  "desc": "Stochastic grain field with per-grain displacement and luma gating",
-  "patcher": "package/patchers/f_grain.maxpat",
-  "reference": "f_grain",
-  "menu": {
-   "category": "Patterns",
-   "display": "Grain",
-   "kinds": [],
-   "order": 1
-  }
- },
- {
   "module": "f_lfo",
   "desc": "CPU LFO: a float and a 1x1 texture out; 5 shapes, skew, steps, window, curve, Hz rate; display",
   "patcher": "package/patchers/f_lfo.maxpat",
@@ -168,20 +156,6 @@
   }
  },
  {
-  "module": "f_vf_prism",
-  "desc": "Vecfield-driven prism separation -- brightness-gated RGB displacement; composite, isolated, vecfield outlets",
-  "patcher": "package/patchers/f_vf_prism.maxpat",
-  "reference": "f_vf_prism",
-  "menu": {
-   "category": "\u2207 Effects",
-   "display": "Prism",
-   "kinds": [
-    "vec"
-   ],
-   "order": 505
-  }
- },
- {
   "module": "f_vf_seeds",
   "desc": "Discrete mark placement and orientation from a vecfield and shape tex -- Voronoi-style seeds with overlap",
   "patcher": "package/patchers/f_vf_seeds.maxpat",
@@ -193,20 +167,6 @@
     "vec"
    ],
    "order": 6
-  }
- },
- {
-  "module": "f_vf_vorticity",
-  "desc": "Vorticity confinement (\"curl amp\"): adds back the fine swirl a vecfield's curl implies; shows via f_vf_advect",
-  "patcher": "package/patchers/f_vf_vorticity.maxpat",
-  "reference": "f_vf_vorticity",
-  "menu": {
-   "category": "\u2207 Fields",
-   "display": "Vorticity",
-   "kinds": [
-    "vec"
-   ],
-   "order": 405
   }
  },
  {

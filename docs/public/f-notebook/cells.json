@@ -1085,6 +1085,122 @@
    "order": 102
   }
  },
+ "grain": {
+  "id": "grain",
+  "title": "f_grain: grain field (NumPy mirror)",
+  "module": "f_grain",
+  "class": "P",
+  "adapter": "grain.py",
+  "size": 192,
+  "params": {
+   "density": {
+    "label": "density",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "size": {
+    "label": "size",
+    "default": 0.65,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "shape": {
+    "label": "shape",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "jitter": {
+    "label": "jitter",
+    "default": 0.7,
+    "min": 0,
+    "max": 2,
+    "step": 0.01
+   },
+   "ch_diverge": {
+    "label": "color",
+    "default": 0,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "displace": {
+    "label": "displace",
+    "default": 0.05,
+    "min": 0,
+    "max": 0.5,
+    "step": 0.005
+   },
+   "persistence": {
+    "label": "freeze",
+    "default": 0.7,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "composite",
+     "grain mask",
+     "displaced"
+    ],
+    "default": "composite"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "rings"
+  },
+  "blurb": "Lays a field of random grains over a picture; each grain can also shift the pixels under it.",
+  "controls": [
+   "`density` sets how many cells show a grain.",
+   "`size` sets the grain size.",
+   "`shape` goes from the cell outline to a circle.",
+   "`jitter` moves grains off the square grid.",
+   "`color` splits the channels grain by grain.",
+   "`displace` offsets the picture inside each grain.",
+   "`freeze` slows the boil; 1 holds still.",
+   "`view` picks the outlet.",
+   "The source picker chooses the picture."
+  ],
+  "status": "seen",
+  "reference": "f_grain",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "grain.py",
+   "grain_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_grain.maxpat",
+   "mirrors": [
+    "tests/modules/grain/grain_mirror.py"
+   ]
+  },
+  "desc": "Stochastic grain field with per-grain displacement and luma gating",
+  "menu": {
+   "category": "Patterns",
+   "display": "Grain",
+   "kinds": [],
+   "order": 1
+  }
+ },
  "halftone": {
   "id": "halftone",
   "title": "f_halftone: halftone screening (NumPy mirror)",
@@ -4181,6 +4297,120 @@
    "order": 802
   }
  },
+ "vf_prism": {
+  "id": "vf_prism",
+  "title": "f_vf_prism: split bright areas into color along a field (NumPy mirror)",
+  "module": "f_vf_prism",
+  "class": "P",
+  "adapter": "vf_prism.py",
+  "size": 128,
+  "params": {
+   "reach": {
+    "label": "reach",
+    "default": 0.2,
+    "min": 0,
+    "max": 0.3,
+    "step": 0.005
+   },
+   "spread": {
+    "label": "spread",
+    "default": 0.35,
+    "min": 0,
+    "max": 0.5,
+    "step": 0.005
+   },
+   "threshold": {
+    "label": "threshold",
+    "default": 0.7,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "feather": {
+    "label": "feather",
+    "default": 0.1,
+    "min": 0,
+    "max": 0.5,
+    "step": 0.005
+   },
+   "gain": {
+    "label": "gain",
+    "default": 1,
+    "min": 0,
+    "max": 2,
+    "step": 0.01
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "composite",
+     "prism layer",
+     "vecfield"
+    ],
+    "default": "composite"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "moving",
+   "second": {
+    "kind": "vecfield",
+    "sources": [
+     "swirl",
+     "shear",
+     "uniform",
+     "curlnoise",
+     "moving"
+    ],
+    "default": "swirl"
+   }
+  },
+  "blurb": "Echoes the bright parts of a picture along a vecfield, with red and blue turned off to either side.",
+  "controls": [
+   "`reach` sets how far the echo lands.",
+   "`spread` turns red and blue away from the field.",
+   "`threshold` sets how bright a channel must be to cast an echo.",
+   "`feather` softens the colors into each other.",
+   "`gain` sets the echo strength on the composite.",
+   "`view` picks the outlet.",
+   "The first source picker chooses the picture.",
+   "The second picker chooses the vecfield."
+  ],
+  "status": "seen",
+  "reference": "f_vf_prism",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_prism.py",
+   "vf_prism_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_prism.maxpat",
+   "mirrors": [
+    "tests/modules/vf_prism/vf_prism_mirror.py"
+   ]
+  },
+  "desc": "Vecfield-driven prism separation -- brightness-gated RGB displacement; composite, isolated, vecfield outlets",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Prism",
+   "kinds": [
+    "vec"
+   ],
+   "order": 505
+  }
+ },
  "vf_repulse": {
   "id": "vf_repulse",
   "title": "f_vf_repulse: texture repulsion field (NumPy mirror)",
@@ -4891,6 +5121,84 @@
     "vec"
    ],
    "order": 404
+  }
+ },
+ "vf_vorticity": {
+  "id": "vf_vorticity",
+  "title": "f_vf_vorticity: sharpen the swirls in a vecfield (NumPy mirror)",
+  "module": "f_vf_vorticity",
+  "class": "P",
+  "adapter": "vf_vorticity.py",
+  "size": 128,
+  "params": {
+   "confinement": {
+    "label": "confinement",
+    "default": 0.1,
+    "min": 0,
+    "max": 1,
+    "step": 0.005
+   },
+   "step_n": {
+    "label": "step N",
+    "default": 64,
+    "min": 16,
+    "max": 256,
+    "step": 1
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "output",
+     "force only",
+     "input"
+    ],
+    "default": "output"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "vecfield",
+   "sources": [
+    "swirl",
+    "shear",
+    "uniform",
+    "curlnoise",
+    "moving"
+   ],
+   "default": "swirl"
+  },
+  "blurb": "Adds a force to a vecfield that tightens its swirls. Color is direction, brightness is strength.",
+  "controls": [
+   "`confinement` sets the strength of the added force.",
+   "`step N` measures the swirl over steps of 1/N: lower is broader and smoother.",
+   "`view` shows the output, the added force alone, or the input.",
+   "The source picker chooses the vecfield. A uniform field gets no force."
+  ],
+  "status": "seen",
+  "reference": "f_vf_vorticity",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "sources.py",
+   "vf_vorticity.py",
+   "vf_vorticity_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_vf_vorticity.maxpat",
+   "mirrors": [
+    "tests/modules/vf_vorticity/vf_vorticity_mirror.py"
+   ]
+  },
+  "desc": "Vorticity confinement (\"curl amp\"): adds back the fine swirl a vecfield's curl implies; shows via f_vf_advect",
+  "menu": {
+   "category": "\u2207 Fields",
+   "display": "Vorticity",
+   "kinds": [
+    "vec"
+   ],
+   "order": 405
   }
  },
  "vf_warp": {

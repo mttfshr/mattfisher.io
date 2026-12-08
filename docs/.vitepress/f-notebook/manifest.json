@@ -65,8 +65,8 @@
  {
   "title": "f_singularities: what comes next (five steps, captured 2026-11-29)",
   "summary": "f_singularities (a shared reader that marks the swirl centers, called defects in physics, of a signed 2D field) is built, benched on the GPU and looked at live by Matt:",
-  "status_emoji": "⚪",
-  "status_text": "⚪ planned, nothing started. Captured by Claude (offline) on 2026-11-29 from a conversation with Matt, right after f_singularities was committed (ba67aa4, built 6bcc797). Matt chose to capture all five for the next session; he has not picked",
+  "status_emoji": "🧰",
+  "status_text": "🧰 followed up (reconciled 2026-12-07): items 1 to 3 done, item 4 parked (P-cores-sibling-reader), item 5 built as f_particles. Captured by Claude (offline) on 2026-11-29 from a conversation with Matt, right after f_singularities was committ",
   "kind": "ideas",
   "slug": "cores_next_steps",
   "path": "ideas/cores_next_steps.md"
