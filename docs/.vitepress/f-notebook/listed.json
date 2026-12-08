@@ -144,20 +144,6 @@
   }
  },
  {
-  "module": "f_vf_seeds",
-  "desc": "Discrete mark placement and orientation from a vecfield and shape tex -- Voronoi-style seeds with overlap",
-  "patcher": "package/patchers/f_vf_seeds.maxpat",
-  "reference": "f_vf_seeds",
-  "menu": {
-   "category": "Patterns",
-   "display": "Seeds",
-   "kinds": [
-    "vec"
-   ],
-   "order": 6
-  }
- },
- {
   "module": "f_wave_field",
   "desc": "Spectral wave field: held outline strike, LFO inlet, tunable dispersion; luma and gradient out",
   "patcher": "package/patchers/f_wave_field.maxpat",
