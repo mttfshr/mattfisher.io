@@ -957,6 +957,127 @@
    "order": 302
   }
  },
+ "engrave": {
+  "id": "engrave",
+  "title": "f_engrave: engraving by tone areas (NumPy mirror)",
+  "module": "f_engrave",
+  "class": "S",
+  "adapter": "engrave.py",
+  "size": 192,
+  "params": {
+   "pitch": {
+    "label": "pitch",
+    "default": 0.04,
+    "min": 0.025,
+    "max": 0.1,
+    "step": 0.005
+   },
+   "length": {
+    "label": "length",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 3.0,
+    "step": 0.05
+   },
+   "line_angle": {
+    "label": "angle",
+    "default": 0.0,
+    "min": -180.0,
+    "max": 180.0,
+    "step": 1.0
+   },
+   "areas": {
+    "label": "areas",
+    "default": 4,
+    "min": 2,
+    "max": 8,
+    "step": 1
+   },
+   "spacing": {
+    "label": "spacing",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "angle_spread": {
+    "label": "spread",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "lattice": {
+    "label": "lattice",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "view": {
+    "label": "view",
+    "type": "choice",
+    "options": [
+     "print",
+     "ink mask",
+     "across",
+     "along"
+    ],
+    "default": "print"
+   }
+  },
+  "fixed": {
+   "bend": 0.8
+  },
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "noise",
+    "rings",
+    "gradient",
+    "bars"
+   ],
+   "default": "noise"
+  },
+  "reference": "f_engrave",
+  "blurb": "Engraves a picture: it is cut into tone areas, each with its own line direction, and the lines, dashes or dots settle and are drawn heavier where the picture is darker.",
+  "controls": [
+   "`pitch` is the line spacing in frame heights (coarser than the module's default, because the cell is small).",
+   "`length` goes from short flicks (0) through medium marks (1) to long unbroken lines (3).",
+   "`angle` turns every area's lines together.",
+   "`areas` is how many tone areas the picture is cut into.",
+   "`spacing` makes lines closer in dark tones (0 is even).",
+   "`spread` is how different the areas' directions are (0 = all the same).",
+   "`lattice` turns the lines into a grid of dots (1).",
+   "`view` picks the outlet: the print, the ink mask, or the line positions across and along.",
+   "The source picker chooses the picture. The lines settle over about 40 frames, then the view stops redrawing.",
+   "Not mirrored: the vecfield inlet, the tone range, Order and Drift, Outline and the mark controls (their module defaults are used)."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "engrave.py",
+   "engrave_mirror.py",
+   "gpu_sim.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_engrave.maxpat",
+   "mirrors": [
+    "tests/modules/engrave/engrave_mirror.py"
+   ]
+  },
+  "desc": "Engraving of a picture: lines, dashes and dots that define its tone areas",
+  "menu": {
+   "category": "\u2207 Effects",
+   "display": "Engrave",
+   "kinds": [
+    "vec"
+   ],
+   "order": 503
+  }
+ },
  "fluid": {
   "id": "fluid",
   "title": "f_vf_fluid: incompressible flow solver (NumPy mirror)",
@@ -2169,7 +2290,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 504
+   "order": 505
   }
  },
  "poincare": {
@@ -4199,7 +4320,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 503
+   "order": 504
   }
  },
  "vf_lbm": {
@@ -4627,7 +4748,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 505
+   "order": 506
   }
  },
  "vf_repulse": {
@@ -4848,7 +4969,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 506
+   "order": 507
   }
  },
  "vf_seeds": {
@@ -5273,7 +5394,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 507
+   "order": 508
   }
  },
  "vf_vortex": {
@@ -5638,7 +5759,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 508
+   "order": 509
   }
  },
  "wave_field": {

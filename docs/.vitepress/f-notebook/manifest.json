@@ -1287,6 +1287,15 @@
   "path": "docs/f-reference/f_dynamics.md"
  },
  {
+  "title": "f_engrave",
+  "summary": "Draws a picture the way an engraver does: the lines exist to define the areas of the picture, not to sit on top of it as a pattern.",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-07 and revised the same day to the area-defined design below. Live look passed (Matt, 2026-12-09: \"it looks really good\", with the vecfield, Spacing, Length and Areas). Later live looks (Matt, 2026-12-09) covered Lattice, stac",
+  "kind": "reference",
+  "slug": "f_engrave",
+  "path": "docs/f-reference/f_engrave.md"
+ },
+ {
   "title": "f_grain — Bpatcher Spec",
   "summary": "Stochastic grain field with per-grain displacement and luma gating. Generates a field of randomized grains whose position, size, and shape are driven by a voronoi hash field; the input texture's luminance (via luma_gate) only modulates the grains' intensity, and their color is randomized per...",
   "status_emoji": "",
