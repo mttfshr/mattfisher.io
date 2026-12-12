@@ -5,6 +5,8 @@
 
 _Renamed from `f_formconstants` on 2026-10-25. Reference written 2026-10-25 from `src/f_wc/` (definition + codeboxes), `.specify/stable/f_wc/{spec,tasks}.md` and the module's tests. Where the spec and the shipped module differ, this doc and `tasks.md` follow the shipped module (spec Revision 2 and its "Shipped controls" section are the current spec)._
 
+**License (2026-12-11):** `f_wc` is a port of GPLv3 code and is offered under the GNU GPL v3, not CC BY-NC (see package/license.md). Credit: Michael Rule, webgpgpu (https://github.com/michaelerule/webgpgpu). Pending Matt's decision on a longer-term route (`.specify/packaging/tasks.md` T025).
+
 ---
 
 ## What it does
@@ -170,7 +172,7 @@ changes texture character, not liveness.
 - **Taken out, do not rebuild:** Quant menu (no visible difference), Inhibit dial (one narrow living band),
   Flash / damping dials (above), De-flicker (downstream), Strike / impulse and Contrast / Sharp (downstream
   modules), map dials (overlap `f_droste`), the drive inlet (superseded by the pulse inlet), and a
-  steady-web mode (the old Psychedelic + noise + habituation build, git `0be724b`).
+  steady-web mode (the old Psychedelic + noise + habituation build, git `2732148`).
 
 ## Known issues / open
 
