@@ -1,7 +1,10 @@
 # f_util_compound_dial
 
+⚪ **concept** (checked 2026-12-13). Two-ring jsui dial holding two parameters in one footprint. Not specced or built; waits on the UI density question.
+
+
 _Extracted from scratchpad 2026-06-08. Last updated: 2026-06-09._
-_Status: Concept — not yet specced. Blocked on UI density discovery phase._
+_History: Concept — not yet specced. Blocked on UI density discovery phase._
 
 ## Concept
 

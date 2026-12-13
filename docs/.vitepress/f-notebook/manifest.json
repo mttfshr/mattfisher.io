@@ -82,9 +82,9 @@
  },
  {
   "title": "Cross-synthesis: audio's two-signal tools applied to two textures",
-  "summary": "Cross-synthesis means one signal supplies a property and the other supplies the material. In audio the property is a spectral envelope or a phase, the material is a carrier. Here both are textures, and \"spectrum\" has two possible meanings that this note keeps apart:",
-  "status_emoji": "⚪",
-  "status_text": "⚪ concept only. An ideas note, not a spec. Nothing here was built, run or measured.",
+  "summary": "Audio cross-synthesis for two textures: f_convolve and f_phasemag built and parked, f_midside at phase 0; vocoder and frequency shifter unbuilt.",
+  "status_emoji": "🟡",
+  "status_text": "building",
   "kind": "ideas",
   "slug": "cross_synthesis",
   "path": "ideas/cross_synthesis.md"
@@ -370,9 +370,9 @@
  },
  {
   "title": "Loop-to-cycle converter (working name) — looped video as a WFG-like phase signal",
-  "summary": "A WFG (waveform generator) at 60Hz completes one full cycle per second of screen traversal — think of that cycle unrolled into frames: it's functionally a loop. Run that logic backwards: can a looped video clip be treated as if it were a saved WFG cycle? If so, the same phase- domain operations...",
-  "status_emoji": "",
-  "status_text": "idea only, not specced, not scheduled. Captured 2026-07-26 from a chat conversation, not yet cross-checked against Vsynth internals in Max.",
+  "summary": "Treat a video loop's frame position as a phase signal so phase modulation applies to playback. Not specced; f_timemap now reads live-recorded frames per pixel, clip loading and wrap are missing.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
   "kind": "ideas",
   "slug": "f_loop_to_cycle",
   "path": "ideas/f_loop_to_cycle.md"
@@ -613,9 +613,9 @@
  },
  {
   "title": "f_util_compound_dial",
-  "summary": "A custom jsui widget with two concentric interactive rings — inner ring controls one parameter, outer ring controls a second. Purely a display/interaction compaction: the two parameters are fully independent, each emitting its own named message downstream. The widget doesn't create a new signal...",
-  "status_emoji": "",
-  "status_text": "Concept — not yet specced. Blocked on UI density discovery phase.",
+  "summary": "Two-ring jsui dial holding two parameters in one footprint. Not specced or built; waits on the UI density question.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
   "kind": "ideas",
   "slug": "f_util_compound_dial",
   "path": "ideas/f_util_compound_dial.md"
@@ -928,9 +928,9 @@
  },
  {
   "title": "M4L layout: what we would do differently, and what to borrow",
-  "summary": "The architecture question (how textures cross devices) is in vsynth_as_m4l_research.md. Layout is independent: it applies to any f module whether or not it ever becomes an .amxd, because most of the changes make a panel easier to use in a Live-like workflow.",
+  "summary": "What a Live-style panel would change, with scratch strip experiments on two modules; unchecked against Live, real modules untouched.",
   "status_emoji": "🔵",
-  "status_text": "🔵 layout research from general knowledge, unchecked against Live; gates G-m4l and G-ui-density (2026-11-28, Claude, offline, from the note's own header and .specify/gates.md).",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "m4l_ui_design",
   "path": "ideas/m4l_ui_design.md"
@@ -946,9 +946,9 @@
  },
  {
   "title": "Mod-depth UI — density vs. legibility vs. clickability",
-  "summary": "Sharpened further mid-session: the actual performance context is performing in the dark — UI has to be large/unambiguous enough to see and hit reliably under those conditions, not just visually tidy.",
-  "status_emoji": "",
-  "status_text": "Brainstorm session, 2026-09-20, paused mid-thread (Matt: \"put a pin in this... I'll look at how some Max4Live devices handle this type of UI problem\"). Nothing decided, nothing built. This is an instance of the long-open UI density / contro",
+  "summary": "Brainstorm, paused 2026-09-20: showing per-parameter mod depth densely and legibly. Five concepts sketched, none chosen or built.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
   "kind": "ideas",
   "slug": "mod_depth_ui_density",
   "path": "ideas/mod_depth_ui_density.md"

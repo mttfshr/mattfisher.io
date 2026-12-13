@@ -1,6 +1,9 @@
 # Cross-synthesis: audio's two-signal tools applied to two textures
 
-_Started 2026-11-24. **Status:** ⚪ concept only. An ideas note, not a spec. Nothing here was built, run or
+🟡 **building** (checked 2026-12-13). Audio cross-synthesis for two textures: f_convolve and f_phasemag built and parked, f_midside at phase 0; vocoder and frequency shifter unbuilt.
+
+
+_Started 2026-11-24. **History:** ⚪ concept only. An ideas note, not a spec. Nothing here was built, run or
 measured._
 
 **Provenance.** Fleshes out section H of `ideas/audio_inspired_visual.md`. Written by Claude, offline, on

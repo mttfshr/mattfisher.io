@@ -1,8 +1,16 @@
 # Loop-to-cycle converter (working name) — looped video as a WFG-like phase signal
 
-**Status:** idea only, not specced, not scheduled. Captured 2026-07-26
+⚪ **concept** (checked 2026-12-13). Treat a video loop's frame position as a phase signal so phase modulation applies to playback. Not specced; f_timemap now reads live-recorded frames per pixel, clip loading and wrap are missing.
+
+
+**History:** idea only, not specced, not scheduled. Captured 2026-07-26
 from a chat conversation, not yet cross-checked against Vsynth internals
 in Max.
+
+**Addendum 2026-12-13 (Claude, offline, from `docs/f-reference/f_timemap.md`; nothing run).** `f_timemap`, built
+2026-12-06, lets each pixel read its own frame from the last 121, held in a GPU 3D-texture ring, with Freeze.
+That answers the GPU-resident frame question below for a loop recorded live. Still missing: loading a clip, wrapping
+from the last frame to the first, and float32 (the ring is 8-bit).
 
 ## Core idea
 
