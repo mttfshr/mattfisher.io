@@ -2174,7 +2174,7 @@
     "tests/modules/ngon/ngon_mirror.py"
    ]
   },
-  "desc": "Regular N-gon generator / mask, live-modulatable vertex count",
+  "desc": "Kaleidoscope fold of the input into a regular polygon, with live mirror count, rotation and scale",
   "menu": {
    "category": "Space & Optics",
    "display": "Ngon",

@@ -1,5 +1,8 @@
 # LUT curves and color-control coverage — from GPU Gems Ch. 22 (Color Controls)
 
+🔵 **research** (checked 2026-12-13). Color-control coverage check: f_ has no LUT curve, and f_tone_curve is a three-band lift. Matt wants it pursued; no design.
+
+
 Sparked by reading GPU Gems Ch. 22 (Bjorke) against `f_channel_grader` and
 `f_tone_curve`. Checked actual codeboxes, not just module names/README
 descriptions — the names turned out to be slightly misleading.
@@ -117,7 +120,7 @@ This needs a direct check (GenExpr operator reference / a scratch test)
 before it's worth discussing architecture — could easily be a hard
 no if the codebox sandbox doesn't expose 3D sampling.
 
-## Status
+## History: status
 
 Tabled — real finding, module owner wants to pursue it, but no
 architecture decided yet. Revisit note lives in
@@ -126,3 +129,14 @@ context behind that note. The 3D LUT addendum is a further-out,
 unverified extension of the same idea, not an independent thread — take
 the 1D per-channel curve as the near-term target and treat 3D LUTs as a
 "maybe, later, pending a hard feasibility check" direction.
+
+## History: former INDEX.md entry
+
+Moved here 2026-12-13, as written; the header at the top is current.
+
+Verified against actual codeboxes: `f_channel_grader` already covers GPU
+Gems Ch. 22's Levels model properly. `f_tone_curve` is misleadingly named —
+it's a 3-band smoothstep lift, not an arbitrary curve. Real gap: no
+dependent-texture LUT (1×256 sampled per-channel) exists anywhere in `f_`.
+Matt wants this pursued for real; revisit note added at
+`docs/f-reference/f_tone_curve.md`.

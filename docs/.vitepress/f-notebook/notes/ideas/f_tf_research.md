@@ -1,5 +1,8 @@
 # f_tf_research — evidence base for the tensor family
 
+🔵 **research** (checked 2026-12-13). Evidence base for the tensor family: tensor-native test, prior art, platform audit and GPU decode facts.
+
+
 _Consolidated 2026-10-17 from the strategy note, the expressive-consumers research (plus a
 raw subagent draft), and the jit.fx audit. Stable reference: edit when evidence changes, not
 when a module ships. Live status and decisions: `ideas/f_tensorfield.md`. Unbuilt
@@ -257,3 +260,9 @@ Jitter and Max references: [jit.gl.pass](https://docs.cycling74.com/max8/refpage
 [max_define userguide](https://docs.cycling74.com/userguide/max_define/),
 [Max 9 release notes](https://cycling74.com/releases/max/9.0.0),
 [cv.jit](https://github.com/Cycling74/cv.jit).
+
+## History: former INDEX.md entry
+
+Moved here 2026-12-13, as written; the header at the top is current.
+
+Stable evidence for the tensor family: the tensor-native test, prior art, the jit.fx platform audit, kuwahara, and GPU/decode facts from the builds.

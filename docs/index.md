@@ -72,6 +72,8 @@ Each with a picture opens the module's NumPy mirror; the ones marked "no demo" r
 
 ## Status and notes
 
+<p><a href="/f-notebook/map.html" target="_self">Idea map</a>: every idea note and reference doc as one picture, grouped by theme or by what kind of thing it is.</p>
+
 <FStatus :html="status" />
 
 </div>

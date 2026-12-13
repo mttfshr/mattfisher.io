@@ -1,5 +1,8 @@
 # f_raster — Resolution as Parameter
 
+⏸ **parked** (checked 2026-12-13). Resolution as a parameter. Shelved because vs_pixelator already does the core of it; supersampling is the remaining reason.
+
+
 ## Concept
 
 A processor that treats resolution as an expressive variable rather than a fixed technical constraint. Downsample an input texture to a target resolution, then upsample back — with independent control over the downsample ratio and the upsample interpolation mode. The result is deliberate pixelation, resolution mismatch, and chunky-vs-crisp compositing as aesthetic tools.
@@ -95,7 +98,7 @@ Ideally the scale parameter is continuous and performable. Snapping to integer r
 
 ---
 
-## Status
+## History: status
 
 **Shelved (2026-07-09) — waiting for a real reason to be built.**
 
@@ -145,3 +148,12 @@ per convention) if the filter-routing dead end is ever worth re-examining.
 ---
 
 Concept only. Not specced, not planned. Emerged from f_masonry e2e testing (2026-06-05) — masonry aliasing through droste revealed the gap. The expressive use cases (risograph compositing, anisotropic resolution) may be more interesting than the original pipeline utility framing.
+
+## History: former INDEX.md entry
+
+Moved here 2026-12-13, as written; the header at the top is current.
+
+Resolution-as-parameter: downsample/
+upsample with independent interpolation mode, for deliberate pixelation and
+as a pre-filter/anti-aliasing utility feeding UV-transformers (droste,
+mobius) that alias badly on hard-edge sources.

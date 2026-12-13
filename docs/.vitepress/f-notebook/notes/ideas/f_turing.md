@@ -1,6 +1,9 @@
 # f_turing — Turing kinetics menu (working name)
 
-_Status: ⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from `ideas/visualpde_survey.md`.
+⚪ **concept** (checked 2026-12-13). Turing kinetics menu (Brusselator, Gierer-Meinhardt, Schnakenberg), probably on the f_gs stepper. Not built.
+
+
+_History: ⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from `ideas/visualpde_survey.md`.
 Kinetics and parameters are **observed** in VisualPDE's `presets.js`; the stability figures are **derived**
 from them (marked) and nothing was run. Priority 4: probably a kinetics menu that rides on the `f_gs`
 stepper, not a module of its own._
@@ -56,3 +59,10 @@ more substeps or a smaller step than Gray-Scott does. Whether that fits per fram
 ## Gate
 
 `P-pattern-gen`. Menu home: PDE (`G-menu`).
+
+## History: former INDEX.md entry
+
+Moved here 2026-12-13, as written; the header at the top is current.
+
+Turing kinetics menu (Brusselator, Gierer-Meinhardt, Schnakenberg) on the
+`f_gs` stepper; a `Dv / Du` ratio dial. 2026-11-28.

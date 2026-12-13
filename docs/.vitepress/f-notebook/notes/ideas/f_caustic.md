@@ -1,5 +1,8 @@
 # f_caustic — Future Directions
 
+🟢 **built** (checked 2026-12-13). Future directions for f_caustic, which ships as a GPU scatter. The note predates the rewrite, so some extensions listed are out of date.
+
+
 _Built and working. Last updated: 2026-06-09._
 _As-built reference: `docs/f-reference/f_caustic.md`._
 
@@ -16,3 +19,14 @@ Flare (directional scatter from a bright point source) and diffraction (interfer
 
 ### Color shift
 Caustic bright bands in water have warm/cool banding from chromatic dispersion. A `color_shift` param on the caustic accumulation (similar to f_vf_streak's color_shift) could add this character.
+
+## History: former INDEX.md entry
+
+Moved here 2026-12-13, as written; the header at the top is current.
+
+Future-directions note for `f_caustic`
+(last updated 2026-06-09, before most of its history): `in3` surface texture, inline
+radial fallback, flare/diffraction as separate bpatchers, color shift. Since then
+`color_shift` and three other params were removed (2026-10-10) and an `edge` menu
+(Off/Wrap/Mirror/Clamp) added (2026-10-17); the module is in `.specify/stable/` and
+`docs/f-reference/f_caustic.md` now exists (the note still says "to be written").

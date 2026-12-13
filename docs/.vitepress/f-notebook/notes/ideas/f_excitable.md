@@ -1,6 +1,9 @@
 # f_excitable — excitable-media generator (working name)
 
-_Status: ⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from `ideas/visualpde_survey.md`.
+⚪ **concept** (checked 2026-12-13). Excitable-media generator (FitzHugh-Nagumo, Barkley) with a stimulus inlet; overlaps f_cgl and f_wc. Not built.
+
+
+_History: ⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from `ideas/visualpde_survey.md`.
 Equations are **observed** in VisualPDE's `presets.js`; behavior in Max is **inferred**. Nothing tried.
 Priority 3 in the survey: the novelty is lower than it first looks because `f_cgl` and `f_wc` already give
 spirals._
@@ -60,3 +63,10 @@ very fast and a very slow species (`eps = 0.001`), so the timescale spread is la
 ## Gate
 
 `P-pattern-gen`. Menu home: PDE (`G-menu`).
+
+## History: former INDEX.md entry
+
+Moved here 2026-12-13, as written; the header at the top is current.
+
+Excitable-media generator (FitzHugh-Nagumo and Barkley forms):
+waves, spirals, stimulus inlet; overlaps `f_cgl` and `f_wc`. 2026-11-28.
