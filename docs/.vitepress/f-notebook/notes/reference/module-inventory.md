@@ -43,6 +43,7 @@ Stateless, remap sampling coordinates rather than color. No vecfield involved �
 | `f_sirds` | tex (pattern) + tex (depth, optional) → tex | Single-Image Random Dot Stereogram generator — depth map displaces a repeating pattern into an autostereogram. Narrow, specific technique, not a general depth/parallax tool |
 | `f_ngon` | tex → tex | Kaleidoscope fold: reflects each pixel into the wedge between two mirror lines at `π/n_mirrors`, giving `2·n_mirrors`-fold symmetry and a regular polygonal outline, with live `n_mirrors` (2–18), `rotation` and `scale`. The neutral setting is not a passthrough (the fold symmetrizes the frame). ⚠ No spec, tier-1 mirror only (never run on the GPU bench); a sampler, with no filled-polygon mask outlet |
 | `f_timemap` | tex + tex (time map, optional) → tex | Per-pixel frame delay over the last 121 frames: slit scan and time displacement. `depth`, `offset`, `interp`, `freeze` |
+| `f_phasemag` | tex (A, magnitude) + tex (B, phase, optional) → tex (gray) | Magnitude of A with the phase of B on a 256² DFT: B's layout with A's grain. `window` Off/Hann, `hybrid_pct`, `out_range`, `gain`. Built, benched 9/9, not looked at in Max |
 
 ## Vecfield Producers
 
@@ -118,6 +119,7 @@ No visual effect of their own — plumbing between other modules.
 | `f_vf_split` | vecfield → scalar + scalar | Splits a vecfield's X and Y channels into two separate grayscale textures, unipolar or bipolar encoding — for feeding a field's individual axes into scalar-only consumers |
 | `f_vf_stamp` | tex (stamp) + vecfield (optional) → ink + vecfield | Gated injector, stateless: a held press stamps the texture's luma mask as ink and as an impulse (inlet 1 masked, or radial / swirl from the stamp's edge), with an envelope in frames; feeds `f_vf_advect` and `f_vf_fluid` |
 | `f_lfo` | (control messages; `tick` on every `r draw`) → 1x1 float32 texture + float | CPU `js` LFO for control work: Sine, Triangle, Pulse, Wobble, Drunk; `freq` in Hz only (note values and BPM removed 2026-11-24), `cycles`, `steps`, `depth` / `offset`, `bipolar`, `curve`, `shape`, `ripple`, `restart`. Frame-rate independent (elapsed time, clamped to 250 ms per tick). Stands in for `vs_lfo` on a modulation inlet. Not built: multi-value outputs, one-shot or ADSR, trigger outlets, a texture inlet for FM or PM. Menu: Patterns. See `f_lfo.md` |
+| `f_blend` | 2 tex (base + ctrl; blend layer) → tex, float32 | 18 blend modes `vs_blendmode_mixer` lacks (Dissolve, Color Burn / Dodge, Linear Burn / Light, Overlay, Soft / Hard / Vivid / Pin Light, Hard Mix, Darker / Lighter Color, Divide, Hue, Saturation, Color, Luminosity), the mixer's In 1 / In 2 level dials (-1 to 1), Mix opacity, Clamp or Unbounded range. Stateless, one pass. `docs/f-reference/f_blend.md` |
 | `f_crossover` | tex + ctrl → processed tex + low tex + mid tex + high tex | Splits an image by spatial frequency (blur ladder, differences): Split sum or EQ gains per band; crossovers in cycles per frame width; band outlets signed float32; `docs/f-reference/f_crossover.md` |
 | `f_dynamics` | tex + ctrl; optional sidechain tex → processed tex + level tex + gate tex | Per-pixel audio-style dynamics, temporal: Slew, Gate / Expander, Peak hold, Compressor / Limiter; attack / release / hold in ms, linear luma threshold; sidechain is the detector when connected; `docs/f-reference/f_dynamics.md` |
 | `f_wavetable` | tex (table A) + ctrl; optional table B, position, FM, PM, PWM tex → waveform tex + inverted tex, **temporal in Accumulate mode** | Generator: waveform read from a texture table (x = cycle, y = frames), frame scan, blend, Additive mode; stripes with rotation; built-in table when nothing patched. Phase menu: Stateless (stripes) or Accumulate (2026-11-26, not benched or seen in Max): a float32 phase per pixel, the FM texture is its integrated rate, `leak` pulls it to the starting phase, `reset`; `docs/f-reference/f_wavetable.md` |
@@ -151,6 +153,7 @@ Added 2026-10-22 from the per-module docs in this folder. This is a wiring cheat
 | `f_channel_grader` | 1: tex + ctrl | 1: tex | Required (processor) | Source passthrough (convention) |
 | `f_hue_processor` | 1: tex + ctrl | 1: tex | Required | Source passthrough (convention) |
 | `f_luma_processor` | 1: tex + ctrl | 1: tex | Required | Source passthrough (convention) |
+| `f_blend` | 2: tex + ctrl (base); tex (blend layer) | 1: tex (blended) | Base required; layer optional (nothing = the base) | Inlet 0, the base (`bypass_gate`; contract bench 2/2) |
 | `f_crossover` | 1: tex + ctrl | 4: tex (processed); tex (low); tex (mid, signed); tex (high, signed) | Required (inlet 1) | Source on all four outlets (`bypass_gate`; contract bench 2/2) |
 | `f_dynamics` | 2: tex + ctrl; optional sidechain tex | 3: tex (processed); tex (level); tex (gate) | Required (inlet 1) | Source on all three outlets (`bypass_gate`; bench 23/23, `tests/logs/20261125-154028-bench.log`) |
 | `f_wavetable` | 6: tex (table A) + ctrl; tex (table B); tex (position); tex (FM); tex (PM); tex (PWM) | 2: tex (waveform); tex (1 - waveform) | Optional (nothing = built-in table) | Outlet 1 black, outlet 2 white (`bypass_gate`; generator, no source; T015) |
@@ -169,6 +172,7 @@ Added 2026-10-22 from the per-module docs in this folder. This is a wiring cheat
 | `f_lens` | 5: source tex + ctrl; 4 `mod` tex (aberration, distortion, transmission, surface/gradient) | 1: tex | Required (source); mods Optional (unconnected = black = no modulation) | Raw source passthrough. ⚠ Incomplete: halation stays live |
 | `f_stereo` | 1: tex | 1: tex (circular disk) | Required | Raw unwarped texture, circular mask removed |
 | `f_timemap` | 2: tex, tex (time map) | 1: tex | Required (map optional) | Inlet 0 |
+| `f_phasemag` | 2: tex (A) + ctrl; tex (B) | 1: tex (gray) | A required (B optional: none = A) | Inlet 0 (`bypass_gate`; contract bench 2/2) |
 | `f_sirds` | 2: pattern tex (+ctrl); depth tex | 1: tex | Pattern Required; depth Optional (unconnected = zero displacement, flat tiled pattern) | Raw pattern, undisplaced |
 | `f_ngon` | 1: tex + ctrl | 1: tex | Required | Raw unwarped source (mixed in by `bypass`; a value between 0 and 1 is a mix) |
 

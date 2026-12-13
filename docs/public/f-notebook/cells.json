@@ -114,7 +114,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 501
+   "order": 201
   }
  },
  "cgl": {
@@ -178,12 +178,12 @@
   },
   "desc": "Complex Ginzburg-Landau generator: self-sustaining color spirals and defects, vecfield outlet",
   "menu": {
-   "category": "PDE",
+   "category": "Patterns",
    "display": "Complex Ginzburg-Landau",
    "kinds": [
     "vec"
    ],
-   "order": 101
+   "order": 1
   }
  },
  "channel_grader": {
@@ -294,7 +294,7 @@
    "category": "Color / Tone",
    "display": "Channel Grader",
    "kinds": [],
-   "order": 300
+   "order": 601
   }
  },
  "chladni": {
@@ -626,7 +626,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 803
+   "order": 800
   }
  },
  "crossover": {
@@ -739,7 +739,7 @@
    "category": "Color / Tone",
    "display": "Crossover",
    "kinds": [],
-   "order": 301
+   "order": 602
   }
  },
  "droste": {
@@ -827,7 +827,7 @@
    "category": "Space & Optics",
    "display": "Droste",
    "kinds": [],
-   "order": 200
+   "order": 501
   }
  },
  "dynamics": {
@@ -954,7 +954,7 @@
    "category": "Color / Tone",
    "display": "Dynamics",
    "kinds": [],
-   "order": 302
+   "order": 603
   }
  },
  "engrave": {
@@ -1070,12 +1070,12 @@
   },
   "desc": "Engraving of a picture: lines, dashes and dots that define its tone areas",
   "menu": {
-   "category": "\u2207 Effects",
+   "category": "Print",
    "display": "Engrave",
    "kinds": [
     "vec"
    ],
-   "order": 503
+   "order": 700
   }
  },
  "fluid": {
@@ -1198,12 +1198,12 @@
   },
   "desc": "Incompressible-flow solver -- force vecfield in, evolving velocity field out; feed it to advect / warp / glow",
   "menu": {
-   "category": "PDE",
+   "category": "\u2207 Fields",
    "display": "Fluid",
    "kinds": [
     "vec"
    ],
-   "order": 102
+   "order": 103
   }
  },
  "grain": {
@@ -1316,10 +1316,10 @@
   },
   "desc": "Stochastic grain field with per-grain displacement and luma gating",
   "menu": {
-   "category": "Patterns",
+   "category": "Discrete Items",
    "display": "Grain",
    "kinds": [],
-   "order": 1
+   "order": 400
   }
  },
  "halftone": {
@@ -1436,10 +1436,10 @@
   },
   "desc": "Tone to dots, lines or dithers at a fixed angle per plate; plates also out one by one, gray or color",
   "menu": {
-   "category": "Color / Tone",
+   "category": "Print",
    "display": "Halftone",
    "kinds": [],
-   "order": 304
+   "order": 702
   }
  },
  "hue_processor": {
@@ -1542,7 +1542,7 @@
    "category": "Color / Tone",
    "display": "Hue Processor",
    "kinds": [],
-   "order": 305
+   "order": 604
   }
  },
  "ks": {
@@ -1614,10 +1614,10 @@
   },
   "desc": "Kuramoto-Sivashinsky generator: a self-sustaining chaotic pattern, solved on the GPU",
   "menu": {
-   "category": "PDE",
+   "category": "Patterns",
    "display": "Kuramoto-Sivashinsky",
    "kinds": [],
-   "order": 103
+   "order": 2
   }
  },
  "lens": {
@@ -1715,7 +1715,7 @@
    "category": "Space & Optics",
    "display": "Lens",
    "kinds": [],
-   "order": 201
+   "order": 502
   }
  },
  "luma_processor": {
@@ -1810,7 +1810,7 @@
    "category": "Color / Tone",
    "display": "Luma Processor",
    "kinds": [],
-   "order": 306
+   "order": 605
   }
  },
  "masonry": {
@@ -1908,10 +1908,10 @@
   },
   "desc": "Parametric masonry texture -- courses, bond, mortar, drift, color",
   "menu": {
-   "category": "Patterns",
+   "category": "Discrete Items",
    "display": "Masonry",
    "kinds": [],
-   "order": 3
+   "order": 401
   }
  },
  "mobius": {
@@ -1997,7 +1997,7 @@
    "category": "Space & Optics",
    "display": "Mobius",
    "kinds": [],
-   "order": 202
+   "order": 503
   }
  },
  "nematic": {
@@ -2103,12 +2103,12 @@
   },
   "desc": "Active-nematic demo source, no input: raw, packed and schlieren tensor-field outlets",
   "menu": {
-   "category": "PDE",
+   "category": "Patterns",
    "display": "Nematic",
    "kinds": [
     "tensor"
    ],
-   "order": 105
+   "order": 3
   }
  },
  "ngon": {
@@ -2176,10 +2176,10 @@
   },
   "desc": "Regular N-gon generator / mask, live-modulatable vertex count",
   "menu": {
-   "category": "Patterns",
+   "category": "Space & Optics",
    "display": "Ngon",
    "kinds": [],
-   "order": 4
+   "order": 504
   }
  },
  "particles": {
@@ -2285,12 +2285,12 @@
   },
   "desc": "Particles pushed by a vecfield or a scalar's slope, drawn as density",
   "menu": {
-   "category": "\u2207 Effects",
+   "category": "Patterns",
    "display": "Particles",
    "kinds": [
     "vec"
    ],
-   "order": 505
+   "order": 4
   }
  },
  "poincare": {
@@ -2393,7 +2393,7 @@
    "category": "Space & Optics",
    "display": "Poincare",
    "kinds": [],
-   "order": 203
+   "order": 506
   }
  },
  "quasi": {
@@ -2600,10 +2600,10 @@
   },
   "desc": "Splits an image into up to three spot-color plates of additive HSL inks, plus their composite",
   "menu": {
-   "category": "Color / Tone",
+   "category": "Print",
    "display": "Separate",
    "kinds": [],
-   "order": 307
+   "order": 703
   }
  },
  "sirds": {
@@ -2674,7 +2674,7 @@
    "category": "Space & Optics",
    "display": "SIRDS",
    "kinds": [],
-   "order": 204
+   "order": 507
   }
  },
  "stereo": {
@@ -2762,7 +2762,7 @@
    "category": "Space & Optics",
    "display": "Stereo",
    "kinds": [],
-   "order": 205
+   "order": 508
   }
  },
  "stipple": {
@@ -2877,10 +2877,10 @@
   },
   "desc": "2D hash field stipple texture",
   "menu": {
-   "category": "Patterns",
+   "category": "Discrete Items",
    "display": "Stipple",
    "kinds": [],
-   "order": 7
+   "order": 403
   }
  },
  "tf_aniso_blur": {
@@ -2979,12 +2979,12 @@
   },
   "desc": "Structure-aligned smoother: blurs along the tensor axis, isotropic fallback where no direction",
   "menu": {
-   "category": "Tensor Effects",
+   "category": "Tensor",
    "display": "Aniso Blur",
    "kinds": [
     "tensor"
    ],
-   "order": 700
+   "order": 304
   }
  },
  "tf_axisflow": {
@@ -3095,13 +3095,13 @@
   },
   "desc": "Tensor map axis to a seam-free vecfield: flow along or across image edges",
   "menu": {
-   "category": "Adapters",
+   "category": "Tensor",
    "display": "Axis Flow",
    "kinds": [
     "vec",
     "tensor"
    ],
-   "order": 800
+   "order": 303
   }
  },
  "tf_glyph": {
@@ -3197,12 +3197,12 @@
   },
   "desc": "Tensor glyph view: one oriented ellipse per cell from the raw tensor (also the debug tool)",
   "menu": {
-   "category": "Tensor Effects",
+   "category": "Tensor",
    "display": "Glyph",
    "kinds": [
     "tensor"
    ],
-   "order": 701
+   "order": 305
   }
  },
  "tf_hatch": {
@@ -3312,12 +3312,12 @@
   },
   "desc": "Streamline (LIC) renderer: strokes follow the tensor axis; optional texture inlet for the marks",
   "menu": {
-   "category": "Tensor Effects",
+   "category": "Tensor",
    "display": "Hatch",
    "kinds": [
     "tensor"
    ],
-   "order": 702
+   "order": 306
   }
  },
  "tf_sharpen": {
@@ -3369,12 +3369,12 @@
   },
   "desc": "Eigengap exaggerator/relaxer: contrast dial on anisotropy; axis untouched, trace fixed",
   "menu": {
-   "category": "Tensor Fields",
+   "category": "Tensor",
    "display": "Sharpen",
    "kinds": [
     "tensor"
    ],
-   "order": 602
+   "order": 302
   }
  },
  "tf_smooth": {
@@ -3435,12 +3435,12 @@
   },
   "desc": "One-pole temporal tensor smoother (inertia) \u2014 stabilizes structure-tensor fields across frames",
   "menu": {
-   "category": "Tensor Fields",
+   "category": "Tensor",
    "display": "Smooth",
    "kinds": [
     "tensor"
    ],
-   "order": 601
+   "order": 301
   }
  },
  "tf_tensormap": {
@@ -3502,12 +3502,12 @@
   },
   "desc": "Structure tensor: raw tensor (outlet 0), packed direction/trace/coherence (outlet 1)",
   "menu": {
-   "category": "Tensor Fields",
+   "category": "Tensor",
    "display": "Tensormap",
    "kinds": [
     "tensor"
    ],
-   "order": 600
+   "order": 300
   }
  },
  "timemap": {
@@ -3588,7 +3588,7 @@
    "category": "Space & Optics",
    "display": "Timemap",
    "kinds": [],
-   "order": 206
+   "order": 509
   }
  },
  "tone_curve": {
@@ -3685,7 +3685,7 @@
    "category": "Color / Tone",
    "display": "Tone Curve",
    "kinds": [],
-   "order": 308
+   "order": 606
   }
  },
  "vf_advect": {
@@ -3807,7 +3807,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 500
+   "order": 200
   }
  },
  "vf_ch": {
@@ -3928,7 +3928,7 @@
   },
   "desc": "Blends two velocity vecfields (two Fluids) via a Cahn-Hilliard phase field; blended vecfield and phase out",
   "menu": {
-   "category": "PDE",
+   "category": "\u2207 Fields",
    "display": "Cahn-Hilliard",
    "kinds": [
     "vec"
@@ -4056,10 +4056,10 @@
   },
   "desc": "Ink that pools like a wash: a terrain and a vecfield steer water that lifts and drops a picture's pigment",
   "menu": {
-   "category": "Color / Tone",
+   "category": "Print",
    "display": "Erode",
    "kinds": [],
-   "order": 303
+   "order": 701
   }
  },
  "vf_fieldmap": {
@@ -4135,12 +4135,12 @@
   },
   "desc": "Scalar texture to vecfield via central difference gradient -- primary source: jit.gl.bfg",
   "menu": {
-   "category": "Adapters",
+   "category": "\u2207 Fields",
    "display": "Fieldmap",
    "kinds": [
     "vec"
    ],
-   "order": 801
+   "order": 101
   }
  },
  "vf_flow": {
@@ -4207,7 +4207,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 400
+   "order": 102
   }
  },
  "vf_glow": {
@@ -4320,7 +4320,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 504
+   "order": 203
   }
  },
  "vf_lbm": {
@@ -4422,7 +4422,7 @@
   },
   "desc": "Lattice Boltzmann channel flow around a mask-shaped obstacle; velocity vecfield out",
   "menu": {
-   "category": "PDE",
+   "category": "\u2207 Fields",
    "display": "Lattice Boltzmann",
    "kinds": [
     "vec"
@@ -4547,7 +4547,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 401
+   "order": 105
   }
  },
  "vf_potential": {
@@ -4629,12 +4629,12 @@
   },
   "desc": "Scalar potential-field integrator -- accumulates vecfield magnitude over time; feeds f_weave's scalar inlets",
   "menu": {
-   "category": "Adapters",
+   "category": "\u2207 Effects",
    "display": "Potential",
    "kinds": [
     "vec"
    ],
-   "order": 802
+   "order": 204
   }
  },
  "vf_prism": {
@@ -4748,7 +4748,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 506
+   "order": 205
   }
  },
  "vf_repulse": {
@@ -4850,7 +4850,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 402
+   "order": 106
   }
  },
  "vf_resonate": {
@@ -4969,7 +4969,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 507
+   "order": 206
   }
  },
  "vf_seeds": {
@@ -5096,12 +5096,12 @@
   },
   "desc": "Discrete mark placement and orientation from a vecfield and shape tex -- Voronoi-style seeds with overlap",
   "menu": {
-   "category": "Patterns",
+   "category": "Discrete Items",
    "display": "Seeds",
    "kinds": [
     "vec"
    ],
-   "order": 6
+   "order": 402
   }
  },
  "vf_split": {
@@ -5174,7 +5174,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 804
+   "order": 801
   }
  },
  "vf_stamp": {
@@ -5292,7 +5292,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 805
+   "order": 802
   }
  },
  "vf_streak": {
@@ -5394,7 +5394,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 508
+   "order": 207
   }
  },
  "vf_vortex": {
@@ -5489,7 +5489,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 403
+   "order": 107
   }
  },
  "vf_vortex_multi": {
@@ -5592,7 +5592,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 404
+   "order": 108
   }
  },
  "vf_vorticity": {
@@ -5670,7 +5670,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 405
+   "order": 109
   }
  },
  "vf_warp": {
@@ -5759,7 +5759,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 509
+   "order": 208
   }
  },
  "wave_field": {
@@ -5884,12 +5884,12 @@
   },
   "desc": "Spectral wave field: held outline strike, LFO inlet, tunable dispersion; luma and gradient out",
   "menu": {
-   "category": "PDE",
+   "category": "Patterns",
    "display": "Wave Field",
    "kinds": [
     "vec"
    ],
-   "order": 106
+   "order": 6
   }
  },
  "wavetable": {
@@ -5986,7 +5986,7 @@
    "category": "Patterns",
    "display": "Wavetable",
    "kinds": [],
-   "order": 8
+   "order": 7
   }
  },
  "wc": {
@@ -6092,10 +6092,10 @@
   },
   "desc": "Wilson-Cowan form-constant generator: fixed 1024\u00b2 solver, retinal map; a texture pulses it",
   "menu": {
-   "category": "PDE",
+   "category": "Patterns",
    "display": "Wilson-Cowan",
    "kinds": [],
-   "order": 107
+   "order": 8
   }
  },
  "weave": {
@@ -6212,10 +6212,10 @@
   },
   "desc": "Parametric distance-field line texture with per-line phase variation; optional across and along inlets",
   "menu": {
-   "category": "Patterns",
+   "category": "Discrete Items",
    "display": "Weave",
    "kinds": [],
-   "order": 9
+   "order": 404
   }
  }
 }

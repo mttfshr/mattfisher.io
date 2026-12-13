@@ -36,6 +36,15 @@
   "path": "ideas/axes_of_investigation.md"
  },
  {
+  "title": "Blend modes (common image-editor vocabulary), and frequency-band blending",
+  "summary": "So the image-editor vocabulary is mostly covered by existing parts at 8 bits. What is missing is below.",
+  "status_emoji": "",
+  "status_text": "idea, not specced. Claude, offline; the formulas below are from memory of the standard definitions and must be checked against the W3C Compositing and Blending spec (or Adobe's) before anything is built. Not verified in Max.",
+  "kind": "ideas",
+  "slug": "blend_modes",
+  "path": "ideas/blend_modes.md"
+ },
+ {
   "title": "Idea: build_patcher.py schema gaps — downstream-target params, panel_toggle",
   "summary": "Surfaced while regenerating f_lens.maxpat from .specify/f_lens/definition.py during the v2 ghost-images build. A structural diff between the live shipped patcher and the regenerated output showed the regeneration would have silently dropped two real, working UI features — not because anything...",
   "status_emoji": "",
@@ -198,8 +207,8 @@
   "path": "ideas/f_apollonian.md"
  },
  {
-  "title": "f_apollonian_reference_glsl",
-  "summary": "",
+  "title": "Apollonian reference shaders: notes (third-party source removed 2026-12-11)",
+  "summary": "Source: https://www.shadertoy.com/view/4dsBDn (ebanflo, the original). The version this project actually read and translated from was a substantially changed derivative at https://www.shadertoy.com/view/MlVfzy (per .specify/paused/f_apollonian/plan.md; its author is not recorded). Shadertoy...",
   "status_emoji": "",
   "status_text": "",
   "kind": "ideas",
@@ -793,7 +802,7 @@
  },
  {
   "title": "f_weave — orientation response to vecfield input",
-  "summary": "Commit 68addf8 (G-weave-scope Q1, ideas/f_weave_scope_questions.md). The vecfield only rotated coordinates a connected scalar replaces, so it did nothing when the scalar inlets were in use; a field warp is f_vf_warp downstream. This file is kept as the record of the A/B and its result; nothing...",
+  "summary": "Commit 0834559 (G-weave-scope Q1, ideas/f_weave_scope_questions.md). The vecfield only rotated coordinates a connected scalar replaces, so it did nothing when the scalar inlets were in use; a field warp is f_vf_warp downstream. This file is kept as the record of the A/B and its result; nothing...",
   "status_emoji": "",
   "status_text": "RESOLVED 2026-10-13 (Matt), since superseded (above)",
   "kind": "ideas",
@@ -802,7 +811,7 @@
  },
  {
   "title": "f_weave: uniqueness, utility and character (open questions)",
-  "summary": "Raised by Matt after the three-inlet rebuild (commits 018d93a..0677173): much of what f_weave now does could be had by making straight marks and warping them with a vecfield. Part 1 is that discussion. Part 2 (added the same morning) is the larger aim: arrive at a module whose uniqueness and...",
+  "summary": "Raised by Matt after the three-inlet rebuild (commits 19792a6..0677173): much of what f_weave now does could be had by making straight marks and warping them with a vecfield. Part 1 is that discussion. Part 2 (added the same morning) is the larger aim: arrive at a module whose uniqueness and...",
   "status_emoji": "",
   "status_text": "OPEN, captured 2026-11-01 for Matt to think about when he has time",
   "kind": "ideas",
@@ -990,6 +999,15 @@
   "path": "ideas/point_readers_downstream.md"
  },
  {
+  "title": "Reference provenance pilot: three modules read as a skeptical user",
+  "summary": "The lens: for each claim, where did it come from, what shows it is true, and what would a curious person still ask.",
+  "status_emoji": "🔵",
+  "status_text": "🔵 pilot; nothing was run or opened in Max. Format is for Matt to react to before the pass is scaled to the other ~75 modules.",
+  "kind": "ideas",
+  "slug": "reference_provenance_pilot",
+  "path": "ideas/reference_provenance_pilot.md"
+ },
+ {
   "title": "f — Scratchpad",
   "summary": "Active loose threads, open questions, and half-formed notes. When an idea has enough shape to stand alone, graduate it to a dedicated ideas/ file.",
   "status_emoji": "",
@@ -1044,6 +1062,15 @@
   "path": "ideas/spectral_rainbow_colormap.md"
  },
  {
+  "title": "Territory map (draft, 2026-12-11)",
+  "summary": "A first draft of a chart of the idea space f explores, written as questions for Matt, not conclusions. Framing, per Matt (2026-12-11): this is not a statement of intent. f is his open-ended exploration of video synthesis and image generation concepts, so the map charts territory (what has been...",
+  "status_emoji": "🔵",
+  "status_text": "🔵 framing note. It feeds the class learning path (.specify/plan.md \"Goals\"), which is deliberately not written yet.",
+  "kind": "ideas",
+  "slug": "territory_map",
+  "path": "ideas/territory_map.md"
+ },
+ {
   "title": "TouchDesigner operator survey: what it suggests f is missing",
   "summary": "Seven families that only connect within themselves, with converters between them: TOP (2D images), CHOP (numeric channels: motion, audio, control), SOP (3D geometry), POP (point data with attributes, the newest family), DAT (text and tables), MAT (materials), COMP (containers, 3D objects, UI...",
   "status_emoji": "🔵",
@@ -1090,7 +1117,7 @@
  },
  {
   "title": "VisualPDE survey: what it holds, what overlaps f, and a PDE menu section",
-  "summary": "Done 2026-11-27 (Matt's go; commits 54eeae8, fe7c1a2): a PDE category after Patterns holds Cahn-Hilliard (f_vf_ch), Complex Ginzburg-Landau (f_cgl, built the same day), Fluid (f_vf_fluid), Kuramoto-Sivashinsky, Lattice Boltzmann (f_vf_lbm), Nematic, Wave Field and Wilson-Cowan. f_vf_lk and...",
+  "summary": "Done 2026-11-27 (Matt's go; commits e586904, 6ed19b0): a PDE category after Patterns holds Cahn-Hilliard (f_vf_ch), Complex Ginzburg-Landau (f_cgl, built the same day), Fluid (f_vf_fluid), Kuramoto-Sivashinsky, Lattice Boltzmann (f_vf_lbm), Nematic, Wave Field and Wilson-Cowan. f_vf_lk and...",
   "status_emoji": "🔵",
   "status_text": "🔵 research note, not a spec. Written 2026-11-27 (Claude offline, docs only) from a read of a local clone at /Users/matt/Github/visual-pde (the repo behind visualpde.com/explore) plus src/f_modules/menu.py, docs/f-reference/module-inventory.",
   "kind": "ideas",
@@ -1206,6 +1233,15 @@
   "path": "docs/f-reference/f_a_decorrelate.md"
  },
  {
+  "title": "f_a_purr — cat purr generator",
+  "summary": "",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_a_purr",
+  "path": "docs/f-reference/f_a_purr.md"
+ },
+ {
   "title": "f_a_ripple — Patch Reference (As-Built DSP)",
   "summary": "A parametric generator of the cross-frequency de-correlating stimulus from Yukhnovich et al. (2025): a broadband harmonic carrier with a dynamic spectral ripple applied to one octave band, where the ripple's own rate of change varies sinusoidally so that no pair of frequencies holds a stable...",
   "status_emoji": "",
@@ -1213,6 +1249,15 @@
   "kind": "reference",
   "slug": "f_a_ripple",
   "path": "docs/f-reference/f_a_ripple.md"
+ },
+ {
+  "title": "f_blend",
+  "summary": "The blend modes other image editors have and Vsynth's vs_blendmode_mixer does not, in float32. Inlet 0 is the base (the backdrop, what is already in the chain), inlet 1 is the blend layer (what is laid on it). Pick one of 18 modes, set the two input levels (In 1, In 2, -1 to 1, the same dials as...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_blend",
+  "path": "docs/f-reference/f_blend.md"
  },
  {
   "title": "f_caustic",
@@ -1258,6 +1303,15 @@
   "kind": "reference",
   "slug": "f_chladni_audio",
   "path": "docs/f-reference/f_chladni_audio.md"
+ },
+ {
+  "title": "f_cmap — feedback map (paused)",
+  "summary": "",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_cmap",
+  "path": "docs/f-reference/f_cmap.md"
  },
  {
   "title": "f_crossover",
@@ -1377,6 +1431,15 @@
   "path": "docs/f-reference/f_mobius.md"
  },
  {
+  "title": "f_modules — module menu",
+  "summary": "",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_modules",
+  "path": "docs/f-reference/f_modules.md"
+ },
+ {
   "title": "f_nematic",
   "summary": "An active nematic generator, solved on the GPU: a field of rodlike molecules (a liquid crystal) that push the fluid around them. The state is the Q-tensor (two real components, with the order parameter S going to zero at a defect). Comet-shaped +1/2 defects self-propel, defects nucleate and...",
   "status_emoji": "",
@@ -1404,6 +1467,15 @@
   "path": "docs/f-reference/f_particles.md"
  },
  {
+  "title": "f_phasemag",
+  "summary": "Takes the magnitude of one picture and the phase of another, per bin of a 256 x 256 Fourier transform, and returns the result as one gray picture. Phase carries where edges and shapes are, magnitude carries how much of each spatial frequency there is, so with a structured picture on inlet 1 the...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_phasemag",
+  "path": "docs/f-reference/f_phasemag.md"
+ },
+ {
   "title": "f_poincare",
   "summary": "Tiles the input texture across the hyperbolic plane. Each output pixel is a point in the Poincare disk. It is folded by reflections in geodesic circles until it lands in a fixed fundamental domain of a regular {p,q} tiling (p-sided tiles, q meeting at each vertex), and the texture is sampled at...",
   "status_emoji": "",
@@ -1414,9 +1486,9 @@
  },
  {
   "title": "f_quasi",
-  "summary": "A Shepard-zoom quasicrystal generator: a sum of cosine plane waves at five directions (36° apart) over seven octaves, with the octave weights a Gaussian in log2 scale. Because the weight envelope is fixed in absolute scale, advancing Zoom by one octave only swaps which octave is loudest, so the...",
+  "summary": "A Shepard-zoom quasicrystal generator: a sum of cosine plane waves (Waves: 1 to 7, default 5, at directions 180°/n apart) over seven octaves, with the octave weights a Gaussian in log2 scale. Because the weight envelope is fixed in absolute scale, advancing Zoom by one octave only swaps which...",
   "status_emoji": "",
-  "status_text": "Built, benched and live-checked (Matt, 2026-10-26: the built module, \"ship it\"). The defaults are first-look values, not a tuned set; the open items are under Known issues.",
+  "status_text": "Built, benched and live-checked (Matt, 2026-10-26: the built module, \"ship it\"). That was the earlier set of constants: the wave offsets, the defaults and the banded look were replaced on 2026-12-11 (see Chosen constants); the new ones pass",
   "kind": "reference",
   "slug": "f_quasi",
   "path": "docs/f-reference/f_quasi.md"

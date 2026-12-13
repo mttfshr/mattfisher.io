@@ -148,7 +148,7 @@ Render stage `enc` (three outlets): 512 x 512 Active <= 0.49 active / <= 0.40 by
 
 ## References
 
-The model is an overdamped active nematic in two dimensions: a Q-tensor relaxing under a Landau-type bulk term and an elastic term, coupled to an incompressible Stokes flow driven by an active stress proportional to `zeta Q`, with advection, corotation and flow-alignment terms. It was implemented from the equations in development (the NumPy spike, then the stages); **the physics and the sign conventions are from memory and were not checked against a source**, no source implementation was consulted and no code was taken from elsewhere. In two dimensions the cubic Landau-de Gennes term vanishes, so the passive limit is the real-coefficient Ginzburg-Landau relaxation.
+The model is an overdamped active nematic in two dimensions: a Q-tensor relaxing under a Landau-type bulk term and an elastic term, coupled to an incompressible Stokes flow driven by an active stress proportional to `zeta Q`, with advection, corotation and flow-alignment terms. It was implemented from the equations in development (the NumPy spike, then the stages); **the physics and the sign conventions are from memory and were not checked against a source**, no source implementation was consulted and the only code taken from elsewhere is Hoskins' "Hash without Sine" in the reseed noise (MIT, `package/licenses/hash-without-sine-MIT.txt`). In two dimensions the cubic Landau-de Gennes term vanishes, so the passive limit is the real-coefficient Ginzburg-Landau relaxation.
 
 - Standard background to look up before citing anything: Landau-de Gennes theory of nematic liquid crystals, and hydrodynamics of active nematics (Simha and Ramaswamy; Marchetti and co-authors review). Names only: titles and years were not looked up.
 - Verification is against closed forms and the project's own NumPy spike, not against a published simulation.
@@ -156,3 +156,12 @@ The model is an overdamped active nematic in two dimensions: a Q-tensor relaxing
 ## Source Files
 
 `src/f_nematic/definition.py`, `src/f_nematic/gen_dft.py`, `src/f_nematic/codebox_{seed,pass,flow,rhs,upd,nl,enc}.gen`, `src/f_nematic/codebox_dft_{fx,fy,iy,ix}.gen` (generated), `package/patchers/f_nematic.maxpat`, `.specify/f_nematic/{spec,plan,tasks}.md`, `ideas/f_nematic.md`, `ideas/f_nematic_spike.py`.
+
+## Provenance
+
+- **Used:**
+  - Landau-de Gennes theory and active nematic hydrodynamics: from memory, not checked against a source.
+  - Dave Hoskins, "Hash without Sine" (https://www.shadertoy.com/view/4djSRW): the noise hash, code taken.
+- **License and notices:** MIT; notice in `package/licenses/hash-without-sine-MIT.txt`.
+- **Ours:** The solver, implemented from the equations (NumPy spike, then GenExpr); no source implementation consulted. The reseed uses a second hash derived from Hoskins' with changed constants.
+- **How known:** hash match traced 2026-12-12; the rest recorded at the time; checked in the source audit of 2026-12-11 and 12 (Claude, offline; a search of likely sources, not proof).

@@ -109,8 +109,18 @@ The `Wind` label is the user-facing name of the `inflow` param; the routed messa
 ## References
 
 - D2Q9 BGK Lattice Boltzmann with bounce-back; Zou/He velocity inflow. Research notes: `ideas/ceyron_simulation_scripts_notes.md` section 2; architecture spike `tests/records/spike_lbm_d2q9_architecture.py`.
+- The update follows Felix Köhler's `lattice_boltzmann_method_python_jax.py` (https://github.com/Ceyron/machine-learning-and-simulation), MIT: `package/licenses/lattice-boltzmann-MIT.txt`.
 - Related: `f_vf_fluid.md` (same chained-pix pattern, `hold` idiom), `f_ks.md` (state-loop pattern), `f_vecfield_type.md` (output contract).
 
 ## Source Files
 
 `src/f_vf_lbm/definition.py`, `src/f_vf_lbm/codebox_{hold,collide,stream,mac,mprev,enc}.gen`, `package/patchers/f_vf_lbm.maxpat`, `.specify/stable/f_vf_lbm/{spec,tasks}.md`.
+
+## Provenance
+
+- **Used:**
+  - Felix Köhler, `lattice_boltzmann_method_python_jax.py` (https://github.com/Ceyron/machine-learning-and-simulation): the update, followed step for step and translated to GenExpr.
+  - D2Q9 BGK, bounce-back and Zou/He inflow: standard methods.
+- **License and notices:** MIT; notice in `package/licenses/lattice-boltzmann-MIT.txt`.
+- **Ours:** The multi-stage architecture, from our spike.
+- **How known:** traced in the audit and recorded then; checked in the source audit of 2026-12-11 and 12 (Claude, offline; a search of likely sources, not proof).

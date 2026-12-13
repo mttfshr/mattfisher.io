@@ -204,8 +204,8 @@ substantially move a file in `ideas/`, update its entry here too.
   **unverified**. Ford-circles construction (fixed generating circles + one
   live-animated final inversion) is the recommended first scratch target.
 - **[f_apollonian_reference_glsl.md](f_apollonian_reference_glsl.md)** 🔵 —
-  Raw reference GLSL (ebanflo-derived Shadertoy) backing the analysis above.
-  Not prose — keep as a code reference, not a read-through.
+  Notes on the two Shadertoy reference shaders (ebanflo-derived, mla) backing the analysis above.
+  The third-party GLSL was removed 2026-12-11 (license not stated); URLs and this project's own summary remain.
 - **[f_ngon.md](f_ngon.md)** 🟡 — Built but ⚠ unfinished/unconfirmed in the README
   (`.specify/f_ngon/`). Live N-gon generator, discovered as a
   byproduct of `f_poincare`'s kaleidoscope diagnostics (alternating-mirror
@@ -697,6 +697,8 @@ placeholders.
   processes an image; overlap with Kuwahara and `f_tf_aniso_blur` unchecked. 2026-11-28.
 - **[f_rd_stepper_spike.md](f_rd_stepper_spike.md)** 🔵 — Spike plan: can a real-space explicit PDE stepper run
   in a pix chain at 256²? Gates the Gray-Scott, excitable and Turing notes; stop rule 4 ms. Not run. 2026-11-28.
+- **[territory_map.md](territory_map.md)** 🔵 — Draft map of what the library is for (thesis, gap, axes, families, taste filter), written as questions for Matt; 2026-12-11, built from digests, unverified. Precedes the class learning path.
+- **[reference_provenance_pilot.md](reference_provenance_pilot.md)** 🔵 — Pilot (2026-12-11, Claude, offline): `f_ks`, `f_halftone`, `f_vf_fieldmap` reference docs and helpfiles read as a skeptical user: where each technique came from, what backs it, what is still unanswered, and doc/helpfile drift (four stability figures in `f_ks`, 57 of 64 helpfiles point to docs/ that does not ship). Format for Matt to react to before scaling.
 - **[axes_of_investigation.md](axes_of_investigation.md)** 🔵 — A lens, explicitly not a rule, for finding new
   things to explore: eight phenomenological axes (source of structure, world-to-percept chain stage, state,
   coupling, dial type, fidelity, driver, overlay vs system) with rough module placement and open prompts.
@@ -713,7 +715,7 @@ placeholders.
 - **[f_particles_spike.md](f_particles_spike.md)** 🔵 — Spike (2026-11-29; NumPy tier and GPU path run, about 1.8 ms at 262k particles; **promoted to the module `f_particles`**, built, spec in `.specify/f_particles/`, gate `P-cores-particles`): can a persistent particle layer (position state in a float32 texture, pushed by a vecfield, drawn back as a density) run in a Vsynth chain? The Chladni-sand case; asks whether `f_chladni`'s outlets can give a node-seeking velocity, whether a texture advection already does the job, what the scatter costs (`f_caustic` is 21 to 23 ms), and how Jitter's own `jit.p.*` particle objects (CPU matrices, one constant force, no field lookup) compare.
 - **[jit_vision.md](jit_vision.md)** 🔵 — Research and spike plan (2026-12-06, offline): what the Vision package's `jit.vis.*` objects (landmarks, person mask, depth) could feed in f_; spikes V0 to V5, decisions D1 to D4 (Matt's). Nothing run in Max. Facts in `docs/max-reference/jit_vision.md`.
 - **[f_cgl_spike.py](f_cgl_spike.py), [f_nematic_spike.py](f_nematic_spike.py)** 🧰 — The NumPy scripts behind the 2026-11-27 spike results in `f_cgl.md` and `f_nematic.md` (parked scripts, not notes; the tested mirrors are in `tests/modules/`).
-- **[cores_next_steps.md](cores_next_steps.md)** 🧰 — What follows `f_singularities` (built, committed `ba67aa4`): five steps captured 2026-11-29: close out, a demo, a count and event outlet, a sibling reader for scalar fields, a particle layer. Items 1 to 3 done and the particle layer built as `f_particles`; the sibling reader is parked (`P-cores-sibling-reader`). Gate `G-cores-next` tracks it.
+- **[cores_next_steps.md](cores_next_steps.md)** 🧰 — What follows `f_singularities` (built, committed `919a59a`): five steps captured 2026-11-29: close out, a demo, a count and event outlet, a sibling reader for scalar fields, a particle layer. Items 1 to 3 done and the particle layer built as `f_particles`; the sibling reader is parked (`P-cores-sibling-reader`). Gate `G-cores-next` tracks it.
 - **[point_readers_downstream.md](point_readers_downstream.md)** ⚪ — Concept (2026-12-05, Claude offline, nothing run): what a point-reader like `f_singularities` can emit (marks, field, scalar, event, list, tracks) and ten ways to use it downstream; the first concrete case is cores to a force field with controllable curl and convergence (`f_singularities` out1 to a blur to `f_vf_fieldmap` `rotate`, a chain of existing modules to check), with a NumPy spike plan T1.1 to T1.5; shared traits across readers; boids as the objects-first case via the same density-to-force chain. Touches `G-cores-next`.
 - **[f_adapt.md](f_adapt.md)** ⚪ — Temporal adaptation, novelty, change-gating and
   band-pass for plain textures (`f_tf_smooth` is tensor-only). Check core Vsynth overlap
@@ -797,3 +799,5 @@ placeholders.
   `f_timemap`. Also Spring and Corner Pin (no module found), the
   CHOP vocabulary against `dspless_control_modules`, and 3D / point data (POP) recorded as out of scope for
   now (Matt).
+
+- **[blend_modes.md](blend_modes.md)** ⚪ — Captured 2026-12-10. Photoshop / Affinity blend modes against `vs_blendmode_mixer` (12 modes, 8-bit) and the jit.fx `co.*` composites (overlay, soft/hard light, dodge, burn exist): the gap is the linear family, Divide, Darker/Lighter Color, Hue/Saturation/Color/Luminosity and Dissolve, in float32. Also frequency-band blending (the S1b vocoder as a lowpass mask). Idea only; formulas from memory, unchecked.

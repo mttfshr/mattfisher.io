@@ -15,7 +15,7 @@
   "module": "f_a_purr",
   "desc": "\u26a0 Cat-purr generator with a breath phase out (audio, gen~); built 2026-11-16, not yet heard",
   "patcher": "package/patchers/f_a_purr.maxpat",
-  "reference": null,
+  "reference": "f_a_purr",
   "menu": {
    "category": "Audio",
    "display": "Purr",
@@ -36,6 +36,18 @@
   }
  },
  {
+  "module": "f_blend",
+  "desc": "Blend modes the Vsynth mixer lacks (overlay, vivid / linear light, HSL, divide); not seen in Max",
+  "patcher": "package/patchers/f_blend.maxpat",
+  "reference": "f_blend",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Blend",
+   "kinds": [],
+   "order": 600
+  }
+ },
+ {
   "module": "f_chladni_audio",
   "desc": "Eight-band audio analyzer sending m0amp-m7amp; f_chladni now takes note/amp instead",
   "patcher": "package/patchers/f_chladni_audio.maxpat",
@@ -48,27 +60,51 @@
   }
  },
  {
+  "module": "f_convolve",
+  "desc": "Convolve a texture with an IR texture: each bright feature becomes a copy of it (soft, 256 grid)",
+  "patcher": "package/patchers/f_convolve.maxpat",
+  "reference": null,
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Convolve",
+   "kinds": [],
+   "order": 500
+  }
+ },
+ {
   "module": "f_lfo",
   "desc": "CPU LFO: a float and a 1x1 texture out; 5 shapes, skew, steps, window, curve, Hz rate; display",
   "patcher": "package/patchers/f_lfo.maxpat",
   "reference": "f_lfo",
   "menu": {
-   "category": "Patterns",
+   "category": "Utility",
    "display": "LFO",
    "kinds": [],
-   "order": 2
+   "order": 900
   }
  },
  {
   "module": "f_modules",
   "desc": "Module menu -- pick a module to add it as a bpatcher; \u2207 marks vecfield categories, Tensor ones",
   "patcher": "package/patchers/f_modules.maxpat",
-  "reference": null,
+  "reference": "f_modules",
   "menu": {
    "category": "Not in the menu",
    "display": "modules",
    "kinds": [],
    "order": 9999
+  }
+ },
+ {
+  "module": "f_phasemag",
+  "desc": "Magnitude of A with phase of B: B's layout, A's grain (gray, soft 256 grid)",
+  "patcher": "package/patchers/f_phasemag.maxpat",
+  "reference": "f_phasemag",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Phase Mag",
+   "kinds": [],
+   "order": 505
   }
  },
  {
@@ -89,7 +125,7 @@
   "patcher": "package/patchers/f_texrouter.maxpat",
   "reference": "f_texrouter",
   "menu": {
-   "category": "Routing / Mod",
+   "category": "Utility",
    "display": "Tex Router",
    "kinds": [],
    "order": 903
@@ -101,10 +137,10 @@
   "patcher": "package/patchers/f_util_matrix_2.maxpat",
   "reference": "f_util_matrix_2",
   "menu": {
-   "category": "Routing / Mod",
+   "category": "Utility",
    "display": "Matrix 2",
    "kinds": [],
-   "order": 900
+   "order": 901
   }
  },
  {
@@ -113,10 +149,10 @@
   "patcher": "package/patchers/f_util_profile.maxpat",
   "reference": "f_util_profile",
   "menu": {
-   "category": "Routing / Mod",
+   "category": "Utility",
    "display": "Profile",
    "kinds": [],
-   "order": 901
+   "order": 902
   }
  },
  {
@@ -125,10 +161,10 @@
   "patcher": "package/patchers/f_util_vary.maxpat",
   "reference": "f_util_vary",
   "menu": {
-   "category": "Routing / Mod",
+   "category": "Utility",
    "display": "Vary",
    "kinds": [],
-   "order": 902
+   "order": 904
   }
  }
 ]
