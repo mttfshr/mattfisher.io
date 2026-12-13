@@ -19,9 +19,9 @@
  },
  {
   "title": "Audio-inspired ideas that act on images",
-  "summary": "Audio ideas map onto images along four axes: time (each pixel is a signal sampled once per frame), space (a row, or a line along a vecfield, is a signal; spatial frequency is pitch), value (luma is amplitude) and analysis (audio descriptors computed on textures).",
-  "status_emoji": "⚪",
-  "status_text": "⚪ concept only. Nothing here was built or tried in Max.",
+  "summary": "Audio ideas that act on images: doorways A to D are built as f_dynamics, f_wavetable, f_crossover and f_vf_resonate; the rest is open.",
+  "status_emoji": "🟡",
+  "status_text": "building",
   "kind": "ideas",
   "slug": "audio_inspired_visual",
   "path": "ideas/audio_inspired_visual.md"
@@ -181,9 +181,9 @@
  },
  {
   "title": "f_adapt — temporal adaptation, novelty and band-pass for plain textures (working name)",
-  "summary": "Per-pixel temporal memory on any texture, with the difference from memory as the usable output: static structure fades, change pops. The webgpgpu vision/ pages (2024 WebGL2 tests plus the Vision_00x series) build a small family of these. They share one core (an exponential memory) and differ in...",
+  "summary": "Temporal adaptation, novelty and band-pass for plain textures. f_dynamics now covers plain habituation; the other modes are unbuilt.",
   "status_emoji": "⚪",
-  "status_text": "⚪ concept only. Drafted 2026-10-23 from the webgpgpu mining run (webgpgpu-ideas-1). Not specced, not tried in Max.",
+  "status_text": "concept",
   "kind": "ideas",
   "slug": "f_adapt",
   "path": "ideas/f_adapt.md"
@@ -1171,9 +1171,9 @@
  },
  {
   "title": "Expanding the Vsynth LFO (Live LFO and Slink as references)",
-  "summary": "What it does not have: sync to anything, phase offset, depth, offset, smoothing, retrigger, bipolar, random shapes, or a display. Everything else in this note is about those gaps.",
+  "summary": "Ways to grow vs_lfo. f_lfo is built and covers part of the list; the rest has not been checked off.",
   "status_emoji": "🟡",
-  "status_text": "🟡 f_lfo specced 2026-11-23 (.specify/stable/f_lfo/spec.md, Draft, not clarified); nothing built.",
+  "status_text": "building",
   "kind": "ideas",
   "slug": "vsynth_lfo_expansion",
   "path": "ideas/vsynth_lfo_expansion.md"
