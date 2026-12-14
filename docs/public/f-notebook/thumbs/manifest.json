@@ -59,5 +59,10 @@
  "vf_seeds": "e268201d13f2375395d00ff792d1659a7fb78c69",
  "masonry": "88b7ebfdb4de26b1390e415ee7b1ab0462678cf2",
  "wave_field": "602eec0ac4626b9df5781043083fa2ee233eb5cb",
- "engrave": "7aab5fb0f829b3667edb0aa329ce4cf5daf3ef20"
+ "engrave": "7aab5fb0f829b3667edb0aa329ce4cf5daf3ef20",
+ "bitfield": "f2844a5a644a7c9b1cd9976b3c84785f8fc751e6",
+ "blend": "fe6936002adbd9d035e582775fe2a03df7ff7dfb",
+ "convolve": "ab1b312fc784cf5df73612dcf3f7e7d9ea7d73bb",
+ "gs": "19b977795796c877c2b8f01492b7a5bfec3eeaf5",
+ "phasemag": "49c0ce7b6eaecc49721f86f403f46baf482e50b9"
 }

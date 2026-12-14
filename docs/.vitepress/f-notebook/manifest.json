@@ -1341,6 +1341,15 @@
   "path": "docs/f-reference/f_cmap.md"
  },
  {
+  "title": "f_convolve",
+  "summary": "Convolves a picture with an impulse response (IR), a second texture: every bright feature of the picture becomes a copy of the IR, the image version of convolution reverb. The multiply happens between 256 x 256 Fourier spectra on the GPU, so any large, non-separable IR costs the same, and the...",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "reference",
+  "slug": "f_convolve",
+  "path": "docs/f-reference/f_convolve.md"
+ },
+ {
   "title": "f_crossover",
   "summary": "Splits an image by spatial frequency, the way an audio crossover splits a signal: a high band (fine detail), a mid band and a low band (broad shapes). In Split mode the processed outlet is their sum, which equals the input, and the Low, Mid and High dials are gains on the three band outlets; in...",
   "status_emoji": "",

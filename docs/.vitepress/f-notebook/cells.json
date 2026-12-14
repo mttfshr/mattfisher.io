@@ -1,4 +1,215 @@
 {
+ "bitfield": {
+  "id": "bitfield",
+  "title": "f_bitfield: bit arithmetic patterns (NumPy mirror)",
+  "module": "f_bitfield",
+  "class": "G",
+  "adapter": "bitfield.py",
+  "size": 192,
+  "params": {
+   "formula": {
+    "label": "formula",
+    "type": "choice",
+    "options": [
+     "XOR",
+     "AND",
+     "OR",
+     "Blocks",
+     "Two counters",
+     "Base digits"
+    ],
+    "default": "XOR"
+   },
+   "amount": {
+    "label": "amount",
+    "default": 0,
+    "min": 0,
+    "max": 16,
+    "step": 1
+   },
+   "mask": {
+    "label": "mask",
+    "default": 255,
+    "min": 0,
+    "max": 255,
+    "step": 1
+   },
+   "cells": {
+    "label": "cells",
+    "default": 192,
+    "min": 8,
+    "max": 192,
+    "step": 1
+   },
+   "speed": {
+    "label": "speed",
+    "default": 1,
+    "min": 0,
+    "max": 4,
+    "step": 0.25
+   },
+   "wrap": {
+    "label": "wrap",
+    "default": 0,
+    "min": 0,
+    "max": 255,
+    "step": 1
+   },
+   "bit": {
+    "label": "bit",
+    "default": 0,
+    "min": 0,
+    "max": 8,
+    "step": 1
+   },
+   "color": {
+    "label": "color",
+    "type": "choice",
+    "options": [
+     "off",
+     "on"
+    ],
+    "default": "off"
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_bitfield",
+  "blurb": "One small integer formula per pixel, stepped by a frame clock: the visual cousin of bytebeat music.",
+  "controls": [
+   "`formula` picks the rule applied to each cell's x and y.",
+   "`amount` is the formula's own number: how far it divides or repeats.",
+   "`mask` keeps only some bits of the result.",
+   "`cells` sets the resolution of the pattern grid.",
+   "`speed` is how fast the clock counts.",
+   "`wrap` wraps the result at a smaller number (0 and 1 mean 256).",
+   "`bit` shows a single bit plane (0 shows the whole value).",
+   "`color` offsets the three channels from each other."
+  ],
+  "status": "seen",
+  "note": "bytebeat_video",
+  "bundle": [
+   "bitfield.py",
+   "bitfield_mirror.py",
+   "cellrun.py",
+   "gpu_sim.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_bitfield.maxpat",
+   "mirrors": [
+    "tests/modules/bitfield/bitfield_mirror.py"
+   ]
+  },
+  "desc": "Integer formulas per cell (bytebeat idea), from a menu or typed; a texture can shift time",
+  "menu": {
+   "category": "Patterns",
+   "display": "Bitfield",
+   "kinds": [],
+   "order": 0
+  }
+ },
+ "blend": {
+  "id": "blend",
+  "title": "f_blend: blend modes (NumPy mirror)",
+  "module": "f_blend",
+  "class": "P",
+  "adapter": "blend.py",
+  "size": 192,
+  "params": {
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "Dissolve",
+     "Color Burn",
+     "Linear Burn",
+     "Darker Color",
+     "Color Dodge",
+     "Lighter Color",
+     "Overlay",
+     "Soft Light",
+     "Hard Light",
+     "Vivid Light",
+     "Linear Light",
+     "Pin Light",
+     "Hard Mix",
+     "Divide",
+     "Hue",
+     "Saturation",
+     "Color",
+     "Luminosity"
+    ],
+    "default": "Linear Burn"
+   },
+   "mix": {
+    "label": "mix",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   "in1": {
+    "label": "in 1",
+    "default": 1,
+    "min": -1,
+    "max": 1,
+    "step": 0.01
+   },
+   "in2": {
+    "label": "in 2",
+    "default": 1,
+    "min": -1,
+    "max": 1,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "gradient",
+    "moving"
+   ],
+   "default": "bars",
+   "second": {
+    "kind": "image",
+    "default": "rings"
+   }
+  },
+  "reference": "f_blend",
+  "blurb": "The blend modes the Vsynth mixer lacks, such as overlay, color dodge and the hue and luminosity family.",
+  "controls": [
+   "`mode` picks the blend formula.",
+   "`mix` crossfades from the base to the blended result.",
+   "`in 1` scales the base before blending.",
+   "`in 2` scales the blend layer before blending.",
+   "Input select: the base picture. The blend layer is always rings."
+  ],
+  "status": "seen",
+  "note": "blend_modes",
+  "bundle": [
+   "blend.py",
+   "blend_mirror.py",
+   "cellrun.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_blend.maxpat",
+   "mirrors": [
+    "tests/modules/blend/blend_mirror.py"
+   ]
+  },
+  "desc": "Blend modes the Vsynth mixer lacks (overlay, vivid / linear light, HSL, divide); not seen in Max",
+  "menu": {
+   "category": "Color / Tone",
+   "display": "Blend",
+   "kinds": [],
+   "order": 600
+  }
+ },
  "caustic": {
   "id": "caustic",
   "title": "f_caustic: caustic scatter (NumPy mirror)",
@@ -511,6 +722,98 @@
    "display": "cmap",
    "kinds": [],
    "order": 9999
+  }
+ },
+ "convolve": {
+  "id": "convolve",
+  "title": "f_convolve: convolution with a shape (NumPy mirror)",
+  "module": "f_convolve",
+  "class": "P",
+  "adapter": "convolve.py",
+  "size": 128,
+  "params": {
+   "shape": {
+    "label": "shape",
+    "type": "choice",
+    "options": [
+     "star",
+     "ring",
+     "disc",
+     "square"
+    ],
+    "default": "star"
+   },
+   "size": {
+    "label": "size",
+    "default": 0.16,
+    "min": 0.02,
+    "max": 0.4,
+    "step": 0.01
+   },
+   "gain": {
+    "label": "gain",
+    "default": 2.0,
+    "min": 0,
+    "max": 16,
+    "step": 0.5
+   },
+   "mix": {
+    "label": "mix",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   "edge": {
+    "label": "edge",
+    "type": "choice",
+    "options": [
+     "wrap",
+     "pad"
+    ],
+    "default": "wrap"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "moving",
+    "bars",
+    "noise"
+   ],
+   "default": "moving"
+  },
+  "reference": "f_convolve",
+  "blurb": "Every bright feature of the picture becomes a copy of a second shape: the picture version of reverb.",
+  "controls": [
+   "`shape` picks the impulse response, the shape that gets stamped everywhere.",
+   "`size` sets how large that shape is.",
+   "`gain` brightens the result; small bright features spread over a large shape need more.",
+   "`mix` crossfades with the dry picture.",
+   "`edge` wraps around the frame, or pads it so nothing wraps, at half the resolution.",
+   "Input select: the picture. The moving disc and bar show the effect best."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "convolve.py",
+   "convolve_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_convolve.maxpat",
+   "mirrors": [
+    "tests/modules/convolve/convolve_mirror.py"
+   ]
+  },
+  "desc": "Convolve a texture with an IR texture: each bright feature becomes a copy of it (soft, 256 grid)",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Convolve",
+   "kinds": [],
+   "order": 500
   }
  },
  "cores": {
@@ -1320,6 +1623,87 @@
    "display": "Grain",
    "kinds": [],
    "order": 400
+  }
+ },
+ "gs": {
+  "id": "gs",
+  "title": "f_gs: Gray-Scott reaction-diffusion (NumPy mirror)",
+  "module": "f_gs",
+  "class": "S",
+  "adapter": "gs.py",
+  "size": 192,
+  "params": {
+   "regime": {
+    "label": "regime",
+    "default": 0,
+    "min": 0,
+    "max": 4,
+    "step": 0.05
+   },
+   "scale": {
+    "label": "scale",
+    "default": 3,
+    "min": 1,
+    "max": 6,
+    "step": 0.1
+   },
+   "steps": {
+    "label": "steps per frame",
+    "default": 12,
+    "min": 1,
+    "max": 24,
+    "step": 1
+   },
+   "gain": {
+    "label": "gain",
+    "default": 2.4,
+    "min": 0,
+    "max": 6,
+    "step": 0.1
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_gs",
+  "blurb": "Two chemicals reacting and diffusing: gliding spots, mazes, dividing cells and churn grow from a few seed patches.",
+  "controls": [
+   "`regime` moves through Gliders (0), Maze (1), Worms (2), Mitosis (3) and Chaos (4); in between blends the neighbors.",
+   "`scale` sets feature size: higher is finer. Below 2 the pattern also evolves more slowly.",
+   "`steps per frame` runs more solver steps per displayed frame, so the pattern evolves faster.",
+   "`gain` is display brightness only.",
+   "Drop stamps four new patches into the running field.",
+   "Reseed starts again from new patches."
+  ],
+  "status": "seen",
+  "note": "f_gs",
+  "reseed": true,
+  "buttons": [
+   {
+    "id": "drop",
+    "label": "Drop"
+   }
+  ],
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "gs.py",
+   "gs_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_gs.maxpat",
+   "mirrors": [
+    "tests/modules/gs/gs_mirror.py"
+   ]
+  },
+  "desc": "Gray-Scott reaction-diffusion: gliders, mazes, worms, dividing spots and chaos, blendable",
+  "menu": {
+   "category": "Patterns",
+   "display": "Gray-Scott",
+   "kinds": [
+    "vec"
+   ],
+   "order": 3
   }
  },
  "halftone": {
@@ -2291,6 +2675,90 @@
     "vec"
    ],
    "order": 6
+  }
+ },
+ "phasemag": {
+  "id": "phasemag",
+  "title": "f_phasemag: magnitude and phase swap (NumPy mirror)",
+  "module": "f_phasemag",
+  "class": "P",
+  "adapter": "phasemag.py",
+  "size": 128,
+  "params": {
+   "hybrid": {
+    "label": "hybrid",
+    "default": 0,
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   "mix": {
+    "label": "mix",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   "gain": {
+    "label": "gain",
+    "default": 0.6,
+    "min": 0,
+    "max": 4,
+    "step": 0.05
+   },
+   "window": {
+    "label": "window",
+    "type": "choice",
+    "options": [
+     "off",
+     "on"
+    ],
+    "default": "off"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "noise",
+    "moving"
+   ],
+   "default": "bars",
+   "second": {
+    "kind": "image",
+    "default": "rings"
+   }
+  },
+  "reference": "f_phasemag",
+  "blurb": "Takes the strength of each spatial frequency from one picture and its position from another, showing how much of an image lives in the positions.",
+  "controls": [
+   "`hybrid` slides from one swap (0) to the reverse swap (100).",
+   "`mix` crossfades with the dry first picture.",
+   "`gain` sets the contrast of the result around gray.",
+   "`window` tapers both pictures toward the edges to reduce cross-shaped streaks.",
+   "Input select: the first picture. The second is always rings."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "phasemag.py",
+   "phasemag_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_phasemag.maxpat",
+   "mirrors": [
+    "tests/modules/phasemag/phasemag_mirror.py"
+   ]
+  },
+  "desc": "Magnitude of A with phase of B: B's layout, A's grain (gray, soft 256 grid)",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Phase Mag",
+   "kinds": [],
+   "order": 505
   }
  },
  "poincare": {
