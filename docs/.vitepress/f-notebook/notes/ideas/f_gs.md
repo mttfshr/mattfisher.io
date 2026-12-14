@@ -1,7 +1,9 @@
 # f_gs — Gray-Scott generator (working name)
 
-⚪ **concept** (checked 2026-12-13). Gray-Scott generator with a regime menu and texture-driven feed and kill map. Not built; waits on the stepper spike.
+⚪ **concept** (checked 2026-12-14). Gray-Scott generator with a regime menu and texture-driven feed and kill map. Not built; the stepper spike passed for it 2026-12-14.
 
+
+_Spec drafted 2026-12-14: `.specify/f_gs/spec.md`._
 
 _History: ⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from `ideas/visualpde_survey.md`.
 Equations and parameters are **observed** in VisualPDE's `sim/scripts/RD/presets.js` (local clone

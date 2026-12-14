@@ -54,6 +54,15 @@
   "path": "ideas/build_patcher_schema_gaps.md"
  },
  {
+  "title": "Can bytebeat be translated to video synthesis?",
+  "summary": "Whether bytebeat's counter-formula-truncate idea carries over to video. It does, best as f(x, y, t) per pixel; a scratch patch with adjustable formulas was fun to play (Matt); module f_bitfield built, with typed formulas, examples and a texture inlet (Matt, live).",
+  "status_emoji": "🟢",
+  "status_text": "built",
+  "kind": "ideas",
+  "slug": "bytebeat_video",
+  "path": "ideas/bytebeat_video.md"
+ },
+ {
   "title": "ceyron_simulation_scripts_notes",
   "summary": "Read of Ceyron's simulation scripts and the spikes it prompted; the fluid, Lattice Boltzmann and Kuramoto-Sivashinsky threads became f_vf_fluid, f_vf_lbm and f_ks.",
   "status_emoji": "🔵",
@@ -325,7 +334,7 @@
  },
  {
   "title": "f_gs — Gray-Scott generator (working name)",
-  "summary": "Gray-Scott generator with a regime menu and texture-driven feed and kill map. Not built; waits on the stepper spike.",
+  "summary": "Gray-Scott generator with a regime menu and texture-driven feed and kill map. Not built; the stepper spike passed for it 2026-12-14.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -496,7 +505,7 @@
  },
  {
   "title": "f_rd_stepper_spike — can a real-space explicit PDE stepper run in a pix chain?",
-  "summary": "Spike plan: can a real-space explicit PDE stepper run in a pix chain at 256 squared? Gates the Gray-Scott, excitable and Turing notes. Not run.",
+  "summary": "Spike: a real-space explicit PDE stepper in a pix chain at 256 squared. NumPy and Max cost tiers passed for Gray-Scott; no live look yet.",
   "status_emoji": "🔵",
   "status_text": "research",
   "kind": "ideas",
@@ -1260,6 +1269,15 @@
   "path": "docs/f-reference/f_a_ripple.md"
  },
  {
+  "title": "f_bitfield",
+  "summary": "Every cell of a grid evaluates a small integer formula and keeps the low 8 bits, after the idea of bytebeat. Pick a built-in formula from the menu, pick an example, or type your own.",
+  "status_emoji": "",
+  "status_text": "Built, with a helpfile (looked at by Matt); readiness checks pass, text review run. Benched 2026-12-13 (codebox 7/7, module contract 2/2). Live by Matt the same day: menu formulas, typed formulas, preset recall, tuning, examples menu. The t",
+  "kind": "reference",
+  "slug": "f_bitfield",
+  "path": "docs/f-reference/f_bitfield.md"
+ },
+ {
   "title": "f_blend",
   "summary": "The blend modes other image editors have and Vsynth's vs_blendmode_mixer does not, in float32. Inlet 0 is the base (the backdrop, what is already in the chain), inlet 1 is the blend layer (what is laid on it). Pick one of 18 modes, set the two input levels (In 1, In 2, -1 to 1, the same dials as...",
   "status_emoji": "",
@@ -1366,6 +1384,15 @@
   "kind": "reference",
   "slug": "f_grain",
   "path": "docs/f-reference/f_grain.md"
+ },
+ {
+  "title": "f_gs",
+  "summary": "A Gray-Scott reaction-diffusion generator: two chemicals on a periodic grid,",
+  "status_emoji": "",
+  "status_text": "Benched (all four f_gs benches passed, 2026-12-14). Passed live (Matt, 2026-12-14): first look, the map inlet with video, outlet 1, the frame rate with 32 substeps. mix and scale up to 6 have not been reported on; the helpfile look passed (",
+  "kind": "reference",
+  "slug": "f_gs",
+  "path": "docs/f-reference/f_gs.md"
  },
  {
   "title": "f_halftone",

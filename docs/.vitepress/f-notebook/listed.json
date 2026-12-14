@@ -36,6 +36,18 @@
   }
  },
  {
+  "module": "f_bitfield",
+  "desc": "Integer formulas per cell (bytebeat idea), from a menu or typed; a texture can shift time",
+  "patcher": "package/patchers/f_bitfield.maxpat",
+  "reference": "f_bitfield",
+  "menu": {
+   "category": "Patterns",
+   "display": "Bitfield",
+   "kinds": [],
+   "order": 0
+  }
+ },
+ {
   "module": "f_blend",
   "desc": "Blend modes the Vsynth mixer lacks (overlay, vivid / linear light, HSL, divide); not seen in Max",
   "patcher": "package/patchers/f_blend.maxpat",
@@ -69,6 +81,20 @@
    "display": "Convolve",
    "kinds": [],
    "order": 500
+  }
+ },
+ {
+  "module": "f_gs",
+  "desc": "Gray-Scott reaction-diffusion: gliders, mazes, worms, dividing spots and chaos, blendable",
+  "patcher": "package/patchers/f_gs.maxpat",
+  "reference": "f_gs",
+  "menu": {
+   "category": "Patterns",
+   "display": "Gray-Scott",
+   "kinds": [
+    "vec"
+   ],
+   "order": 3
   }
  },
  {

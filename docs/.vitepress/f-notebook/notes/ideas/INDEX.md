@@ -173,11 +173,11 @@ there, then the chapter-specific files for depth.
 - **[f_nematic_sphere.md](f_nematic_sphere.md)** ⚪ — A nematic on a sphere and the four-defect hairy-ball constraint, with four routes from f_nematic and f_stereo. Nothing built or simulated.
 - **[f_solver_outlets.md](f_solver_outlets.md)** 🔵 — Design sketch: one solver handing downstream modules several faces of its state, and when an extra outlet earns its place. Not a rule.
 - **[visualpde_survey.md](visualpde_survey.md)** 🔵 — Read of the VisualPDE repo: overlap with f_, the PDE menu section (since added) and candidate reaction-diffusion modules.
-- **[f_gs.md](f_gs.md)** ⚪ — Gray-Scott generator with a regime menu and texture-driven feed and kill map. Not built; waits on the stepper spike.
+- **[f_gs.md](f_gs.md)** ⚪ — Gray-Scott generator with a regime menu and texture-driven feed and kill map. Not built; the stepper spike passed for it 2026-12-14.
 - **[f_swift.md](f_swift.md)** ⚪ — Swift-Hohenberg generator for stripes, hexagons and localized patches, maybe a mode of f_ks. Not built.
 - **[f_excitable.md](f_excitable.md)** ⚪ — Excitable-media generator (FitzHugh-Nagumo, Barkley) with a stimulus inlet; overlaps f_cgl and f_wc. Not built.
 - **[f_turing.md](f_turing.md)** ⚪ — Turing kinetics menu (Brusselator, Gierer-Meinhardt, Schnakenberg), probably on the f_gs stepper. Not built.
-- **[f_rd_stepper_spike.md](f_rd_stepper_spike.md)** 🔵 — Spike plan: can a real-space explicit PDE stepper run in a pix chain at 256 squared? Gates the Gray-Scott, excitable and Turing notes. Not run.
+- **[f_rd_stepper_spike.md](f_rd_stepper_spike.md)** 🔵 — Spike: a real-space explicit PDE stepper in a pix chain at 256 squared. NumPy and Max cost tiers passed for Gray-Scott; no live look yet.
 - **[field_object_bridge.md](field_object_bridge.md)** ⚪ — Field view versus object view, organized by the bridge between them. Reading emergent objects is now f_singularities; objects-to-field and later sections are stubs.
 - **[f_defects_spike.md](f_defects_spike.md)** ⚫ — Spike: a winding-number readout beats thresholding amplitude in busy fields. Answered; became f_singularities, which is built and stable.
 - **[f_peaks_spike.md](f_peaks_spike.md)** ⏸ — Spike on reading local maxima and minima as objects: cheap detectors failed on f_vf_ch droplets. Parked by Matt (P-cores-sibling-reader).
@@ -394,6 +394,7 @@ Many of these came from michaelerule/webgpgpu. Eight themes mined from michaeler
   `f_timemap`. Also Spring and Corner Pin (no module found), the
   CHOP vocabulary against `dspless_control_modules`, and 3D / point data (POP) recorded as out of scope for
   now (Matt).
+- **[bytebeat_video.md](bytebeat_video.md)** 🟢 — Whether bytebeat's counter-formula-truncate idea carries over to video. It does, best as f(x, y, t) per pixel; a scratch patch with adjustable formulas was fun to play (Matt); module f_bitfield built, with typed formulas, examples and a texture inlet (Matt, live).
 
 ## Scratchpad & catch-all
 
