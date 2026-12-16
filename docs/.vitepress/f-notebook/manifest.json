@@ -2034,6 +2034,15 @@
   "path": "docs/f-reference/f_particles.md"
  },
  {
+  "title": "f_pendulum_field",
+  "summary": "A grid of double pendulums, one per texel (equal masses and lengths, g = l = m = 1, so time is in units of √(l/g)). Each texel holds the two angles and two angular speeds, R = θ1, G = θ2, B = ω1, A = ω2. The module opens as a smooth color gradient (every texel released from rest at a different...",
+  "status_emoji": "",
+  "status_text": "Benched (codebox 9/9, module 2/2, contract 2/2, tests/logs/20261215-200739-bench.log, Claude via Max with Matt's go). Looked at live by Matt on 2026-12-15: the first look (\"it works great so far\", per .specify/f_pendulum_field/plan.md; the ",
+  "kind": "reference",
+  "slug": "f_pendulum_field",
+  "path": "docs/f-reference/f_pendulum_field.md"
+ },
+ {
   "title": "f_phasemag",
   "summary": "Takes the magnitude of one picture and the phase of another, per bin of a 256 x 256 Fourier transform, and returns the result as one gray picture. Phase carries where edges and shapes are, magnitude carries how much of each spatial frequency there is, so with a structured picture on inlet 1 the...",
   "status_emoji": "",
