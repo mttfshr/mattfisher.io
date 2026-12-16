@@ -18,6 +18,24 @@
   "path": "ideas/INDEX.md"
  },
  {
+  "title": "Afterimage",
+  "summary": "Opponent-channel adaptation: Troxler fading of static content and complementary afterimages after a cut. Habituation is covered elsewhere; the opponent-color part is the missing piece.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "afterimage_opponent",
+  "path": "ideas/afterimage_opponent.md"
+ },
+ {
+  "title": "Agent systems (boids, ant trails)",
+  "summary": "Agent systems beyond Physarum: boids, ant trails. They need scatter, which the survey calls awkward for the pix chain; f_particles is the nearest existing piece.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "agent_systems",
+  "path": "ideas/agent_systems.md"
+ },
+ {
   "title": "Audio-inspired ideas that act on images",
   "summary": "Audio ideas that act on images: doorways A to D are built as f_dynamics, f_wavetable, f_crossover and f_vf_resonate; the rest is open.",
   "status_emoji": "🟡",
@@ -34,6 +52,24 @@
   "kind": "ideas",
   "slug": "axes_of_investigation",
   "path": "ideas/axes_of_investigation.md"
+ },
+ {
+  "title": "Axis placements and blind spots (2026-12-15)",
+  "summary": "Claude's inferred placement of 66 texture modules on axes 1 to 5, 7 and 9, with the empty cells and blind spots. Read by build/axis_coverage.py. Not tried in Max.",
+  "status_emoji": "🔵",
+  "status_text": "research",
+  "kind": "ideas",
+  "slug": "axis_placements",
+  "path": "ideas/axis_placements.md"
+ },
+ {
+  "title": "Beat",
+  "summary": "Two spatial frequencies multiplied give a visible difference pattern. Probably a recipe: two stripe generators through a multiply blend. Worth a quick test before building anything.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "beat_heterodyne",
+  "path": "ideas/beat_heterodyne.md"
  },
  {
   "title": "Blend modes (common image-editor vocabulary), and frequency-band blending",
@@ -63,6 +99,15 @@
   "path": "ideas/bytebeat_video.md"
  },
  {
+  "title": "Central field generator",
+  "summary": "A radial generator with no curl parameter: vectors point straight at or away from a center, always a gradient field. Convergence sign and falloff only. Concept 2 of the vector-field math list.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "central_field_generator",
+  "path": "ideas/central_field_generator.md"
+ },
+ {
   "title": "ceyron_simulation_scripts_notes",
   "summary": "Read of Ceyron's simulation scripts and the spikes it prompted; the fluid, Lattice Boltzmann and Kuramoto-Sivashinsky threads became f_vf_fluid, f_vf_lbm and f_ks.",
   "status_emoji": "🔵",
@@ -70,6 +115,24 @@
   "kind": "ideas",
   "slug": "ceyron_simulation_scripts_notes",
   "path": "ideas/ceyron_simulation_scripts_notes.md"
+ },
+ {
+  "title": "Chaotic circuits as modulation sources",
+  "summary": "Chua's double scroll, Lorenz and Duffing as modulation sources, a bridge between analog video synthesis and dynamical systems. Not a field; the ceyron notes called Lorenz a stretch. Sibling of the pendulum LFO.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "chaotic_circuits",
+  "path": "ideas/chaotic_circuits.md"
+ },
+ {
+  "title": "Chroma separation and bleed",
+  "summary": "Blur only the chroma planes so color smears wider than luma; the one encode step other looks lean on. Worth building only if another artifact needs it. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "chroma_bleed",
+  "path": "ideas/chroma_bleed.md"
  },
  {
   "title": "Circular Screen — Ideas & Research",
@@ -81,6 +144,24 @@
   "path": "ideas/circular_screen.md"
  },
  {
+  "title": "Composite encode and decode ringing",
+  "summary": "Encode to a carrier and decode again, so ringing, dot crawl and cross-color rainbowing depend on the edges in the picture. Research-grade in the media map.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "composite_ringing",
+  "path": "ideas/composite_ringing.md"
+ },
+ {
+  "title": "Convection and interfacial instabilities",
+  "summary": "Rayleigh-Benard cells, Rayleigh-Taylor and Kelvin-Helmholtz instabilities, marbling and ink in water. Mostly advection, so the fluid modules may already cover part. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "convection_instabilities",
+  "path": "ideas/convection_instabilities.md"
+ },
+ {
   "title": "f_singularities: what comes next (five steps, captured 2026-11-29)",
   "summary": "Five follow-ups to f_singularities: close-out, demo and count outlet done, particle layer built as f_particles, scalar-field sibling reader parked.",
   "status_emoji": "🧰",
@@ -90,6 +171,24 @@
   "path": "ideas/cores_next_steps.md"
  },
  {
+  "title": "Coupled map lattices",
+  "summary": "Chaotic maps (such as the logistic map) coupled across a grid: defect chaos and spatiotemporal intermittency, one cheap pass per frame. The pendulum field idea is a related lattice of oscillators.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "coupled_map_lattices",
+  "path": "ideas/coupled_map_lattices.md"
+ },
+ {
+  "title": "Cracks and craquelure, mineral dendrites",
+  "summary": "Crack networks, craquelure and mineral dendrites: network shapes that f_ca's river rule only partly covers. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "cracks_craquelure",
+  "path": "ideas/cracks_craquelure.md"
+ },
+ {
   "title": "Cross-synthesis: audio's two-signal tools applied to two textures",
   "summary": "Audio cross-synthesis for two textures: f_convolve and f_phasemag built and parked, f_midside at phase 0; vocoder and frequency shifter unbuilt.",
   "status_emoji": "🟡",
@@ -97,6 +196,33 @@
   "kind": "ideas",
   "slug": "cross_synthesis",
   "path": "ideas/cross_synthesis.md"
+ },
+ {
+  "title": "Defect events",
+  "summary": "Compare frames of an f_cgl or f_nematic field and send a message on each defect birth and death, to drive audio or control. Needs defect matching between frames and a CPU readback path.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "defect_events",
+  "path": "ideas/defect_events.md"
+ },
+ {
+  "title": "Dendrites and fractal growth",
+  "summary": "Snowflakes (Reiter model), diffusion-limited aggregation, viscous fingering, lightning-style breakdown. DLA needs scatter, which the survey calls awkward; the Reiter model is a cellular automaton. Frost has its own note.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "dendrites_fractal_growth",
+  "path": "ideas/dendrites_fractal_growth.md"
+ },
+ {
+  "title": "Developer",
+  "summary": "A picture sets an initial concentration that develops with its own kinetics: solarization, the Eberhard effect, and with a precipitation term Liesegang banding. Needs the Gray-Scott stepper. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "developer_latent_image",
+  "path": "ideas/developer_latent_image.md"
  },
  {
   "title": "Discrete-item module family: design framework",
@@ -135,6 +261,15 @@
   "path": "ideas/dspless_control_modules.md"
  },
  {
+  "title": "E-paper",
+  "summary": "A bistable-pigment display stage with partial updates, so ghosts of earlier frames remain; a drive-time dial is the regime control. A chain gives a ghosting look but not the update physics.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "e_paper",
+  "path": "ideas/e_paper.md"
+ },
+ {
   "title": "Entrainment — Research Territory & Design Brief",
   "summary": "Mapping the space of light/frequency-based altered state induction: historical lineages, mechanisms, measured neural correlates, and design implications for f patchers and presentation contexts.",
   "status_emoji": "",
@@ -142,6 +277,24 @@
   "kind": "ideas",
   "slug": "entrainment",
   "path": "ideas/entrainment.md"
+ },
+ {
+  "title": "Escape-time fractals, animated",
+  "summary": "Animated Julia and Newton escape-time fractals; f_apollonian is the nearby existing idea. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "escape_time_animated",
+  "path": "ideas/escape_time_animated.md"
+ },
+ {
+  "title": "Excitable media, motion-driven",
+  "summary": "Excitable-media kinetics (FitzHugh-Nagumo or Barkley) with motion energy as the stimulus: moving things trigger waves that annihilate and leave refractory tails. Gives f_excitable a distinct reason to exist.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "excitable_motion",
+  "path": "ideas/excitable_motion.md"
  },
  {
   "title": "f_a_breath_phase — respiratory phase/character input utility",
@@ -334,9 +487,9 @@
  },
  {
   "title": "f_gs — Gray-Scott generator (working name)",
-  "summary": "Gray-Scott generator with a regime menu and texture-driven feed and kill map. Not built; the stepper spike passed for it 2026-12-14.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Gray-Scott generator with a regime menu and texture-driven feed and kill map. Built as f_gs, benched and seen live by Matt (2026-12-14); record `.specify/f_gs/tasks.md`.",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "f_gs",
   "path": "ideas/f_gs.md"
@@ -837,6 +990,24 @@
   "path": "ideas/f_weave_scope_questions.md"
  },
  {
+  "title": "Faraday waves",
+  "summary": "Standing-wave patterns (squares, hexagons, quasi-crystals) from a surface driven at audio rate; a bridge between f_chladni and the audio side. One of Matt's three first picks in the survey.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "faraday_waves",
+  "path": "ideas/faraday_waves.md"
+ },
+ {
+  "title": "Ferrofluid spikes",
+  "summary": "Rosensweig instability: a magnetic field raises a regular lattice of spikes in a ferrofluid. Concept; the survey gives it a single line.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "ferrofluid_spikes",
+  "path": "ideas/ferrofluid_spikes.md"
+ },
+ {
   "title": "Field and object: the bridge, starting with emergent objects",
   "summary": "Field view versus object view, organized by the bridge between them. Reading emergent objects is now f_singularities; objects-to-field and later sections are stubs.",
   "status_emoji": "⚪",
@@ -846,6 +1017,33 @@
   "path": "ideas/field_object_bridge.md"
  },
  {
+  "title": "Deliberate finite-time blow-up (incomplete fields)",
+  "summary": "Tune a field so trajectories genuinely diverge in finite simulated time, as a design axis rather than an edge case. Speculative, research-grade. Concept 8.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "finite_time_blowup",
+  "path": "ideas/finite_time_blowup.md"
+ },
+ {
+  "title": "Soap-foam and grain-boundary coarsening",
+  "summary": "Foam and grain-boundary coarsening (a Potts model) and spinodal decomposition; f_vf_ch covers part of the latter. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "foam_coarsening",
+  "path": "ideas/foam_coarsening.md"
+ },
+ {
+  "title": "Frost",
+  "summary": "Dendritic frost growth on glass, seen through, with a luminance-derived temperature map steering nucleation. Growth fronts need their own state. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "frost",
+  "path": "ideas/frost.md"
+ },
+ {
   "title": "Gallery playback without the personal laptop",
   "summary": "Not on an Arduino. An Arduino is a microcontroller (no OS, kilobytes of RAM, no GPU), and Max itself runs only on macOS and Windows. The f library is also the hardest kind of Max to move: it is Jitter on the GPU (jit.gl.pix codeboxes, jit.world, GL3), so even Max's own export routes, which are...",
   "status_emoji": "🔵",
@@ -853,6 +1051,24 @@
   "kind": "ideas",
   "slug": "gallery_playback_hardware",
   "path": "ideas/gallery_playback_hardware.md"
+ },
+ {
+  "title": "Module ideas for the empty cells of the axis space",
+  "summary": "Spitballed module ideas aimed at empty cells of the axis space, each graded by whether a chain of existing modules could do it. The hub for the per-idea notes split from it.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "gap_area_module_ideas",
+  "path": "ideas/gap_area_module_ideas.md"
+ },
+ {
+  "title": "Generation loss as real feedback",
+  "summary": "Iterate a degrade step (quantize, blur chroma, re-encode) inside a feedback loop so the image evolves and builds up damage, instead of carrying a fixed filter. Concept, priority 2 of the media map.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "generation_loss_feedback",
+  "path": "ideas/generation_loss_feedback.md"
  },
  {
   "title": "A GenExpr interpreter: is it worth it?",
@@ -900,6 +1116,33 @@
   "path": "ideas/gpu_gems_research.md"
  },
  {
+  "title": "Heightfield view",
+  "summary": "Render a solver's scalar field as a lit 3D landscape. Max can do this natively; the f_ value would be a wrapper that follows the texture type. Feasibility in the pix chain is unknown.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "heightfield_view",
+  "path": "ideas/heightfield_view.md"
+ },
+ {
+  "title": "Held-block and reference-frame faults",
+  "summary": "Hash-selected blocks hold the previous frame, so a stale patch persists after a bad decode; the held-reference half of f_mosh with a patchy refresh mask. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "held_block_faults",
+  "path": "ideas/held_block_faults.md"
+ },
+ {
+  "title": "Gradient and curl decomposition of any vecfield",
+  "summary": "Split any vecfield into an irrotational gradient part and a divergence-free curl part, built from a scalar potential and a stream function. Concept 3 of the vector-field math list.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "helmholtz_decomposition",
+  "path": "ideas/helmholtz_decomposition.md"
+ },
+ {
   "title": "Incremental Gaussian tap computation — from GPU Gems 3 Ch. 40",
   "summary": "Sparked by reading GPU Gems 3 Ch. 40 (Turkowski, \"Incremental Computation of the Gaussian\") against f_vf_glow's 48-tap loop and f_vf_prism's 11-tap Gaussian blur.",
   "status_emoji": "",
@@ -909,6 +1152,33 @@
   "path": "ideas/incremental_gaussian_taps.md"
  },
  {
+  "title": "Interlacing, tearing and rolling shutter",
+  "summary": "Artifacts that depend on real motion between frames: interlace combing, display tearing, rolling-shutter skew. Needs two-frame memory or a moving source. Priority 3 of the media map.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "interlace_tearing_rolling_shutter",
+  "path": "ideas/interlace_tearing_rolling_shutter.md"
+ },
+ {
+  "title": "Ising halftone",
+  "summary": "The image is the external field of a spin model; a temperature dial runs from noise through critical domains at every scale to a frozen binary. A regime dial in a processor. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "ising_halftone",
+  "path": "ideas/ising_halftone.md"
+ },
+ {
+  "title": "Jacobian determinant as adaptive anti-aliasing",
+  "summary": "Use the local area stretch of a UV warp to drive supersampling or blur radius: stretch more, sample more. Possible way around the missing screen-space derivatives. Concept 11.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "jacobian_adaptive_aa",
+  "path": "ideas/jacobian_adaptive_aa.md"
+ },
+ {
   "title": "jit_vision: what could the Vision package (jit.vis.) do for f, and which spikes would find out?",
   "summary": "Vision turns a camera or movie frame into semantic data on the CPU: hand and body landmarks, face meshes and blendshapes, a person mask, a depth map, labeled regions, boxes, text. f is a GPU texture chain with no semantic input at all. Where does one meet the other, and is the meeting a module,...",
   "status_emoji": "🔵",
@@ -916,6 +1186,24 @@
   "kind": "ideas",
   "slug": "jit_vision",
   "path": "ideas/jit_vision.md"
+ },
+ {
+  "title": "Lenia",
+  "summary": "Continuous cellular automaton with creature-like patterns. The survey's read is probably not, because creatures tend to die out or stay isolated (unverified). Kept as a record, not a lead.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "lenia",
+  "path": "ideas/lenia.md"
+ },
+ {
+  "title": "Lie bracket: composing two fields in both orders",
+  "summary": "Warp through field A then B versus B then A and show the difference, which renders the Lie bracket. Spiked in NumPy 2026-10-10: visibly non-commuting; not tried in Max. Concept 5.",
+  "status_emoji": "🔵",
+  "status_text": "research",
+  "kind": "ideas",
+  "slug": "lie_bracket_composition",
+  "path": "ideas/lie_bracket_composition.md"
  },
  {
   "title": "Line/edge antialiasing — from GPU Gems 2 Ch. 22 (Fast Prefiltered Lines)",
@@ -954,6 +1242,15 @@
   "path": "ideas/media_artifacts_map.md"
  },
  {
+  "title": "Authoring distortion from a metric",
+  "summary": "Author a metric tensor field (how stretchy is space here) and solve for a locally consistent UV warp, instead of starting from a closed-form transform. The one new producer idea in the list. Concept 13.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "metric_authored_warp",
+  "path": "ideas/metric_authored_warp.md"
+ },
+ {
   "title": "Mod-depth UI — density vs. legibility vs. clickability",
   "summary": "Brainstorm, paused 2026-09-20: showing per-parameter mod depth densely and legibly. Five concepts sketched, none chosen or built.",
   "status_emoji": "⚪",
@@ -970,6 +1267,24 @@
   "kind": "ideas",
   "slug": "module_taxonomy_standardization",
   "path": "ideas/module_taxonomy_standardization.md"
+ },
+ {
+  "title": "Moiré and Talbot carpets",
+  "summary": "Patterns that emerge from overlapping gratings or from diffraction (Talbot carpets). Talbot self-images are a mode of the Propagate idea; re-capture moiré is a media-artifact item.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "moire_gratings",
+  "path": "ideas/moire_gratings.md"
+ },
+ {
+  "title": "Turing patterns on growing domains and phyllotaxis",
+  "summary": "Turing patterns on growing domains, phyllotaxis, venation networks and animal coat patterns. Phyllotaxis is deterministic and nonrepeating. f_turing is the static-domain note.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "morphogenesis_growth",
+  "path": "ideas/morphogenesis_growth.md"
  },
  {
   "title": "Named mod textures — tagged texture messages on a single inlet",
@@ -999,6 +1314,24 @@
   "path": "ideas/optics_map.md"
  },
  {
+  "title": "Pendulum field",
+  "summary": "A double pendulum in every pixel (angles and velocities in one RGBA ping-pong); neighbors start together and drift apart. With a coupling dial it is a lattice of chaotic oscillators. Fills the self-sustaining by pointwise cell.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "pendulum_field",
+  "path": "ideas/pendulum_field.md"
+ },
+ {
+  "title": "Pendulum LFO",
+  "summary": "An f_lfo-style 1x1 control source whose 0 to 1 value comes from a double pendulum, so the modulation is deterministic but never repeats. Two copies started a hair apart diverge. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "pendulum_lfo",
+  "path": "ideas/pendulum_lfo.md"
+ },
+ {
   "title": "Phenomena survey: what else could f emulate or model?",
   "summary": "Survey from memory of phenomena f_ could emulate beyond f_ks: waves, fluids, growth, defects, criticality, morphogenesis, chaotic circuits. Nothing looked up.",
   "status_emoji": "🔵",
@@ -1006,6 +1339,15 @@
   "kind": "ideas",
   "slug": "phenomena_survey",
   "path": "ideas/phenomena_survey.md"
+ },
+ {
+  "title": "Physarum",
+  "summary": "Agents deposit and follow their own trail, forming transport networks. Probably a recipe: f_particles in Ascend mode fed its own blurred density through feedback. Untried; worth testing before building.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "physarum",
+  "path": "ideas/physarum.md"
  },
  {
   "title": "Point readers and what to do with them downstream (from f_singularities: a general pattern, and cores-to-vortices as the first case)",
@@ -1017,6 +1359,78 @@
   "path": "ideas/point_readers_downstream.md"
  },
  {
+  "title": "Propagate",
+  "summary": "Treat the image as an aperture and propagate it by an angular-spectrum phase: Talbot self-images near, diffraction spikes far. Includes a speckle mode. Concept, from memory.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "propagate",
+  "path": "ideas/propagate.md"
+ },
+ {
+  "title": "Quantum wavepackets and billiard scars",
+  "summary": "Wavepacket spreading and quantum-billiard scars, reusing the spectral solver machinery of the existing PDE modules. Concept, from memory.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "quantum_wavepackets",
+  "path": "ideas/quantum_wavepackets.md"
+ },
+ {
+  "title": "Rain on glass",
+  "summary": "Drops nucleate, grow, coalesce and run down a pane, each refracting the scene as a small lens. Needs object state with merging, which no module has. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "rain_on_glass",
+  "path": "ideas/rain_on_glass.md"
+ },
+ {
+  "title": "Reader as anchor (attach things to objects)",
+  "summary": "Attach a lens, displacement, droste center or vortex site to the objects a reader finds. Needs positions as numbers unless the effect can read a mark texture. Use 7 of the parent's ten.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "reader_anchor",
+  "path": "ideas/reader_anchor.md"
+ },
+ {
+  "title": "Closing the loop: objects shape the field that makes them",
+  "summary": "The consumer writes into the very field the reader reads, so objects shape the field that makes them: active matter and flocking. Powerful and able to run away. Use 10 of the parent's ten.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "reader_closed_loop",
+  "path": "ideas/reader_closed_loop.md"
+ },
+ {
+  "title": "Reader to force field (cores as controllable vortices)",
+  "summary": "Every core f_singularities finds becomes a vortex or source with dials for curl and convergence, following its core with no tracking. Route 0 works today with limits; the parent's first concrete case.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "reader_force_field",
+  "path": "ideas/reader_force_field.md"
+ },
+ {
+  "title": "Reader statistics (a scope for object sets)",
+  "summary": "A scope-style module measuring a reader's object set: nearest-neighbor distance, charge balance, clustering. None built. Use 9 of the parent's ten.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "reader_measure",
+  "path": "ideas/reader_measure.md"
+ },
+ {
+  "title": "Re-capture moiré",
+  "summary": "Apply a display stage and then a capture stage so two grids interfere: moiré between pixel grid and sensor, found-footage look. Shared with optics_map's moire row. Priority 4 of the media map.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "recapture_moire",
+  "path": "ideas/recapture_moire.md"
+ },
+ {
   "title": "Reference provenance pilot: three modules read as a skeptical user",
   "summary": "The lens: for each claim, where did it come from, what shows it is true, and what would a curious person still ask.",
   "status_emoji": "🔵",
@@ -1024,6 +1438,33 @@
   "kind": "ideas",
   "slug": "reference_provenance_pilot",
   "path": "ideas/reference_provenance_pilot.md"
+ },
+ {
+  "title": "Relight",
+  "summary": "Treat luma as a height map and add a movable authored light. A gradient plus a shading blend does most of it; the risk is that it reads as an emboss filter unless the light motion carries it.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "relight",
+  "path": "ideas/relight.md"
+ },
+ {
+  "title": "Rivalry",
+  "summary": "A mixer of two textures with per-pixel adaptation and mutual inhibition: dominance flips in patches and waves of dominance travel. A noise versus adaptation dial runs from blend through alternation to stuck. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "rivalry",
+  "path": "ideas/rivalry.md"
+ },
+ {
+  "title": "Sandpile",
+  "summary": "Abelian sandpile driven by an image or map: grains drop, over-threshold cells topple to neighbors, avalanche sizes follow a power law. Concept; no chain of existing modules does it.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "sandpile",
+  "path": "ideas/sandpile.md"
  },
  {
   "title": "f — Scratchpad",
@@ -1044,6 +1485,15 @@
   "path": "ideas/seed_distribution_beyond_grid.md"
  },
  {
+  "title": "Sensor",
+  "summary": "A stateful camera stage: full-well capacity with overflow bleed along the sensor (blooming) and lag. A chain approximates persistence and bloom; the conserved overflow is missing.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "sensor_blooming",
+  "path": "ideas/sensor_blooming.md"
+ },
+ {
   "title": "Shared operators across tensor and vecfield: can one module take either?",
   "summary": "Analysis of one module taking a tensor or a vecfield. No decision; nothing built.",
   "status_emoji": "⏸",
@@ -1051,6 +1501,15 @@
   "kind": "ideas",
   "slug": "shared_tensor_vecfield_operators",
   "path": "ideas/shared_tensor_vecfield_operators.md"
+ },
+ {
+  "title": "Singularity index as a design control",
+  "summary": "Let a user pick singularity type (source, sink, saddle, vortex) per site and derive the field from the choice instead of tuning by hand. Concept 1 of the vector-field math list.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "singularity_index_control",
+  "path": "ideas/singularity_index_control.md"
  },
  {
   "title": "Stochastic \"uncertainty\" perturbation for hand-drawn character — from GPU Gems 2 Ch. 15 (Blueprint Rendering and \"Sketchy Drawings\")",
@@ -1071,6 +1530,15 @@
   "path": "ideas/slab_chain_architecture.md"
  },
  {
+  "title": "Spectral freeze",
+  "summary": "Hold a moment's magnitude spectrum while the phase advances or smears, so the image freezes into its own texture and drifts. State in the DFT domain, which no module has.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "spectral_freeze",
+  "path": "ideas/spectral_freeze.md"
+ },
+ {
   "title": "Spectral rainbow color-mapping — from GPU Gems Ch. 8 (Diffraction)",
   "summary": "Closed-form scalar-to-spectrum color map that f_vf_prism lacks. Not tried; new mode or shared helper undecided.",
   "status_emoji": "🔵",
@@ -1080,13 +1548,58 @@
   "path": "ideas/spectral_rainbow_colormap.md"
  },
  {
-  "title": "Territory map (draft, 2026-12-11)",
-  "summary": "A first draft of a chart of the idea space f explores, written as questions for Matt, not conclusions. Framing, per Matt (2026-12-11): this is not a statement of intent. f is his open-ended exploration of video synthesis and image generation concepts, so the map charts territory (what has been...",
+  "title": "Strange-attractor density plots",
+  "summary": "Clifford and de Jong attractor density plots: nonrepeating shapes built by accumulation, not a field. The survey notes that f_caustic accumulates splats; whether that generalizes is unchecked.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "strange_attractor_density",
+  "path": "ideas/strange_attractor_density.md"
+ },
+ {
+  "title": "Streamlines, pathlines and streaklines",
+  "summary": "A user-facing toggle between the instantaneous streamline view of a time-varying field and the accumulated pathline and streakline views. A reframing of the LIC candidate. Concept 4.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "streamline_pathline_streakline",
+  "path": "ideas/streamline_pathline_streakline.md"
+ },
+ {
+  "title": "Sync loss as a signal with state",
+  "summary": "Vertical roll and horizontal tearing driven by a lock that is lost and regained, with state, not a fixed overlay. Needs a frame clock. Concept from the media map.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "sync_loss_state",
+  "path": "ideas/sync_loss_state.md"
+ },
+ {
+  "title": "Territory map (rewritten 2026-12-15)",
+  "summary": "A chart of what f covers and what is nearby, to help Matt plan library development and coverage (Matt, 2026-12-15). It is not a statement of intent, a charter, or a set of rules: f is open-ended exploration of video synthesis and image generation (Matt, 2026-12-11), so the map shows what has...",
   "status_emoji": "🔵",
-  "status_text": "🔵 framing note. It feeds the class learning path (.specify/plan.md \"Goals\"), which is deliberately not written yet.",
+  "status_text": "🔵 framing note. Every figure and placement below is offline (Claude, 2026-12-15); nothing was seen in Max. Anything marked (inferred) is Claude's own synthesis.",
   "kind": "ideas",
   "slug": "territory_map",
   "path": "ideas/territory_map.md"
+ },
+ {
+  "title": "Thin film",
+  "summary": "A draining soap film: thickness is advected, drains and evaporates, and color comes from interference thickness. Partly a chain (fluid advection plus a thickness-to-color map); the drain and burst dynamics are missing.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "thin_film",
+  "path": "ideas/thin_film.md"
+ },
+ {
+  "title": "Tissot's indicatrix for the UV warpers",
+  "summary": "Overlay small circles before a warp and read the ellipses after it as a local-distortion diagnostic for f_droste, f_mobius and f_poincare. Spiked 2026-10-10 for two modules; not run in Max. Concept 10.",
+  "status_emoji": "🔵",
+  "status_text": "research",
+  "kind": "ideas",
+  "slug": "tissot_indicatrix_diagnostic",
+  "path": "ideas/tissot_indicatrix_diagnostic.md"
  },
  {
   "title": "TouchDesigner operator survey: what it suggests f is missing",
@@ -1096,6 +1609,15 @@
   "kind": "ideas",
   "slug": "touchdesigner_gap_survey",
   "path": "ideas/touchdesigner_gap_survey.md"
+ },
+ {
+  "title": "Twin run",
+  "summary": "Run two copies of a chaotic solver (f_ks) from a tiny perturbation and show where they diverge. Two instances and a difference blend get most of it; a perturb message is missing.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "twin_run",
+  "path": "ideas/twin_run.md"
  },
  {
   "title": "UI and design concepts for f panels (toward a design skill)",
@@ -1423,7 +1945,7 @@
  },
  {
   "title": "f_ks",
-  "summary": "A 2D Kuramoto-Sivashinsky generator, solved on the GPU: a self-sustaining chaotic pattern (cells, ridges, spiral-ish defects) that keeps evolving with no input and never settles. Nothing needs to drive it. It is the library's only generator with memory and chaos: f_chladni is a fixed modal...",
+  "summary": "A 2D Kuramoto-Sivashinsky generator, solved on the GPU: a self-sustaining chaotic pattern (cells, ridges, spiral-ish defects) that keeps evolving with no input and never settles. Nothing needs to drive it. It was the library's first generator with memory and chaos (f_cgl, f_nematic and f_wc have...",
   "status_emoji": "",
   "status_text": "Built and benched; tier-3 tuning (output mapping, rate feel, name) still open. README lists it with no ⚠.",
   "kind": "reference",
@@ -1954,7 +2476,7 @@
  },
  {
   "title": "f Library: Characteristics and Example Data Flow",
-  "summary": "What the f library does, per family, with the pipeline characteristic that defines it and a data flow that demonstrates the characteristic at its best. Module behavior per docs/f-reference/module-inventory.md; type contracts per f_vecfield_type.md, f_tensor_type.md, discrete_item_conventions.md....",
+  "summary": "What the f library does, per family, with a pipeline characteristic observed for it (an observation, not a rule; Matt, 2026-12-11) and a data flow that demonstrates the characteristic at its best. Module behavior per docs/f-reference/module-inventory.md; type contracts per f_vecfield_type.md,...",
   "status_emoji": "",
   "status_text": "",
   "kind": "reference",
