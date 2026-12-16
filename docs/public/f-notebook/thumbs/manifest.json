@@ -65,5 +65,6 @@
  "convolve": "ab1b312fc784cf5df73612dcf3f7e7d9ea7d73bb",
  "gs": "19b977795796c877c2b8f01492b7a5bfec3eeaf5",
  "phasemag": "49c0ce7b6eaecc49721f86f403f46baf482e50b9",
- "pendulum_field": "8bb611d2def956dddbb31e4357eeea5df239e49c"
+ "pendulum_field": "a38795fae4a8eb2d4e55e7a89517e85ed109284c",
+ "pendulum_lfo": "09f9a6ddc2b7e68d36e1f8748e490fa4865155cb"
 }

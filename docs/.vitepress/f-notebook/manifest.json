@@ -2037,10 +2037,19 @@
   "title": "f_pendulum_field",
   "summary": "A grid of double pendulums, one per texel (equal masses and lengths, g = l = m = 1, so time is in units of √(l/g)). Each texel holds the two angles and two angular speeds, R = θ1, G = θ2, B = ω1, A = ω2. The module opens as a smooth color gradient (every texel released from rest at a different...",
   "status_emoji": "",
-  "status_text": "Benched (codebox 9/9, module 2/2, contract 2/2, tests/logs/20261215-200739-bench.log, Claude via Max with Matt's go). Looked at live by Matt on 2026-12-15: the first look (\"it works great so far\", per .specify/f_pendulum_field/plan.md; the ",
+  "status_text": "Benched (codebox 9/9, module 2/2, contract 2/2, tests/logs/20261215-200739-bench.log, Claude via Max with Matt's go). Looked at live by Matt on 2026-12-15: the first look (\"it works great so far\", per .specify/stable/f_pendulum_field/plan.m",
   "kind": "reference",
   "slug": "f_pendulum_field",
   "path": "docs/f-reference/f_pendulum_field.md"
+ },
+ {
+  "title": "f_pendulum_lfo",
+  "summary": "A control source whose value comes from a double pendulum. Each draw tick the engine steps a double pendulum (equal masses and lengths, g = l = m = 1, so time is in units of √(l/g)) and sends four numbers derived from its state: angle 1, angle 2, speed 1 and speed 2, each scaled to 0 to 1. All...",
+  "status_emoji": "",
+  "status_text": "Engine check passes (tests/modules/f_pendulum_lfo/test_pendulum_lfo_engine.py, tests/logs/20261215-225130-offline.log); module bench 5/5 (tests/logs/20261215-225843-bench.log, Claude via Max with Matt's go). Looked at live by Matt on 2026-1",
+  "kind": "reference",
+  "slug": "f_pendulum_lfo",
+  "path": "docs/f-reference/f_pendulum_lfo.md"
  },
  {
   "title": "f_phasemag",
