@@ -72,18 +72,6 @@
   }
  },
  {
-  "module": "f_pendulum_field",
-  "desc": "A double pendulum in every pixel: smooth angles break into chaos; coupling and sync dials",
-  "patcher": "package/patchers/f_pendulum_field.maxpat",
-  "reference": "f_pendulum_field",
-  "menu": {
-   "category": "Patterns",
-   "display": "Pendulum Field",
-   "kinds": [],
-   "order": 6
-  }
- },
- {
   "module": "f_search",
   "desc": "Module search -- type a name, click a match (or press Return) to add it as a bpatcher; not yet seen in Max",
   "patcher": "package/patchers/f_search.maxpat",
