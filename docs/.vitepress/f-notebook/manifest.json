@@ -1342,9 +1342,9 @@
  },
  {
   "title": "Physarum",
-  "summary": "Agents deposit and follow their own trail, forming transport networks. Probably a recipe: f_particles in Ascend mode fed its own blurred density through feedback. Untried; worth testing before building.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Agents deposit and follow their own trail, forming networks. Tried as a recipe in Max (Matt, live, 2026-12-15): f_particles Ascend, a feedback trail and a blur in a loop works roughly. Tuning and a closer look owed.",
+  "status_emoji": "🔵",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "physarum",
   "path": "ideas/physarum.md"
