@@ -36,18 +36,6 @@
   }
  },
  {
-  "module": "f_ca",
-  "desc": "Grid automata: Life family, Ising spins and forest fire, with a fading trail on a second outlet",
-  "patcher": "package/patchers/f_ca.maxpat",
-  "reference": "f_ca",
-  "menu": {
-   "category": "Patterns",
-   "display": "Cell Grid",
-   "kinds": [],
-   "order": 1
-  }
- },
- {
   "module": "f_chladni_audio",
   "desc": "Eight-band audio analyzer sending m0amp-m7amp; f_chladni now takes note/amp instead",
   "patcher": "package/patchers/f_chladni_audio.maxpat",
@@ -81,18 +69,6 @@
    "display": "modules",
    "kinds": [],
    "order": 9999
-  }
- },
- {
-  "module": "f_sandpile",
-  "desc": "Sandpile avalanches; textures shape where grains fall and pile, a vecfield pushes them",
-  "patcher": "package/patchers/f_sandpile.maxpat",
-  "reference": "f_sandpile",
-  "menu": {
-   "category": "Patterns",
-   "display": "Sandpile",
-   "kinds": [],
-   "order": 12
   }
  },
  {
