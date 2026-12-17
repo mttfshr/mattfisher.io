@@ -72,6 +72,15 @@
   "path": "ideas/beat_heterodyne.md"
  },
  {
+  "title": "Bismuth crystals",
+  "summary": "Bismuth hopper-crystal generator: square stepped terraces from seeds, with a height outlet colored like oxide film. Concept only; nothing built.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "bismuth",
+  "path": "ideas/bismuth.md"
+ },
+ {
   "title": "Blend modes (common image-editor vocabulary), and frequency-band blending",
   "summary": "So the image-editor vocabulary is mostly covered by existing parts at 8 bits. What is missing is below.",
   "status_emoji": "",
@@ -379,9 +388,9 @@
  },
  {
   "title": "f_ca — discrete cellular automata generator (working name)",
-  "summary": "Discrete cellular automata generator with a rule menu (Life, Ising, forest fire, river network), plus rule-number (one-row) automata as a second thread, specced 2026-12-16 (draft). Nothing built.",
-  "status_emoji": "🟡",
-  "status_text": "building",
+  "summary": "Discrete cellular automata generator with a rule menu (Life, Ising, forest fire, river network), plus one-row automata as a second thread. The one-row thread is built as f_rulerow; the grid module is built as f_ca (no river rule).",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "f_ca",
   "path": "ideas/f_ca.md"
@@ -1459,9 +1468,9 @@
  },
  {
   "title": "Sandpile",
-  "summary": "Abelian sandpile driven by an image or map: grains drop, over-threshold cells topple to neighbors, avalanche sizes follow a power law. Concept; no chain of existing modules does it.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Abelian sandpile with rain, lump, mask and wind inputs, built as f_sandpile and tuned live with Matt.",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "sandpile",
   "path": "ideas/sandpile.md"
@@ -1818,6 +1827,15 @@
   "path": "docs/f-reference/f_blend.md"
  },
  {
+  "title": "f_ca",
+  "summary": "Cells on a square grid are all updated from their neighbors once per generation. The Rule menu picks the kind:",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-17. Life, Ising and forest fire each seen working by Matt, live, 2026-12-17 (controls not itemized). Codebox bench 10/10 with the full-size grid and Decay (tests/logs/20261217-093529-bench.log): about 1.2 ms at 1080p with 256 ",
+  "kind": "reference",
+  "slug": "f_ca",
+  "path": "docs/f-reference/f_ca.md"
+ },
+ {
   "title": "f_caustic",
   "summary": "An optical caustic processor. Takes a light-source image and a vecfield (the refracting medium) and redistributes the source's brightness according to the field: a lattice of points (\"glass samples\") is displaced through the field and each deposits a small bilinear splat of the source's color,...",
   "status_emoji": "",
@@ -2091,10 +2109,19 @@
   "title": "f_rulerow",
   "summary": "A row of on / off cells makes the next row: each new cell depends on the three above it (left, self, right). There are eight such neighborhoods, so the whole program is one number, the rule, 0 to 255. The screen scrolls the history, newest row at the bottom, so a change of rule stays on screen...",
   "status_emoji": "",
-  "status_text": "Built 2026-12-16. Panel played and passed as it is, live by Matt the same day (T009). Cell and random seed, and the texture seed, benched (9/9, at most 0.99 ms at 1080p). Texture seed and helpfile seen live by Matt. Module contract bench no",
+  "status_text": "Built 2026-12-16. Panel played and passed as it is, live by Matt the same day (T009). Cell and random seed, and the texture seed, benched (9/9, at most 0.99 ms at 1080p). Texture seed and helpfile seen live by Matt. Module contract bench pa",
   "kind": "reference",
   "slug": "f_rulerow",
   "path": "docs/f-reference/f_rulerow.md"
+ },
+ {
+  "title": "f_sandpile",
+  "summary": "Grains are dropped on a square grid. A cell that holds four or more topples: it gives one grain to each of its four neighbors for every four it holds, which may tip them over in turn. Grains that cross the edge are lost. Most drops do nothing; some set off avalanches that cross the whole frame....",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-17 and tuned live with Matt the same day. Codebox bench 9/9 (tests/logs/20261217-113208-bench.log): at most 2.2 ms at 1080p with 256 cells, 5.3 ms at one cell per pixel (upper bounds, hold copy not included). Module contract b",
+  "kind": "reference",
+  "slug": "f_sandpile",
+  "path": "docs/f-reference/f_sandpile.md"
  },
  {
   "title": "f_separate",

@@ -175,7 +175,7 @@ there, then the chapter-specific files for depth.
   (cross-listed).
 - **[f_lc_panel.md](f_lc_panel.md)** ⚪ — A picture drives a simulated liquid crystal layer seen through polarizers, so it smears, grows defects and relaxes. Not built; f_nematic takes no input.
 - **[f_wave_field.md](f_wave_field.md)** 🟢 — Spectral wave, resonator and plate field, built as f_wave_field and looked at live; the f_cymascope audio front end is not started.
-- **[f_ca.md](f_ca.md)** 🟡 — Discrete cellular automata generator with a rule menu (Life, Ising, forest fire, river network), plus rule-number (one-row) automata as a second thread, specced 2026-12-16 (draft). Nothing built.
+- **[f_ca.md](f_ca.md)** 🟢 — Discrete cellular automata generator with a rule menu (Life, Ising, forest fire, river network), plus one-row automata as a second thread. The one-row thread is built as f_rulerow; the grid module is built as f_ca (no river rule).
 - **[f_cgl.md](f_cgl.md)** 🟢 — Complex Ginzburg-Landau generator, built as f_cgl, benched and looked at live; phase to hue, amplitude to luma, with a vecfield outlet.
 - **[phenomena_survey.md](phenomena_survey.md)** 🔵 — Survey from memory of phenomena f_ could emulate beyond f_ks: waves, fluids, growth, defects, criticality, morphogenesis, chaotic circuits. Nothing looked up.
 - **[f_nematic.md](f_nematic.md)** 🟢 — Active-nematic tensor source, built as f_nematic with the flow solver and looked at live; extreme-dial bench, dial-feel and some consumer looks still unticked.
@@ -216,7 +216,7 @@ Many of these came from michaelerule/webgpgpu. Eight themes mined from michaeler
 - **[rain_on_glass.md](rain_on_glass.md)** ⚪ — Drops nucleate, grow, coalesce and run down a pane, each refracting the scene as a small lens. Needs object state with merging, which no module has. Concept.
 - **[relight.md](relight.md)** ⚪ — Treat luma as a height map and add a movable authored light. A gradient plus a shading blend does most of it; the risk is that it reads as an emboss filter unless the light motion carries it.
 - **[rivalry.md](rivalry.md)** ⚪ — A mixer of two textures with per-pixel adaptation and mutual inhibition: dominance flips in patches and waves of dominance travel. A noise versus adaptation dial runs from blend through alternation to stuck. Concept.
-- **[sandpile.md](sandpile.md)** ⚪ — Abelian sandpile driven by an image or map: grains drop, over-threshold cells topple to neighbors, avalanche sizes follow a power law. Concept; no chain of existing modules does it.
+- **[sandpile.md](sandpile.md)** 🟢 — Abelian sandpile with rain, lump, mask and wind inputs, built as f_sandpile and tuned live with Matt.
 - **[sensor_blooming.md](sensor_blooming.md)** ⚪ — A stateful camera stage: full-well capacity with overflow bleed along the sensor (blooming) and lag. A chain approximates persistence and bloom; the conserved overflow is missing.
 - **[spectral_freeze.md](spectral_freeze.md)** ⚪ — Hold a moment's magnitude spectrum while the phase advances or smears, so the image freezes into its own texture and drifts. State in the DFT domain, which no module has.
 - **[thin_film.md](thin_film.md)** ⚪ — A draining soap film: thickness is advected, drains and evaporates, and color comes from interference thickness. Partly a chain (fluid advection plus a thickness-to-color map); the drain and burst dynamics are missing.
@@ -248,6 +248,7 @@ Many of these came from michaelerule/webgpgpu. Eight themes mined from michaeler
 - **[reader_measure.md](reader_measure.md)** ⚪ — A scope-style module measuring a reader's object set: nearest-neighbor distance, charge balance, clustering. None built. Use 9 of the parent's ten.
 - **[recapture_moire.md](recapture_moire.md)** ⚪ — Apply a display stage and then a capture stage so two grids interfere: moiré between pixel grid and sensor, found-footage look. Shared with optics_map's moire row. Priority 4 of the media map.
 - **[sync_loss_state.md](sync_loss_state.md)** ⚪ — Vertical roll and horizontal tearing driven by a lock that is lost and regained, with state, not a fixed overlay. Needs a frame clock. Concept from the media map.
+- **[bismuth.md](bismuth.md)** ⚪ — Bismuth hopper-crystal generator: square stepped terraces from seeds, with a height outlet colored like oxide film. Concept only; nothing built.
 
 ## Build process, architecture & conventions
 

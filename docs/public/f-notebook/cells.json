@@ -394,7 +394,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 2
+   "order": 3
   }
  },
  "channel_grader": {
@@ -614,7 +614,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 1
+   "order": 2
   }
  },
  "cmap": {
@@ -1703,7 +1703,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 3
+   "order": 4
   }
  },
  "halftone": {
@@ -2001,7 +2001,7 @@
    "category": "Patterns",
    "display": "Kuramoto-Sivashinsky",
    "kinds": [],
-   "order": 4
+   "order": 5
   }
  },
  "lens": {
@@ -2492,7 +2492,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 5
+   "order": 6
   }
  },
  "ngon": {
@@ -2674,7 +2674,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 7
+   "order": 8
   }
  },
  "pendulum_field": {
@@ -2771,7 +2771,7 @@
    "category": "Patterns",
    "display": "Pendulum Field",
    "kinds": [],
-   "order": 6
+   "order": 7
   }
  },
  "pendulum_lfo": {
@@ -3157,7 +3157,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 8
+   "order": 9
   }
  },
  "rulerow": {
@@ -3247,7 +3247,7 @@
    "category": "Patterns",
    "display": "Rule Row",
    "kinds": [],
-   "order": 10
+   "order": 11
   }
  },
  "separate": {
@@ -3723,7 +3723,7 @@
    "category": "Patterns",
    "display": "Substitution",
    "kinds": [],
-   "order": 9
+   "order": 10
   }
  },
  "tf_aniso_blur": {
@@ -6732,7 +6732,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 11
+   "order": 13
   }
  },
  "wavetable": {
@@ -6829,7 +6829,7 @@
    "category": "Patterns",
    "display": "Wavetable",
    "kinds": [],
-   "order": 12
+   "order": 14
   }
  },
  "wc": {
@@ -6938,7 +6938,7 @@
    "category": "Patterns",
    "display": "Wilson-Cowan",
    "kinds": [],
-   "order": 13
+   "order": 15
   }
  },
  "weave": {

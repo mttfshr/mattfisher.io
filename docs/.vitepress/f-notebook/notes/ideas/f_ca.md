@@ -1,6 +1,6 @@
 # f_ca — discrete cellular automata generator (working name)
 
-🟡 **building** (checked 2026-12-13). Discrete cellular automata generator with a rule menu (Life, Ising, forest fire, river network), plus rule-number (one-row) automata as a second thread, specced 2026-12-16 (draft). Nothing built.
+🟢 **built** (checked 2026-12-17). Discrete cellular automata generator with a rule menu (Life, Ising, forest fire, river network), plus one-row automata as a second thread. The one-row thread is built as f_rulerow; the grid module is built as f_ca (no river rule).
 
 
 _History: ⚪ concept only. Drafted 2026-10-23 from the webgpgpu mining run
@@ -94,6 +94,9 @@ fixed internal resolution, a useful architectural precedent).
   unit was 4, and nothing about whether it looks good has been checked.
 - Compare with `f_vf_lbm` before deciding the internal grid and the steps-per-frame
   budget.
+
+**Built (2026-12-17).** The grid module is `f_ca` (`docs/f-reference/f_ca.md`): the five Life-family
+rules, Ising and forest fire, with a trail outlet; Matt saw each work. The River rule is not built.
 
 ## Fluid coupling for the River rule (parked 2026-10-27)
 
