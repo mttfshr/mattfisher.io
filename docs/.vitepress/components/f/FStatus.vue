@@ -19,7 +19,7 @@ onMounted(() => {
   const active = new Set()
 
   function show(id) {
-    if (!panes.some(p => p.id === id)) id = 'needs'
+    if (!panes.some(p => p.id === id)) id = 'reference'
     tabs.forEach(b => b.classList.toggle('on', b.dataset.t === id))
     panes.forEach(p => p.classList.toggle('on', p.id === id))
     history.replaceState(null, '', '#' + id)
@@ -44,7 +44,7 @@ onMounted(() => {
     const a = e.target.closest('a[href^="/"]')
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && a.target !== '_blank') { e.preventDefault(); router.go(a.getAttribute('href')) }
   })
-  show((location.hash || '#needs').slice(1))
+  show((location.hash || '#reference').slice(1))
   apply()
 })
 </script>

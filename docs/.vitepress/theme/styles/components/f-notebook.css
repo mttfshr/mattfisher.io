@@ -62,8 +62,6 @@ html.dark .fnb.fstatus { --fs-warn: #e0953f; --fs-ok: #6cc08a; }
 .fnb.fstatus a { color: var(--fnb-link); text-decoration: none; }
 .fnb.fstatus a:hover { text-decoration: underline; }
 .fnb.fstatus code { font-family: var(--font-mono); font-size: 0.75rem; padding: 1px 4px; border-radius: 3px; background: var(--fnb-tint); }
-.fnb.fstatus .focus { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.5rem; margin: 0.6rem 0 1rem; }
-.fnb.fstatus .focus > div { border: 1px solid var(--fnb-line); border-radius: 6px; padding: 0.55rem 0.7rem; font-size: 0.8rem; }
 .fnb.fstatus .fs-tabs { display: flex; gap: 0.25rem; align-items: center; border-bottom: 1px solid var(--fnb-line); padding-top: 0.4rem; }
 .fnb.fstatus .fs-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--fnb-muted); padding: 0.45rem 0.75rem; font: inherit; cursor: pointer; }
 .fnb.fstatus .fs-tabs button.on { color: var(--fnb-strong); border-color: var(--fnb-link); }
