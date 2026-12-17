@@ -22,7 +22,6 @@ onMounted(() => {
     if (!panes.some(p => p.id === id)) id = 'reference'
     tabs.forEach(b => b.classList.toggle('on', b.dataset.t === id))
     panes.forEach(p => p.classList.toggle('on', p.id === id))
-    history.replaceState(null, '', '#' + id)
   }
   function apply() {
     const text = q.value.toLowerCase()
@@ -35,7 +34,7 @@ onMounted(() => {
     if (clear) clear.style.display = active.size ? 'inline' : 'none'
   }
 
-  tabs.forEach(b => { b.onclick = () => show(b.dataset.t) })
+  tabs.forEach(b => { b.onclick = () => { show(b.dataset.t); history.replaceState(history.state, '', '#' + b.dataset.t) } })
   q.oninput = apply
   el.addEventListener('click', e => {
     const c = e.target.closest('.tag')
