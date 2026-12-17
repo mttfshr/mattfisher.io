@@ -43,8 +43,8 @@
  "vf_streak": "60911a236ea2aae0200405eb879828af2f44b692",
  "vf_vortex": "58dd5981b3ff34a53115ddaa58d7fa00f059946e",
  "vf_vortex_multi": "5d6993b47438c72afb4b5264e2cc292ee6359bde",
- "wavetable": "488fff0aff842b9a12f8f45a77c81a85e6c67580",
- "wc": "62bb3959162a662e5cc610fc4ddfe7b0f2774864",
+ "wavetable": "0724e9a5fb1bbc6d2f062a5e033f9d47db29d570",
+ "wc": "8d6421c652f20e47a3a6870ebb9926dbd3f63102",
  "timemap": "65b5807d4a0e045aca8e8ed162067831f7988018",
  "tone_curve": "a490c2ccb9f2fc771a60be158d42c5cee60e3215",
  "vf_fieldmap": "f25df8c2ba3cd59399b77def9f72a04efccac7d3",
@@ -58,7 +58,7 @@
  "weave": "aeeeee8a30cd78761c79bda64e6c25f5be44b722",
  "vf_seeds": "e268201d13f2375395d00ff792d1659a7fb78c69",
  "masonry": "88b7ebfdb4de26b1390e415ee7b1ab0462678cf2",
- "wave_field": "6a05b219abb8351619d2a8c91f0553a1ce11e073",
+ "wave_field": "980dadac031a91649baaf4c58cc090ff082c1dc8",
  "engrave": "7aab5fb0f829b3667edb0aa329ce4cf5daf3ef20",
  "bitfield": "f2844a5a644a7c9b1cd9976b3c84785f8fc751e6",
  "blend": "fe6936002adbd9d035e582775fe2a03df7ff7dfb",
@@ -66,5 +66,7 @@
  "gs": "19b977795796c877c2b8f01492b7a5bfec3eeaf5",
  "phasemag": "49c0ce7b6eaecc49721f86f403f46baf482e50b9",
  "pendulum_field": "a38795fae4a8eb2d4e55e7a89517e85ed109284c",
- "pendulum_lfo": "09f9a6ddc2b7e68d36e1f8748e490fa4865155cb"
+ "pendulum_lfo": "09f9a6ddc2b7e68d36e1f8748e490fa4865155cb",
+ "rulerow": "e0affa5e533215f7e8f889dc8084992234b015e1",
+ "substitution": "f89f686683e6c410dd2095596ae58e3719a94fdd"
 }

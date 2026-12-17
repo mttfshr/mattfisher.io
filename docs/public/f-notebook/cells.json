@@ -3160,6 +3160,96 @@
    "order": 8
   }
  },
+ "rulerow": {
+  "id": "rulerow",
+  "title": "f_rulerow: one-row automata (NumPy mirror)",
+  "module": "f_rulerow",
+  "class": "S",
+  "adapter": "rulerow.py",
+  "size": 192,
+  "params": {
+   "rule": {
+    "label": "rule",
+    "default": 30,
+    "min": 0,
+    "max": 255,
+    "step": 1
+   },
+   "speed": {
+    "label": "rows per second",
+    "default": 60,
+    "min": 0,
+    "max": 60,
+    "step": 1
+   },
+   "cells": {
+    "label": "cells",
+    "default": 96,
+    "min": 8,
+    "max": 192,
+    "step": 1
+   },
+   "seed": {
+    "label": "seed",
+    "type": "choice",
+    "options": [
+     "cell",
+     "random"
+    ],
+    "default": "cell"
+   },
+   "edge": {
+    "label": "edge",
+    "type": "choice",
+    "options": [
+     "wrap",
+     "off"
+    ],
+    "default": "wrap"
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_rulerow",
+  "blurb": "A row of on / off cells makes the next one by a rule from 0 to 255; the history scrolls, so a change of rule stays as a band.",
+  "controls": [
+   "`rule` is the whole program; a change applies from the next row.",
+   "`rows per second` is the scroll speed; 0 holds.",
+   "`cells` is the width of the row; changing it starts over.",
+   "`seed` is one cell or a random row, used at the next Reseed.",
+   "`edge` joins the sides into a ring, or treats what lies beyond them as off.",
+   "Spark flips the middle cell of the newest row, which restarts a row that has gone solid.",
+   "Reseed starts over."
+  ],
+  "status": "checked",
+  "buttons": [
+   {
+    "id": "spark",
+    "label": "Spark"
+   }
+  ],
+  "reseed": true,
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "rulerow.py",
+   "rulerow_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_rulerow.maxpat",
+   "mirrors": [
+    "tests/modules/rulerow/rulerow_mirror.py"
+   ]
+  },
+  "desc": "One-row automata: a rule number draws a scrolling history, rule changes stay as bands",
+  "menu": {
+   "category": "Patterns",
+   "display": "Rule Row",
+   "kinds": [],
+   "order": 10
+  }
+ },
  "separate": {
   "id": "separate",
   "title": "f_separate: spot-color plates (NumPy mirror)",
@@ -3546,6 +3636,94 @@
    "display": "Stipple",
    "kinds": [],
    "order": 403
+  }
+ },
+ "substitution": {
+  "id": "substitution",
+  "title": "f_substitution: substitution tiles (NumPy mirror)",
+  "module": "f_substitution",
+  "class": "G",
+  "adapter": "substitution.py",
+  "size": 192,
+  "params": {
+   "rule": {
+    "label": "rule",
+    "default": 150,
+    "min": 0,
+    "max": 255,
+    "step": 1
+   },
+   "speed": {
+    "label": "speed",
+    "default": 4,
+    "min": 0,
+    "max": 30,
+    "step": 1
+   },
+   "cells": {
+    "label": "cells",
+    "default": 64,
+    "min": 8,
+    "max": 192,
+    "step": 1
+   },
+   "levels": {
+    "label": "levels",
+    "default": 6,
+    "min": 1,
+    "max": 9,
+    "step": 1
+   },
+   "step": {
+    "label": "level step",
+    "default": 0,
+    "min": 0,
+    "max": 255,
+    "step": 1
+   },
+   "start": {
+    "label": "start",
+    "type": "choice",
+    "options": [
+     "A",
+     "B"
+    ],
+    "default": "A"
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "reference": "f_substitution",
+  "blurb": "Two symbols each turn into a 2 x 2 block, again and again; one byte says what the blocks are.",
+  "controls": [
+   "`rule` sets the two blocks.",
+   "`speed` flips one rule bit at a time, coarse levels least often; 0 holds.",
+   "`cells` is how many cells span the frame.",
+   "`levels` is how many times the blocks expand.",
+   "`level step` gives each level its own rule.",
+   "`start` picks the symbol the expansion begins with."
+  ],
+  "status": "checked",
+  "note": "substitution_tiles",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "substitution.py",
+   "substitution_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_substitution.maxpat",
+   "mirrors": [
+    "tests/modules/substitution/substitution_mirror.py"
+   ]
+  },
+  "desc": "Substitution tiles: one byte is the rule, expanding at every level and drifting",
+  "menu": {
+   "category": "Patterns",
+   "display": "Substitution",
+   "kinds": [],
+   "order": 9
   }
  },
  "tf_aniso_blur": {
@@ -6554,7 +6732,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 9
+   "order": 11
   }
  },
  "wavetable": {
@@ -6651,7 +6829,7 @@
    "category": "Patterns",
    "display": "Wavetable",
    "kinds": [],
-   "order": 10
+   "order": 12
   }
  },
  "wc": {
@@ -6760,7 +6938,7 @@
    "category": "Patterns",
    "display": "Wilson-Cowan",
    "kinds": [],
-   "order": 11
+   "order": 13
   }
  },
  "weave": {

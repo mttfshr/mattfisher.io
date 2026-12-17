@@ -91,7 +91,7 @@
  },
  {
   "title": "Can bytebeat be translated to video synthesis?",
-  "summary": "Whether bytebeat's counter-formula-truncate idea carries over to video. It does, best as f(x, y, t) per pixel; a scratch patch with adjustable formulas was fun to play (Matt); module f_bitfield built, with typed formulas, examples and a texture inlet (Matt, live).",
+  "summary": "Whether bytebeat's counter-formula-truncate idea carries over to video. It does, best as f(x, y, t) per pixel; a scratch patch with adjustable formulas was fun to play (Matt); module f_bitfield built, with typed formulas, examples and a texture inlet (Matt, live). Picture variables proposed 2026-12-16.",
   "status_emoji": "🟢",
   "status_text": "built",
   "kind": "ideas",
@@ -379,9 +379,9 @@
  },
  {
   "title": "f_ca — discrete cellular automata generator (working name)",
-  "summary": "Discrete cellular automata generator with a rule menu (Life, Ising, forest fire, river network). Not specced or built.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Discrete cellular automata generator with a rule menu (Life, Ising, forest fire, river network), plus rule-number (one-row) automata as a second thread, specced 2026-12-16 (draft). Nothing built.",
+  "status_emoji": "🟡",
+  "status_text": "building",
   "kind": "ideas",
   "slug": "f_ca",
   "path": "ideas/f_ca.md"
@@ -1566,6 +1566,15 @@
   "path": "ideas/streamline_pathline_streakline.md"
  },
  {
+  "title": "Substitution tiles",
+  "summary": "Pattern generator from a tiny substitution table, each symbol expanding into a block at every scale; computable per cell without state. Module f_substitution built 2026-12-16, look passed (Matt, live).",
+  "status_emoji": "🟢",
+  "status_text": "built",
+  "kind": "ideas",
+  "slug": "substitution_tiles",
+  "path": "ideas/substitution_tiles.md"
+ },
+ {
   "title": "Sync loss as a signal with state",
   "summary": "Vertical roll and horizontal tearing driven by a lock that is lost and regained, with state, not a fixed overlay. Needs a frame clock. Concept from the media map.",
   "status_emoji": "⚪",
@@ -1621,9 +1630,9 @@
  },
  {
   "title": "UI and design concepts for f panels (toward a design skill)",
-  "summary": "Touches gate G-ui-density (.specify/gates.md: \"Direction for UI density / control-surface design\", decider Matt). That gate is the same question this file works on; if a direction lands here, the gate row is where it gets recorded.",
+  "summary": "Gate G-ui-density closed 2026-12-16 (Matt): the direction is \"Rules Matt has confirmed\" and \"Panel visuals\" below. What it left open is .specify/gates.md row P-ui-controls.",
   "status_emoji": "",
-  "status_text": "OPEN for discussion, started 2026-11-01. Nothing here is decided, except the widget-role rules in \"Rules Matt has confirmed\" (2026-11-22).",
+  "status_text": "OPEN for discussion, started 2026-11-01. Nothing here is decided, except the widget-role rules in \"Rules Matt has confirmed\" (2026-11-22) and the points marked agreed under \"Panel visuals\" (2026-12-16).",
   "kind": "ideas",
   "slug": "ui_design_concepts",
   "path": "ideas/ui_design_concepts.md"
@@ -2079,6 +2088,15 @@
   "path": "docs/f-reference/f_quasi.md"
  },
  {
+  "title": "f_rulerow",
+  "summary": "A row of on / off cells makes the next row: each new cell depends on the three above it (left, self, right). There are eight such neighborhoods, so the whole program is one number, the rule, 0 to 255. The screen scrolls the history, newest row at the bottom, so a change of rule stays on screen...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-16. Panel played and passed as it is, live by Matt the same day (T009). Cell and random seed, and the texture seed, benched (9/9, at most 0.99 ms at 1080p). Texture seed and helpfile seen live by Matt. Module contract bench no",
+  "kind": "reference",
+  "slug": "f_rulerow",
+  "path": "docs/f-reference/f_rulerow.md"
+ },
+ {
   "title": "f_separate",
   "summary": "Splits a color image into up to three spot-color plates, one per ink, on its own outlet. It is the first stage of the print-styles family (ideas/f_print_styles.md). Print is a vocabulary here, for screens and projection: nothing in it aims at matching a real press.",
   "status_emoji": "",
@@ -2122,6 +2140,15 @@
   "kind": "reference",
   "slug": "f_stipple",
   "path": "docs/f-reference/f_stipple.md"
+ },
+ {
+  "title": "f_substitution",
+  "summary": "Two symbols, A (black) and B (white). Each one turns into a 2 x 2 block of symbols, each of those turns into a block again, and so on until there is a symbol for every cell. One number, the rule, says what the two blocks are. Every part of the figure is built the same way as the whole.",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-16. Codebox benched (6/6, GPU equals the offline mirror; 1.37 ms at 1080p, worst case tested). Look passed, live by Matt the same day. Preset recall not checked; module contract bench not run.",
+  "kind": "reference",
+  "slug": "f_substitution",
+  "path": "docs/f-reference/f_substitution.md"
  },
  {
   "title": "f_tensor - Tensor Field Type Contract",
@@ -2379,7 +2406,7 @@
   "title": "f_vf_resonate",
   "summary": "Filters the source along the field direction with the weights of an audio filter, run in space instead of time. Each pixel gathers taps source samples along a line (or a streamline) and weights them with either",
   "status_emoji": "",
-  "status_text": "Built and benched 2026-11-25 (Claude offline plus live bench runs with Matt's go); the Straight-vs-Streamline look passed live (Matt, 2026-11-25, T053). Panel layout is provisional (G-ui-density). Cost measured 2026-11-25 (T073, below). Doc",
+  "status_text": "Built and benched 2026-11-25 (Claude offline plus live bench runs with Matt's go); the Straight-vs-Streamline look passed live (Matt, 2026-11-25, T053). Panel layout is provisional (panel rules: ideas/ui_design_concepts.md). Cost measured 2",
   "kind": "reference",
   "slug": "f_vf_resonate",
   "path": "docs/f-reference/f_vf_resonate.md"

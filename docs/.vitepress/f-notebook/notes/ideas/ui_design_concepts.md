@@ -1,14 +1,14 @@
 # UI and design concepts for f_ panels (toward a design skill)
 
-## Status: OPEN for discussion, started 2026-11-01. Nothing here is decided, except the widget-role rules in "Rules Matt has confirmed" (2026-11-22).
+## Status: OPEN for discussion, started 2026-11-01. Nothing here is decided, except the widget-role rules in "Rules Matt has confirmed" (2026-11-22) and the points marked agreed under "Panel visuals" (2026-12-16).
 
 **Aim (Matt, 2026-11-01):** talk through UI and design concepts until we can write a skill that describes the best
 set of design concepts for us, so a panel (a new module, or a rework like `f_weave`) comes out clear without
 re-deriving the rules each time. This file is the thinking space; the skill is the outcome. Claude's critiques below are
 proposals from screenshots, not tested, and Matt chose not to apply any of them yet.
 
-Touches gate **`G-ui-density`** (`.specify/gates.md`: "Direction for UI density / control-surface design", decider Matt).
-That gate is the same question this file works on; if a direction lands here, the gate row is where it gets recorded.
+Gate `G-ui-density` closed 2026-12-16 (Matt): the direction is "Rules Matt has confirmed" and "Panel visuals" below.
+What it left open is `.specify/gates.md` row `P-ui-controls`.
 
 ## What already exists (read, not run)
 
@@ -103,6 +103,62 @@ From the primary / secondary spike (`.specify/ui_primary_params/`, its spec has 
 
 **Evidence, stated plainly:** Matt looked at role-based layouts of 8 untouched modules in Max (`f_vf_advect`, `f_vf_glow`, `f_stipple`, `f_quasi`, `f_vf_seeds`, `f_vf_vortex`, `f_tf_hatch`, `f_vf_ch`; built by Claude from its own offline reading of each module's hints and docs, scratch only) and said they all look great. The independent checks the spike specified (Matt's blind marks, the NumPy sweeps) were not run, so the claim that params split into stable primaries is accepted on the look, not measured. Known gaps: the top row looks sparse when a module has one or two primaries (`f_vf_glow` has one dial); a primary `gain` becomes a number box by rule 2; the per-plate angles in `f_halftone` (circular but secondary) are the case where rules 1 and 2 disagree. `f_quasi`'s cyclic `zoom` and `drift` might count as circular; left to Matt. Tension with the 2026-11-18 Live-style finding (`ideas/m4l_ui_design.md`, number boxes where the value must be readable) is handled by "exception is fine".
 
+## Panel visuals: a layout language (2026-12-16)
+
+From the mockup session of 2026-12-16 (`scratch/mockups/param_visuals*.html`, local only; drawn from each control's hover text, nothing built or seen in Max).
+
+**Matt agreed:**
+
+- A panel visual explains what a control does, or how controls relate. It does not preview the effect; a preview window on any outlet already does that.
+- A control ridden in performance keeps its dial, with a small glyph below it if the name does not say what it does.
+- Other controls that need explaining get a glyph plus a number box. This fits "widget roles" rule 1.
+- This is becoming a layout language, and a module may be re-laid out to suit legibility where that seems right. That loosens "widget roles" rule 4 (leave modules with real layout work alone) for this purpose.
+
+**Proposed by Claude, not yet confirmed:**
+
+- Label first: if a clearer name or hover text is enough, add no glyph.
+- The glyph sits above its number box, always in that order.
+- A glyph reads at a glance even at zero or minimum.
+- Larger drawings are for relationships between controls, and they collapse.
+- Group controls by what you are doing, with headings, and let the grid follow the groups.
+- One `jsui` strip per glyph row, clear of the controls so the glyph can be a drag handle, redrawn only on a visible change and capped near 20 Hz. Built in `f_engrave` (`package/javascript/f_dial_glyphs.js`); no frame-rate drop seen by eye (Matt, 2026-12-16), not measured.
+
+**`f_engrave` (Matt, 2026-12-16):** the ridden controls, so the dials, are Pitch, Length, Angle, Order and Lattice. Mockup of the re-layout: `scratch/mockups/param_visuals_6.html` (local only; Matt confirmed the five dials, not the rest of the arrangement).
+
+**`f_weave` (Matt, 2026-12-16):** the ridden controls are Density, Noise and Offset.
+
+**Built ahead of the order (2026-12-16, Claude, offline, unconfirmed):** glyphs on 28 modules besides `f_engrave` and `f_weave`, keeping each control's widget type, because Matt asked for as many as possible while away. Live looks pass (Matt, 2026-12-16); `scratch/mockups/room.py` makes the room and `render.py` previews.
+
+**Open:** which controls are ridden in the other modules. That is Matt's call.
+
+## Panel rollout order (2026-12-16)
+
+One module at a time. For each: Matt names the controls ridden in performance, then mockup if the grouping changes, build, live check, commit. Order proposed by Claude from Matt's mockup comments first, then how many controls need decoding; Matt may reorder. Mockups: `scratch/mockups/` (local only; pages 4 and 5).
+
+**Step 0, before the second module:** move the glyph-strip code out of `src/f_engrave/definition.py` into the builder (a definition lists control, glyph and position), and check `f_engrave` still reproduces. Done 2026-12-16: the `glyph_strips` key (`build/spec.md`); `f_engrave` builds byte-identical (Claude, offline).
+
+| # | Module | Note |
+|---|---|---|
+| 1 | `f_weave` | Matt: a great case for icons near the dials |
+| 2 | `f_wave_field` | Matt: really needs a visual. Glyphs were animated in the mockup; `f_dial_glyphs.js` does not animate yet, and the cost is not measured |
+| 3 | `f_nematic` | What Active and Friction mean as you sweep; hover tips |
+| 4 | `f_cgl` | Relabel `c1` to Swirl and `eps` to Calm, plus tooltips; no glyphs |
+| 5 | `f_vf_erode` | |
+| 6 | `f_vf_ch` | |
+| 7 | `f_masonry` | Its patcher does not reproduce from `definition.py` (listed in `tests/build/drift_baseline.json`), so reconcile that first, or a rebuild loses the hand work. Has a second panel page: strips must hide with their page (not tried) |
+| 8 | `f_particles` | |
+| 9 | `f_tf_hatch` | |
+| 10 | `f_vf_lk` | Mask Lo and Mask Hi need glyphs that differ |
+| 11 | `f_vf_fluid`, `f_vf_advect` | Some advect controls have no hover text; check meanings |
+| 12 | `f_lens` | Second panel page, as `f_masonry` |
+| 13 | `f_quasi`, `f_pendulum_field`, `f_wc` | |
+
+**Later, only a few glyphs each:** `f_halftone`, `f_vf_seeds` (no hover text), `f_vf_vortex`, `f_vf_prism`, `f_vf_repulse`, `f_vf_fieldmap`, `f_vf_glow`, `f_vf_streak`, `f_vf_potential`, `f_vf_vorticity`, `f_tf_tensormap`, `f_tf_smooth`, `f_tf_sharpen`, `f_tf_aniso_blur`, `f_tf_glyph`, `f_caustic`, `f_wavetable`, `f_droste`, `f_mobius`.
+
+**Not doing:** `f_ks`, `f_grain` (labels are enough), `f_singularities`. `f_stipple` first needs a look at whether it has more params than it needs.
+
+**Larger drawings, a separate track** (mockup pages 1 and 2, collapsible): `f_dynamics`, `f_vf_vortex`, `f_stereo`, `f_vf_lbm`, `f_blend`, `f_vf_stamp` and others Matt has not ruled on. Resizing a panel from inside is untested.
+
 ## Constraints any concept has to live inside
 
 - Generated modules lose hand-tweaks on regeneration; hand layout belongs in `overrides` (`build/capture.py` can write
@@ -139,6 +195,10 @@ From the primary / secondary spike (`.specify/ui_primary_params/`, its spec has 
 
 ## Where this is tracked
 
-`G-ui-density` (`.specify/gates.md`), `ideas/mod_depth_ui_density.md`, `ideas/f_util_compound_dial.md`,
+`P-ui-controls` (`.specify/gates.md`), `ideas/mod_depth_ui_density.md`, `ideas/f_util_compound_dial.md`,
 `.specify/f_weave/tasks.md` T064 (the weave panel is the first test case), `skills/vsynth-bpatcher/SKILL.md` "UI
 Styling". The scratch panel is `scratch/experiments/f_weave_character/` (local only).
+
+## Sources
+
+- Polarizer Waveform Generator panel, Shape and Morph dial glyphs (Kevin Kripper, Vsynth), screenshot sent by Matt, seen 2026-12-16. License: not checked. Took: idea.

@@ -72,6 +72,18 @@
   }
  },
  {
+  "module": "f_rulerow",
+  "desc": "One-row automata: a rule number draws a scrolling history, rule changes stay as bands",
+  "patcher": "package/patchers/f_rulerow.maxpat",
+  "reference": "f_rulerow",
+  "menu": {
+   "category": "Patterns",
+   "display": "Rule Row",
+   "kinds": [],
+   "order": 10
+  }
+ },
+ {
   "module": "f_search",
   "desc": "Module search -- type a name, click a match (or press Return) to add it as a bpatcher; not yet seen in Max",
   "patcher": "package/patchers/f_search.maxpat",
@@ -81,6 +93,18 @@
    "display": "search",
    "kinds": [],
    "order": 9999
+  }
+ },
+ {
+  "module": "f_substitution",
+  "desc": "Substitution tiles: one byte is the rule, expanding at every level and drifting",
+  "patcher": "package/patchers/f_substitution.maxpat",
+  "reference": "f_substitution",
+  "menu": {
+   "category": "Patterns",
+   "display": "Substitution",
+   "kinds": [],
+   "order": 9
   }
  },
  {
