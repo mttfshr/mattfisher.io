@@ -24,22 +24,16 @@ const groups = computed(() => {
 
 # f_ notebook
 
-Studio research notes in progress. [`f_`](https://github.com/mttfshr/f_) is a library of [Max](https://cycling74.com/) modules for image and signal processing that's built to accompany the [Vsynth](https://kevinkripper.com/vsynth/) package by Kevin Kripper. The modules in `f_` are meant to work in Vsynth-flavored signal chains.
+[`f_`](https://github.com/mttfshr/f_) is a library of [Max](https://cycling74.com/) modules for image and signal processing that's built to accompany the [Vsynth](https://kevinkripper.com/vsynth/) package by Kevin Kripper. The modules in `f_` are meant to work in Vsynth-flavored signal chains.
 
-The demos and notes below are all derived directly from the [code repo's](https://github.com/mttfshr/f_) working files.
+Here are my studio research notes in progress. There are in-browser demos of the modules under [Mirrors](#mirrors), and the idea map, project status and writeups under [Status and notes](#status-and-notes). All of it is derived directly from the [code repo's](https://github.com/mttfshr/f_) working files.
+
+
+## Mirrors
 
 These are the same NumPy mirrors I use to build out GenExpr inside the modules, and they are shown here so you can get a sense of what the modules do. I've included links to the NumPy files in case you want to fool around with those or use them for your own purposes.
 
 Also I've included links to the bpatchers. Installation instructions are in the repo. Generally if you have Max 9+ with Vsynth installed you should be able to drop them in to existing patchers and off you go, but there are some ins and outs with how they work. I've introduced a couple concepts into the signal chain -- eg float32 vecfields and tensor fields -- so you might want to explore [the repo's docs](https://github.com/mttfshr/f_/tree/main/docs) before you dive in.
-
-Notes are written using LLMs, mostly Claude and GLM. I don't expect any human to have the patience to read everything here, but I think they might be interesting to search through if you're interested in where the project is heading or want to know about the derivation of the code. There are also reference writeups that might help your LLM understand Max and Vsynth concepts better.
-
-I've also tried to do a decent job citing my research sources and not violate any licenses. Especially since I'm using LLMs here I have tried say where I asked the LLM to derive something outright vs use an existing known technique.
-
-Please dig around the repo if you are interested in the development workflow I'm using. APM users can grab the agent skills I wrote for this and instructions for that are in the [repo README](https://github.com/mttfshr/f_#skills).
-
-
-## Mirrors
 
 Each with a picture opens the module's NumPy mirror; the ones marked "no demo" run only in Max. They are running at much lower resolution here in the browser. Groupings below reflect the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
 
@@ -71,6 +65,12 @@ Each with a picture opens the module's NumPy mirror; the ones marked "no demo" r
 </div>
 
 ## Status and notes
+
+Notes are written using LLMs, mostly Claude and GLM. I don't expect any human to have the patience to read everything here, but I think they might be interesting to search through if you're interested in where the project is heading or want to know about the derivation of the code. There are also reference writeups that might help your LLM understand Max and Vsynth concepts better.
+
+I've also tried to do a decent job citing my research sources and not violate any licenses. Especially since I'm using LLMs here I have tried to say where I asked the LLM to derive something outright vs use an existing known technique.
+
+Please dig around the repo if you are interested in the development workflow I'm using. APM users can grab the agent skills I wrote for this and instructions for that are in the [repo README](https://github.com/mttfshr/f_#skills).
 
 <p><a href="/f-notebook/map.html" target="_self">Idea map</a>: every idea note and reference doc as one picture, grouped by theme or by what kind of thing it is.</p>
 
