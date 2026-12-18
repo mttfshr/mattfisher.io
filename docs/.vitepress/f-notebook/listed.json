@@ -72,6 +72,18 @@
   }
  },
  {
+  "module": "f_rivalry",
+  "desc": "Two pictures compete per point, flipping in patches and waves; regime dial from blend to stuck",
+  "patcher": "package/patchers/f_rivalry.maxpat",
+  "reference": "f_rivalry",
+  "menu": {
+   "category": "Patterns",
+   "display": "Rivalry",
+   "kinds": [],
+   "order": 11
+  }
+ },
+ {
   "module": "f_search",
   "desc": "Module search -- type a name, click a match (or press Return) to add it as a bpatcher; not yet seen in Max",
   "patcher": "package/patchers/f_search.maxpat",

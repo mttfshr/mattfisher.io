@@ -184,7 +184,7 @@ there, then the chapter-specific files for depth.
 - **[visualpde_survey.md](visualpde_survey.md)** 🔵 — Read of the VisualPDE repo: overlap with f_, the PDE menu section (since added) and candidate reaction-diffusion modules.
 - **[f_gs.md](f_gs.md)** 🟢 — Gray-Scott generator with a regime menu and texture-driven feed and kill map. Built as f_gs, benched and seen live by Matt (2026-12-14); record `.specify/f_gs/tasks.md`.
 - **[f_swift.md](f_swift.md)** ⚪ — Swift-Hohenberg generator for stripes, hexagons and localized patches, maybe a mode of f_ks. Not built.
-- **[f_excitable.md](f_excitable.md)** ⚪ — Excitable-media generator (FitzHugh-Nagumo, Barkley) with a stimulus inlet; overlaps f_cgl and f_wc. Not built.
+- **[f_excitable.md](f_excitable.md)** 🔵 — Excitable-media generator (FitzHugh-Nagumo, Barkley) with a stimulus inlet. NumPy spike done 2026-12-17 (f_excitable_spike): build only as the stimulus-driven module. Not built.
 - **[f_turing.md](f_turing.md)** ⚪ — Turing kinetics menu (Brusselator, Gierer-Meinhardt, Schnakenberg), probably on the f_gs stepper. Not built.
 - **[f_rd_stepper_spike.md](f_rd_stepper_spike.md)** 🔵 — Spike: a real-space explicit PDE stepper in a pix chain at 256 squared. NumPy and Max cost tiers passed for Gray-Scott; no live look yet.
 - **[field_object_bridge.md](field_object_bridge.md)** ⚪ — Field view versus object view, organized by the bridge between them. Reading emergent objects is now f_singularities; objects-to-field and later sections are stubs.
@@ -215,7 +215,7 @@ Many of these came from michaelerule/webgpgpu. Eight themes mined from michaeler
 - **[propagate.md](propagate.md)** ⚪ — Treat the image as an aperture and propagate it by an angular-spectrum phase: Talbot self-images near, diffraction spikes far. Includes a speckle mode. Concept, from memory.
 - **[rain_on_glass.md](rain_on_glass.md)** ⚪ — Drops nucleate, grow, coalesce and run down a pane, each refracting the scene as a small lens. Needs object state with merging, which no module has. Concept.
 - **[relight.md](relight.md)** ⚪ — Treat luma as a height map and add a movable authored light. A gradient plus a shading blend does most of it; the risk is that it reads as an emboss filter unless the light motion carries it.
-- **[rivalry.md](rivalry.md)** ⚪ — A mixer of two textures with per-pixel adaptation and mutual inhibition: dominance flips in patches and waves of dominance travel. A noise versus adaptation dial runs from blend through alternation to stuck. Concept.
+- **[rivalry.md](rivalry.md)** 🟢 — Two pictures compete per point with mutual inhibition and slow adaptation: flipping patches and dominance waves, a regime dial from blend to stuck. Built as f_rivalry.
 - **[sandpile.md](sandpile.md)** 🟢 — Abelian sandpile with rain, lump, mask and wind inputs, built as f_sandpile and tuned live with Matt.
 - **[sensor_blooming.md](sensor_blooming.md)** ⚪ — A stateful camera stage: full-well capacity with overflow bleed along the sensor (blooming) and lag. A chain approximates persistence and bloom; the conserved overflow is missing.
 - **[spectral_freeze.md](spectral_freeze.md)** ⚪ — Hold a moment's magnitude spectrum while the phase advances or smears, so the image freezes into its own texture and drifts. State in the DFT domain, which no module has.
@@ -249,6 +249,7 @@ Many of these came from michaelerule/webgpgpu. Eight themes mined from michaeler
 - **[recapture_moire.md](recapture_moire.md)** ⚪ — Apply a display stage and then a capture stage so two grids interfere: moiré between pixel grid and sensor, found-footage look. Shared with optics_map's moire row. Priority 4 of the media map.
 - **[sync_loss_state.md](sync_loss_state.md)** ⚪ — Vertical roll and horizontal tearing driven by a lock that is lost and regained, with state, not a fixed overlay. Needs a frame clock. Concept from the media map.
 - **[bismuth.md](bismuth.md)** ⚪ — Bismuth hopper-crystal generator: square stepped terraces from seeds, with a height outlet colored like oxide film. Concept only; nothing built.
+- **[f_excitable_spike.md](f_excitable_spike.md)** 🔵 — Spike: excitable media (FitzHugh-Nagumo, Barkley) in the f_gs explicit stepper. NumPy tier done; build only as a stimulus-driven module, not as another spiral generator.
 
 ## Build process, architecture & conventions
 

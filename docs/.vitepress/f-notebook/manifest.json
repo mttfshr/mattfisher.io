@@ -469,12 +469,21 @@
  },
  {
   "title": "f_excitable — excitable-media generator (working name)",
-  "summary": "Excitable-media generator (FitzHugh-Nagumo, Barkley) with a stimulus inlet; overlaps f_cgl and f_wc. Not built.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Excitable-media generator (FitzHugh-Nagumo, Barkley) with a stimulus inlet. NumPy spike done 2026-12-17 (f_excitable_spike): build only as the stimulus-driven module. Not built.",
+  "status_emoji": "🔵",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "f_excitable",
   "path": "ideas/f_excitable.md"
+ },
+ {
+  "title": "f_excitable_spike — kinetics, keep-alive, motion driver, distinctness and cost for f_excitable",
+  "summary": "Spike: excitable media (FitzHugh-Nagumo, Barkley) in the f_gs explicit stepper. NumPy tier done; build only as a stimulus-driven module, not as another spiral generator.",
+  "status_emoji": "🔵",
+  "status_text": "research",
+  "kind": "ideas",
+  "slug": "f_excitable_spike",
+  "path": "ideas/f_excitable_spike.md"
  },
  {
   "title": "f_gabor — oriented band-pass and quadrature energy (working name)",
@@ -1459,9 +1468,9 @@
  },
  {
   "title": "Rivalry",
-  "summary": "A mixer of two textures with per-pixel adaptation and mutual inhibition: dominance flips in patches and waves of dominance travel. A noise versus adaptation dial runs from blend through alternation to stuck. Concept.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Two pictures compete per point with mutual inhibition and slow adaptation: flipping patches and dominance waves, a regime dial from blend to stuck. Built as f_rivalry.",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "rivalry",
   "path": "ideas/rivalry.md"
@@ -1935,6 +1944,15 @@
   "path": "docs/f-reference/f_engrave.md"
  },
  {
+  "title": "f_fn",
+  "summary": "A medium that rests until it is kicked. A kick above a threshold launches a wave that travels outward, leaves a refractory tail behind it (the medium cannot fire again there for a while), meets other waves and annihilates with them. Patch a picture on inlet 1 and its change from frame to frame...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-17 to 2026-12-18. NumPy mirror and tests 14/14 (tests/logs/20261218--offline.log, last full run before this doc), codebox bench 7/7 (tests/logs/20261218-090550-bench.log), module contract bench 2/2 (same day, git 0337d70e). Lo",
+  "kind": "reference",
+  "slug": "f_fn",
+  "path": "docs/f-reference/f_fn.md"
+ },
+ {
   "title": "f_grain — Bpatcher Spec",
   "summary": "Stochastic grain field with per-grain displacement and luma gating. Generates a field of randomized grains whose position, size, and shape are driven by a voronoi hash field; the input texture's luminance (via luma_gate) only modulates the grains' intensity, and their color is randomized per...",
   "status_emoji": "",
@@ -2104,6 +2122,15 @@
   "kind": "reference",
   "slug": "f_quasi",
   "path": "docs/f-reference/f_quasi.md"
+ },
+ {
+  "title": "f_rivalry",
+  "summary": "Two pictures compete for every point of the frame. Where one wins it shows and the other is hidden. The winner tires (adapts), so after a while it loses to the other, which is now rested. The result is a frame of patches that flip between the two pictures, with waves of dominance that spread...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-17. NumPy mirror 12/12 and codebox bench 10/10 (tests/logs/20261217-222854-bench.log): at most 1.6 ms at 1080p with 256 cells at one step per frame, 2.3 ms at four (sums of stages each measured as an upper bound, tests/logs/20",
+  "kind": "reference",
+  "slug": "f_rivalry",
+  "path": "docs/f-reference/f_rivalry.md"
  },
  {
   "title": "f_rulerow",
