@@ -1476,6 +1476,15 @@
   "path": "ideas/rivalry.md"
  },
  {
+  "title": "Rivalry beyond the mask",
+  "summary": "What f_rivalry could do beyond a self-switching mask. 2a is f_blend's Color mode. Non-mask options run in NumPy: gradient-domain looks best, per-frequency tamed to a workable recipe, bistable palette needs retuning. Nothing built or seen in Max.",
+  "status_emoji": "🔵",
+  "status_text": "research",
+  "kind": "ideas",
+  "slug": "rivalry_beyond_the_mask",
+  "path": "ideas/rivalry_beyond_the_mask.md"
+ },
+ {
   "title": "Sandpile",
   "summary": "Abelian sandpile with rain, lump, mask and wind inputs, built as f_sandpile and tuned live with Matt.",
   "status_emoji": "🟢",

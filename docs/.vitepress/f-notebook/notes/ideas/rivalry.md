@@ -5,7 +5,7 @@
 
 _History: 2026-12-15, Claude with Matt in chat. Split out of `gap_area_module_ideas.md` the same day so each idea shows on the idea map (Matt). Written offline from model memory; nothing was built, run or seen in Max. The grade below is inferred from module descriptions, not tried._
 
-_Addendum 2026-12-17: built as `f_rivalry` (`docs/f-reference/f_rivalry.md`, `.specify/f_rivalry/`)._
+_Addendum 2026-12-17: built as `f_rivalry` (`docs/f-reference/f_rivalry.md`, `.specify/stable/f_rivalry/`)._
 
 ## Gist
 
@@ -32,3 +32,5 @@ None directly. `G-menu` applies to any built module (it needs a family).
 
 - Matt, chat 2026-12-15: the spitball rounds and the chain-test bias. Origin of the idea list: `gap_area_module_ideas.md`.
 - Model memory, not checked: the physical or mathematical mechanism named above, described in this note's own words from recollection.
+
+_2026-12-18: a follow-up on what it could do beyond a mask, hybrid percepts and a wave vecfield, is in `rivalry_beyond_the_mask.md`._
