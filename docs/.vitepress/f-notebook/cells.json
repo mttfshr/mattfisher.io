@@ -620,7 +620,7 @@
    "category": "Color / Tone",
    "display": "Channel Grader",
    "kinds": [],
-   "order": 601
+   "order": 602
   }
  },
  "chladni": {
@@ -1157,7 +1157,7 @@
    "category": "Color / Tone",
    "display": "Crossover",
    "kinds": [],
-   "order": 602
+   "order": 603
   }
  },
  "droste": {
@@ -1372,7 +1372,7 @@
    "category": "Color / Tone",
    "display": "Dynamics",
    "kinds": [],
-   "order": 603
+   "order": 604
   }
  },
  "engrave": {
@@ -2168,7 +2168,7 @@
    "category": "Color / Tone",
    "display": "Hue Processor",
    "kinds": [],
-   "order": 604
+   "order": 605
   }
  },
  "ks": {
@@ -2436,7 +2436,7 @@
    "category": "Color / Tone",
    "display": "Luma Processor",
    "kinds": [],
-   "order": 605
+   "order": 606
   }
  },
  "masonry": {
@@ -5026,7 +5026,7 @@
    "category": "Color / Tone",
    "display": "Tone Curve",
    "kinds": [],
-   "order": 606
+   "order": 607
   }
  },
  "vf_advect": {
