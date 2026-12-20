@@ -2650,7 +2650,7 @@
  },
  {
   "title": "Where to find a module's documentation",
-  "summary": "Where to look for a module's documentation, from idea note to help patch.",
+  "summary": "From idea note to help patch.",
   "status_emoji": "",
   "status_text": "",
   "kind": "guides",
@@ -2660,7 +2660,7 @@
  },
  {
   "title": "Install Vsynth and f_ in Max",
-  "summary": "Install Vsynth and f_ inside Max.",
+  "summary": "Vsynth first, then f_ from GitHub.",
   "status_emoji": "",
   "status_text": "",
   "kind": "guides",
@@ -2670,7 +2670,7 @@
  },
  {
   "title": "Start here if you don't write code",
-  "summary": "Start here if you don't write code: a tour of the repository and how modules get made.",
+  "summary": "A tour of the repository and how modules get made.",
   "status_emoji": "",
   "status_text": "",
   "kind": "guides",
