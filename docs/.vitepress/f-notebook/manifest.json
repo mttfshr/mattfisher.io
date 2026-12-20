@@ -280,7 +280,7 @@
  },
  {
   "title": "Entrainment — Research Territory & Design Brief",
-  "summary": "Mapping the space of light/frequency-based altered state induction: historical lineages, mechanisms, measured neural correlates, and design implications for f patchers and presentation contexts.",
+  "summary": "Mapping the space of light/frequency-based altered state induction: historical lineages, mechanisms, measured neural correlates, and design implications for f_ patchers and presentation contexts.",
   "status_emoji": "",
   "status_text": "",
   "kind": "ideas",
@@ -513,7 +513,7 @@
   "path": "ideas/f_gs.md"
  },
  {
-  "title": "f Helpfile Content Audit — 2026-10-13",
+  "title": "f_ Helpfile Content Audit — 2026-10-13",
   "summary": "The 2026-10-13 sizing fix repaired 17 .maxhelp files whose preview bpatcher box was hardcoded to f_vf_vortex's footprint (154x91), cropping their UI. That fix is layout-only. This is a separate pass applying skills/module-preflight/SKILL.md's Part 2 judgment gate — digest framing,...",
   "status_emoji": "",
   "status_text": "",
@@ -648,7 +648,7 @@
   "path": "ideas/f_poincare_lessons.md"
  },
  {
-  "title": "Print styles: a vocabulary of print behaviours as composable f modules",
+  "title": "Print styles: a vocabulary of print behaviours as composable f_ modules",
   "summary": "Print looks as composable stage modules. Separate, halftone, erode and engrave are built; misregister is a randomizer preset; paper is not built.",
   "status_emoji": "🟡",
   "status_text": "building",
@@ -739,7 +739,7 @@
  },
  {
   "title": "Texture sampler (working name) — an MPC-style sampler for video, textures and fields",
-  "summary": "Max has no single \"video sampler\" object, but the pieces exist: something to capture and hold frames, something to trigger playback at a chosen position, rate and direction, and a control layer (pads, choke groups, envelopes) on top. This note asks what that looks like as f modules, and, the...",
+  "summary": "Max has no single \"video sampler\" object, but the pieces exist: something to capture and hold frames, something to trigger playback at a chosen position, rate and direction, and a control layer (pads, choke groups, envelopes) on top. This note asks what that looks like as f_ modules, and, the...",
   "status_emoji": "",
   "status_text": "idea only, not specced, not scheduled. Captured 2026-10-18 from a chat question (\"does Max have the video equivalent of an audio sampler, like a software MPC?\"). The mechanisms below come from general Max/Jitter knowledge plus the repo's ow",
   "kind": "ideas",
@@ -1063,7 +1063,7 @@
  },
  {
   "title": "Gallery playback without the personal laptop",
-  "summary": "Not on an Arduino. An Arduino is a microcontroller (no OS, kilobytes of RAM, no GPU), and Max itself runs only on macOS and Windows. The f library is also the hardest kind of Max to move: it is Jitter on the GPU (jit.gl.pix codeboxes, jit.world, GL3), so even Max's own export routes, which are...",
+  "summary": "Not on an Arduino. An Arduino is a microcontroller (no OS, kilobytes of RAM, no GPU), and Max itself runs only on macOS and Windows. The f_ library is also the hardest kind of Max to move: it is Jitter on the GPU (jit.gl.pix codeboxes, jit.world, GL3), so even Max's own export routes, which are...",
   "status_emoji": "🔵",
   "status_text": "🔵 research note, not a module proposal. Not a gate.",
   "kind": "ideas",
@@ -1099,7 +1099,7 @@
  },
  {
   "title": "genjit abstraction library",
-  "summary": "GenExpr supports calling .genjit abstraction files as functions from within a codebox — the file just needs to be on the Max search path. This opens the door to a shared library of reusable Gen functions across f modules.",
+  "summary": "GenExpr supports calling .genjit abstraction files as functions from within a codebox — the file just needs to be on the Max search path. This opens the door to a shared library of reusable Gen functions across f_ modules.",
   "status_emoji": "",
   "status_text": "",
   "kind": "ideas",
@@ -1197,8 +1197,8 @@
   "path": "ideas/jacobian_adaptive_aa.md"
  },
  {
-  "title": "jit_vision: what could the Vision package (jit.vis.) do for f, and which spikes would find out?",
-  "summary": "Vision turns a camera or movie frame into semantic data on the CPU: hand and body landmarks, face meshes and blendshapes, a person mask, a depth map, labeled regions, boxes, text. f is a GPU texture chain with no semantic input at all. Where does one meet the other, and is the meeting a module,...",
+  "title": "jit_vision: what could the Vision package (jit.vis.) do for f_, and which spikes would find out?",
+  "summary": "Vision turns a camera or movie frame into semantic data on the CPU: hand and body landmarks, face meshes and blendshapes, a person mask, a depth map, labeled regions, boxes, text. f_ is a GPU texture chain with no semantic input at all. Where does one meet the other, and is the meeting a module,...",
   "status_emoji": "🔵",
   "status_text": "🔵 research and spike plan, nothing decided, nothing built, nothing run in Max. Facts about the objects are in docs/max-reference/jit_vision.md (read that first; items there marked inferred stay inferred here). Every decision below is Matt's",
   "kind": "ideas",
@@ -1225,7 +1225,7 @@
  },
  {
   "title": "Line/edge antialiasing — from GPU Gems 2 Ch. 22 (Fast Prefiltered Lines)",
-  "summary": "CPU edge-function rasterizer setup, conservative line rasterization, and a 1D LUT texture for prefiltered line coverage. This is rasterizer- pipeline machinery with no landing spot in f — f_weave has no line primitives to rasterize, just an analytic per-pixel distance to a periodic pattern...",
+  "summary": "CPU edge-function rasterizer setup, conservative line rasterization, and a 1D LUT texture for prefiltered line coverage. This is rasterizer- pipeline machinery with no landing spot in f_ — f_weave has no line primitives to rasterize, just an analytic per-pixel distance to a periodic pattern...",
   "status_emoji": "",
   "status_text": "",
   "kind": "ideas",
@@ -1323,7 +1323,7 @@
   "path": "ideas/notebook_chains.md"
  },
  {
-  "title": "Optics map — the light-transport group of f modules",
+  "title": "Optics map — the light-transport group of f_ modules",
   "summary": "Light-transport map across modules, with caustic and scatter findings. Its account of f_caustic predates the scatter rewrite.",
   "status_emoji": "🔵",
   "status_text": "research",
@@ -1350,7 +1350,7 @@
   "path": "ideas/pendulum_lfo.md"
  },
  {
-  "title": "Phenomena survey: what else could f emulate or model?",
+  "title": "Phenomena survey: what else could f_ emulate or model?",
   "summary": "Survey from memory of phenomena f_ could emulate beyond f_ks: waves, fluids, growth, defects, criticality, morphogenesis, chaotic circuits. Nothing looked up.",
   "status_emoji": "🔵",
   "status_text": "research",
@@ -1494,7 +1494,7 @@
   "path": "ideas/sandpile.md"
  },
  {
-  "title": "f — Scratchpad",
+  "title": "f_ — Scratchpad",
   "summary": "Active loose threads, open questions, and half-formed notes. When an idea has enough shape to stand alone, graduate it to a dedicated ideas/ file.",
   "status_emoji": "",
   "status_text": "",
@@ -1612,7 +1612,7 @@
  },
  {
   "title": "Territory map (rewritten 2026-12-15)",
-  "summary": "A chart of what f covers and what is nearby, to help Matt plan library development and coverage (Matt, 2026-12-15). It is not a statement of intent, a charter, or a set of rules: f is open-ended exploration of video synthesis and image generation (Matt, 2026-12-11), so the map shows what has...",
+  "summary": "A chart of what f_ covers and what is nearby, to help Matt plan library development and coverage (Matt, 2026-12-15). It is not a statement of intent, a charter, or a set of rules: f_ is open-ended exploration of video synthesis and image generation (Matt, 2026-12-11), so the map shows what has...",
   "status_emoji": "🔵",
   "status_text": "🔵 framing note. Every figure and placement below is offline (Claude, 2026-12-15); nothing was seen in Max. Anything marked (inferred) is Claude's own synthesis.",
   "kind": "ideas",
@@ -1638,7 +1638,7 @@
   "path": "ideas/tissot_indicatrix_diagnostic.md"
  },
  {
-  "title": "TouchDesigner operator survey: what it suggests f is missing",
+  "title": "TouchDesigner operator survey: what it suggests f_ is missing",
   "summary": "Seven families that only connect within themselves, with converters between them: TOP (2D images), CHOP (numeric channels: motion, audio, control), SOP (3D geometry), POP (point data with attributes, the newest family), DAT (text and tables), MAT (materials), COMP (containers, 3D objects, UI...",
   "status_emoji": "🔵",
   "status_text": "🔵 survey, no decisions beyond the two Matt made on 2026-12-06 (below).",
@@ -1656,7 +1656,7 @@
   "path": "ideas/twin_run.md"
  },
  {
-  "title": "UI and design concepts for f panels (toward a design skill)",
+  "title": "UI and design concepts for f_ panels (toward a design skill)",
   "summary": "Gate G-ui-density closed 2026-12-16 (Matt): the direction is \"Rules Matt has confirmed\" and \"Panel visuals\" below. What it left open is .specify/gates.md row P-ui-controls.",
   "status_emoji": "",
   "status_text": "OPEN for discussion, started 2026-11-01. Nothing here is decided, except the widget-role rules in \"Rules Matt has confirmed\" (2026-11-22) and the points marked agreed under \"Panel visuals\" (2026-12-16).",
@@ -1692,7 +1692,7 @@
   "path": "ideas/vector_field_math_concepts.md"
  },
  {
-  "title": "VisualPDE survey: what it holds, what overlaps f, and a PDE menu section",
+  "title": "VisualPDE survey: what it holds, what overlaps f_, and a PDE menu section",
   "summary": "Read of the VisualPDE repo: overlap with f_, the PDE menu section (since added) and candidate reaction-diffusion modules.",
   "status_emoji": "🔵",
   "status_text": "research",
@@ -1720,7 +1720,7 @@
  },
  {
   "title": "Vsynth as Max for Live devices: scope and LOE (first pass)",
-  "summary": "What would it take to refactor Vsynth (Kevin Kripper's package; f is the extension layer on top) as a set of Max for Live devices, and how big is it?",
+  "summary": "What would it take to refactor Vsynth (Kevin Kripper's package; f_ is the extension layer on top) as a set of Max for Live devices, and how big is it?",
   "status_emoji": "🔵",
   "status_text": "🔵 desk research, first pass; effort figures are inferred, not measured; gate G-m4l (2026-11-28, Claude, offline, from the note's own header and .specify/gates.md).",
   "kind": "ideas",
@@ -1756,7 +1756,7 @@
  },
  {
   "title": "Web Shim Candidates",
-  "summary": "Running list of existing projects that could serve as a bridge — full framework or just reference architecture — for getting f/Vsynth-style GPU visual synthesis running in a browser. Started 2026-08-04, prompted by wanting to show demo patches on mattfisher.io. Not evaluated or scored yet — just...",
+  "summary": "Running list of existing projects that could serve as a bridge — full framework or just reference architecture — for getting f_/Vsynth-style GPU visual synthesis running in a browser. Started 2026-08-04, prompted by wanting to show demo patches on mattfisher.io. Not evaluated or scored yet —...",
   "status_emoji": "",
   "status_text": "",
   "kind": "ideas",
@@ -1782,7 +1782,7 @@
   "path": "ideas/wind_as_interface.md"
  },
  {
-  "title": "XRAY package: which objects bear on the current f work?",
+  "title": "XRAY package: which objects bear on the current f_ work?",
   "summary": "Yes, but few, and mostly as scratch-patch and precompute tools rather than as parts of shipped modules. Three tie directly to questions already written down in the repo:",
   "status_emoji": "",
   "status_text": "PARKED (Matt, 2026-10-18 14:33): he has tried water before and found it underwhelming, so the whole note is shelved. Not scheduled; nothing waits on it. Analysis only. Nothing built, specced, or run in Max. Read for this note: README, HANDO",
@@ -1809,10 +1809,10 @@
   "path": "docs/f-reference/f_a_decorrelate.md"
  },
  {
-  "title": "f_a_purr — cat purr generator",
-  "summary": "",
+  "title": "f_a_purr — Patch Reference (As-Built DSP)",
+  "summary": "A parametric cat-purr synthesizer: no samples and no loops. A train of short noise clicks, about 25 per second, rings a resonator, and a slow breath cycle modulates level, click rate and a layer of breath noise. Per-click jitter is what keeps it from sounding like a motor. It puts out the audio...",
   "status_emoji": "",
-  "status_text": "",
+  "status_text": "⚠ Built 2026-11-16 by the audio_gen archetype; per the docs, the built module has not been opened or heard in Max (.specify/f_a_purr/tasks.md T047). No helpfile (T030). In the f_modules Audio category.",
   "kind": "reference",
   "slug": "f_a_purr",
   "path": "docs/f-reference/f_a_purr.md"
@@ -2323,7 +2323,7 @@
  },
  {
   "title": "f_util_matrix_2",
-  "summary": "A modulation routing matrix — the f equivalent of a Eurorack CV matrix. Sits between modulation sources (textures) and a consumer f bpatcher: takes N texture inlets, presents a jsui grid of source rows × param columns, and outputs the same N textures pass-through plus scalar modulation messages...",
+  "summary": "A modulation routing matrix — the f_ equivalent of a Eurorack CV matrix. Sits between modulation sources (textures) and a consumer f_ bpatcher: takes N texture inlets, presents a jsui grid of source rows × param columns, and outputs the same N textures pass-through plus scalar modulation...",
   "status_emoji": "",
   "status_text": "Draft per .specify/f_util_matrix/spec.md (\"discovery phase required before Phase 2\") — a .maxpat exists in patchers/, but design-level open questions (D001–D004 below) may not be resolved. Not yet listed in README.md's patch table; found un",
   "kind": "reference",
@@ -2592,8 +2592,8 @@
   "path": "docs/f-reference/f_weave.md"
  },
  {
-  "title": "f Library: Characteristics and Example Data Flow",
-  "summary": "What the f library does, per family, with a pipeline characteristic observed for it (an observation, not a rule; Matt, 2026-12-11) and a data flow that demonstrates the characteristic at its best. Module behavior per docs/f-reference/module-inventory.md; type contracts per f_vecfield_type.md,...",
+  "title": "f_ Library: Characteristics and Example Data Flow",
+  "summary": "What the f_ library does, per family, with a pipeline characteristic observed for it (an observation, not a rule; Matt, 2026-12-11) and a data flow that demonstrates the characteristic at its best. Module behavior per docs/f-reference/module-inventory.md; type contracts per f_vecfield_type.md,...",
   "status_emoji": "",
   "status_text": "",
   "kind": "reference",
@@ -2601,7 +2601,7 @@
   "path": "docs/f-reference/library-characteristics.md"
  },
  {
-  "title": "f Module Inventory",
+  "title": "f_ Module Inventory",
   "summary": "Stateless, texture→texture, no geometric displacement. Reach for these when the effect is about what color a pixel is, not where it samples from.",
   "status_emoji": "",
   "status_text": "Drafted 2026-09-20 from docs/f-reference/.md. Checked 2026-11-25 against package/patchers/ (module names, and inlet/outlet counts in the I/O table); fixes from that check are listed in docs/INDEX.md. Not checked: descriptions, temporal flag",
@@ -2610,12 +2610,72 @@
   "path": "docs/f-reference/module-inventory.md"
  },
  {
-  "title": "Pattern formation and spatiotemporal chaos: orientation for f generators",
+  "title": "Pattern formation and spatiotemporal chaos: orientation for f_ generators",
   "summary": "(Equations per docs/f-reference/module-inventory.md, not rechecked against the code.)",
   "status_emoji": "",
   "status_text": "Written 2026-11-27 (Claude offline, from general knowledge, for Matt). Not verified. The only claims checked against a source are tagged [page]: the Wikipedia article \"Ginzburg–Landau equation\", fetched 2026-11-27, which covers the GL equat",
   "kind": "reference",
   "slug": "pattern_formation_orientation",
   "path": "docs/f-reference/pattern_formation_orientation.md"
+ },
+ {
+  "title": "How f_ modules are developed: the concepts",
+  "summary": "Definitions, mirrors and the bench, for people who already patch in Max.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "guides",
+  "slug": "concepts",
+  "path": "docs/guides/concepts.md",
+  "order": 2
+ },
+ {
+  "title": "Set up a development environment for f_ style modules",
+  "summary": "Set up to work on f_, or to start your own library.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "guides",
+  "slug": "dev-environment",
+  "path": "docs/guides/dev-environment.md",
+  "order": 3
+ },
+ {
+  "title": "Tutorial: build a module, from idea to finished",
+  "summary": "Build a module by hand, then see the same steps with an agent and its skills.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "guides",
+  "slug": "development-flow",
+  "path": "docs/guides/development-flow.md",
+  "order": 4
+ },
+ {
+  "title": "Where to find a module's documentation",
+  "summary": "Where to look for a module's documentation, from idea note to help patch.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "guides",
+  "slug": "documentation-trail",
+  "path": "docs/guides/documentation-trail.md",
+  "order": 5
+ },
+ {
+  "title": "Install Vsynth and f_ in Max",
+  "summary": "Install Vsynth and f_ inside Max.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "guides",
+  "slug": "install",
+  "path": "docs/guides/install.md",
+  "order": 1
+ },
+ {
+  "title": "Start here if you don't write code",
+  "summary": "Start here if you don't write code: a tour of the repository and how modules get made.",
+  "status_emoji": "",
+  "status_text": "",
+  "kind": "guides",
+  "slug": "newcomers",
+  "path": "docs/guides/newcomers.md",
+  "order": 0
  }
 ]

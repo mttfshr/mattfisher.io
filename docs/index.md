@@ -6,7 +6,10 @@ title: Matt Fisher
 import { ref, computed } from 'vue'
 import { data as status } from './.vitepress/loaders/f-status.data.js'
 import { data as cells } from './.vitepress/loaders/f-cells.data.js'
+import { data as notes } from './.vitepress/loaders/f-notebook.data.js'
 import FStatus from './.vitepress/components/f/FStatus.vue'
+
+const guides = notes.filter(n => n.kind === 'guides').sort((a, b) => a.order - b.order)
 
 const marks = { vec: ' \u2207', tensor: ' \u24C9' }
 const groups = computed(() => {
@@ -26,8 +29,13 @@ const groups = computed(() => {
 
 [`f_`](https://github.com/mttfshr/f_) is a library of [Max](https://cycling74.com/) modules for image and signal processing that's built to accompany the [Vsynth](https://kevinkripper.com/vsynth/) package by Kevin Kripper. The modules in `f_` are meant to work in Vsynth-flavored signal chains.
 
-Here are my studio research notes in progress. There are in-browser demos of the modules under [Mirrors](#mirrors), and the idea map, project status and writeups under [Status and notes](#status-and-notes). All of it is derived directly from the [code repo's](https://github.com/mttfshr/f_) working files.
+Here are my studio research notes in progress. There are in-browser demos of the modules under [Mirrors](#mirrors), and the idea map, project status and writeups under [Status and notes](#status-and-notes), and [Guides](#guides) if you want to install the modules or build your own. All of it is derived directly from the [code repo's](https://github.com/mttfshr/f_) working files.
 
+## Guides
+
+<ul>
+  <li v-for="g in guides" :key="g.slug"><a :href="`/f/guides/${g.slug}.html`">{{ g.title }}</a>: {{ g.summary }}</li>
+</ul>
 
 ## Mirrors
 
