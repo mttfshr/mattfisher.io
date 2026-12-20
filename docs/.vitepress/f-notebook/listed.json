@@ -84,18 +84,6 @@
   }
  },
  {
-  "module": "f_splitscreen",
-  "desc": "Splits the frame into up to four regions, one texture each; rect, angled or ring; mask outlet",
-  "patcher": "package/patchers/f_splitscreen.maxpat",
-  "reference": "f_splitscreen",
-  "menu": {
-   "category": "Color / Tone",
-   "display": "Splitscreen",
-   "kinds": [],
-   "order": 601
-  }
- },
- {
   "module": "f_texrouter",
   "desc": "4x4 texture routing matrix with preset system",
   "patcher": "package/patchers/f_texrouter.maxpat",
