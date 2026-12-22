@@ -48,6 +48,20 @@
   }
  },
  {
+  "module": "f_jam",
+  "desc": "Discs that collide, jam and slip, pushed by a vecfield; outputs their centers for other modules",
+  "patcher": "package/patchers/f_jam.maxpat",
+  "reference": "f_jam",
+  "menu": {
+   "category": "Patterns",
+   "display": "Jam",
+   "kinds": [
+    "vec"
+   ],
+   "order": 6
+  }
+ },
+ {
   "module": "f_lfo",
   "desc": "CPU LFO: a float and a 1x1 texture out; 5 shapes, skew, steps, window, curve, Hz rate; display",
   "patcher": "package/patchers/f_lfo.maxpat",
@@ -82,7 +96,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 11
+   "order": 12
   }
  },
  {

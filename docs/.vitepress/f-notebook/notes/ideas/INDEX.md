@@ -33,6 +33,7 @@ substantially move a file.
 - **[f_a_breath_phase.md](f_a_breath_phase.md)** ⚪ — Read the wearer's breathing from a contact mic or piezo and drive a generator's phase with it.
 - **[f_a_spectral_ripple.md](f_a_spectral_ripple.md)** 🟡 — De-correlating spectral-ripple stimulus for tinnitus work, shipped as f_a_ripple and f_a_decorrelate; unheard since the rebuild.
 - **[f_a_build_process.md](f_a_build_process.md)** ⚫ — Whether build_patcher.py could build audio modules. Answered by building the audio archetypes into it.
+- **[solver_sound.md](solver_sound.md)** ⚪ — Read a moving line of a running solver as an audio waveform, so f_ks, f_cgl or f_wave_field can be heard as well as seen. Concept.
 
 ## Vector field family (`f_vf_*`, `f_vecfield`)
 
@@ -89,6 +90,7 @@ substantially move a file.
 - **[f_grain_size_mod.md](f_grain_size_mod.md)** ⚪ — A mod-texture inlet blending into f_grain cell_size. Designed and small; not built.
 - **[seed_distribution_beyond_grid.md](seed_distribution_beyond_grid.md)** ⚪ — Breaking grid-plus-jitter seed placement: candidate methods, none chosen. One side step, multiple seeds per cell, shipped in f_vf_seeds.
 - **[voronoi_vs_texture_bombing.md](voronoi_vs_texture_bombing.md)** 🔵 — Hard Voronoi clipping versus overlapping marks. Tabled as a design question; f_vf_seeds has since gained two-owner overlap.
+- **[one_line_picture.md](one_line_picture.md)** ⚪ — A picture drawn as one continuous route through its dots, rerouting as the picture changes. Could also feed a plotter. Concept.
 
 ## Optics, lens, color
 
@@ -251,6 +253,10 @@ Many of these came from michaelerule/webgpgpu. Eight themes mined from michaeler
 - **[bismuth.md](bismuth.md)** ⚪ — Bismuth hopper-crystal generator: square stepped terraces from seeds, with a height outlet colored like oxide film. Concept only; nothing built.
 - **[f_excitable_spike.md](f_excitable_spike.md)** 🔵 — Spike: excitable media (FitzHugh-Nagumo, Barkley) in the f_gs explicit stepper. NumPy tier done; build only as a stimulus-driven module, not as another spiral generator.
 - **[rivalry_beyond_the_mask.md](rivalry_beyond_the_mask.md)** 🔵 — What f_rivalry could do beyond a self-switching mask. 2a is f_blend's Color mode. Non-mask options run in NumPy: gradient-domain looks best, per-frequency tamed to a workable recipe, bistable palette needs retuning. Nothing built or seen in Max.
+- **[grammar_growth.md](grammar_growth.md)** ⚪ — Rewrite rules (L-systems) drawn as strokes: branching forms from a short rule string. A line-drawing cousin of f_substitution. Concept.
+- **[growing_line.md](growing_line.md)** ⚪ — One closed curve that keeps lengthening while avoiding itself, so it folds into coral or brain-like shapes. Differential growth; needs a line renderer. Concept.
+- **[jammed_grains.md](jammed_grains.md)** 🟢 — Colliding discs that jam, pile and avalanche in flat 2D, pushed by a vecfield and drawn to a texture. First spike of the non-pix set; about 3,000 discs hold 60 fps under gravity (Matt, live).
+- **[point_morph.md](point_morph.md)** ⚪ — Every dot of picture A is assigned a dot of picture B and travels there, so a transition moves matter instead of fading. Concept.
 
 ## Build process, architecture & conventions
 
@@ -387,6 +393,10 @@ Many of these came from michaelerule/webgpgpu. Eight themes mined from michaeler
   plumbing or duplicates core objects. Lean: scratch and precompute only, no dependency
   for shipped modules (Matt to decide). Nothing run in Max.
 - **[vsynth_lfo_expansion.md](vsynth_lfo_expansion.md)** 🟡 — Ways to grow vs_lfo. f_lfo is built and covers part of the list; the rest has not been checked off.
+- **[firefly_clocks.md](firefly_clocks.md)** ⚪ — A handful of clocks that nudge each other when they fire, drifting in and out of sync. A trigger source with a regime dial. Concept.
+- **[gesture_loops.md](gesture_loops.md)** ⚪ — Record a dial move by hand, then loop, stretch or scatter it across other dials. Time that is performed, not generated. Concept.
+- **[homeostat.md](homeostat.md)** ⚫ — Closed 2026-12-21 (Matt), not built. Steering a solver dial toward a set level of activity, whole frame or per area, showed no look that needs it on f_cgl, f_gs, f_fn or f_wc. Kept: recipes for f_gs and f_wc with modules that exist.
+- **[slow_scan.md](slow_scan.md)** ⚪ — A picture read out as an audio signal, run through a gen~ resonator or filter, and written back, so each pixel depends on the ones before it. Concept.
 
 ## Standalone research
 
@@ -457,15 +467,17 @@ Many of these came from michaelerule/webgpgpu. Eight themes mined from michaeler
   now (Matt).
 - **[bytebeat_video.md](bytebeat_video.md)** 🟢 — Whether bytebeat's counter-formula-truncate idea carries over to video. It does, best as f(x, y, t) per pixel; a scratch patch with adjustable formulas was fun to play (Matt); module f_bitfield built, with typed formulas, examples and a texture inlet (Matt, live). Picture variables proposed 2026-12-16.
 - **[substitution_tiles.md](substitution_tiles.md)** 🟢 — Pattern generator from a tiny substitution table, each symbol expanding into a block at every scale; computable per cell without state. Module f_substitution built 2026-12-16, look passed (Matt, live).
+- **[beyond_pix.md](beyond_pix.md)** 🔵 — Hub for 22 ideas that do not center on jit.gl.pix: what a pix cannot do, which Max objects can, and the drawing part most of them share. Nothing run.
+- **[browser_solver.md](browser_solver.md)** ⚪ — Test whether jit.web can run a WebGPU simulation and hand it to Vsynth as a texture. A route question, not a module proposal yet.
 
 ## Scratchpad & catch-all
 
-- **[f_splitscreen.md](f_splitscreen.md)** ⚪ — Captured 2026-11-27. Split the frame with one
+- **[f_splitscreen.md](f_splitscreen.md)** 🟢 — Built 2026-12-18 to 20 (`docs/f-reference/f_splitscreen.md`). Captured 2026-11-27. Split the frame with one
   or two lines (Rect: X, Y or both; Angle: lines at degrees) and show up to four textures,
   one per region; split positions are live params. Composite plus packed RGBA region mask.
   Nothing overlaps in the inventory; `tr.gridwipe` is the closest jit.fx (two inputs). Decided
   2026-11-27: radial = wedges and ring, Reveal and Fit both, name accepted. Angle is aspect-corrected
-  on screen. Open: Fit for wedge/ring. Not built or specced.
+  on screen. Fit ended up Rect only.
 - **[f_weave_scope_questions.md](f_weave_scope_questions.md)** ⚪ — OPEN (captured 2026-11-01): much of what `f_weave` does could be had from straight marks warped by a vecfield; what should the module be, and what should it be called? Tracked as gate `G-weave-scope`; Matt kept the name for now.
 - **[scratchpad.md](scratchpad.md)** 🔵 — Loose threads not yet graduated to
   their own file: `f_chladni_audio` spectral normalization, `f_mobius`

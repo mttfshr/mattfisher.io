@@ -72,6 +72,15 @@
   "path": "ideas/beat_heterodyne.md"
  },
  {
+  "title": "Beyond pix: ideas built on other Max objects",
+  "summary": "Hub for 22 ideas that do not center on jit.gl.pix: what a pix cannot do, which Max objects can, and the drawing part most of them share. Nothing run.",
+  "status_emoji": "🔵",
+  "status_text": "research",
+  "kind": "ideas",
+  "slug": "beyond_pix",
+  "path": "ideas/beyond_pix.md"
+ },
+ {
   "title": "Bismuth crystals",
   "summary": "Bismuth hopper-crystal generator: square stepped terraces from seeds, with a height outlet colored like oxide film. Concept only; nothing built.",
   "status_emoji": "⚪",
@@ -88,6 +97,15 @@
   "kind": "ideas",
   "slug": "blend_modes",
   "path": "ideas/blend_modes.md"
+ },
+ {
+  "title": "Browser solver",
+  "summary": "Test whether jit.web can run a WebGPU simulation and hand it to Vsynth as a texture. A route question, not a module proposal yet.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "browser_solver",
+  "path": "ideas/browser_solver.md"
  },
  {
   "title": "Idea: build_patcher.py schema gaps — downstream-target params, panel_toggle",
@@ -713,8 +731,8 @@
  {
   "title": "f_splitscreen — split the frame into up to four regions, one texture each",
   "summary": "A compositing module that divides the frame with one or two dividing lines and shows a different texture in each region. The split positions are live params, so a split can be dragged, modulated by an LFO or animated.",
-  "status_emoji": "⚪",
-  "status_text": "⚪ concept only. Nothing built, specced or run.",
+  "status_emoji": "",
+  "status_text": "built 2026-12-18 to 20 as f_splitscreen, with Spiral and Stripes modes added. This note is the original idea; what shipped is in docs/f-reference/f_splitscreen.md.",
   "kind": "ideas",
   "slug": "f_splitscreen",
   "path": "ideas/f_splitscreen.md"
@@ -1044,6 +1062,15 @@
   "path": "ideas/finite_time_blowup.md"
  },
  {
+  "title": "Firefly clocks",
+  "summary": "A handful of clocks that nudge each other when they fire, drifting in and out of sync. A trigger source with a regime dial. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "firefly_clocks",
+  "path": "ideas/firefly_clocks.md"
+ },
+ {
   "title": "Soap-foam and grain-boundary coarsening",
   "summary": "Foam and grain-boundary coarsening (a Potts model) and spinodal decomposition; f_vf_ch covers part of the latter. Concept.",
   "status_emoji": "⚪",
@@ -1107,6 +1134,15 @@
   "path": "ideas/genjit_abstraction_library.md"
  },
  {
+  "title": "Gesture loops",
+  "summary": "Record a dial move by hand, then loop, stretch or scatter it across other dials. Time that is performed, not generated. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "gesture_loops",
+  "path": "ideas/gesture_loops.md"
+ },
+ {
   "title": "Glow profile shaping and temporal afterimage — from GPU Gems Ch. 21 (Real-Time Glow)",
   "summary": "Sparked by reading GPU Gems Ch. 21 (James/O'Rorke) against f_vf_glow. Three independently portable ideas, none requiring the chapter's headline algorithm — richer than a one-liner, so given its own file per the established pattern.",
   "status_emoji": "",
@@ -1134,6 +1170,24 @@
   "path": "ideas/gpu_gems_research.md"
  },
  {
+  "title": "Grammar growth",
+  "summary": "Rewrite rules (L-systems) drawn as strokes: branching forms from a short rule string. A line-drawing cousin of f_substitution. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "grammar_growth",
+  "path": "ideas/grammar_growth.md"
+ },
+ {
+  "title": "Growing line",
+  "summary": "One closed curve that keeps lengthening while avoiding itself, so it folds into coral or brain-like shapes. Differential growth; needs a line renderer. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "growing_line",
+  "path": "ideas/growing_line.md"
+ },
+ {
   "title": "Heightfield view",
   "summary": "Render a solver's scalar field as a lit 3D landscape. Max can do this natively; the f_ value would be a wrapper that follows the texture type. Feasibility in the pix chain is unknown.",
   "status_emoji": "⚪",
@@ -1159,6 +1213,15 @@
   "kind": "ideas",
   "slug": "helmholtz_decomposition",
   "path": "ideas/helmholtz_decomposition.md"
+ },
+ {
+  "title": "Homeostat",
+  "summary": "Closed 2026-12-21 (Matt), not built. Steering a solver dial toward a set level of activity, whole frame or per area, showed no look that needs it on f_cgl, f_gs, f_fn or f_wc. Kept: recipes for f_gs and f_wc with modules that exist.",
+  "status_emoji": "⚫",
+  "status_text": "superseded",
+  "kind": "ideas",
+  "slug": "homeostat",
+  "path": "ideas/homeostat.md"
  },
  {
   "title": "Incremental Gaussian tap computation — from GPU Gems 3 Ch. 40",
@@ -1195,6 +1258,15 @@
   "kind": "ideas",
   "slug": "jacobian_adaptive_aa",
   "path": "ideas/jacobian_adaptive_aa.md"
+ },
+ {
+  "title": "Jammed grains",
+  "summary": "Colliding discs that jam, pile and avalanche in flat 2D, pushed by a vecfield and drawn to a texture. First spike of the non-pix set; about 3,000 discs hold 60 fps under gravity (Matt, live).",
+  "status_emoji": "🟢",
+  "status_text": "built",
+  "kind": "ideas",
+  "slug": "jammed_grains",
+  "path": "ideas/jammed_grains.md"
  },
  {
   "title": "jit_vision: what could the Vision package (jit.vis.) do for f_, and which spikes would find out?",
@@ -1323,6 +1395,15 @@
   "path": "ideas/notebook_chains.md"
  },
  {
+  "title": "One-line picture",
+  "summary": "A picture drawn as one continuous route through its dots, rerouting as the picture changes. Could also feed a plotter. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "one_line_picture",
+  "path": "ideas/one_line_picture.md"
+ },
+ {
   "title": "Optics map — the light-transport group of f_ modules",
   "summary": "Light-transport map across modules, with caustic and scatter findings. Its account of f_caustic predates the scatter rewrite.",
   "status_emoji": "🔵",
@@ -1366,6 +1447,15 @@
   "kind": "ideas",
   "slug": "physarum",
   "path": "ideas/physarum.md"
+ },
+ {
+  "title": "Point morph",
+  "summary": "Every dot of picture A is assigned a dot of picture B and travels there, so a transition moves matter instead of fading. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "point_morph",
+  "path": "ideas/point_morph.md"
  },
  {
   "title": "Point readers and what to do with them downstream (from f_singularities: a general pattern, and cores-to-vortices as the first case)",
@@ -1555,6 +1645,24 @@
   "kind": "ideas",
   "slug": "slab_chain_architecture",
   "path": "ideas/slab_chain_architecture.md"
+ },
+ {
+  "title": "Slow scan",
+  "summary": "A picture read out as an audio signal, run through a gen~ resonator or filter, and written back, so each pixel depends on the ones before it. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "slow_scan",
+  "path": "ideas/slow_scan.md"
+ },
+ {
+  "title": "Solver as sound",
+  "summary": "Read a moving line of a running solver as an audio waveform, so f_ks, f_cgl or f_wave_field can be heard as well as seen. Concept.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "solver_sound",
+  "path": "ideas/solver_sound.md"
  },
  {
   "title": "Spectral freeze",
@@ -1996,6 +2104,15 @@
   "kind": "reference",
   "slug": "f_hue_processor",
   "path": "docs/f-reference/f_hue_processor.md"
+ },
+ {
+  "title": "f_jam",
+  "summary": "Discs collide, wedge, stack and let go. A vecfield pushes them, gravity pulls them, or both. Where the push converges they crowd and jam; when it changes, the jam holds, then slips. With nothing patched they fall into a pile, and gravity turns slowly so the pile keeps sliding.",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-21. Benches pass (.specify/stable/f_jam/tasks.md T009, T012); Matt's live looks passed 2026-12-22 (T013, T014, T017). Panel name: Jam.",
+  "kind": "reference",
+  "slug": "f_jam",
+  "path": "docs/f-reference/f_jam.md"
  },
  {
   "title": "f_ks",
