@@ -163,9 +163,9 @@
  },
  {
   "title": "Convection and interfacial instabilities",
-  "summary": "Rayleigh-Benard cells, Rayleigh-Taylor and Kelvin-Helmholtz instabilities, marbling and ink in water. Mostly advection, so the fluid modules may already cover part. Concept.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Rayleigh-Benard cells, Rayleigh-Taylor and Kelvin-Helmholtz instabilities, marbling and ink in water. Buoyancy is the missing loop; a Rayleigh-Taylor test patch grows curling caps in Max with a smooth dye step. f_rt built 2026-12-20 (with a picture mode), live look passed.",
+  "status_emoji": "🟡",
+  "status_text": "building",
   "kind": "ideas",
   "slug": "convection_instabilities",
   "path": "ideas/convection_instabilities.md"
@@ -1288,9 +1288,9 @@
  },
  {
   "title": "Moiré and Talbot carpets",
-  "summary": "Patterns that emerge from overlapping gratings or from diffraction (Talbot carpets). Talbot self-images are a mode of the Propagate idea; re-capture moiré is a media-artifact item.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Two threads. Layer moiré only earns a module as an encoder plus matching revealer (hidden image, barrier animation, magnifier); the Talbot carpet (f_talbot) is checked offline and has a draft spec, `.specify/paused/f_talbot/spec.md`. Nothing built.",
+  "status_emoji": "🟡",
+  "status_text": "building",
   "kind": "ideas",
   "slug": "moire_gratings",
   "path": "ideas/moire_gratings.md"
@@ -2140,6 +2140,15 @@
   "kind": "reference",
   "slug": "f_rivalry",
   "path": "docs/f-reference/f_rivalry.md"
+ },
+ {
+  "title": "f_rt",
+  "summary": "Fluid instabilities that make fingers, on the module's own flow solver (256 × 256) with the density and colors at your render size. Physics picks the kind:",
+  "status_emoji": "",
+  "status_text": "Codebox bench 14/14, 2 cost rows skipped (tests/logs/20261221-171651-bench.log). Matt's live looks: the Weight module (2026-12-20); Finger with a picture, Invert and Bend (2026-12-21). Not reported: Finger without a picture, ten minutes of ",
+  "kind": "reference",
+  "slug": "f_rt",
+  "path": "docs/f-reference/f_rt.md"
  },
  {
   "title": "f_rulerow",
