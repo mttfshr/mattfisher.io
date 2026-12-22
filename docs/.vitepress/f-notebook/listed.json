@@ -8,7 +8,7 @@
    "category": "Audio",
    "display": "Decorrelate",
    "kinds": [],
-   "order": 1000
+   "order": 1200
   }
  },
  {
@@ -20,7 +20,7 @@
    "category": "Audio",
    "display": "Purr",
    "kinds": [],
-   "order": 1001
+   "order": 1201
   }
  },
  {
@@ -32,7 +32,7 @@
    "category": "Audio",
    "display": "Ripple",
    "kinds": [],
-   "order": 1002
+   "order": 1202
   }
  },
  {
@@ -56,7 +56,7 @@
    "category": "Utility",
    "display": "LFO",
    "kinds": [],
-   "order": 900
+   "order": 1100
   }
  },
  {
@@ -77,12 +77,12 @@
   "patcher": "package/patchers/f_rt.maxpat",
   "reference": "f_rt",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "Rayleigh-Taylor",
    "kinds": [
     "vec"
    ],
-   "order": 12
+   "order": 9
   }
  },
  {
@@ -106,7 +106,7 @@
    "category": "Utility",
    "display": "Tex Router",
    "kinds": [],
-   "order": 904
+   "order": 1104
   }
  },
  {
@@ -118,7 +118,7 @@
    "category": "Utility",
    "display": "Matrix 2",
    "kinds": [],
-   "order": 901
+   "order": 1101
   }
  },
  {
@@ -130,7 +130,7 @@
    "category": "Utility",
    "display": "Profile",
    "kinds": [],
-   "order": 903
+   "order": 1103
   }
  },
  {
@@ -142,7 +142,7 @@
    "category": "Utility",
    "display": "Vary",
    "kinds": [],
-   "order": 905
+   "order": 1105
   }
  }
 ]

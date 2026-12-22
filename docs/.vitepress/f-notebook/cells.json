@@ -103,10 +103,10 @@
   },
   "desc": "Integer formulas per cell (bytebeat idea), from a menu or typed; a texture can shift time",
   "menu": {
-   "category": "Patterns",
+   "category": "Cells",
    "display": "Bitfield",
    "kinds": [],
-   "order": 0
+   "order": 100
   }
  },
  "blend": {
@@ -207,7 +207,7 @@
    "category": "Color / Tone",
    "display": "Blend",
    "kinds": [],
-   "order": 600
+   "order": 800
   }
  },
  "ca": {
@@ -319,10 +319,10 @@
   },
   "desc": "Grid automata: Life family, Ising spins and forest fire, with a fading trail on a second outlet",
   "menu": {
-   "category": "Patterns",
+   "category": "Cells",
    "display": "Cell Grid",
    "kinds": [],
-   "order": 1
+   "order": 101
   }
  },
  "caustic": {
@@ -440,7 +440,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 201
+   "order": 501
   }
  },
  "cgl": {
@@ -504,12 +504,12 @@
   },
   "desc": "Complex Ginzburg-Landau generator: self-sustaining color spirals and defects, vecfield outlet",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "Complex Ginzburg-Landau",
    "kinds": [
     "vec"
    ],
-   "order": 3
+   "order": 1
   }
  },
  "channel_grader": {
@@ -620,7 +620,7 @@
    "category": "Color / Tone",
    "display": "Channel Grader",
    "kinds": [],
-   "order": 602
+   "order": 802
   }
  },
  "chladni": {
@@ -729,7 +729,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 2
+   "order": 200
   }
  },
  "cmap": {
@@ -928,7 +928,7 @@
    "category": "Space & Optics",
    "display": "Convolve",
    "kinds": [],
-   "order": 500
+   "order": 700
   }
  },
  "cores": {
@@ -1044,7 +1044,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 800
+   "order": 1000
   }
  },
  "crossover": {
@@ -1157,7 +1157,7 @@
    "category": "Color / Tone",
    "display": "Crossover",
    "kinds": [],
-   "order": 603
+   "order": 803
   }
  },
  "droste": {
@@ -1245,7 +1245,7 @@
    "category": "Space & Optics",
    "display": "Droste",
    "kinds": [],
-   "order": 501
+   "order": 701
   }
  },
  "dynamics": {
@@ -1372,7 +1372,7 @@
    "category": "Color / Tone",
    "display": "Dynamics",
    "kinds": [],
-   "order": 604
+   "order": 804
   }
  },
  "engrave": {
@@ -1493,7 +1493,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 700
+   "order": 900
   }
  },
  "fluid": {
@@ -1616,12 +1616,12 @@
   },
   "desc": "Incompressible-flow solver -- force vecfield in, evolving velocity field out; feed it to advect / warp / glow",
   "menu": {
-   "category": "\u2207 Fields",
+   "category": "Solvers",
    "display": "Fluid",
    "kinds": [
     "vec"
    ],
-   "order": 103
+   "order": 3
   }
  },
  "fn": {
@@ -1745,10 +1745,10 @@
   },
   "desc": "FitzHugh-Nagumo excitable medium: motion or brightness in a picture launches waves that collide and curl",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "FitzHugh-Nagumo",
    "kinds": [],
-   "order": 4
+   "order": 2
   }
  },
  "grain": {
@@ -1864,7 +1864,7 @@
    "category": "Discrete Items",
    "display": "Grain",
    "kinds": [],
-   "order": 400
+   "order": 300
   }
  },
  "gs": {
@@ -1940,12 +1940,12 @@
   },
   "desc": "Gray-Scott reaction-diffusion: gliders, mazes, worms, dividing spots and chaos, blendable",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "Gray-Scott",
    "kinds": [
     "vec"
    ],
-   "order": 5
+   "order": 4
   }
  },
  "halftone": {
@@ -2065,7 +2065,7 @@
    "category": "Print",
    "display": "Halftone",
    "kinds": [],
-   "order": 702
+   "order": 902
   }
  },
  "hue_processor": {
@@ -2168,7 +2168,7 @@
    "category": "Color / Tone",
    "display": "Hue Processor",
    "kinds": [],
-   "order": 605
+   "order": 805
   }
  },
  "jam": {
@@ -2286,12 +2286,12 @@
   },
   "desc": "Discs that collide, jam and slip, pushed by a vecfield; outputs their centers for other modules",
   "menu": {
-   "category": "Patterns",
+   "category": "Discrete Items",
    "display": "Jam",
    "kinds": [
     "vec"
    ],
-   "order": 6
+   "order": 301
   }
  },
  "ks": {
@@ -2363,10 +2363,10 @@
   },
   "desc": "Kuramoto-Sivashinsky generator: a self-sustaining chaotic pattern, solved on the GPU",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "Kuramoto-Sivashinsky",
    "kinds": [],
-   "order": 7
+   "order": 5
   }
  },
  "lens": {
@@ -2464,7 +2464,7 @@
    "category": "Space & Optics",
    "display": "Lens",
    "kinds": [],
-   "order": 502
+   "order": 702
   }
  },
  "luma_processor": {
@@ -2559,7 +2559,7 @@
    "category": "Color / Tone",
    "display": "Luma Processor",
    "kinds": [],
-   "order": 606
+   "order": 806
   }
  },
  "masonry": {
@@ -2660,7 +2660,7 @@
    "category": "Discrete Items",
    "display": "Masonry",
    "kinds": [],
-   "order": 401
+   "order": 302
   }
  },
  "mobius": {
@@ -2746,7 +2746,7 @@
    "category": "Space & Optics",
    "display": "Mobius",
    "kinds": [],
-   "order": 503
+   "order": 703
   }
  },
  "nematic": {
@@ -2852,12 +2852,12 @@
   },
   "desc": "Active-nematic demo source, no input: raw, packed and schlieren tensor-field outlets",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "Nematic",
    "kinds": [
     "tensor"
    ],
-   "order": 8
+   "order": 7
   }
  },
  "ngon": {
@@ -2928,7 +2928,7 @@
    "category": "Space & Optics",
    "display": "Ngon",
    "kinds": [],
-   "order": 504
+   "order": 704
   }
  },
  "particles": {
@@ -3034,12 +3034,12 @@
   },
   "desc": "Particles pushed by a vecfield or a scalar's slope, drawn as density",
   "menu": {
-   "category": "Patterns",
+   "category": "Discrete Items",
    "display": "Particles",
    "kinds": [
     "vec"
    ],
-   "order": 10
+   "order": 303
   }
  },
  "pendulum_field": {
@@ -3133,10 +3133,10 @@
   },
   "desc": "A double pendulum in every pixel: smooth angles break into chaos; coupling and sync dials",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "Pendulum Field",
    "kinds": [],
-   "order": 9
+   "order": 8
   }
  },
  "pendulum_lfo": {
@@ -3236,7 +3236,7 @@
    "category": "Utility",
    "display": "Pendulum LFO",
    "kinds": [],
-   "order": 902
+   "order": 1102
   }
  },
  "phasemag": {
@@ -3320,7 +3320,7 @@
    "category": "Space & Optics",
    "display": "Phase Mag",
    "kinds": [],
-   "order": 505
+   "order": 705
   }
  },
  "poincare": {
@@ -3423,7 +3423,7 @@
    "category": "Space & Optics",
    "display": "Poincare",
    "kinds": [],
-   "order": 506
+   "order": 706
   }
  },
  "quasi": {
@@ -3522,7 +3522,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 11
+   "order": 201
   }
  },
  "rivalry": {
@@ -3646,10 +3646,10 @@
   },
   "desc": "Two pictures compete in patches and waves; modes: Seamless (no hard edges), Frequency (bin by bin)",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "Rivalry",
    "kinds": [],
-   "order": 13
+   "order": 10
   }
  },
  "rulerow": {
@@ -3736,10 +3736,10 @@
   },
   "desc": "One-row automata: a rule number draws a scrolling history, rule changes stay as bands",
   "menu": {
-   "category": "Patterns",
+   "category": "Cells",
    "display": "Rule Row",
    "kinds": [],
-   "order": 15
+   "order": 102
   }
  },
  "sandpile": {
@@ -3865,10 +3865,10 @@
   },
   "desc": "Sandpile avalanches; textures shape where grains fall and pile, a vecfield pushes them",
   "menu": {
-   "category": "Patterns",
+   "category": "Cells",
    "display": "Sandpile",
    "kinds": [],
-   "order": 16
+   "order": 103
   }
  },
  "separate": {
@@ -3979,7 +3979,7 @@
    "category": "Print",
    "display": "Separate",
    "kinds": [],
-   "order": 703
+   "order": 903
   }
  },
  "sirds": {
@@ -4050,7 +4050,7 @@
    "category": "Space & Optics",
    "display": "SIRDS",
    "kinds": [],
-   "order": 507
+   "order": 707
   }
  },
  "splitscreen": {
@@ -4184,7 +4184,7 @@
    "category": "Color / Tone",
    "display": "Splitscreen",
    "kinds": [],
-   "order": 601
+   "order": 801
   }
  },
  "stereo": {
@@ -4272,7 +4272,7 @@
    "category": "Space & Optics",
    "display": "Stereo",
    "kinds": [],
-   "order": 508
+   "order": 708
   }
  },
  "stipple": {
@@ -4390,7 +4390,7 @@
    "category": "Discrete Items",
    "display": "Stipple",
    "kinds": [],
-   "order": 403
+   "order": 305
   }
  },
  "substitution": {
@@ -4475,10 +4475,10 @@
   },
   "desc": "Substitution tiles: one byte is the rule, expanding at every level and drifting",
   "menu": {
-   "category": "Patterns",
+   "category": "Cells",
    "display": "Substitution",
    "kinds": [],
-   "order": 14
+   "order": 104
   }
  },
  "tf_aniso_blur": {
@@ -4582,7 +4582,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 304
+   "order": 604
   }
  },
  "tf_axisflow": {
@@ -4699,7 +4699,7 @@
     "vec",
     "tensor"
    ],
-   "order": 303
+   "order": 603
   }
  },
  "tf_glyph": {
@@ -4800,7 +4800,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 305
+   "order": 605
   }
  },
  "tf_hatch": {
@@ -4915,7 +4915,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 306
+   "order": 606
   }
  },
  "tf_sharpen": {
@@ -4972,7 +4972,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 302
+   "order": 602
   }
  },
  "tf_smooth": {
@@ -5038,7 +5038,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 301
+   "order": 601
   }
  },
  "tf_tensormap": {
@@ -5105,7 +5105,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 300
+   "order": 600
   }
  },
  "timemap": {
@@ -5186,7 +5186,7 @@
    "category": "Space & Optics",
    "display": "Timemap",
    "kinds": [],
-   "order": 509
+   "order": 709
   }
  },
  "tone_curve": {
@@ -5283,7 +5283,7 @@
    "category": "Color / Tone",
    "display": "Tone Curve",
    "kinds": [],
-   "order": 607
+   "order": 807
   }
  },
  "vf_advect": {
@@ -5405,7 +5405,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 200
+   "order": 500
   }
  },
  "vf_ch": {
@@ -5526,12 +5526,12 @@
   },
   "desc": "Blends two velocity vecfields (two Fluids) via a Cahn-Hilliard phase field; blended vecfield and phase out",
   "menu": {
-   "category": "\u2207 Fields",
+   "category": "Solvers",
    "display": "Cahn-Hilliard",
    "kinds": [
     "vec"
    ],
-   "order": 100
+   "order": 0
   }
  },
  "vf_erode": {
@@ -5657,7 +5657,7 @@
    "category": "Print",
    "display": "Erode",
    "kinds": [],
-   "order": 701
+   "order": 901
   }
  },
  "vf_fieldmap": {
@@ -5738,7 +5738,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 101
+   "order": 400
   }
  },
  "vf_flow": {
@@ -5805,7 +5805,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 102
+   "order": 401
   }
  },
  "vf_glow": {
@@ -5918,7 +5918,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 203
+   "order": 503
   }
  },
  "vf_lbm": {
@@ -6020,12 +6020,12 @@
   },
   "desc": "Lattice Boltzmann channel flow around a mask-shaped obstacle; velocity vecfield out",
   "menu": {
-   "category": "\u2207 Fields",
+   "category": "Solvers",
    "display": "Lattice Boltzmann",
    "kinds": [
     "vec"
    ],
-   "order": 104
+   "order": 6
   }
  },
  "vf_lk": {
@@ -6145,7 +6145,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 105
+   "order": 402
   }
  },
  "vf_potential": {
@@ -6232,7 +6232,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 204
+   "order": 504
   }
  },
  "vf_prism": {
@@ -6346,7 +6346,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 205
+   "order": 505
   }
  },
  "vf_repulse": {
@@ -6448,7 +6448,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 106
+   "order": 403
   }
  },
  "vf_resonate": {
@@ -6567,7 +6567,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 206
+   "order": 506
   }
  },
  "vf_seeds": {
@@ -6699,7 +6699,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 402
+   "order": 304
   }
  },
  "vf_split": {
@@ -6772,7 +6772,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 801
+   "order": 1001
   }
  },
  "vf_stamp": {
@@ -6890,7 +6890,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 802
+   "order": 1002
   }
  },
  "vf_streak": {
@@ -6992,7 +6992,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 207
+   "order": 507
   }
  },
  "vf_vortex": {
@@ -7087,7 +7087,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 107
+   "order": 404
   }
  },
  "vf_vortex_multi": {
@@ -7190,7 +7190,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 108
+   "order": 405
   }
  },
  "vf_vorticity": {
@@ -7268,7 +7268,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 109
+   "order": 406
   }
  },
  "vf_warp": {
@@ -7357,7 +7357,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 208
+   "order": 508
   }
  },
  "wave_field": {
@@ -7482,12 +7482,12 @@
   },
   "desc": "Spectral wave field: held outline strike, LFO inlet, tunable dispersion; luma and gradient out",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "Wave Field",
    "kinds": [
     "vec"
    ],
-   "order": 17
+   "order": 11
   }
  },
  "wavetable": {
@@ -7584,7 +7584,7 @@
    "category": "Patterns",
    "display": "Wavetable",
    "kinds": [],
-   "order": 18
+   "order": 202
   }
  },
  "wc": {
@@ -7690,10 +7690,10 @@
   },
   "desc": "Wilson-Cowan form-constant generator: fixed 1024\u00b2 solver, retinal map; a texture pulses it",
   "menu": {
-   "category": "Patterns",
+   "category": "Solvers",
    "display": "Wilson-Cowan",
    "kinds": [],
-   "order": 19
+   "order": 12
   }
  },
  "weave": {
@@ -7813,7 +7813,7 @@
    "category": "Discrete Items",
    "display": "Weave",
    "kinds": [],
-   "order": 404
+   "order": 306
   }
  }
 }
