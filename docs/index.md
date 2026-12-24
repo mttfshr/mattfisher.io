@@ -27,9 +27,9 @@ const groups = computed(() => {
 
 # f_ notebook
 
-[`f_`](https://github.com/mttfshr/f_) is a library of [Max](https://cycling74.com/) modules for image and signal processing that's built to accompany the [Vsynth](https://kevinkripper.com/vsynth/) package by Kevin Kripper. The modules in `f_` are meant to work in Vsynth-flavored signal chains.
+[`f_`](https://github.com/mttfshr/f_) is a library of [Max](https://cycling74.com/) modules for image and signal processing I'm building to accompany the [Vsynth](https://kevinkripper.com/vsynth/) package by Kevin Kripper. The modules in `f_` are meant to work in Vsynth-flavored signal chains.
 
-Here are my studio research notes in progress. There are in-browser demos of the modules under [Mirrors](#mirrors), and the idea map, project status and writeups under [Status and notes](#status-and-notes), and [Guides](#guides) if you want to install the modules or build your own. All of it is derived directly from the [code repo's](https://github.com/mttfshr/f_) working files.
+Here are my studio development and research notes in progress. There are in-browser demos of the modules under [Mirrors](#mirrors), and the idea map, project status and writeups under [Status and notes](#status-and-notes), and [Guides](#guides) if you want to install the modules or build your own. All of it is derived directly from the [code repo's](https://github.com/mttfshr/f_) working files.
 
 ## Guides
 
@@ -74,7 +74,7 @@ Each with a picture opens the module's NumPy mirror; the ones marked "no demo" r
 
 ## Status and notes
 
-Notes are written using LLMs, mostly Claude and GLM. I don't expect any human to have the patience to read everything here, but I think they might be interesting to search through if you're interested in where the project is heading or want to know about the derivation of the code. There are also reference writeups that might help your LLM understand Max and Vsynth concepts better.
+Notes are written using LLMs, mostly Claude. I don't expect any human to have the patience to read everything here, but I think they might be interesting to search through if you're curious where the project is heading or want to know about the derivation of the code. There are also reference writeups that might help your LLM understand Max and Vsynth concepts better.
 
 I've also tried to do a decent job citing my research sources and not violate any licenses. Especially since I'm using LLMs here I have tried to say where I asked the LLM to derive something outright vs use an existing known technique.
 
