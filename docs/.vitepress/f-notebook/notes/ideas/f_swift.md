@@ -1,6 +1,6 @@
 # f_swift — Swift-Hohenberg generator (working name)
 
-⚪ **concept** (checked 2026-12-13). Swift-Hohenberg generator for stripes, hexagons and localized patches, maybe a mode of f_ks. Not built.
+⚪ **concept** (checked 2026-12-22). Swift-Hohenberg generator for stripes, hexagons and localized patches, maybe a mode of f_ks. Offline 2026-12-22: a picture does carve where the pattern exists, but dark pictures empty it. Not built.
 
 
 _History: ⚪ concept only. Captured 2026-11-28 (Claude offline, docs only) from `ideas/visualpde_survey.md`.
@@ -42,6 +42,8 @@ parameter values of these were not tabulated here.
   natural faces, since the pattern has a clear local axis. A tensor from the state is `f_nematic`
   territory (`ideas/f_nematic.md`); only mention it, do not scope it here.
 
+_2026-12-22: `faraday_waves.md` tested a close relative played by pitch and loudness, with dials for squares and hexagons. It is to be its own module, `f_faraday` (Matt, 2026-12-22; `.specify/f_faraday/spec.md`); what it leaves out stays here._
+
 ## Overlap
 
 - `f_ks`: a different instability (KS has a band of growing modes with chaos; SH has a sharp preferred
@@ -57,6 +59,14 @@ Spectral split-step, like `f_ks` (2.39 ms per frame) and `f_cgl` (about 3.47 ms,
 `docs/f-reference/f_cgl.md`). The linear operator `r - (1 - k^2)^2` is exact per Fourier bin; the
 nonlinearity is pointwise. If `f_ks` and `f_cgl` share a stepper, SH is a new kernel and a new dial set,
 not a new solver class. This was not checked against `src/f_ks/` or `src/f_cgl/`.
+
+## Offline test: a picture on `r` (2026-12-22)
+
+_Claude, offline NumPy, 2026-12-22: `ideas/picture_materials_spike.py`, 320 x 180, one made-up clip (no real video); limits written before the first run. Clip, picture left and result right: `scratch/experiments/picture_materials/swift.mp4` (local, gitignored). Equations from model memory. Nothing in Max; Matt has not judged the look._
+
+- **It works as described:** bright areas grow stripes, middle grays grow dots, dark areas are blank, and a moving light drags a patch of stripes with it. Filters explain 2%, which mostly says the fine pattern is its own.
+- **Fails the contrast limit** (0.11, limit 0.25) because a dark scene leaves it nearly empty. A floor on `r` would change that; not tried.
+- **Open:** how different it is from `f_gs` with a picture on its map inlet. Not compared.
 
 ## Open questions
 

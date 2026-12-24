@@ -1,6 +1,6 @@
 # Closing the loop: objects shape the field that makes them
 
-⚪ **concept** (checked 2026-12-15). The consumer writes into the very field the reader reads, so objects shape the field that makes them: active matter and flocking. Powerful and able to run away. Use 10 of the parent's ten.
+⚪ **concept** (checked 2026-12-22). The consumer writes into the very field the reader reads, so objects shape the field that makes them. Offline 2026-12-22: on f_nematic it stays bounded and adds curls and cores, but it cannot keep a passive field alive.
 
 
 _History: 2026-12-15, Claude with Matt in chat. Split out of `point_readers_downstream.md` (what a point reader can emit and ten downstream uses) so it shows on the idea map; the parent keeps the framing and the comparison. Written offline. Nothing here was built, run or seen in Max._
@@ -15,7 +15,22 @@ Read from the parent only; not re-checked against `docs/f-reference/module-inven
 
 ## Gates touched
 
-`P-cores-sibling-reader` (a CPU reader for field features).
+None. `P-cores-sibling-reader` was listed here until 2026-12-22, but that gate is about peaks in scalar fields, and this uses cores, which `f_singularities` already reads.
+
+## Offline test (2026-12-22)
+
+_Claude, offline NumPy, 2026-12-22: `ideas/point_field_spike.py`; limits written before the first run. Nothing in Max._ `f_nematic`'s solver at 128 x 128, 10,000 steps, one seed; every core pushes the field it sits in as a vortex.
+
+| Push | Cores, active field (late average) | Cores, passive field |
+|---|---|---|
+| none | 51 | 0 |
+| 2, either direction | 67 | 0 or 2 |
+| 6, either direction | 83 | 0 or 2 |
+
+- **It does not run away.** Limits were: bounded, never stuck at 0, under 3 times the undriven count. The active field passes at every push tried.
+- **It changes the look.** The stills show many small hooks and curls where the undriven field has broad folds (`scratch/experiments/point_field/loop_sheet.png`, local, gitignored).
+- **It does not create life.** With activity off, the field still settles; the loop needs a field that already makes cores.
+- **Not tested:** `f_cgl`, longer runs, other vortex sizes, Max. In a patch the push would need a vecfield inlet, which `f_nematic` does not have.
 
 ## Open questions
 

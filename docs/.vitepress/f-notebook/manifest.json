@@ -28,7 +28,7 @@
  },
  {
   "title": "Agent systems (boids, ant trails)",
-  "summary": "Agent systems beyond Physarum: boids, ant trails. They need scatter, which the survey calls awkward for the pix chain; f_particles is the nearest existing piece.",
+  "summary": "Agent systems beyond Physarum: boids, ant trails. Offline 2026-12-22: boids through blurred shared fields do not flock; they form one ball or an even fog. A pairwise list would be needed.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -73,7 +73,7 @@
  },
  {
   "title": "Beyond pix: ideas built on other Max objects",
-  "summary": "Hub for 22 ideas that do not center on jit.gl.pix: what a pix cannot do, which Max objects can, and the drawing part most of them share. Nothing run.",
+  "summary": "Hub for 22 ideas that do not center on jit.gl.pix: what a pix cannot do, which Max objects can, and the drawing part 11 of them share. Points are proven in f_jam; lines work in a scratch patch.",
   "status_emoji": "🔵",
   "status_text": "research",
   "kind": "ideas",
@@ -145,7 +145,7 @@
  },
  {
   "title": "Chaotic circuits as modulation sources",
-  "summary": "Chua's double scroll, Lorenz and Duffing as modulation sources, a bridge between analog video synthesis and dynamical systems. Not a field; the ceyron notes called Lorenz a stretch. Sibling of the pendulum LFO.",
+  "summary": "Chua's double scroll, Lorenz and Duffing as modulation sources, a bridge between analog video synthesis and dynamical systems. Not a field; the ceyron notes called Lorenz a stretch. Sibling of the pendulum LFO. Offline 2026-12-22: stable at audio rate with a wide dial from tone to chaos; the figure and the sound both stay (Matt). Spec drafted: .specify/f_attractor/.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -208,9 +208,9 @@
  },
  {
   "title": "Cracks and craquelure, mineral dendrites",
-  "summary": "Crack networks, craquelure and mineral dendrites: network shapes that f_ca's river rule only partly covers. Concept.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Crack networks, craquelure and mineral dendrites: network shapes that f_ca's river rule only partly covers. Offline 2026-12-22: a shrinking film bonded to a surface reads as dried mud at 3,000 points, with one invented rule. A scratch patch in Max holds 60 fps and Matt likes it (live). Spec, plan and tasks written (f_crack).",
+  "status_emoji": "🔵",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "cracks_craquelure",
   "path": "ideas/cracks_craquelure.md"
@@ -226,7 +226,7 @@
  },
  {
   "title": "Defect events",
-  "summary": "Compare frames of an f_cgl or f_nematic field and send a message on each defect birth and death, to drive audio or control. Needs defect matching between frames and a CPU readback path.",
+  "summary": "Compare frames of an f_cgl or f_nematic field and send a message on each defect birth and death, to drive audio or control. Offline 2026-12-22: tracking works, but events come 37 to 162 a second. Needs a list of positions from f_singularities.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -235,16 +235,16 @@
  },
  {
   "title": "Dendrites and fractal growth",
-  "summary": "Snowflakes (Reiter model), diffusion-limited aggregation, viscous fingering, lightning-style breakdown. DLA needs scatter, which the survey calls awkward; the Reiter model is a cellular automaton. Frost has its own note.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Snowflakes, diffusion-limited aggregation, viscous fingering, lightning. Offline 2026-12-22: branches that grow toward light follow moving pictures and respond fast if unlit tips pull back; without that they fill the frame; Matt likes how they play (clips). Spec drafted: .specify/f_branch/. Frost has its own note.",
+  "status_emoji": "🔵",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "dendrites_fractal_growth",
   "path": "ideas/dendrites_fractal_growth.md"
  },
  {
   "title": "Developer",
-  "summary": "A picture sets an initial concentration that develops with its own kinetics: solarization, the Eberhard effect, and with a precipitation term Liesegang banding. Needs the Gray-Scott stepper. Concept.",
+  "summary": "A picture sets an initial concentration that develops with its own kinetics: solarization, the Eberhard effect, and with a precipitation term Liesegang banding. Offline 2026-12-22: development alone is a filter; precipitation is not, but made outlines, not bands.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -289,7 +289,7 @@
  },
  {
   "title": "E-paper",
-  "summary": "A bistable-pigment display stage with partial updates, so ghosts of earlier frames remain; a drive-time dial is the regime control. A chain gives a ghosting look but not the update physics.",
+  "summary": "A bistable-pigment display stage with partial updates, so ghosts of earlier frames remain; a drive-time dial is the regime control. Passes offline, and no chain of ours matches it. Spec drafted 2026-12-22. Not built.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -316,9 +316,9 @@
  },
  {
   "title": "Excitable media, motion-driven",
-  "summary": "Excitable-media kinetics (FitzHugh-Nagumo or Barkley) with motion energy as the stimulus: moving things trigger waves that annihilate and leave refractory tails. Gives f_excitable a distinct reason to exist.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Moving things in a picture trigger waves that annihilate and leave refractory tails. Built as f_fn (Stimulus: Difference) and looked at live by Matt.",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "excitable_motion",
   "path": "ideas/excitable_motion.md"
@@ -487,18 +487,18 @@
  },
  {
   "title": "f_excitable — excitable-media generator (working name)",
-  "summary": "Excitable-media generator (FitzHugh-Nagumo, Barkley) with a stimulus inlet. NumPy spike done 2026-12-17 (f_excitable_spike): build only as the stimulus-driven module. Not built.",
-  "status_emoji": "🔵",
-  "status_text": "research",
+  "summary": "Excitable-media generator (FitzHugh-Nagumo) with a stimulus inlet. Built as f_fn, renamed from f_excitable 2026-12-18.",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "f_excitable",
   "path": "ideas/f_excitable.md"
  },
  {
   "title": "f_excitable_spike — kinetics, keep-alive, motion driver, distinctness and cost for f_excitable",
-  "summary": "Spike: excitable media (FitzHugh-Nagumo, Barkley) in the f_gs explicit stepper. NumPy tier done; build only as a stimulus-driven module, not as another spiral generator.",
-  "status_emoji": "🔵",
-  "status_text": "research",
+  "summary": "Spike: excitable media (FitzHugh-Nagumo, Barkley) in the f_gs explicit stepper. Answered; led to the stimulus-driven module f_fn, which is built.",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "f_excitable_spike",
   "path": "ideas/f_excitable_spike.md"
@@ -541,7 +541,7 @@
  },
  {
   "title": "f_lc_panel: a picture driving a liquid crystal layer (working name)",
-  "summary": "A picture drives a simulated liquid crystal layer seen through polarizers, so it smears, grows defects and relaxes. Not built; f_nematic takes no input.",
+  "summary": "A picture drives a simulated liquid crystal layer seen through polarizers, so it smears, grows defects and relaxes. The Fringe reading passes offline and is not a filter. Spec drafted 2026-12-22. Not built.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -739,7 +739,7 @@
  },
  {
   "title": "f_swift — Swift-Hohenberg generator (working name)",
-  "summary": "Swift-Hohenberg generator for stripes, hexagons and localized patches, maybe a mode of f_ks. Not built.",
+  "summary": "Swift-Hohenberg generator for stripes, hexagons and localized patches, maybe a mode of f_ks. Offline 2026-12-22: a picture does carve where the pattern exists, but dark pictures empty it. Not built.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1027,9 +1027,9 @@
  },
  {
   "title": "Faraday waves",
-  "summary": "Standing-wave patterns (squares, hexagons, quasi-crystals) from a surface driven at audio rate; a bridge between f_chladni and the audio side. One of Matt's three first picks in the survey.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Standing-wave patterns (squares, hexagons, quasi-crystals) from a surface driven at audio rate; a bridge between f_chladni and the audio side. One of Matt's three first picks in the survey. Offline 2026-12-22: pitch and loudness can play stripes, squares and hexagons quickly; close to f_swift. Matt: outstanding. Spec drafted: .specify/f_faraday/.",
+  "status_emoji": "🔵",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "faraday_waves",
   "path": "ideas/faraday_waves.md"
@@ -1063,25 +1063,25 @@
  },
  {
   "title": "Firefly clocks",
-  "summary": "A handful of clocks that nudge each other when they fire, drifting in and out of sync. A trigger source with a regime dial. Concept.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "A handful of clocks that nudge each other when they fire, drifting in and out of sync. A trigger source with a regime dial. Offline 2026-12-22: when neighbors pull and farther clocks push, groups form over most of the dial and never lock. Matt: useful, hears shifting groups. Spec drafted: .specify/f_firefly/. Nothing in Max.",
+  "status_emoji": "🔵",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "firefly_clocks",
   "path": "ideas/firefly_clocks.md"
  },
  {
   "title": "Soap-foam and grain-boundary coarsening",
-  "summary": "Foam and grain-boundary coarsening (a Potts model) and spinodal decomposition; f_vf_ch covers part of the latter. Concept.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Foam and grain-boundary coarsening (a Potts model) and spinodal decomposition; f_vf_ch covers part of the latter. Offline 2026-12-22: foam as a graph is sound and keeps going, but stills look much like Voronoi, so motion decides it. On hold (Matt, 2026-12-22).",
+  "status_emoji": "⏸",
+  "status_text": "parked",
   "kind": "ideas",
   "slug": "foam_coarsening",
   "path": "ideas/foam_coarsening.md"
  },
  {
   "title": "Frost",
-  "summary": "Dendritic frost growth on glass, seen through, with a luminance-derived temperature map steering nucleation. Growth fronts need their own state. Concept.",
+  "summary": "Dendritic frost growth on glass, with a luminance-derived temperature map steering nucleation. Offline 2026-12-22: slowing the picture first lets the ferns survive busy motion. Spec drafted. Not built.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1180,9 +1180,9 @@
  },
  {
   "title": "Growing line",
-  "summary": "One closed curve that keeps lengthening while avoiding itself, so it folds into coral or brain-like shapes. Differential growth; needs a line renderer. Concept.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "One closed curve that keeps lengthening while avoiding itself, so it folds into coral or brain-like shapes. Differential growth. Offline 2026-12-22: fast and stable, and with shrinking in the dark it keeps moving. A scratch patch in Max follows his image well and Matt likes it (live). Spec drafted: .specify/f_meander/.",
+  "status_emoji": "🔵",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "growing_line",
   "path": "ideas/growing_line.md"
@@ -1243,7 +1243,7 @@
  },
  {
   "title": "Ising halftone",
-  "summary": "The image is the external field of a spin model; a temperature dial runs from noise through critical domains at every scale to a frozen binary. A regime dial in a processor. Concept.",
+  "summary": "The image is the external field of a spin model, with temperature as the regime dial. Mostly covered: f_ca has an Ising rule whose texture inlet sets the field. Open: whether a picture-first version adds anything.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1396,7 +1396,7 @@
  },
  {
   "title": "One-line picture",
-  "summary": "A picture drawn as one continuous route through its dots, rerouting as the picture changes. Could also feed a plotter. Concept.",
+  "summary": "A picture drawn as one continuous route through its dots, rerouting as the picture changes. Offline 2026-12-22: the route stays short and nearly free of crossings, but a line that follows the picture changes 8 to 11% of its links each frame.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1450,7 +1450,7 @@
  },
  {
   "title": "Point morph",
-  "summary": "Every dot of picture A is assigned a dot of picture B and travels there, so a transition moves matter instead of fading. Concept.",
+  "summary": "Every dot of picture A is assigned a dot of picture B and travels there, so a transition moves matter instead of fading. Offline 2026-12-22: a cheap pairing gets within 2 to 15% of the best one. Concept.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1459,7 +1459,7 @@
  },
  {
   "title": "Point readers and what to do with them downstream (from f_singularities: a general pattern, and cores-to-vortices as the first case)",
-  "summary": "What a point reader like f_singularities can emit and ten downstream uses; first case is cores to a controllable force field. Nothing run.",
+  "summary": "What a point reader like f_singularities can emit and ten downstream uses. Offline 2026-12-22: cores to a smooth force field works and a closed loop stays bounded; flocking through blurred fields does not flock.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1468,7 +1468,7 @@
  },
  {
   "title": "Propagate",
-  "summary": "Treat the image as an aperture and propagate it by an angular-spectrum phase: Talbot self-images near, diffraction spikes far. Includes a speckle mode. Concept, from memory.",
+  "summary": "Treat the image as an aperture and propagate it by an angular-spectrum phase: Talbot self-images near, diffraction spikes far. Includes a speckle mode. Works at 256 offline 2026-12-22; on simple pictures it is mostly soft ringing.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1486,7 +1486,7 @@
  },
  {
   "title": "Rain on glass",
-  "summary": "Drops nucleate, grow, coalesce and run down a pane, each refracting the scene as a small lens. Needs object state with merging, which no module has. Concept.",
+  "summary": "Drops nucleate, grow, coalesce and run down a pane, each refracting the scene as a small lens. Offline 2026-12-22: with trails and joined outlines it reads as water and plays well (rain, gusts, picture). Matt: \"really great\". Spec drafted: .specify/f_rain/.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1504,7 +1504,7 @@
  },
  {
   "title": "Closing the loop: objects shape the field that makes them",
-  "summary": "The consumer writes into the very field the reader reads, so objects shape the field that makes them: active matter and flocking. Powerful and able to run away. Use 10 of the parent's ten.",
+  "summary": "The consumer writes into the very field the reader reads, so objects shape the field that makes them. Offline 2026-12-22: on f_nematic it stays bounded and adds curls and cores, but it cannot keep a passive field alive.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1513,7 +1513,7 @@
  },
  {
   "title": "Reader to force field (cores as controllable vortices)",
-  "summary": "Every core f_singularities finds becomes a vortex or source with dials for curl and convergence, following its core with no tracking. Route 0 works today with limits; the parent's first concrete case.",
+  "summary": "Every core f_singularities finds becomes a vortex or source with dials for curl and convergence, following its core with no tracking. Offline 2026-12-22: Route 1 works from existing modules.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1594,7 +1594,7 @@
  },
  {
   "title": "Idea: breaking the grid — seed distribution beyond grid+jitter",
-  "summary": "Breaking grid-plus-jitter seed placement: candidate methods, none chosen. One side step, multiple seeds per cell, shipped in f_vf_seeds.",
+  "summary": "Breaking grid-plus-jitter seed placement: candidate methods. Offline 2026-12-22: relaxed points follow a moving picture if 40 of 1,500 may jump each frame; relaxing alone fails. Multiple seeds per cell shipped in f_vf_seeds.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1603,7 +1603,7 @@
  },
  {
   "title": "Sensor",
-  "summary": "A stateful camera stage: full-well capacity with overflow bleed along the sensor (blooming) and lag. A chain approximates persistence and bloom; the conserved overflow is missing.",
+  "summary": "A stateful camera stage: full-well capacity with overflow bleed along the sensor (blooming) and lag. Offline 2026-12-22: a filter reproduces about 90% of it, so a chain is enough.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1657,16 +1657,16 @@
  },
  {
   "title": "Solver as sound",
-  "summary": "Read a moving line of a running solver as an audio waveform, so f_ks, f_cgl or f_wave_field can be heard as well as seen. Concept.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Read a moving line of a running solver as an audio waveform, so f_ks, f_cgl or f_wave_field can be heard as well as seen. Concept. Offline 2026-12-22: a circle through f_ks or f_cgl gives a clear, shifting pitched tone, not noise. Matt: outstanding. Spec drafted: .specify/f_orbit/.",
+  "status_emoji": "🔵",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "solver_sound",
   "path": "ideas/solver_sound.md"
  },
  {
   "title": "Spectral freeze",
-  "summary": "Hold a moment's magnitude spectrum while the phase advances or smears, so the image freezes into its own texture and drifts. State in the DFT domain, which no module has.",
+  "summary": "Hold a moment's magnitude spectrum while the phase moves. Offline 2026-12-22: random phases look like noise, which f_phasemag should already give from a held picture and noise; a wave-like phase makes shapes spread as rings.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1729,9 +1729,9 @@
  },
  {
   "title": "Thin film",
-  "summary": "A draining soap film: thickness is advected, drains and evaporates, and color comes from interference thickness. Partly a chain (fluid advection plus a thickness-to-color map); the drain and burst dynamics are missing.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "A draining soap film you can stir, tilt, blow on and pop: thick film sinks, thin film rises, and color comes from thickness. Offline 2026-12-22: passes every limit and does what a flow plus a color map cannot; Matt likes the clip. Draft spec, plan and tasks in .specify/f_soap/ (2026-12-23); D1 to D6 decided by Matt; nothing built.",
+  "status_emoji": "🔵",
+  "status_text": "research",
   "kind": "ideas",
   "slug": "thin_film",
   "path": "ideas/thin_film.md"
@@ -2568,7 +2568,7 @@
   "title": "f_vf_lbm",
   "summary": "A 2D Lattice Boltzmann channel-flow solver (D2Q9, BGK collision) around an obstacle. A mask texture goes in (white = obstacle), a steady wind blows left to right, and the velocity vecfield of the wake comes out. Feed the outlet to the vecfield inlet of f_vf_advect, f_vf_warp, f_vf_streak,...",
   "status_emoji": "",
-  "status_text": "Verified by use (Matt, 2026-10-21; README ⚠ removed). Three Max benches are still unrun and the tilt dial has not been run in Max (see Known issues). Menu entry: Lattice Boltzmann, in ∇ Fields (the menu was regrouped 2026-10-22).",
+  "status_text": "Verified by use (Matt, 2026-10-21; README ⚠ removed). Three Max benches are still unrun and the tilt dial has not been run in Max (see Known issues). Menu entry: Lattice Boltzmann, in Solvers (the menu was regrouped 2026-10-22).",
   "kind": "reference",
   "slug": "f_vf_lbm",
   "path": "docs/f-reference/f_vf_lbm.md"

@@ -1,7 +1,9 @@
 # f_excitable_spike — kinetics, keep-alive, motion driver, distinctness and cost for `f_excitable`
 
-🔵 **research** (checked 2026-12-17). Spike: excitable media (FitzHugh-Nagumo, Barkley) in the f_gs explicit stepper. NumPy tier done; build only as a stimulus-driven module, not as another spiral generator.
+🟢 **built** (checked 2026-12-22). Spike: excitable media (FitzHugh-Nagumo, Barkley) in the f_gs explicit stepper. Answered; led to the stimulus-driven module f_fn, which is built.
 
+
+_**Built as `f_fn`** (named `f_excitable` until 2026-12-18): `docs/f-reference/f_fn.md`, seen live by Matt 2026-12-18, `.specify/stable/f_fn/`. "Not built" below is out of date (corrected 2026-12-22, Claude)._
 
 _History: 2026-12-17, Claude offline (NumPy only; no Max, no GPU, no bench). Matt asked for a spike before any module (session brief from the generator survey). Script `ideas/f_excitable_spike.py`; pictures and JSON in `scratch/experiments/excitable_spike/` (gitignored, regenerate with the script). Everything below is **observed in NumPy** unless it says **inferred**. Nothing was seen live by Matt._
 

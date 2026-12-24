@@ -1,6 +1,6 @@
 # Point morph
 
-⚪ **concept** (checked 2026-12-21). Every dot of picture A is assigned a dot of picture B and travels there, so a transition moves matter instead of fading. Concept.
+⚪ **concept** (checked 2026-12-22). Every dot of picture A is assigned a dot of picture B and travels there, so a transition moves matter instead of fading. Offline 2026-12-22: a cheap pairing gets within 2 to 15% of the best one. Concept.
 
 
 _History: 2026-12-21, Claude with Matt in chat, one of the 22 candidates in `beyond_pix.md` (Matt: "Capture all 22"). Written offline; nothing was built, run or seen in Max. Overlap grades are inferred from module descriptions._
@@ -24,6 +24,14 @@ Turn two pictures into the same number of dots, pair them so the total travel is
 ## Gates touched
 
 The constitution's codebox-first rule has exceptions for scatter and for reads a pix cannot do. A finished module here may need another; Matt's call. `G-menu` applies to any built module.
+
+## Offline test (2026-12-22)
+
+_Claude, offline NumPy, 2026-12-22: `ideas/moving_dots_spike.py`; limits written before the first run. Method from model memory. Nothing in Max; Matt has not judged the look._ 1,500 dots, three pairs of pictures. Still: `scratch/experiments/moving_dots/morph.png` (local).
+
+- **Cheap pairing works with enough swaps.** Three million random swaps come within 2, 3 and 15% of the best pairing (limit 15%; the worst pair sits right on it). 300,000 give 7, 11 and 45%. Sorting along a curve alone is about 2.5 to 3 times the best.
+- **So pair when the pictures change, not every frame.** Three million swaps would have to be spread over many frames; not timed in `v8`.
+- **Halfway is plain:** the even spacing breaks up and the middle looks like random dots. A relaxing pass during the slide might keep it tidy; not tried.
 
 ## Open questions
 
