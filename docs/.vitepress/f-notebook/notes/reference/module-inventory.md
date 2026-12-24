@@ -44,6 +44,7 @@ Stateless, remap sampling coordinates rather than color. No vecfield involved �
 | `f_ngon` | tex → tex | Kaleidoscope fold: reflects each pixel into the wedge between two mirror lines at `π/n_mirrors`, giving `2·n_mirrors`-fold symmetry and a regular polygonal outline, with live `n_mirrors` (2–18), `rotation` and `scale`. The neutral setting is not a passthrough (the fold symmetrizes the frame). ⚠ No spec, tier-1 mirror only (never run on the GPU bench); a sampler, with no filled-polygon mask outlet |
 | `f_timemap` | tex + tex (time map, optional) → tex | Per-pixel frame delay over the last 121 frames: slit scan and time displacement. `depth`, `offset`, `interp`, `freeze` |
 | `f_slip` | tex → tex + shift map, **temporal** | Every row of the picture is held in step by a lock loop (a script, 540 rows). Hits knock it, detuning makes it lean, slip and slide, its own brightness bends it; it catches again. Outlet 1 is each row's shift as gray. Nothing is drawn on the picture |
+| `f_rain` | tex + tex (steering, optional) → tex + landings + motion vecfield + rain alone + lens vecfield, **temporal** | Rain on glass in front of a picture (a script keeps the drops): they land, join, run and leave trails, each one a small lens. Wind, gusts and a finger that wipes. Outlet 1 flashes where a drop lands, outlet 2 follows running drops, outlet 3 is the rain cut out, outlet 4 is the bend for `f_vf_warp` |
 | `f_convolve` | tex (source) + tex (IR, optional) → tex | Convolution with an impulse-response texture on a 256² DFT: each bright feature becomes a copy of the IR. `gain`, `mix`, Wrap/Pad, normalize. Built, benched 9/9, parked (`P-convolve`) |
 | `f_phasemag` | tex (A, magnitude) + tex (B, phase, optional) → tex (gray) | Magnitude of A with the phase of B on a 256² DFT: B's layout with A's grain. `window` Off/Hann, `hybrid_pct`, `out_range`, `gain`. Built, benched 9/9, not looked at in Max |
 
@@ -74,6 +75,8 @@ Output a coherent f_vecfield (or, for f_chladni, an f_vecfield alongside other o
 | `f_bitfield` | (params; typed text) → pattern | Small integer formulas per cell, low 8 bits kept (bytebeat idea): menu, examples or typed; modulus, threshold, bit plane, color |
 | `f_substitution` | (params) → pattern | Substitution tiles: one byte is the rule, expanding at every level; levels can differ and drift over time |
 | `f_ca` | (params, tex) → cells + trail | Grid automata: Life family, Ising (a texture sets the field) and forest fire, with a fading trail |
+| `f_branch` | (params; optional picture) → branches + tips + vecfield + flash, **temporal** | A tree that grows from a root toward light and pulls back when it goes (a script, space colonization). Drag, cut or replant it. Outlet 1 dots its tips, outlet 2 runs along the branches from the root, outlet 3 flashes on new growth |
+| `f_crack` | (params; optional picture) → cracks + two vecfields + flash, **temporal** | A drying film that cracks and heals (a script, a net of breakable ties). Made to drive other modules: outlet 1 pushes away from the cracks, outlet 2 runs along them, outlet 3 flashes where one has just opened. A picture heals it where bright |
 | `f_jam` | (params; optional vecfield) → discs + center map + density | Discs with real contact (`jit.phys`) that crowd, jam and slip under a vecfield and gravity. Outlet 1 holds the position of each pixel's disc, for placing marks or colors per disc |
 | `f_sandpile` | (params; optional rain, threshold, mask tex and vecfield) → heights + topplings | Abelian sandpile: dropped grains topple in avalanches; textures shape where they fall and pile, a vecfield pushes them |
 | `f_rivalry` | (params; two optional pictures) → picture + dominance map | Two pictures compete per point with mutual inhibition and slow adaptation: flipping patches and dominance waves; Rivalry runs blend, alternate, stuck. Mode menu: Seamless (gradient-domain rebuild, no hard edges) and Frequency (the Fourier bins compete, crossed magnitude and phase) |
@@ -189,6 +192,7 @@ Added 2026-10-22 from the per-module docs in this folder. This is a wiring cheat
 | `f_stereo` | 1: tex | 1: tex (circular disk) | Required | Raw unwarped texture, circular mask removed |
 | `f_timemap` | 2: tex, tex (time map) | 1: tex | Required (map optional) | Inlet 0 |
 | `f_slip` | 1: tex + ctrl | 2: tex; shift map (float32 gray, 0.5 = none) | Required | Inlet 0; shift map 0.5; loop stopped |
+| `f_rain` | 2: tex + ctrl; steering tex (optional) | 5: tex; landings (gray); motion (vecfield); rain alone, or mixed (premultiplied alpha); lens (vecfield). **temporal** | Black on out0 and out3, the rest still work | Inlet 0 on out0 and out3; out1 black, A = 1; out2 and out4 neutral vecfield; rain stopped |
 | `f_convolve` | 2: tex (source) + ctrl; tex (IR) | 1: tex | source required (IR optional: none = no change) | Inlet 0 (`bypass_gate`; contract bench 2/2) |
 | `f_phasemag` | 2: tex (A) + ctrl; tex (B) | 1: tex (gray) | A required (B optional: none = A) | Inlet 0 (`bypass_gate`; contract bench 2/2) |
 | `f_sirds` | 2: pattern tex (+ctrl); depth tex | 1: tex | Pattern Required; depth Optional (unconnected = zero displacement, flat tiled pattern) | Raw pattern, undisplaced |
@@ -212,6 +216,8 @@ Added 2026-10-22 from the per-module docs in this folder. This is a wiring cheat
 | `f_bitfield` | 1: tex (optional; adds time cell by cell) + ctrl | 1: tex (char) | None: draws on its own | Black, A = 1 |
 | `f_substitution` | 1: ctrl (texture not read) | 1: tex (char) | None: draws on its own | Black, A = 1 |
 | `f_ca` | 1: tex (seed or Ising field, optional) / ctrl | 2: cells; trail (char) | Falls back to a random seed and no field | Black, A = 1 |
+| `f_branch` | 2: ctrl; picture (optional) | 4: branches; tips (gray); flow (vecfield); flash (gray). **temporal** | Draws on its own with nothing patched, reaching for two lights of its own | out0, out1 and out3 black, A = 1; out2 neutral vecfield; tree stopped |
+| `f_crack` | 2: ctrl; picture (optional) | 4: cracks; pull (vecfield); flow (vecfield); flash (gray). **temporal** | Draws on its own with nothing patched, then settles and holds | out0 and out3 black, A = 1; out1 and out2 neutral vecfield; film stopped |
 | `f_jam` | 2: ctrl; vecfield (optional) | 3: discs; center map (float32: R, G = center, B = radius); density | Draws on its own with nothing patched | Black, A = 1; physics stopped |
 | `f_sandpile` | 4: rain map tex / ctrl; threshold tex; mask tex; vecfield (all optional) | 2: heights; topplings (char) | Draws on its own with nothing patched | Black, A = 1 |
 | `f_rivalry` | 2: picture A / ctrl; picture B (both optional) | 2: picture; dominance map (char) | Draws two built-in gratings in competition | Black, A = 1 |

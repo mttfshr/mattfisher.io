@@ -509,7 +509,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 1
+   "order": 2
   }
  },
  "channel_grader": {
@@ -1621,7 +1621,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 3
+   "order": 5
   }
  },
  "fn": {
@@ -1748,7 +1748,7 @@
    "category": "Solvers",
    "display": "FitzHugh-Nagumo",
    "kinds": [],
-   "order": 2
+   "order": 4
   }
  },
  "grain": {
@@ -1945,7 +1945,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 4
+   "order": 6
   }
  },
  "halftone": {
@@ -2366,7 +2366,7 @@
    "category": "Solvers",
    "display": "Kuramoto-Sivashinsky",
    "kinds": [],
-   "order": 5
+   "order": 7
   }
  },
  "lens": {
@@ -2857,7 +2857,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 7
+   "order": 9
   }
  },
  "ngon": {
@@ -3136,7 +3136,7 @@
    "category": "Solvers",
    "display": "Pendulum Field",
    "kinds": [],
-   "order": 8
+   "order": 10
   }
  },
  "pendulum_lfo": {
@@ -3525,6 +3525,147 @@
    "order": 201
   }
  },
+ "rain": {
+  "id": "rain",
+  "title": "f_rain: rain on glass (NumPy mirror, drops ported from the script)",
+  "module": "f_rain",
+  "class": "S",
+  "adapter": "rain.py",
+  "size": 192,
+  "params": {
+   "rain": {
+    "label": "rain",
+    "default": 250,
+    "min": 0,
+    "max": 1000,
+    "step": 5
+   },
+   "size": {
+    "label": "size",
+    "default": 1.4,
+    "min": 0.7,
+    "max": 2.5,
+    "step": 0.05
+   },
+   "grip": {
+    "label": "grip",
+    "default": 1,
+    "min": 0.25,
+    "max": 4,
+    "step": 0.05
+   },
+   "wind": {
+    "label": "wind",
+    "default": 0,
+    "min": -3,
+    "max": 3,
+    "step": 0.05
+   },
+   "lens": {
+    "label": "lens",
+    "default": 1,
+    "min": 0,
+    "max": 2,
+    "step": 0.05
+   },
+   "land": {
+    "label": "land",
+    "default": 0,
+    "min": -1,
+    "max": 1,
+    "step": 0.05
+   },
+   "slip": {
+    "label": "slip",
+    "default": 0,
+    "min": -1,
+    "max": 1,
+    "step": 0.05
+   },
+   "show": {
+    "label": "show",
+    "type": "choice",
+    "options": [
+     "picture",
+     "rain alone",
+     "landings",
+     "motion",
+     "bend"
+    ],
+    "default": "picture"
+   }
+  },
+  "fixed": {
+   "edge": 0.5
+  },
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "rings"
+  },
+  "buttons": [
+   {
+    "id": "gust",
+    "label": "Gust"
+   },
+   {
+    "id": "finger",
+    "label": "Finger"
+   },
+   {
+    "id": "clear",
+    "label": "Clear"
+   }
+  ],
+  "reseed": true,
+  "note": "rain_on_glass",
+  "reference": "f_rain",
+  "blurb": "Rain on a pane of glass in front of a picture. Drops land, join, and run when they get heavy, and each one bends what is behind it. The picture is the module's tested math; the drops follow its script, rewritten for this page.",
+  "controls": [
+   "`rain` is how many drops land. At 0 the glass slowly dries.",
+   "`size` is how large the drops are (the module starts at 1; this small picture reads better with larger ones).",
+   "`grip` is how firmly drops hold. Low lets small ones run.",
+   "`wind` leans the way they run, left or right.",
+   "`lens` is how strongly each drop bends the picture.",
+   "`land` lets the picture set where drops land: above 0 the bright parts, below 0 the dark ones.",
+   "`slip` lets the picture set where they let go, in the same way.",
+   "`show` picks the outlet: the picture through the water, the rain alone, a flash where each drop lands, which way the drops run, or how they bend the light (color is direction in the last two).",
+   "`Gust` blows from the left for about two seconds.",
+   "`Finger` wipes a wave across the glass, and it fills again.",
+   "`Clear` dries the glass.",
+   "The input menu picks the picture behind the glass.",
+   "Reseed starts a new shower."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "rain.py",
+   "rain_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_rain.maxpat",
+   "mirrors": [
+    "tests/modules/rain/rain_mirror.py"
+   ]
+  },
+  "desc": "Rain on glass over your picture: drops join, run and bend it; landings and two fields drive others",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Rain",
+   "kinds": [
+    "vec"
+   ],
+   "order": 707
+  }
+ },
  "rivalry": {
   "id": "rivalry",
   "title": "f_rivalry: binocular rivalry (NumPy mirror)",
@@ -3649,7 +3790,7 @@
    "category": "Solvers",
    "display": "Rivalry",
    "kinds": [],
-   "order": 10
+   "order": 12
   }
  },
  "rt": {
@@ -3790,7 +3931,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 9
+   "order": 11
   }
  },
  "rulerow": {
@@ -4191,7 +4332,7 @@
    "category": "Space & Optics",
    "display": "SIRDS",
    "kinds": [],
-   "order": 707
+   "order": 708
   }
  },
  "slip": {
@@ -4314,7 +4455,7 @@
    "category": "Space & Optics",
    "display": "Slip",
    "kinds": [],
-   "order": 708
+   "order": 709
   }
  },
  "splitscreen": {
@@ -4536,7 +4677,7 @@
    "category": "Space & Optics",
    "display": "Stereo",
    "kinds": [],
-   "order": 709
+   "order": 710
   }
  },
  "stipple": {
@@ -5450,7 +5591,7 @@
    "category": "Space & Optics",
    "display": "Timemap",
    "kinds": [],
-   "order": 710
+   "order": 711
   }
  },
  "tone_curve": {
@@ -5795,7 +5936,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 0
+   "order": 1
   }
  },
  "vf_erode": {
@@ -6289,7 +6430,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 6
+   "order": 8
   }
  },
  "vf_lk": {
@@ -7751,7 +7892,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 11
+   "order": 13
   }
  },
  "wavetable": {
@@ -7957,7 +8098,7 @@
    "category": "Solvers",
    "display": "Wilson-Cowan",
    "kinds": [],
-   "order": 12
+   "order": 14
   }
  },
  "weave": {

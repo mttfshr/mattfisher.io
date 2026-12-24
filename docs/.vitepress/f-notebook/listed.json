@@ -36,6 +36,20 @@
   }
  },
  {
+  "module": "f_branch",
+  "desc": "A tree that grows toward light and lets go; drag or cut it; tips, flow and flash drive other modules",
+  "patcher": "package/patchers/f_branch.maxpat",
+  "reference": "f_branch",
+  "menu": {
+   "category": "Solvers",
+   "display": "Branch",
+   "kinds": [
+    "vec"
+   ],
+   "order": 0
+  }
+ },
+ {
   "module": "f_chladni_audio",
   "desc": "Eight-band audio analyzer sending m0amp-m7amp; f_chladni now takes note/amp instead",
   "patcher": "package/patchers/f_chladni_audio.maxpat",
@@ -45,6 +59,20 @@
    "display": "chladni_audio",
    "kinds": [],
    "order": 9999
+  }
+ },
+ {
+  "module": "f_crack",
+  "desc": "A drying film that cracks and heals; two fields and a flash from its cracks drive other modules",
+  "patcher": "package/patchers/f_crack.maxpat",
+  "reference": "f_crack",
+  "menu": {
+   "category": "Solvers",
+   "display": "Crack",
+   "kinds": [
+    "vec"
+   ],
+   "order": 3
   }
  },
  {

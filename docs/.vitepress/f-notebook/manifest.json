@@ -208,9 +208,9 @@
  },
  {
   "title": "Cracks and craquelure, mineral dendrites",
-  "summary": "Crack networks, craquelure and mineral dendrites: network shapes that f_ca's river rule only partly covers. Offline 2026-12-22: a shrinking film bonded to a surface reads as dried mud at 3,000 points, with one invented rule. A scratch patch in Max holds 60 fps and Matt likes it (live). Spec, plan and tasks written (f_crack).",
-  "status_emoji": "🔵",
-  "status_text": "research",
+  "summary": "Crack networks, craquelure and mineral dendrites: network shapes that f_ca's river rule only partly covers. Offline 2026-12-22: a shrinking film bonded to a surface reads as dried mud at 3,000 points, with one invented rule. A scratch patch in Max holds 60 fps and Matt likes it (live). Built 2026-12-23 as f_crack.",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "cracks_craquelure",
   "path": "ideas/cracks_craquelure.md"
@@ -235,9 +235,9 @@
  },
  {
   "title": "Dendrites and fractal growth",
-  "summary": "Snowflakes, diffusion-limited aggregation, viscous fingering, lightning. Offline 2026-12-22: branches that grow toward light follow moving pictures and respond fast if unlit tips pull back; without that they fill the frame; Matt likes how they play (clips). Spec drafted: .specify/f_branch/. Frost has its own note.",
-  "status_emoji": "🔵",
-  "status_text": "research",
+  "summary": "Snowflakes, diffusion-limited aggregation, viscous fingering, lightning. Offline 2026-12-22: branches that grow toward light follow moving pictures and respond fast if unlit tips pull back; without that they fill the frame; Matt likes how they play (clips). Built 2026-12-23 as f_branch. Frost has its own note.",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "dendrites_fractal_growth",
   "path": "ideas/dendrites_fractal_growth.md"
@@ -1486,9 +1486,9 @@
  },
  {
   "title": "Rain on glass",
-  "summary": "Drops nucleate, grow, coalesce and run down a pane, each refracting the scene as a small lens. Offline 2026-12-22: with trails and joined outlines it reads as water and plays well (rain, gusts, picture). Matt: \"really great\". Spec drafted: .specify/f_rain/.",
-  "status_emoji": "⚪",
-  "status_text": "concept",
+  "summary": "Drops nucleate, grow, coalesce and run down a pane, each refracting the scene as a small lens. Offline 2026-12-22: with trails and joined outlines it reads as water and plays well (rain, gusts, picture). Matt: \"really great\". Built 2026-12-23 as f_rain.",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "rain_on_glass",
   "path": "ideas/rain_on_glass.md"
@@ -1953,6 +1953,15 @@
   "path": "docs/f-reference/f_blend.md"
  },
  {
+  "title": "f_branch",
+  "summary": "A tree grows from a root into the bright parts of a picture. When the light leaves, the branches it held pull back along their own path. The tree is an object you can handle: drag it by the root, cut it, plant it somewhere else. It can be used as a picture, and it can drive other modules: a...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-23. Benches pass (.specify/stable/f_branch/tasks.md T014, T018). Matt looked at it live the same day and kept the defaults (T015 to T017). Closed 2026-12-23. Panel name: Branch.",
+  "kind": "reference",
+  "slug": "f_branch",
+  "path": "docs/f-reference/f_branch.md"
+ },
+ {
   "title": "f_ca",
   "summary": "Cells on a square grid are all updated from their neighbors once per generation. The Rule menu picks the kind:",
   "status_emoji": "",
@@ -2023,6 +2032,15 @@
   "kind": "reference",
   "slug": "f_convolve",
   "path": "docs/f-reference/f_convolve.md"
+ },
+ {
+  "title": "f_crack",
+  "summary": "A thin film dries, shrinks and cracks. Cracks run, join and widen, and close again where the film is wetted. The lines can be used as a picture, but the module is mainly for driving other modules with them: one field pushes away from the cracks, another runs along them like water in channels,...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-23. Benches pass (.specify/stable/f_crack/tasks.md T024, T029). Matt played it live while it was being built and asked for the changes that made it what it is; the finished module, with its flow and flash outlets, he has not l",
+  "kind": "reference",
+  "slug": "f_crack",
+  "path": "docs/f-reference/f_crack.md"
  },
  {
   "title": "f_crossover",
@@ -2248,6 +2266,15 @@
   "kind": "reference",
   "slug": "f_quasi",
   "path": "docs/f-reference/f_quasi.md"
+ },
+ {
+  "title": "f_rain",
+  "summary": "Rain on a pane of glass in front of your picture. Drops land, grow, join when they touch and run when they get heavy, leaving trails that break into beads. Each drop is a small lens that bends the picture behind it.",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-23, three outlets added or changed 2026-12-24. Benches pass (.specify/stable/f_rain/tasks.md T016, T027 to T030). Matt looked at it live on 2026-12-24 (T017 to T019). Closed the same day. Panel name: Rain.",
+  "kind": "reference",
+  "slug": "f_rain",
+  "path": "docs/f-reference/f_rain.md"
  },
  {
   "title": "f_rivalry",

@@ -1,6 +1,6 @@
 # Cracks and craquelure, mineral dendrites
 
-🔵 **research** (checked 2026-12-22). Crack networks, craquelure and mineral dendrites: network shapes that f_ca's river rule only partly covers. Offline 2026-12-22: a shrinking film bonded to a surface reads as dried mud at 3,000 points, with one invented rule. A scratch patch in Max holds 60 fps and Matt likes it (live). Spec, plan and tasks written (f_crack).
+🟢 **built** (checked 2026-12-23). Crack networks, craquelure and mineral dendrites: network shapes that f_ca's river rule only partly covers. Offline 2026-12-22: a shrinking film bonded to a surface reads as dried mud at 3,000 points, with one invented rule. A scratch patch in Max holds 60 fps and Matt likes it (live). Built 2026-12-23 as f_crack.
 
 
 _History: 2026-12-15, Claude with Matt in chat. Split out of `phenomena_survey.md` (family: Growth and aggregation) so it shows on the idea map; the survey keeps the framing and the comparison. Written offline. Nothing was looked up, built, run or seen in Max: the text below is the survey's own entry, from memory._
@@ -76,5 +76,5 @@ Not checked individually against jit.fx; the survey's jit.fx check found no patt
 - Model memory, not checked: the phenomenon and its mechanism.
 - Addition of 2026-12-21: Matt and Claude, chat (`beyond_pix.md`); object names from the installed Max 9.2.0 refpages, digests only. License: not checked. Took: idea.
 - spring-network fracture: from model memory, not checked.
-- Crack networks in film drying, https://arxiv.org/pdf/2603.24171, search summary only, 2026-12-22. License: not checked. Took: idea (patterns depend on the net's geometry).
-- Leung and Néda (2000), quasi-static fracture, https://arxiv.org/abs/cond-mat/0006061, search summary only, 2026-12-22. License: not checked. Took: nothing.
+- Crack networks in film drying, https://arxiv.org/pdf/2603.24171, search summary 2026-12-22, main text read 2026-12-23 (subagent). License: arXiv non-exclusive. Took: idea (patterns depend on the net's geometry).
+- Leung and Néda (2000), quasi-static fracture, https://arxiv.org/abs/cond-mat/0006061, search summary 2026-12-22, full text read 2026-12-23 (subagent; comparison in `.specify/stable/f_crack/spec.md`, Sources). License: arXiv non-exclusive, assumed. Took: nothing.

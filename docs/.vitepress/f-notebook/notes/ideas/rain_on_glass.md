@@ -1,6 +1,6 @@
 # Rain on glass
 
-⚪ **concept** (checked 2026-12-22). Drops nucleate, grow, coalesce and run down a pane, each refracting the scene as a small lens. Offline 2026-12-22: with trails and joined outlines it reads as water and plays well (rain, gusts, picture). Matt: "really great". Spec drafted: .specify/f_rain/.
+🟢 **built** (checked 2026-12-22). Drops nucleate, grow, coalesce and run down a pane, each refracting the scene as a small lens. Offline 2026-12-22: with trails and joined outlines it reads as water and plays well (rain, gusts, picture). Matt: "really great". Built 2026-12-23 as f_rain.
 
 
 _History: 2026-12-15, Claude with Matt in chat. Split out of `gap_area_module_ideas.md` the same day so each idea shows on the idea map (Matt). Written offline from model memory; nothing was built, run or seen in Max. The grade below is inferred from module descriptions, not tried._
@@ -34,7 +34,7 @@ _Claude, offline NumPy, 2026-12-22: `ideas/moving_dots_spike.py`; limits written
 
 ## Offline test: trails, shapes and playing it (2026-12-22)
 
-_Claude (a subagent; the numbers were rerun and matched, stills looked at): `ideas/rain_glass_spike.py`; clip `scratch/experiments/look/rain_glass.mp4` (80 s, silent, local). Limits written before the first run. Method from model memory. **Matt on the clip: "it looks really great".** Spec: `.specify/f_rain/spec.md`._
+_Claude (a subagent; the numbers were rerun and matched, stills looked at): `ideas/rain_glass_spike.py`; clip `scratch/experiments/look/rain_glass.mp4` (80 s, silent, local). Limits written before the first run. Method from model memory. **Matt on the clip: "it looks really great".** Spec: `.specify/stable/f_rain/spec.md`._
 
 - **Model:** the list from the test above, plus grip that varies by drop and place, stretch, wandering, beads left behind, and one fading film texture for the trails. Drops are summed bumps cut at a threshold, so close ones share an outline.
 - **All limits passed but one:** a finger wipe changes 33% of the picture within 3 s (limit 40%). It touches a small strip, and two unrelated panes differ by only 58%.
@@ -47,7 +47,7 @@ _Claude (a subagent; the numbers were rerun and matched, stills looked at): `ide
 
 _Claude, `ideas/rain_glass_spike.py gaps`; clip `scratch/experiments/look/rain_gaps.mp4` (local; Matt has not judged it). Limits written first._
 
-- **Finger:** twice as wide (.09 of the height) changes 41% of the picture within 3 s, over the 40% limit the narrow one missed.
+- **Finger:** twice as wide (.09 of the height) changes 41% of the picture within 3 s, over the 40% limit the narrow one missed. _Corrected the same day: that was 3 seeds; over 12 it averages 39% (`.specify/stable/f_rain/tasks.md` T011)._
 - **Edge:** darkening where the water is steep makes drops show on plain white and on a plain door, 2.0 to 2.6 times as much at full, and hardly changes them over detail.
 
 ## What already overlaps
