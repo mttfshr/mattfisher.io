@@ -48,7 +48,7 @@ function onMessage(e) {
     worker.postMessage({ type: 'run' })
   } else if (m.type === 'frame') {
     draw(new Uint8Array(m.rgb), m.n)
-    fps.value = Math.round(1000 / m.ms)
+    fps.value = Math.min(cell.value.fps || Infinity, Math.round(1000 / m.ms))
     if (m.info !== undefined && m.info !== '') infoText.value = m.info
     worker.postMessage({ type: 'ack' })
   }

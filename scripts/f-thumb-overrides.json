@@ -113,5 +113,15 @@
  },
  "crack": {
   "frames": 600
+ },
+ "lfo": {
+  "frames": 300,
+  "params": {
+   "waveform": "Triangle",
+   "steps": 6
+  }
+ },
+ "util_vary": {
+  "frames": 300
  }
 }

@@ -48,18 +48,6 @@
   }
  },
  {
-  "module": "f_lfo",
-  "desc": "CPU LFO: a float and a 1x1 texture out; 5 shapes, skew, steps, window, curve, Hz rate; display",
-  "patcher": "package/patchers/f_lfo.maxpat",
-  "reference": "f_lfo",
-  "menu": {
-   "category": "Utility",
-   "display": "LFO",
-   "kinds": [],
-   "order": 1100
-  }
- },
- {
   "module": "f_modules",
   "desc": "Module menu -- pick a module to add it as a bpatcher; \u2207 marks vecfield categories, Tensor ones",
   "patcher": "package/patchers/f_modules.maxpat",
@@ -105,30 +93,6 @@
    "display": "Matrix 2",
    "kinds": [],
    "order": 1101
-  }
- },
- {
-  "module": "f_util_profile",
-  "desc": "CPU-side dual-axis luminance profiler -- outputs row/column profile textures for modulation",
-  "patcher": "package/patchers/f_util_profile.maxpat",
-  "reference": "f_util_profile",
-  "menu": {
-   "category": "Utility",
-   "display": "Profile",
-   "kinds": [],
-   "order": 1103
-  }
- },
- {
-  "module": "f_util_vary",
-  "desc": "Control utility -- varies named control values per destination (amount, chance, groups, wobble)",
-  "patcher": "package/patchers/f_util_vary.maxpat",
-  "reference": "f_util_vary",
-  "menu": {
-   "category": "Utility",
-   "display": "Vary",
-   "kinds": [],
-   "order": 1105
   }
  }
 ]

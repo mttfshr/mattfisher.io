@@ -7,10 +7,12 @@
 import { loadPyodide } from '/f-pyodide/pyodide.mjs';
 
 let py, runner, running = false, inflight = false, n = 256, msEma = 0, frameNo = 0;
+let gap = 0, due = 0; // ms between frames for a cell with `fps`, and when the next one is due
 
 async function init(msg) {
   const t0 = performance.now();
   n = msg.cell.size;
+  gap = msg.cell.fps ? 1000 / msg.cell.fps : 0;
   postMessage({ type: 'status', text: 'loading Pyodide' });
   py = await loadPyodide({ indexURL: '/f-pyodide/' });
   postMessage({ type: 'status', text: 'loading NumPy' });
@@ -52,7 +54,9 @@ function loop() {
     if (frameNo++ % 15 === 0) info = runner.info();
     postMessage({ type: 'frame', rgb: buf.buffer, n, ms: msEma, info }, [buf.buffer]);
   }
-  setTimeout(loop, 0);
+  const now = performance.now();
+  due = Math.max(due + gap, now - gap); // a late frame is caught up, a long pause is not
+  setTimeout(loop, gap ? Math.max(0, due - now) : 0);
 }
 
 onmessage = async (e) => {
