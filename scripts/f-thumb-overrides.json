@@ -107,5 +107,11 @@
   "params": {
    "detune": 0.7
   }
+ },
+ "branch": {
+  "frames": 360
+ },
+ "crack": {
+  "frames": 600
  }
 }

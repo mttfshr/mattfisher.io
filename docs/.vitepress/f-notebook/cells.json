@@ -210,6 +210,143 @@
    "order": 800
   }
  },
+ "branch": {
+  "id": "branch",
+  "title": "f_branch: a tree that grows toward light (NumPy mirror, growth ported from the script)",
+  "module": "f_branch",
+  "class": "S",
+  "adapter": "branch.py",
+  "size": 256,
+  "params": {
+   "speed": {
+    "label": "speed",
+    "default": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   },
+   "linger": {
+    "label": "linger",
+    "default": 0.15,
+    "min": 0,
+    "max": 5,
+    "step": 0.05
+   },
+   "level": {
+    "label": "level",
+    "default": 0.3,
+    "min": 0,
+    "max": 0.9,
+    "step": 0.01
+   },
+   "density": {
+    "label": "density",
+    "default": 0.5,
+    "min": 0.05,
+    "max": 1,
+    "step": 0.01
+   },
+   "width": {
+    "label": "width",
+    "default": 1.5,
+    "min": 0.3,
+    "max": 5,
+    "step": 0.1
+   },
+   "root": {
+    "label": "root",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "light": {
+    "label": "light",
+    "type": "choice",
+    "options": [
+     "two lights",
+     "input picture"
+    ],
+    "default": "two lights"
+   },
+   "show": {
+    "label": "show",
+    "type": "choice",
+    "options": [
+     "branches over the light",
+     "branches",
+     "tips",
+     "flow",
+     "flash"
+    ],
+    "default": "branches over the light"
+   }
+  },
+  "fixed": {
+   "reach": 20,
+   "fade": 0.5
+  },
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "moving",
+    "noise",
+    "rings",
+    "gradient",
+    "bars"
+   ],
+   "default": "moving"
+  },
+  "buttons": [
+   {
+    "id": "cut",
+    "label": "Cut"
+   }
+  ],
+  "reseed": true,
+  "note": "dendrites_fractal_growth",
+  "reference": "f_branch",
+  "blurb": "A tree grows from its root toward the bright parts of a picture and pulls back when the light goes. The four outlets are the module's tested math; the growth follows its script, rewritten for this page.",
+  "controls": [
+   "`speed` is how fast branches grow. 0 holds the tree still.",
+   "`linger` is how long a branch stays after its light has gone, in seconds.",
+   "`level` is the brightness where the picture starts to attract branches.",
+   "`density` is how closely the branches fill the light. More is finer, and slower.",
+   "`width` is how thick the branches are drawn (the module starts at 1; this small picture needs a little more).",
+   "`root` drags the tree along the ground by its root.",
+   "`light`: the module's own two lights, slowly going round, or the picture from the input menu.",
+   "`show`: the branches over a dim view of the light (this page only), or one of the outlets: the branches, their tips, the way they run (color is direction), or a flash where they grow.",
+   "`Cut` cuts the trunk, and what is beyond the cut falls.",
+   "The input menu picks the picture, used when light is set to it.",
+   "Reseed plants a new tree."
+  ],
+  "status": "seen",
+  "bundle": [
+   "branch.py",
+   "branch_mirror.py",
+   "cellrun.py",
+   "crack_mirror.py",
+   "gpu_sim.py",
+   "pieces.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_branch.maxpat",
+   "mirrors": [
+    "tests/modules/branch/branch_mirror.py"
+   ]
+  },
+  "desc": "A tree that grows toward light and lets go; drag or cut it; tips, flow and flash drive other modules",
+  "menu": {
+   "category": "Solvers",
+   "display": "Branch",
+   "kinds": [
+    "vec"
+   ],
+   "order": 0
+  }
+ },
  "ca": {
   "id": "ca",
   "title": "f_ca: cell grid automata (NumPy mirror)",
@@ -1045,6 +1182,148 @@
     "vec"
    ],
    "order": 1000
+  }
+ },
+ "crack": {
+  "id": "crack",
+  "title": "f_crack: a drying film that cracks and heals (NumPy mirror, film ported from the script)",
+  "module": "f_crack",
+  "class": "S",
+  "adapter": "crack.py",
+  "size": 256,
+  "params": {
+   "shrink": {
+    "label": "shrink",
+    "default": 0.1,
+    "min": 0,
+    "max": 0.2,
+    "step": 0.005
+   },
+   "bond": {
+    "label": "bond",
+    "default": 0.1,
+    "min": 0.01,
+    "max": 0.2,
+    "step": 0.005
+   },
+   "dry": {
+    "label": "dry",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "run": {
+    "label": "run",
+    "default": 0.5,
+    "min": 0.3,
+    "max": 1,
+    "step": 0.01
+   },
+   "width": {
+    "label": "width",
+    "default": 0.5,
+    "min": 0.1,
+    "max": 3,
+    "step": 0.05
+   },
+   "spacing": {
+    "label": "spacing",
+    "default": 40,
+    "min": 28,
+    "max": 60,
+    "step": 1
+   },
+   "light": {
+    "label": "light",
+    "type": "choice",
+    "options": [
+     "two lights",
+     "input picture",
+     "none"
+    ],
+    "default": "two lights"
+   },
+   "show": {
+    "label": "show",
+    "type": "choice",
+    "options": [
+     "cracks over the light",
+     "cracks",
+     "pull",
+     "flow",
+     "flash"
+    ],
+    "default": "cracks over the light"
+   }
+  },
+  "fixed": {
+   "reach": 20,
+   "fade": 0.5
+  },
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "moving",
+    "noise",
+    "rings",
+    "gradient",
+    "bars"
+   ],
+   "default": "moving"
+  },
+  "buttons": [
+   {
+    "id": "hit",
+    "label": "Hit"
+   },
+   {
+    "id": "wet",
+    "label": "Wet"
+   }
+  ],
+  "reseed": true,
+  "note": "cracks_craquelure",
+  "reference": "f_crack",
+  "blurb": "A film dries, shrinks and cracks, and heals wherever light falls on it. The four outlets are the module's tested math; the film follows its script, rewritten for this page.",
+  "controls": [
+   "`shrink` is how far the film pulls in as it dries. More opens more cracks, and wider ones.",
+   "`bond` is how firmly the film holds to the surface. More makes more, smaller plates.",
+   "`dry` is how quickly wet film dries and pulls again.",
+   "`run` is how easily a crack goes on from its end. Low runs far, 1 leaves scattered dashes.",
+   "`width` is how wide the cracks are drawn (the module starts at 0.3; this small picture needs a little more).",
+   "`spacing` is the size of the film's grain (the module goes down to 16). A change starts over.",
+   "`light` heals the film: two lights slowly going round (this page's own), the picture from the input menu, or none, and then the cracks stay.",
+   "`show`: the cracks over a dim view of the light (this page only), or one of the outlets: the cracks, how far the film has been pulled, the way each crack ran (color is direction in these two), or a flash where one opens.",
+   "`Hit` strikes the film somewhere.",
+   "`Wet` closes every crack, and the film dries again.",
+   "The input menu picks the picture, used when light is set to it.",
+   "Reseed makes a new film."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "crack.py",
+   "crack_mirror.py",
+   "gpu_sim.py",
+   "pieces.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_crack.maxpat",
+   "mirrors": [
+    "tests/modules/crack/crack_mirror.py"
+   ]
+  },
+  "desc": "A drying film that cracks and heals; two fields and a flash from its cracks drive other modules",
+  "menu": {
+   "category": "Solvers",
+   "display": "Crack",
+   "kinds": [
+    "vec"
+   ],
+   "order": 3
   }
  },
  "crossover": {
