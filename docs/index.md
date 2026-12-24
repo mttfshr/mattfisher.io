@@ -39,7 +39,7 @@ Here are my studio development and research notes in progress. There are in-brow
 
 ## Mirrors
 
-These are the same NumPy mirrors I use to build out GenExpr inside the modules, and they are shown here so you can get a sense of what the modules do. I've included links to the NumPy files in case you want to fool around with those or use them for your own purposes.
+The modules don't run natively in a browser, but the NumPy mirrors I use during development can, and that's what I'm showing here. I've included links to the NumPy files in case you want to fool around with those or use them for your own purposes.
 
 Also I've included links to the bpatchers. Installation instructions are in the repo. Generally if you have Max 9+ with Vsynth installed you should be able to drop them in to existing patchers and off you go, but there are some ins and outs with how they work. I've introduced a couple concepts into the signal chain -- eg float32 vecfields and tensor fields -- so you might want to explore [the repo's docs](https://github.com/mttfshr/f_/tree/main/docs) before you dive in.
 
