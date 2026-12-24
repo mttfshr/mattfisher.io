@@ -61,7 +61,7 @@
  },
  {
   "module": "f_search",
-  "desc": "Module search -- type a name, click a match (or press Return) to add it as a bpatcher; not yet seen in Max",
+  "desc": "Module search: type a name, click a match (or press Return) to add it; not yet seen in Max",
   "patcher": "package/patchers/f_search.maxpat",
   "reference": null,
   "menu": {
@@ -85,7 +85,7 @@
  },
  {
   "module": "f_util_matrix_2",
-  "desc": "Modulation routing matrix (2-source MVP) -- textures in, scalar per-param routing messages out; draft status",
+  "desc": "Modulation routing matrix (2 sources): textures in, scalar per-param routing messages out",
   "patcher": "package/patchers/f_util_matrix_2.maxpat",
   "reference": "f_util_matrix_2",
   "menu": {

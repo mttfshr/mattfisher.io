@@ -2754,8 +2754,8 @@
   "path": "docs/f-reference/f_weave.md"
  },
  {
-  "title": "f_ Library: Characteristics and Example Data Flow",
-  "summary": "What the f_ library does, per family, with a pipeline characteristic observed for it (an observation, not a rule; Matt, 2026-12-11) and a data flow that demonstrates the characteristic at its best. Module behavior per docs/f-reference/module-inventory.md; type contracts per f_vecfield_type.md,...",
+  "title": "f_ Library: What Each Family Is For",
+  "summary": "What each family of modules does, a characteristic observed for it (an observation, not a rule; Matt, 2026-12-11), and one or two data flows that show the characteristic at work.",
   "status_emoji": "",
   "status_text": "",
   "kind": "reference",
@@ -2764,9 +2764,9 @@
  },
  {
   "title": "f_ Module Inventory",
-  "summary": "Stateless, texture→texture, no geometric displacement. Reach for these when the effect is about what color a pixel is, not where it samples from.",
+  "summary": "Change what color a pixel is, by channel, tonal band, frequency band or blend. No geometric displacement, except f_splitscreen, which lays pictures out side by side.",
   "status_emoji": "",
-  "status_text": "Drafted 2026-09-20 from docs/f-reference/.md. Checked 2026-11-25 against package/patchers/ (module names, and inlet/outlet counts in the I/O table); fixes from that check are listed in docs/INDEX.md. Not checked: descriptions, temporal flag",
+  "status_text": "Drafted 2026-09-20 from the per-module docs. Regrouped 2026-12-24 (Claude, offline) under the README's categories, with ports numbered from 0; every module in the README's Patches table except f_modules and f_search has a row in both halves",
   "kind": "reference",
   "slug": "module-inventory",
   "path": "docs/f-reference/module-inventory.md"
