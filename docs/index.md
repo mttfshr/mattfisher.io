@@ -41,7 +41,7 @@ Here are my studio development and research notes in progress. There are in-brow
 
 The modules don't run natively in a browser, but the NumPy mirrors I use during development can, and that's what I'm showing here. I've included links to the NumPy files in case you want to fool around with those or use them for your own purposes.
 
-Also I've included links to the bpatchers. Installation instructions are in the repo. Generally if you have Max 9+ with Vsynth installed you should be able to drop them in to existing patchers and off you go, but there are some ins and outs with how they work. I've introduced a couple concepts into the signal chain -- eg float32 vecfields and tensor fields -- so you might want to explore [the repo's docs](https://github.com/mttfshr/f_/tree/main/docs) before you dive in.
+Also I've included links to the Max files. Installation instructions are in the repo. Generally if you have Max 9+ with Vsynth installed you should be able to drop them in to existing patches and off you go, but there are some ins and outs with how they work. I've introduced a couple concepts into the signal chain -- eg float32 vecfields and tensor fields -- so you might want to explore [the repo's docs](https://github.com/mttfshr/f_/tree/main/docs) before you dive in.
 
 Each with a picture opens the module's NumPy mirror; the ones marked "no demo" run only in Max. They are running at much lower resolution here in the browser. Groupings below reflect the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
 
@@ -62,7 +62,7 @@ Each with a picture opens the module's NumPy mirror; the ones marked "no demo" r
         <div class="f-meta">
           <a v-if="c.reference" :href="`/f/reference/${c.reference}.html`">reference</a>
           <a v-if="c.note" :href="`/f/ideas/${c.note}.html`">ideas</a>
-          <a :href="c.patcher">patcher</a>
+          <a :href="c.patcher">.maxpat</a>
           <a v-for="m in c.mirrors" :key="m.url" :href="m.url" :title="m.name">mirror.py</a>
         </div>
         <div class="f-sum">{{ c.desc || c.title.replace(/^f_[a-z0-9_]+: /, '').replace(/ \(NumPy mirror\)$/, '') }}</div>
