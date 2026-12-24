@@ -22,7 +22,7 @@
  "quasi": "9f5ba8d5bf9a0e841ab9955d19930cb57c43b454",
  "separate": "4da74c934411e329ce8c86b0b1c786e2e37989d4",
  "sirds": "f8f64e9f917930971dbc1536a1fc09d9fbe5e35c",
- "stereo": "d6718d2944270e175325b114164dce4e277a030a",
+ "stereo": "a3342bbe4e802e4a0f1376497efed580ecaafa6f",
  "tf_aniso_blur": "6fc2e4da7deaa09ea3932e18c6eb52f66588cbc1",
  "tf_axisflow": "1bc05d80c96f44f1036f9ffe683f541517f9b02e",
  "tf_glyph": "6da5fa0d2e43fe24f7818f56156178d6acb2061d",
@@ -45,7 +45,7 @@
  "vf_vortex_multi": "5206b549d510701ce84375f28370f6a1ef73c14b",
  "wavetable": "8d90bb4e5200e618671eaddd7d02cae39eb5cc2f",
  "wc": "2c24e88277475e838a6f5a744b24ab733f0bfd2d",
- "timemap": "788d1193fbf83a71473cf6e94801e8065ae5a802",
+ "timemap": "8dc9322430f56c301d9d1322dd5c4e3a57b1b566",
  "tone_curve": "de70e6a626b796cafc37c0528e010e7a826fd853",
  "vf_fieldmap": "12916ca01b2ef0633d60b8ed54a6b166e69aa8eb",
  "vf_flow": "b80f56306e652560873911f4fa84187790248c03",
@@ -74,5 +74,7 @@
  "fn": "64143069ca15b33c78dceab30b5dca7d6edea839",
  "rivalry": "d0c0e4431bb384c9be30d183c2bc4a054cfd859f",
  "splitscreen": "01de626517b9fe448d9d538b7be1fc7bfe48378e",
- "jam": "d697ea7043eeaab80400c9ede2f131819f58195b"
+ "jam": "d697ea7043eeaab80400c9ede2f131819f58195b",
+ "rt": "b3abbf235141df8b6a716bedf857e33e41125a3e",
+ "slip": "03ad5b23d3b0cad16d2f0aaff78a3d069ef80bf5"
 }

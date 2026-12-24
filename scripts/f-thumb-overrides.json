@@ -98,5 +98,14 @@
   "params": {
    "view": "field"
   }
+ },
+ "rt": {
+  "frames": 560
+ },
+ "slip": {
+  "frames": 16,
+  "params": {
+   "detune": 0.7
+  }
  }
 }

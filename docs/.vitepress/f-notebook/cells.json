@@ -3652,6 +3652,147 @@
    "order": 10
   }
  },
+ "rt": {
+  "id": "rt",
+  "title": "f_rt: fluids that finger (NumPy mirror)",
+  "module": "f_rt",
+  "class": "S",
+  "adapter": "rt.py",
+  "size": 192,
+  "params": {
+   "physics": {
+    "label": "physics",
+    "type": "choice",
+    "options": [
+     "weight",
+     "finger"
+    ],
+    "default": "weight"
+   },
+   "mode": {
+    "label": "mode",
+    "type": "choice",
+    "options": [
+     "drop",
+     "pour"
+    ],
+    "default": "drop"
+   },
+   "shape": {
+    "label": "shape",
+    "type": "choice",
+    "options": [
+     "down",
+     "ring",
+     "image"
+    ],
+    "default": "down"
+   },
+   "drive": {
+    "label": "drive",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "viscosity": {
+    "label": "viscosity",
+    "default": 0.3,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "ripples": {
+    "label": "ripples",
+    "default": 9,
+    "min": 5,
+    "max": 24,
+    "step": 1
+   },
+   "invert": {
+    "label": "invert",
+    "type": "choice",
+    "options": [
+     "off",
+     "on"
+    ],
+    "default": "off"
+   },
+   "show": {
+    "label": "show",
+    "type": "choice",
+    "options": [
+     "color",
+     "density",
+     "flow"
+    ],
+    "default": "color"
+   }
+  },
+  "fixed": {
+   "sol": 128
+  },
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "noise",
+    "rings",
+    "moving",
+    "gradient"
+   ],
+   "default": "bars"
+  },
+  "reseed": true,
+  "buttons": [
+   {
+    "id": "drop",
+    "label": "Drop"
+   }
+  ],
+  "note": "convection_instabilities",
+  "reference": "f_rt",
+  "blurb": "A heavy fluid sits over a light one and falls through it in curling, mushroom-capped plumes (Rayleigh-Taylor). Switch the physics to finger and a thin fluid pushed into a thick one branches instead (Saffman-Taylor).",
+  "controls": [
+   "`physics`: weight is Rayleigh-Taylor, finger is Saffman-Taylor. A change starts over.",
+   "`mode`: drop is one release, pour keeps feeding the heavy fluid in. No effect in finger.",
+   "`shape`: a slab that falls down, a ring that falls to its center, or the input picture as the fluid. A change starts over. Finger always grows from the middle unless the shape is image.",
+   "`drive`: weight is how hard the heavy fluid is pulled, finger is how fast thin fluid is pushed in. Plumes take several seconds to form at the default; raise it to hurry them.",
+   "`viscosity`: in weight, low gives thin curling fingers and high fat slow ones; in finger, higher branches more.",
+   "`ripples` is how many ripples start the plumes, or the grain that steers the fingers. A change starts over.",
+   "`invert` works with the image shape only: the dark parts are heavy, or, in finger, the light parts are the source.",
+   "`show`: the color ramp (or the picture's colors), the density as gray, or the flow with hue as direction.",
+   "`Drop` clears the flow and releases a new start; Reseed does the same from another set of ripples.",
+   "The input menu picks the picture used by the image shape."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "dft_mirror.py",
+   "fluid_mirror.py",
+   "gpu_sim.py",
+   "paths.py",
+   "rt.py",
+   "rt_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_rt.maxpat",
+   "mirrors": [
+    "tests/modules/rt/rt_mirror.py"
+   ]
+  },
+  "desc": "Rayleigh-Taylor and Saffman-Taylor fingers: a fluid or your picture curls and falls, or branches outward",
+  "menu": {
+   "category": "Solvers",
+   "display": "Rayleigh-Taylor",
+   "kinds": [
+    "vec"
+   ],
+   "order": 9
+  }
+ },
  "rulerow": {
   "id": "rulerow",
   "title": "f_rulerow: one-row automata (NumPy mirror)",
@@ -4053,6 +4194,129 @@
    "order": 707
   }
  },
+ "slip": {
+  "id": "slip",
+  "title": "f_slip: a picture that loses its lock and catches it (NumPy mirror)",
+  "module": "f_slip",
+  "class": "F",
+  "adapter": "slip.py",
+  "size": 256,
+  "params": {
+   "grip": {
+    "label": "grip",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "damping": {
+    "label": "damping",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "pull": {
+    "label": "pull",
+    "default": 0.3,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "detune": {
+    "label": "detune",
+    "default": 0,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "roll": {
+    "label": "roll",
+    "default": 0,
+    "min": -1,
+    "max": 1,
+    "step": 0.01
+   },
+   "feedback": {
+    "label": "feedback",
+    "type": "choice",
+    "options": [
+     "off",
+     "on"
+    ],
+    "default": "off"
+   },
+   "show": {
+    "label": "show",
+    "type": "choice",
+    "options": [
+     "picture",
+     "row shifts"
+    ],
+    "default": "picture"
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "bars",
+    "rings",
+    "noise",
+    "moving",
+    "gradient"
+   ],
+   "default": "bars"
+  },
+  "reseed": false,
+  "buttons": [
+   {
+    "id": "hit",
+    "label": "Hit"
+   },
+   {
+    "id": "back",
+    "label": "Hit the other way"
+   }
+  ],
+  "note": "sync_loss_state",
+  "reference": "f_slip",
+  "blurb": "Every row of the picture is held in step by a loop, the way an old television held its lines. Hit it, detune it, or let the picture's own brightness pull on it, and the rows slide, bend and catch again.",
+  "controls": [
+   "`grip` is how hard the picture holds its place. High recovers fast and catches a slipping picture.",
+   "`damping`: low swings back and forth before it settles, and holds less firmly.",
+   "`pull` is how much the picture's own brightness bends it. At 0 it comes to rest exactly in place.",
+   "`detune` pushes the rows out of step: first they lean, past about .55 they slip now and then, near 1 several times a second.",
+   "`roll` rolls the frame, up for negative and down for positive. Small amounts are held back by grip.",
+   "`feedback` lets the bent picture, and not the one coming in, do the pulling.",
+   "`show`: the picture, or each row's sideways shift as gray (the module's second outlet; mid gray is none, and roll is not in it).",
+   "`Hit` knocks the picture left and down. The cell starts with one.",
+   "`Hit the other way` knocks it right and up.",
+   "The input menu picks the picture. Try detune .7, then turn grip up to catch it."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "slip.py",
+   "slip_mirror.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_slip.maxpat",
+   "mirrors": [
+    "tests/modules/slip/slip_mirror.py"
+   ]
+  },
+  "desc": "A picture whose rows lose their lock and catch it again: hit it, detune it, or let it bend itself",
+  "menu": {
+   "category": "Space & Optics",
+   "display": "Slip",
+   "kinds": [],
+   "order": 708
+  }
+ },
  "splitscreen": {
   "id": "splitscreen",
   "title": "f_splitscreen: up to four pictures on one screen (NumPy mirror)",
@@ -4272,7 +4536,7 @@
    "category": "Space & Optics",
    "display": "Stereo",
    "kinds": [],
-   "order": 708
+   "order": 709
   }
  },
  "stipple": {
@@ -5186,7 +5450,7 @@
    "category": "Space & Optics",
    "display": "Timemap",
    "kinds": [],
-   "order": 709
+   "order": 710
   }
  },
  "tone_curve": {

@@ -72,20 +72,6 @@
   }
  },
  {
-  "module": "f_rt",
-  "desc": "Rayleigh-Taylor and Saffman-Taylor fingers: a fluid or your picture curls and falls, or branches outward",
-  "patcher": "package/patchers/f_rt.maxpat",
-  "reference": "f_rt",
-  "menu": {
-   "category": "Solvers",
-   "display": "Rayleigh-Taylor",
-   "kinds": [
-    "vec"
-   ],
-   "order": 9
-  }
- },
- {
   "module": "f_search",
   "desc": "Module search -- type a name, click a match (or press Return) to add it as a bpatcher; not yet seen in Max",
   "patcher": "package/patchers/f_search.maxpat",
