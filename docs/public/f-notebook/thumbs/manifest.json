@@ -82,5 +82,10 @@
  "crack": "f46293971176e86e799f0c2a1dafc2c3102783b6",
  "lfo": "1e73e8c9eb00293efec04b918ef8c64b2df9c92d",
  "util_profile": "282946b7c2f0abd5601f5c5e28bacf1a3e81108d",
- "util_vary": "65c289b3971da154e375a866a5dab25e83c27074"
+ "util_vary": "65c289b3971da154e375a866a5dab25e83c27074",
+ "faraday": "4914605af27ca1dbbfb50c1297edd70cf20c226a",
+ "soap": "3362e1a71a5ca009abe02ccb6ed70358622dcc0d",
+ "tf_author": "f87604a42b4657dac1523f64a7fc6092da4f5364",
+ "tf_blend": "98ea6ba40c7173d97c7e35e5822095d235db99ff",
+ "tf_strain": "77a6ad460c1d6f50dcb51b688e4d668b8ab45216"
 }
