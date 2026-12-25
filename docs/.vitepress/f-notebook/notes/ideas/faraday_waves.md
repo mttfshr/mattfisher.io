@@ -1,6 +1,6 @@
 # Faraday waves
 
-🔵 **research** (checked 2026-12-22). Standing-wave patterns (squares, hexagons, quasi-crystals) from a surface driven at audio rate; a bridge between f_chladni and the audio side. One of Matt's three first picks in the survey. Offline 2026-12-22: pitch and loudness can play stripes, squares and hexagons quickly; close to f_swift. Matt: outstanding. Spec drafted: .specify/f_faraday/.
+🟢 **built** (checked 2026-12-22). Standing-wave patterns (squares, hexagons, quasi-crystals) from a surface driven at audio rate; a bridge between f_chladni and the audio side. One of Matt's three first picks in the survey. Offline 2026-12-22: pitch and loudness can play stripes, squares and hexagons quickly; close to f_swift. Matt: outstanding. Built as f_faraday, looks pass (Matt, 2026-12-24).
 
 
 _History: 2026-12-15, Claude with Matt in chat. Split out of `phenomena_survey.md` (family: Waves and interference) so it shows on the idea map; the survey keeps the framing and the comparison. Written offline. Nothing was looked up, built, run or seen in Max: the text below is the survey's own entry, from memory._
@@ -35,7 +35,7 @@ Shaking at audio rate is too fast for 60 frames a second, so the model follows o
 
 ## Offline test: one step, frame shapes, picture (2026-12-23)
 
-_Claude, `ideas/faraday_spike.py` (`table spec5 moves inscope shapes picture`, with FA_SUB=1); limits written first; numbers in `.specify/f_faraday/tasks.md`. Nothing in Max._
+_Claude, `ideas/faraday_spike.py` (`table spec5 moves inscope shapes picture`, with FA_SUB=1); limits written first; numbers in `.specify/stable/f_faraday/tasks.md`. Nothing in Max._
 
 - **One step a frame is enough,** at 60 and 30 fps, which halves the expected cost. It needed a cap on the slope term.
 - **Frame shapes:** waves are the same size across and down at 16:9 and 9:16.
@@ -59,4 +59,4 @@ The survey's jit.fx check (2026-11-27, offline) found nothing in jit.fx for this
 ## Sources
 
 - `phenomena_survey.md` (2026-11-27, Claude offline, from memory), and the chat of 2026-12-15 that asked for per-idea notes.
-- Model memory, not checked: the phenomenon and its mechanism. Checked in part 2026-12-23; the papers are listed in `.specify/f_faraday/spec.md`.
+- Model memory, not checked: the phenomenon and its mechanism. Checked in part 2026-12-23; the papers are listed in `.specify/stable/f_faraday/spec.md`.

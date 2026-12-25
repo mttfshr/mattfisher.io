@@ -1,6 +1,6 @@
 # f_tf_backlog — tensor-family candidates that are not built
 
-⚪ **concept** (checked 2026-12-13). Tensor family candidates that are not built, each with its entry condition.
+⚪ **concept** (checked 2026-12-24). Tensor family candidates that are not built. Strain and author are built, mix has a draft spec; the rest keep their entry conditions.
 
 
 _Consolidated 2026-10-17 from the triage, the build brief and the expressive-consumers research
@@ -8,7 +8,12 @@ _Consolidated 2026-10-17 from the triage, the build brief and the expressive-con
 remove an entry when it ships or is killed. Live status and open questions:
 `ideas/f_tensorfield.md`. Evidence and prior art: `ideas/f_tf_research.md`._
 
-**Nothing in the confirmed build order remains.** Smooth, glyph, sharpen, aniso_blur and hatch
+**2026-12-24: three entries have draft specs**, on Matt's ask, which sets aside their entry conditions below:
+`f_tf_jacobian` and `f_tf_motion` are now `f_tf_strain` (built, `.specify/stable/f_tf_strain/`), `f_tf_authored` is
+`.specify/stable/f_tf_author/spec.md` (built), and `f_tf_mix` is now `f_tf_blend`, `.specify/stable/f_tf_blend/spec.md` (built, closed).
+Decisions on both were accepted by Matt the same day.
+
+**Nothing in the confirmed build order remains (2026-10-17).** Smooth, glyph, sharpen, aniso_blur and hatch
 are built to tier 2 (hub status table). The frontier is the tier-3 live gates on those five,
 not a next module. Everything below is deliberately deferred, with its entry condition written
 down so the deferral does not rot.
@@ -21,6 +26,8 @@ killed: the platform audit found no shipped duplicate of anything in the catalog
 ## Operators
 
 ### `f_tf_mix` — defer until chain B is being assembled
+
+_Built 2026-12-24 as `f_tf_blend`, with blend modes and no crossfade: `.specify/stable/f_tf_blend/spec.md`. The text below is the older record._
 
 Tensor-space crossfade of two tensor sources. Morphs through intermediate angles correctly;
 blending vecfields gives mush. Also lets a smoothed or sharpened authored field be mixed into a
@@ -76,6 +83,8 @@ their output against, so each waits for the chain that needs it.
 
 ### `f_tf_jacobian` — spike-only until chain C is assembled
 
+_Built 2026-12-24 as `f_tf_strain` (benched; fluid demo passes Matt's live look): `.specify/stable/f_tf_strain/`. The text below is the older record._
+
 Symmetric strain tensor (plus a separate scalar curl for the antisymmetric part) from any
 `f_vecfield`'s Jacobian. Bridges `f_vf_fluid`, `f_vf_vortex(_multi)` to the tensor consumers:
 `aniso_blur` downstream would smear along flow-shear lines rather than image edges, a look
@@ -83,6 +92,8 @@ nothing in the library produces. One central-difference pass, `f_vf_fieldmap`'s 
 Keep the curl-scalar split in the spike scope so the decision has full information.
 
 ### `f_tf_motion` — joins the jacobian spike
+
+_Built 2026-12-24 as `f_tf_strain` (benched; fluid demo passes Matt's live look): `.specify/stable/f_tf_strain/`. The text below is the older record._
 
 The same strain math applied to `f_vf_lk`. Its contract is confirmed (not assumed):
 out0 is a standard 0.5-centered vecfield, so no range adapter is needed; out1 carries a raw
@@ -101,9 +112,11 @@ view, a useful contrast for its spec's tensor-native paragraph.
 
 ### `f_tf_authored` — defer behind the UI-density gate
 
+_Built 2026-12-24 as `f_tf_author`: `.specify/stable/f_tf_author/spec.md`. The text below is the older record._
+
 A hand- or LFO-controlled analytic tensor with no image input (angle, aspect, optional falloff):
 the tensor analogue of `f_vf_vortex`. Cheapest instrument-like source, the natural "known-good"
-input for `f_tf_mix`, and a trivial NumPy ground truth for testing consumers.
+input for `f_tf_blend`, and a trivial NumPy ground truth for testing consumers.
 
 - **Gate:** it may be an instance of the paused `mod_depth_ui_density.md` question (new dials on
   an already-dense panel). When chain B is assembled, ask whether this module unblocks that
@@ -173,7 +186,7 @@ ellipse to circle), `f_lens` (predicted always circles). Also feeds adaptive ant
 | Chain | Path | Missing |
 |---|---|---|
 | A, painterly instrument | `tensormap -> smooth -> sharpen -> aniso_blur`, `glyph` as a sidecar tap | Nothing: all stages exist at tier 2. No whole-chain live check is recorded |
-| B, tensor engraving | `tensormap <-mix-> authored`, then `smooth -> hatch` | `f_tf_mix`, `f_tf_authored` (hatch and glyph exist; glyph is the lighter stand-in) |
+| B, tensor engraving | `tensormap <-mix-> authored`, then `smooth -> hatch` | Nothing: `f_tf_blend` and `f_tf_author` are built. The whole chain with smooth is not tried |
 | C, flow structure | `f_vf_fluid -> jacobian -> smooth -> aniso_blur` / `glint` | `f_tf_jacobian`; `glint` optional. Lowest priority, most novel output |
 | D, motion instrument | `f_vf_lk -> motion -> smooth -> hatch` | `f_tf_motion`. Camera-driven by how the scene moves, not what it looks like |
 

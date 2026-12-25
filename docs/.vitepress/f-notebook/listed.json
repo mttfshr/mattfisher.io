@@ -48,6 +48,20 @@
   }
  },
  {
+  "module": "f_faraday",
+  "desc": "Standing waves on a shaken liquid, played by pitch and loudness: stripes, squares, dots; slope vecfield out",
+  "patcher": "package/patchers/f_faraday.maxpat",
+  "reference": "f_faraday",
+  "menu": {
+   "category": "\u2207 Fields",
+   "display": "Faraday",
+   "kinds": [
+    "vec"
+   ],
+   "order": 400
+  }
+ },
+ {
   "module": "f_modules",
   "desc": "Module menu -- pick a module to add it as a bpatcher; \u2207 marks vecfield categories, Tensor ones",
   "patcher": "package/patchers/f_modules.maxpat",
@@ -72,6 +86,20 @@
   }
  },
  {
+  "module": "f_soap",
+  "desc": "Draining soap film to pop, push, tilt and mask; color from thickness; thickness and flow vecfield out",
+  "patcher": "package/patchers/f_soap.maxpat",
+  "reference": "f_soap",
+  "menu": {
+   "category": "Solvers",
+   "display": "Soap",
+   "kinds": [
+    "vec"
+   ],
+   "order": 13
+  }
+ },
+ {
   "module": "f_texrouter",
   "desc": "4x4 texture routing matrix with preset system",
   "patcher": "package/patchers/f_texrouter.maxpat",
@@ -81,6 +109,49 @@
    "display": "Tex Router",
    "kinds": [],
    "order": 1104
+  }
+ },
+ {
+  "module": "f_tf_author",
+  "desc": "Line field set by hand, for Hatch and Glyph: an angle plus up to four draggable points that bend it",
+  "patcher": "package/patchers/f_tf_author.maxpat",
+  "reference": "f_tf_author",
+  "menu": {
+   "category": "Tensor",
+   "display": "Author",
+   "kinds": [
+    "tensor"
+   ],
+   "order": 602
+  }
+ },
+ {
+  "module": "f_tf_blend",
+  "desc": "Blends two line fields: fill gaps, add, borrow direction, or turn one's lines by the other's",
+  "patcher": "package/patchers/f_tf_blend.maxpat",
+  "reference": "f_tf_blend",
+  "menu": {
+   "category": "Tensor",
+   "display": "Tensor Blend",
+   "kinds": [
+    "tensor"
+   ],
+   "order": 603
+  }
+ },
+ {
+  "module": "f_tf_strain",
+  "desc": "Vecfield to tensor: draw where a flow stretches or squeezes; spreading and spin outlets",
+  "patcher": "package/patchers/f_tf_strain.maxpat",
+  "reference": "f_tf_strain",
+  "menu": {
+   "category": "Tensor",
+   "display": "Strain",
+   "kinds": [
+    "vec",
+    "tensor"
+   ],
+   "order": 601
   }
  },
  {

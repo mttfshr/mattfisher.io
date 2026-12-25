@@ -1,6 +1,6 @@
 # f_tensorfield — tensor field family hub
 
-🟡 **building** (checked 2026-12-13). Tensor family hub. Seven f_tf_ modules built and benched; live-feel gates and open questions remain.
+🟡 **building** (checked 2026-12-24). Tensor family hub. Seven f_tf_ modules built and benched; live-feel gates and open questions remain.
 
 
 _Created 2026-10-10; rewritten 2026-10-17 as the active working doc. Sibling to `f_vecfield.md`
@@ -47,6 +47,10 @@ whether the five benches join `bench.sh DEFAULT`. Cost: hatch measures about 0.2
 stage at 1080p (M3 Max upper bounds, M1 unmeasured). Some `tasks.md` checkboxes and the
 reference docs' Status lines still say "bench pending" after the 10-17 sweep; the benches did
 pass.
+
+**Specs, 2026-12-24 (Claude, on Matt's ask; decisions accepted by Matt the same day; `f_tf_strain`, `f_tf_author` and `f_tf_blend` built, benched and closed the same day, stipple's inlet not started):** `f_tf_strain` (a tensor from any
+flow), `f_tf_author` (a tensor set by hand), `f_tf_blend` (blend two, first called `f_tf_mix`), each in `.specify/stable/<name>/spec.md`, and a tensor inlet for
+`f_stipple` (Q13), `.specify/stable/f_stipple/spec_tensor.md`. Each of strain and stipple opens with offline stills that can stop it.
 
 ## Decisions
 
@@ -171,6 +175,8 @@ in `.specify/stable/f_vf_glow/tasks.md` are all unticked. Design, grounded in `c
 match in the library (they already mean what the tensor's anisotropy and axis mean, just as global
 dials), but it has no mod-inlet machinery for them, so wiring means new base+depth dials: it
 inherits the UI-density blocker. Needs two inlets or one packed one, and its own design pass.
+**Built 2026-12-24** (`.specify/stable/f_stipple/tasks_tensor.md`), after a draft spec, `.specify/stable/f_stipple/spec_tensor.md` (one raw tensor inlet, one control). Wiring a per-pixel
+angle into today's formula does not work: the lines miss the angle asked for, and there is a seam.
 
 **Q14. `f_grain`'s `jitter` / `size_var` as tensor-driven sites.** `f_grain.md` says grains are
 already driven by input luminance, but that is unconfirmed against the actual codebox. Read it

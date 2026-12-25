@@ -766,7 +766,7 @@
  },
  {
   "title": "f_tf_backlog — tensor-family candidates that are not built",
-  "summary": "Tensor family candidates that are not built, each with its entry condition.",
+  "summary": "Tensor family candidates that are not built. Strain and author are built, mix has a draft spec; the rest keep their entry conditions.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1027,9 +1027,9 @@
  },
  {
   "title": "Faraday waves",
-  "summary": "Standing-wave patterns (squares, hexagons, quasi-crystals) from a surface driven at audio rate; a bridge between f_chladni and the audio side. One of Matt's three first picks in the survey. Offline 2026-12-22: pitch and loudness can play stripes, squares and hexagons quickly; close to f_swift. Matt: outstanding. Spec drafted: .specify/f_faraday/.",
-  "status_emoji": "🔵",
-  "status_text": "research",
+  "summary": "Standing-wave patterns (squares, hexagons, quasi-crystals) from a surface driven at audio rate; a bridge between f_chladni and the audio side. One of Matt's three first picks in the survey. Offline 2026-12-22: pitch and loudness can play stripes, squares and hexagons quickly; close to f_swift. Matt: outstanding. Built as f_faraday, looks pass (Matt, 2026-12-24).",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "faraday_waves",
   "path": "ideas/faraday_waves.md"
@@ -1729,9 +1729,9 @@
  },
  {
   "title": "Thin film",
-  "summary": "A draining soap film you can stir, tilt, blow on and pop: thick film sinks, thin film rises, and color comes from thickness. Offline 2026-12-22: passes every limit and does what a flow plus a color map cannot; Matt likes the clip. Draft spec, plan and tasks in .specify/f_soap/ (2026-12-23); D1 to D6 decided by Matt; nothing built.",
-  "status_emoji": "🔵",
-  "status_text": "research",
+  "summary": "A draining soap film you can stir, tilt, blow on and pop: thick film sinks, thin film rises, and color comes from thickness. Offline 2026-12-22: passes every limit and does what a flow plus a color map cannot; Matt likes the clip. Built as `f_soap`, closed 2026-12-25 on Matt's go (`.specify/stable/f_soap/`).",
+  "status_emoji": "🟢",
+  "status_text": "built",
   "kind": "ideas",
   "slug": "thin_film",
   "path": "ideas/thin_film.md"
@@ -2079,6 +2079,15 @@
   "path": "docs/f-reference/f_engrave.md"
  },
  {
+  "title": "f_faraday",
+  "summary": "Shake a liquid and standing waves appear on it: stripes, squares, or dots in a hexagonal layout (Faraday waves). Here you play the shaking. Pitch sets how fine the waves are, Loudness how strongly they stand; below a loudness of 0.2 the surface is flat. Change the pitch and the old pattern tears...",
+  "status_emoji": "",
+  "status_text": "Built and benched; looked at live and the defaults kept (Matt, 2026-12-24; .specify/stable/f_faraday/tasks.md, T014, T015).",
+  "kind": "reference",
+  "slug": "f_faraday",
+  "path": "docs/f-reference/f_faraday.md"
+ },
+ {
   "title": "f_fn",
   "summary": "A medium that rests until it is kicked. A kick above a threshold launches a wave that travels outward, leaves a refractory tail behind it (the medium cannot fire again there for a while), meets other waves and annihilates with them. Patch a picture on inlet 1 and its change from frame to frame...",
   "status_emoji": "",
@@ -2349,6 +2358,15 @@
   "path": "docs/f-reference/f_slip.md"
  },
  {
+  "title": "f_soap",
+  "summary": "A film of soapy water stands in a frame. Thick parts sink, thin parts rise, and the color comes from how thick the film is. It drains and is fed from the top, so it keeps moving with nothing patched in.",
+  "status_emoji": "",
+  "status_text": "Built and benched; looked at live and the defaults kept (Matt, 2026-12-25; .specify/stable/f_soap/tasks.md, T018 to T020).",
+  "kind": "reference",
+  "slug": "f_soap",
+  "path": "docs/f-reference/f_soap.md"
+ },
+ {
   "title": "f_splitscreen",
   "summary": "Divides the frame into up to four regions, one picture each: straight splits (Rect), two lines at any angle through a pivot (Angle), rings about the pivot (Ring), turning spiral arms (Spiral), or scrolling stripes (Stripes). The pivot is live, so a boundary can be dragged, LFO'd or animated. Use...",
   "status_emoji": "",
@@ -2388,7 +2406,7 @@
   "title": "f_tensor - Tensor Field Type Contract",
   "summary": "The encoding contract for textures produced by the f_tf family. Sibling of docs/f-reference/f_vecfield_type.md. Neither tensor outlet is an f_vecfield and must not be labeled or wired as one.",
   "status_emoji": "",
-  "status_text": "one producer (f_tf_tensormap), one bridge (f_tf_axisflow), and the raw-tensor modules in Family members below",
+  "status_text": "producers f_tf_tensormap, f_tf_strain, f_tf_author and f_nematic, one bridge (f_tf_axisflow), and the raw-tensor modules in Family members below",
   "kind": "reference",
   "slug": "f_tensor_type",
   "path": "docs/f-reference/f_tensor_type.md"
@@ -2412,6 +2430,15 @@
   "path": "docs/f-reference/f_tf_aniso_blur.md"
  },
  {
+  "title": "f_tf_author",
+  "summary": "Makes a line field by hand, for the tensor modules to draw: one overall angle, plus up to four points that bend the lines around them. It needs no picture and no camera, so f_tf_hatch and f_tf_glyph can be played on their own, with marks that go where you put them.",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-24. NumPy mirror 10/10 (offline); GPU bench 5/5 and module bench 2/2, 2026-12-24 (Claude, in Max). Cost at 1080p with four points and a mask is at most 0.76 ms (an upper bound). Passes Matt's live look with the ranges and defa",
+  "kind": "reference",
+  "slug": "f_tf_author",
+  "path": "docs/f-reference/f_tf_author.md"
+ },
+ {
   "title": "f_tf_axisflow",
   "summary": "Turns f_tf_tensormap outlet 1 into an ordinary signed vecfield, so sign-sensitive consumers (f_vf_advect, f_vf_warp, f_caustic, f_vf_fluid, f_vf_potential...) can follow image structure.",
   "status_emoji": "",
@@ -2419,6 +2446,15 @@
   "kind": "reference",
   "slug": "f_tf_axisflow",
   "path": "docs/f-reference/f_tf_axisflow.md"
+ },
+ {
+  "title": "f_tf_blend",
+  "summary": "Combines two line fields into one, before any strokes are drawn. A is the base, usually a picture's edges from f_tf_tensormap. B is the layer, usually a field set by hand in f_tf_author. The mode says how B changes A. The dials are the ones on Vsynth's vs_blendmode_mixer: In 1 and In 2 set how...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-24. NumPy mirror 14/14 (offline); GPU bench 4/4 and module bench 2/2, 2026-12-24 (Claude, in Max). About 1.05 ms at 1080p, measured in Fill and in Turn. All four modes kept by Matt, 2026-12-24. Tried in Max on one movie (Claud",
+  "kind": "reference",
+  "slug": "f_tf_blend",
+  "path": "docs/f-reference/f_tf_blend.md"
  },
  {
   "title": "f_tf_glyph",
@@ -2442,7 +2478,7 @@
   "title": "f_tf_sharpen",
   "summary": "An eigengap exaggerator/relaxer. Per pixel it decodes the incoming raw tensor to its eigenvalues, scales the gap between them by γ while holding the trace fixed, and re-encodes the same raw outlet-0 contract:",
   "status_emoji": "",
-  "status_text": "Draft — tier-3 live judgment pending (owner-gated; tier-1 mirror green 15/15 and tier-2 bench green 6/6, 2026-10-17).",
+  "status_text": "Draft — tier-3 live judgment pending (owner-gated; tier-1 mirror green 17/17, 2026-12-24; tier-2 bench green 7/7, 2026-12-24, after the clipping fix).",
   "kind": "reference",
   "slug": "f_tf_sharpen",
   "path": "docs/f-reference/f_tf_sharpen.md"
@@ -2455,6 +2491,15 @@
   "kind": "reference",
   "slug": "f_tf_smooth",
   "path": "docs/f-reference/f_tf_smooth.md"
+ },
+ {
+  "title": "f_tf_strain",
+  "summary": "Reads any vecfield and puts out where the flow stretches and squeezes, as a tensor that the tensor modules can draw. Feed it a fluid, a camera's motion or a solver, and f_tf_hatch or f_tf_glyph draws marks that line up with the stretch: they fan out from points and meet in three-way junctions,...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-24; NumPy mirror 10/10 (offline). GPU bench 5/5 and module bench pass, 2026-12-24 (Claude). Cost at 1080p is not measured: the bench only gives an upper bound, 3.2 ms summed over four stages, which is its own overhead. Accepte",
+  "kind": "reference",
+  "slug": "f_tf_strain",
+  "path": "docs/f-reference/f_tf_strain.md"
  },
  {
   "title": "f_tf_tensormap",

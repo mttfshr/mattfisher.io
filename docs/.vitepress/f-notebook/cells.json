@@ -5190,7 +5190,7 @@
     "tests/modules/stipple/stipple_mirror.py"
    ]
   },
-  "desc": "2D hash field stipple texture",
+  "desc": "Stipple grain, alone or from a picture; it can follow the lines of a tensor",
   "menu": {
    "category": "Discrete Items",
    "display": "Stipple",
@@ -5387,7 +5387,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 604
+   "order": 607
   }
  },
  "tf_axisflow": {
@@ -5504,7 +5504,7 @@
     "vec",
     "tensor"
    ],
-   "order": 603
+   "order": 606
   }
  },
  "tf_glyph": {
@@ -5605,7 +5605,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 605
+   "order": 608
   }
  },
  "tf_hatch": {
@@ -5720,7 +5720,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 606
+   "order": 609
   }
  },
  "tf_sharpen": {
@@ -5777,7 +5777,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 602
+   "order": 605
   }
  },
  "tf_smooth": {
@@ -5843,7 +5843,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 601
+   "order": 604
   }
  },
  "tf_tensormap": {
@@ -6751,7 +6751,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 400
+   "order": 401
   }
  },
  "vf_flow": {
@@ -6818,7 +6818,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 401
+   "order": 402
   }
  },
  "vf_glow": {
@@ -7158,7 +7158,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 402
+   "order": 403
   }
  },
  "vf_potential": {
@@ -7461,7 +7461,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 403
+   "order": 404
   }
  },
  "vf_resonate": {
@@ -8100,7 +8100,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 404
+   "order": 405
   }
  },
  "vf_vortex_multi": {
@@ -8203,7 +8203,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 405
+   "order": 406
   }
  },
  "vf_vorticity": {
@@ -8281,7 +8281,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 406
+   "order": 407
   }
  },
  "vf_warp": {
@@ -8500,7 +8500,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 13
+   "order": 14
   }
  },
  "wavetable": {
@@ -8706,7 +8706,7 @@
    "category": "Solvers",
    "display": "Wilson-Cowan",
    "kinds": [],
-   "order": 14
+   "order": 15
   }
  },
  "weave": {

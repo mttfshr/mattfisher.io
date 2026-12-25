@@ -50,7 +50,7 @@ The solver state is **one 192 × 324 float32 texture**: the three RGBA state pla
 
 | Name | Type | Range | Default | Description |
 |---|---|---|---|---|
-| `omega` | float | 1.0–1.98 | 1.97 | BGK relaxation rate. Low = thick and smooth, high = thin and turbulent. The top of the range is the stability limit; the codebox clamps to [0.5, 1.98] |
+| `omega` | float | 1.0–1.98 | 1.8 | BGK relaxation rate. Low = thick and smooth, high = thin and turbulent. Swirling wakes need about 1.97; a busy mask can break up from about 1.95 (Notes). The codebox clamps to [0.5, 1.98] |
 | `inflow` (label **Wind**) | float | 0.0–0.1 | 0.08 | Inflow speed in lattice units; the codebox clamps to [0, 0.1] |
 | `tilt` | float | −30–30 | 0.0 | Wind direction in degrees: 0 = straight left to right, positive = toward the top. The speed stays Wind (split into x and y parts). The flow still enters through the left edge and wraps top to bottom. Large angles are less accurate. The codebox clamps to ±30 too |
 | `gain` | float | 0.0–10.0 | 3.0 | Scale applied to velocity before encoding (past the vecfield range the vector is scaled so its larger component is at the limit; direction kept) |
@@ -73,20 +73,21 @@ The `Wind` label is the user-facing name of the `inflow` param; the routed messa
 - **y is periodic** (decided 2026-10-21): the top and bottom rows are ordinary rows.
 - **Mask.** Luma `0.299 R + 0.587 G + 0.114 B` averaged over a 4 × 4 grid of nearest taps across the cell's footprint (exact at 1:1, a box filter when the mask is larger). Obstacle where above 0.5; no soft weight (a fractional value is a full obstacle). The **first and last columns are never obstacle** (a covered outflow column drained mass and drove a jet ten times the inflow). An unconnected mask reads black = no obstacle.
 - **Seed and self-heal.** A cell whose populations are non-finite, whose density is outside (0.2, 5) or whose rest population is not above 0.05 restarts at equilibrium with `rho = 1`, `u = inflow`, plus a tiny sideways ripple `0.02·inflow·sin(0.3x)`. Selection uses `switch()`, never `mix()` (`mix(NaN, x, 1)` is still NaN).
-- **Encode.** `R = 0.5 + gain·ux·k`, `G = 0.5 + gain·uy·k`, with `k = 0.5 / max(|gain·ux|, |gain·uy|, 0.5)` (the larger gained component is capped at 0.5 and the vector scaled with it; direction kept), `B = 0.5`, `A = 1`. The upsample is a manual 4-tap bilinear: y periodic, x clamped to the end columns. A non-finite sample encodes as zero velocity.
+- **Encode.** `ux` is first divided by 192 / 108: a cell is 1/192 of the width and 1/108 of the height, whatever the frame's shape (2026-12-24). Then `R = 0.5 + gain·ux·k`, `G = 0.5 + gain·uy·k`, with `k = 0.5 / max(|gain·ux|, |gain·uy|, 0.5)` (the larger gained component is capped at 0.5 and the vector scaled with it; direction kept), `B = 0.5`, `A = 1`. The upsample is a manual 4-tap bilinear: y periodic, x clamped to the end columns. A non-finite sample encodes as zero velocity.
 
 ---
 
 ## Notes
 
-- **Shedding is slow to start.** At omega 1.97 and Wind 0.08 the wake needs roughly 1100 to 1800 frames to begin shedding, and the period is about 16 s at 60 fps (29 s at Wind 0.06, 12 s at 0.1). Shedding is clean from Wind about 0.06 up, weak at 0.04 and absent at 0.02. This is a long-warm-up module, not an instant one (T012: Matt accepted it).
+- **Shedding is slow to start, and needs Omega turned up from the default** (1.8 has not been tested for shedding). At omega 1.97 and Wind 0.08 the wake needs roughly 1100 to 1800 frames to begin shedding, and the period is about 16 s at 60 fps (29 s at Wind 0.06, 12 s at 0.1). Shedding is clean from Wind about 0.06 up, weak at 0.04 and absent at 0.02. This is a long-warm-up module, not an instant one (T012: Matt accepted it).
 - **Wind 0 does not stop a developed flow** at omega 1.97 (peak |u| 0.136 at +3000 frames; it decays fast at omega 1.5). There is no reset control; lowering Omega is the damper.
 - **The left-edge noise band is accepted, not a bug.** A ~20-column band of ragged, flickering colored noise along the inflow edge is inherent to an open inflow edge of a low-viscosity LBM (turbulence at the leading edge, upstream of everything else). Closed 2026-10-21; do not re-chase it. The edge feather and Wind slew that were tried against it were removed. No cap on the Wind / Omega dials, by Matt's choice.
+- **A busy mask lowers the stable Omega.** At Omega 1.97 and Wind 0.08 (the defaults then) under a Stipple mask that fills much of the frame, `f_demo_lbm` turned to colored speckle spreading inward from the edges (seen by Claude in Max, 2026-12-24, 1280 x 720); lowering Omega cleared it (Matt, live, same day). NumPy mirror with 22 still blobs, Wind 0.08, 1500 frames: 1.90 and below stay clean, 1.95 and 1.97 blow up. The 1.98 limit was measured with one still disc. Moving masks are not settled offline: the mirror has no self-heal and blows up at every Omega tried (1.25 to 1.97). The demo's saved presets use Omega about 1.25; the patch opens on the module defaults until a preset is clicked. The default was lowered from 1.97 to 1.8 for this (Matt, 2026-12-24); the range is unchanged.
 - **Mach ceiling.** Wind 0.1 with omega near 1.98 reaches a local Mach number of about 0.36, above the usual 0.3 validity limit.
 - **Tilt is slow to show.** The across-stream part travels downstream at about the flow speed (~0.075 cells/frame): the front reaches column ~60 by frame 1000 and the whole channel by about 2500 frames (about 40 s at Speed Full and 60 fps). A tilt change shows first at the left and sweeps right. A tilted inflow is rougher (peak speed about 0.088 at Wind 0.08; density 0.97 to 1.01).
 - **Bypass** outputs a neutral vecfield with the solver running (decided 2026-10-21, T011), so releasing bypass resumes the developed wake. The module has no passthrough, because its one inlet is a mask, not a field.
 - **Panel width is 197 px** (five controls: Omega, Wind, Tilt, Gain, Speed). The Speed menu's object id is wired by hand in the frame gate (`obj-32`); adding a param before it shifts that id and the contract test reports `unrouted speed`.
-- **Output is a velocity field in lattice units.** Gain 3 puts the free stream near 0.74 encoded; gain 1 would sit within 0.05 of the centre.
+- **Output is a velocity field in lattice units.** Gain 3 puts the free stream near 0.64 encoded (0.74 before 2026-12-24, when x began to be divided by 192 / 108; for the old sideways strength raise Gain by 1.8, which raises the up and down part as well).
 
 ## Known issues / open
 

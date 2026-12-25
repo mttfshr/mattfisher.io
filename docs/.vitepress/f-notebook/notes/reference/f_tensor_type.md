@@ -1,7 +1,7 @@
 # f_tensor - Tensor Field Type Contract
 
 _Created: 2026-10-16_
-_Status: one producer (`f_tf_tensormap`), one bridge (`f_tf_axisflow`), and the raw-tensor modules in Family members below_
+_Status: producers `f_tf_tensormap`, `f_tf_strain`, `f_tf_author` and `f_nematic`, one bridge (`f_tf_axisflow`), and the raw-tensor modules in Family members below_
 
 ---
 
@@ -19,7 +19,7 @@ A structure tensor describes an *unoriented line field*: the orientation of loca
 
 ## Textures
 
-Both `float32`, both from `f_tf_tensormap`.
+Both `float32`, from every producer below. Formulas are written for `f_tf_tensormap`.
 
 ### Raw tensor (outlet 0)
 
@@ -80,6 +80,9 @@ Storing (cos θ, sin θ) of an unoriented axis forces an arbitrary sign, and the
 | Patch | Role | Notes |
 |---|---|---|
 | `f_tf_tensormap` | Producer | Image/scalar texture -> raw tensor + packed |
+| `f_tf_strain` | Producer | Vecfield -> raw tensor + packed, from where the flow stretches; marks lie along the stretch. Plus spreading and spin (gray, outlets 2 and 3) |
+| `f_tf_author` | Producer (generator) | Set by hand: an angle plus up to four points -> raw tensor + packed, strength 1 times an optional mask. Exact values are known everywhere, so it can test the others |
+| `f_tf_blend` | Operator | Two raw tensors -> raw tensor + packed: Fill, Add, Direction or Turn, with Level and the mixer's In 1, In 2 and Master. An unpatched side is told by its all-zero content |
 | `f_nematic` | Producer (generator) | No texture input: active-nematic Q-tensor generator -> raw tensor (outlet 0) + packed tensor (outlet 1) + schlieren look (outlet 2). Temporal. See `f_nematic.md` |
 | `f_tf_axisflow` | Bridge | Packed tensor -> vecfield (projection of a reference direction onto the edge line) |
 | `f_tf_smooth` | Processor | Raw tensor -> raw tensor, smoothed over time |
@@ -87,5 +90,6 @@ Storing (cos θ, sin θ) of an unoriented axis forces an arbitrary sign, and the
 | `f_tf_aniso_blur` | Consumer | Raw tensor + source texture -> source blurred along the structure |
 | `f_tf_glyph` | Consumer (renderer) | Raw tensor -> one oriented glyph per cell |
 | `f_tf_hatch` | Consumer (renderer) | Raw tensor (outlet 0) -> streaks. Decodes in-pixel; marches along the axis, coherence sets how faithfully each step follows it. Outputs luma only, never a tensor or vecfield |
+| `f_stipple` | Consumer (optional inlet) | Raw tensor on inlet 1 -> its grain runs along the lines. Reads direction and directionality only, not strength |
 
 Planned consumers (hub: `ideas/f_tensorfield.md`): `f_vf_glow` anisotropy inlet, confidence-scaled marks in `f_vf_seeds`.
