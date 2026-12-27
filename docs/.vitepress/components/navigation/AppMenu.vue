@@ -91,6 +91,7 @@ import {
   Eye,
   EyeOff,
   House,
+  CirclePlay,
   Film,
   FlaskConical,
   AtSign,
@@ -258,6 +259,13 @@ const menuItems = computed(() => {
       label: 'Matt Fisher',
       active: route.path === '/' || route.path === '/index.html',
       action: () => jumpTo(null)
+    },
+    {
+      id: 'demos',
+      icon: CirclePlay,
+      label: 'Demo patches',
+      active: onPath('/f/demos'),
+      action: () => router.go('/f/demos.html')
     },
     {
       id: 'mirrors',

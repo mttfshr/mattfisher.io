@@ -48,6 +48,18 @@
   }
  },
  {
+  "module": "f_menubar",
+  "desc": "Module menu as a bar with search: open a heading, pick a module; hover for ports and description",
+  "patcher": "package/patchers/f_menubar.maxpat",
+  "reference": null,
+  "menu": {
+   "category": "Not in the menu",
+   "display": "menubar",
+   "kinds": [],
+   "order": 9999
+  }
+ },
+ {
   "module": "f_modules",
   "desc": "Module menu -- pick a module to add it as a bpatcher; \u2207 marks vecfield categories, Tensor ones",
   "patcher": "package/patchers/f_modules.maxpat",

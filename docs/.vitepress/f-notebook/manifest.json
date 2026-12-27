@@ -523,7 +523,7 @@
  },
  {
   "title": "f_gs — Gray-Scott generator (working name)",
-  "summary": "Gray-Scott generator with a regime menu and texture-driven feed and kill map. Built as f_gs, benched and seen live by Matt (2026-12-14); record `.specify/f_gs/tasks.md`.",
+  "summary": "Gray-Scott generator with a regime menu and texture-driven feed and kill map. Built as f_gs, benched and seen live by Matt (2026-12-14); record `.specify/stable/f_gs/tasks.md`.",
   "status_emoji": "🟢",
   "status_text": "built",
   "kind": "ideas",
@@ -748,7 +748,7 @@
  },
  {
   "title": "f_tensorfield — tensor field family hub",
-  "summary": "Tensor family hub. Seven f_tf_ modules built and benched; live-feel gates and open questions remain.",
+  "summary": "Tensor family hub. The f_tf_ modules are built, benched and in stable; some design questions stay open here.",
   "status_emoji": "🟡",
   "status_text": "building",
   "kind": "ideas",
@@ -1992,7 +1992,7 @@
   "title": "f_channel_grader — Bpatcher Spec",
   "summary": "Per-channel color grading using lift/gamma/gain controls on R, G, B, and Master channels. A standard film-style grading model: lift sets the black point, gamma adjusts midtones, gain sets the white point.",
   "status_emoji": "",
-  "status_text": "Working",
+  "status_text": "Working; in stable since 2026-12-25",
   "kind": "reference",
   "slug": "f_channel_grader",
   "path": "docs/f-reference/f_channel_grader.md"
@@ -2001,14 +2001,14 @@
   "title": "f_chladni — Bpatcher Reference (As-Built)",
   "summary": "Single-resonance audio-to-vecfield transducer. A note (MIDI 0–127) selects one dominant Chladni mode out of 8, amp scales output brightness. Physically faithful to a real Chladni plate — driven at one frequency at a time, not an 8-band superposition — which gives the pattern identity per mode...",
   "status_emoji": "",
-  "status_text": "Working — three outlets confirmed in Max",
+  "status_text": "Working — three outlets confirmed in Max; in stable since 2026-12-25",
   "kind": "reference",
   "slug": "f_chladni",
   "path": "docs/f-reference/f_chladni.md"
  },
  {
   "title": "f_chladni_audio — Patch Reference (As-Built)",
-  "summary": "The README row, f_chladni.md (\"Companion Patches\") and .specify/f_chladni/ all describe this patch as sigmund~ pitch → note, peakamp~ → amp. The shipped patch contains neither sigmund~ nor peakamp~. It is the superseded eight-band filterbank version: it emits m0amp … m7amp messages, one...",
+  "summary": "The README row, f_chladni.md (\"Companion Patches\") and .specify/stable/f_chladni/ all describe this patch as sigmund~ pitch → note, peakamp~ → amp. The shipped patch contains neither sigmund~ nor peakamp~. It is the superseded eight-band filterbank version: it emits m0amp … m7amp messages, one...",
   "status_emoji": "",
   "status_text": "⚠ Unverified, and out of step with f_chladni (see the contract mismatch below). Hand-built; in package/patchers/, not in the f_modules menu.",
   "kind": "reference",
@@ -2073,7 +2073,7 @@
   "title": "f_engrave",
   "summary": "Draws a picture the way an engraver does: the lines exist to define the areas of the picture, not to sit on top of it as a pattern.",
   "status_emoji": "",
-  "status_text": "Built 2026-12-07 and revised the same day to the area-defined design below. Live look passed (Matt, 2026-12-09: \"it looks really good\", with the vecfield, Spacing, Length and Areas). Later live looks (Matt, 2026-12-09) covered Lattice, stac",
+  "status_text": "In stable since 2026-12-25. Plate mode and its Input menu passed Matt's live look that day (\"it looks great\"). Built 2026-12-07 and revised the same day to the area-defined design below. Live look passed (Matt, 2026-12-09: \"it looks really ",
   "kind": "reference",
   "slug": "f_engrave",
   "path": "docs/f-reference/f_engrave.md"
@@ -2127,7 +2127,7 @@
   "title": "f_hue_processor — Bpatcher Spec",
   "summary": "Hue-selective processing. Isolates a flat-topped hue band — centered on hue_center, extending hue_lower degrees below and hue_upper degrees above, with a edge_falloff-degree smoothstep at each boundary — and applies saturation, luminance, and hue-rotation adjustments only within that band. A...",
   "status_emoji": "",
-  "status_text": "Working, with a known open UI bug (see Loose Threads)",
+  "status_text": "Working; in stable since 2026-12-25. The band editor was rewired that day and passed Matt's live look.",
   "kind": "reference",
   "slug": "f_hue_processor",
   "path": "docs/f-reference/f_hue_processor.md"
@@ -2145,7 +2145,7 @@
   "title": "f_ks",
   "summary": "A 2D Kuramoto-Sivashinsky generator, solved on the GPU: a self-sustaining chaotic pattern (cells, ridges, spiral-ish defects) that keeps evolving with no input and never settles. Nothing needs to drive it. It was the library's first generator with memory and chaos (f_cgl, f_nematic and f_wc have...",
   "status_emoji": "",
-  "status_text": "Built and benched; tier-3 tuning (output mapping, rate feel, name) still open. README lists it with no ⚠.",
+  "status_text": "Built and benched; dials, output mapping and defaults passed Matt's live look (2026-10-31), name settled 2026-11-06, in stable since 2026-12-25. README lists it with no ⚠.",
   "kind": "reference",
   "slug": "f_ks",
   "path": "docs/f-reference/f_ks.md"
@@ -2172,7 +2172,7 @@
   "title": "f_luma_processor — Bpatcher Spec",
   "summary": "Luminance-selective processing. Isolates a luma range within the input texture and applies saturation, luminance shift, and hue shift within that range. The luma selection band is set by low_mid and mid_high breakpoints.",
   "status_emoji": "",
-  "status_text": "Working",
+  "status_text": "Working; in stable since 2026-12-25",
   "kind": "reference",
   "slug": "f_luma_processor",
   "path": "docs/f-reference/f_luma_processor.md"
@@ -2188,7 +2188,7 @@
  },
  {
   "title": "f_mobius — Bpatcher Spec",
-  "summary": "A UV-space processor applying a Möbius-family transformation to the sampling coordinates of an incoming texture — the texture itself is unchanged, but where each pixel samples from moves according to the transform. Möbius transformations map circles to circles and preserve angles, so at the...",
+  "summary": "A UV-space processor: the texture is unchanged, but where each pixel samples from moves. invert goes from a rotation and zoom (0, identity at defaults) to the complex inversion 1/z (1, center and edges trade places). inv_path chooses how it gets there:",
   "status_emoji": "",
   "status_text": "Working",
   "kind": "reference",
@@ -2424,7 +2424,7 @@
   "title": "f_tf_aniso_blur",
   "summary": "Two texture inlets: the tensor drives the kernel, the source is the content to smooth. Feed both the same texture (the default hand connection) for edge-preserving denoise; feed different textures for the expressive chain (a kernel field decoupled from the smoothed content).",
   "status_emoji": "",
-  "status_text": "Draft — codebox tier-2 bench and tier-3 live judgment pending",
+  "status_text": "In stable since 2026-12-25; defaults accepted by Matt (chat, that day; no itemized live look). Bench 6/6, 2026-10-30 (Notes).",
   "kind": "reference",
   "slug": "f_tf_aniso_blur",
   "path": "docs/f-reference/f_tf_aniso_blur.md"
@@ -2460,7 +2460,7 @@
   "title": "f_tf_glyph",
   "summary": "The tensor family's universal debug view: one closed-form glyph per grid cell over the raw tensor, oriented along the local structure axis, with aspect from the eigenvalue ratio and presence gated on trace. A field of oriented marks that reads immediately as \"this is where structure is, which...",
   "status_emoji": "",
-  "status_text": "Draft — tier-3 live judgment pending (helpfile judgment gate included). Tier-1 mirror green (14/14, 2026-10-17); tier-2 bench green 6/6 (2026-10-17); defaults provisional (tasks TG020); variant menu / debug tints unresolved for v2 (gates op",
+  "status_text": "In stable since 2026-12-25; defaults accepted by Matt (chat, that day; no itemized live look). Mirror 14/14 and bench 6/6, 2026-10-17. Ellipse only.",
   "kind": "reference",
   "slug": "f_tf_glyph",
   "path": "docs/f-reference/f_tf_glyph.md"
@@ -2478,7 +2478,7 @@
   "title": "f_tf_sharpen",
   "summary": "An eigengap exaggerator/relaxer. Per pixel it decodes the incoming raw tensor to its eigenvalues, scales the gap between them by γ while holding the trace fixed, and re-encodes the same raw outlet-0 contract:",
   "status_emoji": "",
-  "status_text": "Draft — tier-3 live judgment pending (owner-gated; tier-1 mirror green 17/17, 2026-12-24; tier-2 bench green 7/7, 2026-12-24, after the clipping fix).",
+  "status_text": "In stable since 2026-12-25; defaults accepted by Matt (chat, that day; no itemized live look). Mirror 17/17 and bench 7/7, 2026-12-24, after the clipping fix.",
   "kind": "reference",
   "slug": "f_tf_sharpen",
   "path": "docs/f-reference/f_tf_sharpen.md"
@@ -2487,7 +2487,7 @@
   "title": "f_tf_smooth",
   "summary": "A temporal tensor smoother (\"inertia\") for the f_tensor family. It feeds the raw structure tensor back onto itself across frames:",
   "status_emoji": "",
-  "status_text": "Draft — codebox tier-2 bench and tier-3 live judgment pending",
+  "status_text": "In stable since 2026-12-25; defaults accepted by Matt (chat, that day; no itemized live look). Bench 6/6, 2026-10-17.",
   "kind": "reference",
   "slug": "f_tf_smooth",
   "path": "docs/f-reference/f_tf_smooth.md"
@@ -2649,7 +2649,7 @@
   "title": "f_vf_lk (Lucas Kanade)",
   "summary": "Real Lucas-Kanade optical flow: estimates per-pixel motion (u,v) between consecutive frames of a source texture, output as a standard f_vecfield. Unlike the cheaper frame-difference approximation this replaced, it's a genuine local least-squares solve over a small spatial window, with a real...",
   "status_emoji": "",
-  "status_text": "Functional, with known honest limitations (see Notes)",
+  "status_text": "In stable since 2026-12-25, with known limits accepted by Matt (see Notes)",
   "kind": "reference",
   "slug": "f_vf_lk",
   "path": "docs/f-reference/f_vf_lk.md"
@@ -2676,7 +2676,7 @@
   "title": "f_vf_repulse",
   "summary": "Texture-driven repulsion vecfield. For each pixel, samples 16 evenly-spaced points around a ring at radius reach and accumulates vectors pointing away from bright (above threshold) regions into a single f_vecfield output. Single-pass, stateless per frame — no feedback, no multipass propagation....",
   "status_emoji": "",
-  "status_text": "Complete (scratch-verified 2026-06-18; audit and build sign-off still open per spec.md)",
+  "status_text": "Working; signed off by Matt and in stable since 2026-12-25. Last updated 2026-12-25; ports count from 0.",
   "kind": "reference",
   "slug": "f_vf_repulse",
   "path": "docs/f-reference/f_vf_repulse.md"
@@ -2811,7 +2811,7 @@
   "title": "f_ Module Inventory",
   "summary": "Change what color a pixel is, by channel, tonal band, frequency band or blend. No geometric displacement, except f_splitscreen, which lays pictures out side by side.",
   "status_emoji": "",
-  "status_text": "Drafted 2026-09-20 from the per-module docs. Regrouped 2026-12-24 (Claude, offline) under the README's categories, with ports numbered from 0; every module in the README's Patches table except f_modules and f_search has a row in both halves",
+  "status_text": "Drafted 2026-09-20 from the per-module docs. Regrouped 2026-12-24 (Claude, offline) under the README's categories, with ports numbered from 0; every module in the README's Patches table except f_modules, f_menubar and f_search has a row in ",
   "kind": "reference",
   "slug": "module-inventory",
   "path": "docs/f-reference/module-inventory.md"

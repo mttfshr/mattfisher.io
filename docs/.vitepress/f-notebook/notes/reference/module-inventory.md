@@ -1,6 +1,6 @@
 # f_ Module Inventory
 
-**Status:** Drafted 2026-09-20 from the per-module docs. Regrouped 2026-12-24 (Claude, offline) under the README's categories, with ports numbered from 0; every module in the README's Patches table except `f_modules` and `f_search` has a row in both halves. Descriptions, temporal flags and bypass behavior come from the per-module docs and were not checked in Max. What was checked when: `docs/INDEX.md`.
+**Status:** Drafted 2026-09-20 from the per-module docs. Regrouped 2026-12-24 (Claude, offline) under the README's categories, with ports numbered from 0; every module in the README's Patches table except `f_modules`, `f_menubar` and `f_search` has a row in both halves. Descriptions, temporal flags and bypass behavior come from the per-module docs and were not checked in Max. What was checked when: `docs/INDEX.md`.
 
 **Purpose:** Flat, load-the-whole-thing capability map for the f_ library — the layer where "does f_ already do X, or does this need a new module?" questions actually get answered. Answer that from this file alone when possible; open the full per-module doc in `docs/f-reference/<module>.md` only for the 1-3 candidates that survive the shortlist. This file intentionally omits algorithm detail, exact param ranges, and build/loose-thread history — that's what the full docs are for.
 
@@ -26,7 +26,7 @@ Change *what color a pixel is*, by channel, tonal band, frequency band or blend.
 | `f_channel_grader` | tex → tex | Per-channel lift/gamma/gain (film-style grade), R/G/B + master |
 | `f_crossover` | tex + ctrl → processed tex + low tex + mid tex + high tex | Splits an image by spatial frequency (blur ladder, differences): Split sum or EQ gains per band; crossovers in cycles per frame width; band outlets signed float32; `docs/f-reference/f_crossover.md` |
 | `f_dynamics` | tex + ctrl; optional sidechain tex → processed tex + level tex + gate tex | Per-pixel audio-style dynamics, temporal: Slew, Gate / Expander, Peak hold, Compressor / Limiter; attack / release / hold in ms, linear luma threshold; sidechain is the detector when connected; `docs/f-reference/f_dynamics.md` |
-| `f_hue_processor` | tex → tex | Isolates a hue band (center + asymmetric width + falloff), adjusts sat/lum/hue within it only. Low-sat regions gated out. ⚠ open UI bug on `hue_lower`/`hue_upper` |
+| `f_hue_processor` | tex → tex | Isolates a hue band (center + asymmetric width + falloff), adjusts sat/lum/hue within it only. Low-sat regions gated out. |
 | `f_luma_processor` | tex → tex | Isolates a luma range (shadow/mid/high breakpoints), adjusts sat/lum/hue within it only. Structurally parallel to `f_tone_curve` |
 | `f_tone_curve` | tex → tex | Shadow/midtone/highlight brightness lift by tonal band; additive, not a curve editor. Structurally parallel to `f_luma_processor` |
 
@@ -50,7 +50,7 @@ Change *where* a pixel samples from: fixed transforms, lenses, frame delay, row 
 | `f_convolve` | tex (source) + tex (IR, optional) → tex | Convolution with an impulse-response texture on a 256² DFT: each bright feature becomes a copy of the IR. `gain`, `mix`, Wrap/Pad, normalize. Built, benched 9/9, parked (`P-convolve`) |
 | `f_droste` | tex → tex | Log-polar spiral transform — infinite-zoom Droste/Escher recursion. `n_arms`, `twist`, continuous zoom/rotation |
 | `f_lens` | tex (+4 mod tex) → tex | Multi-effect filmic lens sim: chromatic aberration, barrel/pincushion distortion, vignette, surface-emboss displacement, ghost images, halation, all in one chain (tilt-shift was removed 2026-09-23, toward an unbuilt `f_focus`). The "physically-evocative lens" module — closest existing thing to a fresnel-style focus/distortion combo. ⚠ bypass incomplete: halation stays live |
-| `f_mobius` | tex → tex | Möbius-family UV transform (rotation/zoom blended with complex inversion `1/z`). Circles stay circles, no pinching even at extremes; loxodromic spiral motion in the 0.2–0.8 `invert` range |
+| `f_mobius` | tex → tex | Möbius-family UV transform, from rotation/zoom to the complex inversion `1/z`. `inv_path` Möbius (default): circles stay circles at every setting. Joukowski: a straight blend that turns circles into ellipses and folds the picture |
 | `f_ngon` | tex → tex | Kaleidoscope fold: reflects each pixel into the wedge between two mirror lines at `π/n_mirrors`, giving `2·n_mirrors`-fold symmetry and a regular polygonal outline, with live `n_mirrors` (2–18), `rotation` and `scale`. The neutral setting is not a passthrough (the fold symmetrizes the frame). ⚠ No spec, tier-1 mirror only (never run on the GPU bench); a sampler, with no filled-polygon mask outlet |
 | `f_phasemag` | tex (A, magnitude) + tex (B, phase, optional) → tex (gray) | Magnitude of A with the phase of B on a 256² DFT: B's layout with A's grain. `window` Off/Hann, `hybrid_pct`, `out_range`, `gain`. Built, benched 9/9, not looked at in Max |
 | `f_poincare` | tex → tex | Poincaré-disk tiling: folds the texture into a hyperbolic {p,q} tiling (`p_sides` and `q_vertex` live, 1/p + 1/q < 1/2 enforced), Whole (curved tile) or Sliver (kaleidoscope), with a hyperbolic camera (`cam_x`, `cam_y`, `rot`) and a rim fade |

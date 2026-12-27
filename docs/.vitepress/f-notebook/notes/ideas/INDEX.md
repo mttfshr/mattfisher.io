@@ -22,7 +22,7 @@ substantially move a file.
 
 ## Active right now
 
-- **[f_tensorfield.md](f_tensorfield.md)** 🟡 — Tensor family hub. Seven f_tf_ modules built and benched; live-feel gates and open questions remain.
+- **[f_tensorfield.md](f_tensorfield.md)** 🟡 — Tensor family hub. The f_tf_ modules are built, benched and in stable; some design questions stay open here.
 - **[f_a_spectral_ripple.md](f_a_spectral_ripple.md)** 🟡 — De-correlating spectral-ripple stimulus for tinnitus work, shipped as f_a_ripple and f_a_decorrelate; unheard since the rebuild.
 - **[f_a_build_process.md](f_a_build_process.md)** ⚫ — Whether build_patcher.py could build audio modules. Answered by building the audio archetypes into it.
 
@@ -39,7 +39,7 @@ substantially move a file.
 
 - **[vector_field_math_concepts.md](vector_field_math_concepts.md)** 🔵 — Formal vector and tensor field concepts, each paired with where it might apply in f_. Research notes, not specs.
 - **[f_vecfield.md](f_vecfield.md)** 🟢 — Vecfield family hub and type contract (float32, RG is XY, 0.5 is zero). Core producers and consumers are built.
-- **[f_tensorfield.md](f_tensorfield.md)** 🟡 — Tensor family hub. Seven f_tf_ modules built and benched; live-feel gates and open questions remain.
+- **[f_tensorfield.md](f_tensorfield.md)** 🟡 — Tensor family hub. The f_tf_ modules are built, benched and in stable; some design questions stay open here.
 - **[f_tf_backlog.md](f_tf_backlog.md)** ⚪ — Tensor family candidates that are not built. Strain and author are built, mix has a draft spec; the rest keep their entry conditions.
 - **[f_tf_research.md](f_tf_research.md)** 🔵 — Evidence base for the tensor family: tensor-native test, prior art, platform audit and GPU decode facts.
 - **[shared_tensor_vecfield_operators.md](shared_tensor_vecfield_operators.md)** ⏸ — Analysis of one module taking a tensor or a vecfield. No decision; nothing built.
@@ -184,7 +184,7 @@ there, then the chapter-specific files for depth.
 - **[f_nematic_sphere.md](f_nematic_sphere.md)** ⚪ — A nematic on a sphere and the four-defect hairy-ball constraint, with four routes from f_nematic and f_stereo. Nothing built or simulated.
 - **[f_solver_outlets.md](f_solver_outlets.md)** 🔵 — Design sketch: one solver handing downstream modules several faces of its state, and when an extra outlet earns its place. Not a rule.
 - **[visualpde_survey.md](visualpde_survey.md)** 🔵 — Read of the VisualPDE repo: overlap with f_, the PDE menu section (since added) and candidate reaction-diffusion modules.
-- **[f_gs.md](f_gs.md)** 🟢 — Gray-Scott generator with a regime menu and texture-driven feed and kill map. Built as f_gs, benched and seen live by Matt (2026-12-14); record `.specify/f_gs/tasks.md`.
+- **[f_gs.md](f_gs.md)** 🟢 — Gray-Scott generator with a regime menu and texture-driven feed and kill map. Built as f_gs, benched and seen live by Matt (2026-12-14); record `.specify/stable/f_gs/tasks.md`.
 - **[f_swift.md](f_swift.md)** ⚪ — Swift-Hohenberg generator for stripes, hexagons and localized patches, maybe a mode of f_ks. Offline 2026-12-22: a picture does carve where the pattern exists, but dark pictures empty it. Not built.
 - **[f_excitable.md](f_excitable.md)** 🟢 — Excitable-media generator (FitzHugh-Nagumo) with a stimulus inlet. Built as f_fn, renamed from f_excitable 2026-12-18.
 - **[f_turing.md](f_turing.md)** ⚪ — Turing kinetics menu (Brusselator, Gierer-Meinhardt, Schnakenberg), probably on the f_gs stepper. Not built.

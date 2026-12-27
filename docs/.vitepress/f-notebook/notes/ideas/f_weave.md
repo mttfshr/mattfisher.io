@@ -3,7 +3,7 @@
 🟢 **built** (checked 2026-12-13). Parametric distance-field line texture, shipped as f_weave; live checks passed 2026-11-01. Name and a quality concern are still open.
 
 
-> **Dated banner, 2026-10-18:** the body below is the original design capture. Its `euclidean_hit`/`band_idx` architecture was replaced in the build by a continuous fract-based mark distance field (see `.specify/f_weave/tasks.md`).
+> **Dated banner, 2026-10-18:** the body below is the original design capture. Its `euclidean_hit`/`band_idx` architecture was replaced in the build by a continuous fract-based mark distance field (see `.specify/stable/f_weave/tasks.md`).
 
 **History:** Built — see `src/f_weave/` and `docs/f-reference/f_weave.md`; the orientation A/B (2026-10-13, `field_amount`/`fix_blend`) and the vecfield inlet were removed 2026-11-01. Body below is a dated design capture.
 

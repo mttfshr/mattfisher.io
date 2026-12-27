@@ -860,7 +860,7 @@
     "tests/modules/chladni/chladni_mirror.py"
    ]
   },
-  "desc": "Chladni plate modal synthesis visualizer (Bessel modes); audio companion patch included",
+  "desc": "Chladni plate figures (Bessel-style modes) played by note and amp, with a vecfield outlet",
   "menu": {
    "category": "Patterns",
    "display": "Chladni",
@@ -3236,6 +3236,13 @@
     "min": 0.0,
     "max": 1.0,
     "step": 0.01
+   },
+   "inv_path": {
+    "label": "path (0 M\u00f6bius, 1 Joukowski)",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 1.0
    }
   },
   "fixed": {},
@@ -3248,13 +3255,14 @@
    "default": "rings"
   },
   "reference": "f_mobius",
-  "blurb": "Warps the input image around a center point: rotate, logarithmic zoom, and a blend toward a 1/z circular inversion.",
+  "blurb": "Warps the input image around a center point: rotate, logarithmic zoom, and a move toward a 1/z circular inversion, by a M\u00f6bius path or a Joukowski blend.",
   "controls": [
    "`center x` sets the pivot's horizontal position; the center is also the point the inversion pulls out to infinity.",
    "`center y` sets the pivot's vertical position.",
    "`rotate` turns the whole frame around that center; 0 to 1 is one full revolution.",
    "`zoom` scales logarithmically, 0.5 = no zoom; below it zooms in, above it zooms out.",
-   "`invert` blends the rotate+zoom result toward a 1/z inversion of the offset from the center.",
+   "`invert` goes from the rotate+zoom result to a 1/z inversion of the offset from the center.",
+   "`path` chooses how: M\u00f6bius keeps circles circles all the way; Joukowski blends the two ends, so circles become ellipses and the picture folds.",
    "Input select: the source image fed through the transform (rings shows the geometry best, bars the color)."
   ],
   "status": "seen",

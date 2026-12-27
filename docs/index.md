@@ -29,13 +29,17 @@ const groups = computed(() => {
 
 [`f_`](https://github.com/mttfshr/f_) is a library of [Max](https://cycling74.com/) modules for image and signal processing I'm building to accompany the [Vsynth](https://kevinkripper.com/vsynth/) package by Kevin Kripper. The modules in `f_` are meant to work in Vsynth-flavored signal chains.
 
-Here are my studio development and research notes in progress. There are in-browser demos of the modules under [Mirrors](#mirrors), and the idea map, project status and writeups under [Status and notes](#status-and-notes), and [Guides](#guides) if you want to install the modules or build your own. All of it is derived directly from the [code repo's](https://github.com/mttfshr/f_) working files.
+Here are my studio development and research notes in progress. There are Max patches to open under [Demo patches](#demo-patches), in-browser demos of the modules under [Mirrors](#mirrors), and the idea map, project status and writeups under [Status and notes](#status-and-notes), and [Guides](#guides) if you want to install the modules or build your own. All of it is derived directly from the [code repo's](https://github.com/mttfshr/f_) working files.
 
 ## Guides
 
 <ul>
   <li v-for="g in guides" :key="g.slug"><a :href="`/f/guides/${g.slug}.html`">{{ g.title }}</a>: {{ g.summary }}</li>
 </ul>
+
+## Demo patches
+
+[Max patches that put the modules to work](/f/demos.html), usually several at a time, grouped as they are in `f_Launch`.
 
 ## Mirrors
 

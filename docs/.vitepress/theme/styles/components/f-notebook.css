@@ -117,3 +117,9 @@ html.dark .fnb.fstatus { --fs-warn: #e0953f; --fs-ok: #6cc08a; }
 
 /* Notebook headings: IBM Plex Mono 300 (Matt, 2026-12-20). The doubled class outranks the per-section heading rules above. */
 .fnb.fnb h1, .fnb.fnb h2, .fnb.fnb h3, .fnb.fnb h4, .fnb.fnb .f-group h3 { font-family: 'IBM Plex Mono', var(--font-mono); font-weight: 300; }
+
+/* /f/demos: module names with no reference page. */
+.fnb .f-meta span { color: var(--fnb-muted); }
+
+/* /f/demos: no thumbnails here, so the summary is not indented. */
+.fnb .f-demos .f-sum { margin-left: 0; }

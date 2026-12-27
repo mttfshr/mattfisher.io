@@ -11,6 +11,12 @@ and its own line system (kernels only agree with kernels of their own level), so
                  A = level * 8 + axis + 4. One sweep per frame, fed back.
   draw           (two shaders, phase and draw) also the across and along phase maps; marks (dots, dashes, lines, flicks, cross, outline) -> print and ink mask
 
+plate (2026-12-25, not in the shaders yet): 0 = Picture, as above; 1 = Plate, for a colored ink on black (an `f_separate`
+plate). Its tone is 1 - the brightest channel, so full ink engraves like black and empty areas stay empty; the marks are the
+plate's own color at full brightness (blurred color / its brightest channel) on black, so engraved plates add up to one print.
+Paper leaves its lightest tones blank; a plate must not, or faint ink is lost. So in Plate mode dots start at FAINT_LO
+coverage and grow until FAINT_HI, where they are the ordinary light dots; their area follows the coverage in between.
+
 Lengths are in frame heights; x = norm.x * aspect. Earlier flow-field revision: spike/flow_mirror.py.
 """
 import numpy as np
@@ -21,6 +27,7 @@ PI, TWOPI = F32(np.pi), F32(2 * np.pi)
 PRE_DIM, MASK_DIM, FIELD_DIM, STATE_DIM = (360, 640), (180, 320), (360, 640), (180, 320)
 PITCHES = (1.0, 9.0, 1.5)  # across, along, cross, in line pitches
 OFFSETS = (0.0, 90.0, 62.0)
+FAINT_LO, FAINT_HI = 0.03, 0.22  # Plate mode: coverage where dots start, and where they reach full size
 # line direction per level, darkest first; the lightest used level is horizontal
 ANGLES = (62.0, 18.0, 128.0, 0.0)  # up to 4 areas
 ANGLES8 = (62.0, 150.0, 18.0, 105.0, 45.0, 128.0, 80.0, 0.0)  # 5 to 8
@@ -30,7 +37,7 @@ MASK_SIGMA = 0.02
 PAPER = np.array([0.94, 0.91, 0.83], F32)
 INK = np.array([0.10, 0.08, 0.09], F32)
 DEFAULTS = dict(pitch=0.0095, angle=0.0, bend=0.8, areas=4, smooth=0.005, length=1.0, mix=1.0, swell=1.6,
-                hairline=0.08, cross=1.0, outline=0.9, field_amt=1.0, spacing=1.0, order=1.0, drift=0.0, lattice=0.0, tone_lo=0.0, tone_hi=1.0, tone_falloff=0.0, angle_spread=1.0, bypass=0.0)
+                hairline=0.08, cross=1.0, outline=0.9, field_amt=1.0, spacing=1.0, order=1.0, drift=0.0, lattice=0.0, tone_lo=0.0, tone_hi=1.0, tone_falloff=0.0, angle_spread=1.0, bypass=0.0, plate=0.0)
 
 
 def finite(a):
@@ -72,8 +79,9 @@ def levels_of(lum, areas):
     return sum((lum > F32(c)).astype(F32) for c in CUTS[areas])
 
 
-def pre_blur(tex, aspect, sigma, axis, luma):
-    """17-tap Gaussian on one axis, taps every sigma / 3."""
+def pre_blur(tex, aspect, sigma, axis, luma, plate=0.0):
+    """17-tap Gaussian on one axis, taps every sigma / 3. In plate mode R is the tone and G, B, A carry the blurred color
+    (every reader of this texture takes R only, so Picture is untouched)."""
     u, v, _, _ = g.grid(*PRE_DIM)
     total, norm = 0.0, 0.0
     for i in range(-8, 9):
@@ -81,9 +89,16 @@ def pre_blur(tex, aspect, sigma, axis, luma):
         step = F32(i * sigma / 3.0)
         s = _clamped(tex, u + step / F32(aspect), v) if axis == 0 else _clamped(tex, u, v + step)
         s = finite(s)
+        if plate >= 0.5:
+            rgb = np.clip(s[..., :3], 0, 1)
+            val = _rgba(F32(1.0) - rgb.max(-1), rgb[..., 0], rgb[..., 1], rgb[..., 2]) if luma else s
+            total, norm = total + w * val, norm + w
+            continue
         val = s[..., 0] * F32(0.299) + s[..., 1] * F32(0.587) + s[..., 2] * F32(0.114) if luma else s[..., 0]
         total, norm = total + w * val, norm + w
     lum = total / norm
+    if plate >= 0.5:
+        return lum.astype(F32)
     return _rgba(lum, lum, lum, F32(1.0))
 
 
@@ -141,11 +156,11 @@ def field_stage(lum_tex, mask_tex, aspect, areas, angle, bend, vec=None, field_a
     return _rgba(axis, lv, spacing_mult(lum_tex, u, v, aspect, spacing), F32(1.0))
 
 
-def prepare(picture, pitch, angle, bend, areas, smooth, field_amt=1.0, spacing=1.0, angle_spread=1.0, vec=None, **_):
+def prepare(picture, pitch, angle, bend, areas, smooth, field_amt=1.0, spacing=1.0, angle_spread=1.0, vec=None, plate=0.0, **_):
     """Everything before the feedback loop: (blurred luminance, field)."""
     h, w = picture.shape[:2]
     aspect = w / h
-    lum = pre_blur(pre_blur(picture, aspect, smooth, 0, True), aspect, smooth, 1, False)
+    lum = pre_blur(pre_blur(picture, aspect, smooth, 0, True, plate), aspect, smooth, 1, False, plate)
     mask = mask_blur(mask_blur(lum, aspect, areas, 0, True), aspect, areas, 1, False)
     return lum, field_stage(lum, mask, aspect, areas, angle, bend, vec, field_amt, spacing, angle_spread)
 
@@ -279,10 +294,14 @@ def draw(state, field, lum_tex, picture, live=1.0, maps=False, **params):
     tone = _clamped(lum_tex, u - across * F32(p) * mult_px * nx / F32(aspect), v - across * F32(p) * mult_px * ny)[..., 0]
     grain = vnoise(x * F32(h / 5.0), y * F32(h / 5.0), 3) - F32(0.5)
     t = np.clip((F32(1.0) - tone - F32(0.12)) * F32(1.15) + F32(0.12) * grain, 0, 1)
+    plate = q["plate"] >= 0.5
+    # side of a faint dot, 0 to 1; its square is its area (1 everywhere in Picture mode)
+    faint = np.sqrt(np.clip((F32(1.0) - tone - F32(FAINT_LO)) / F32(FAINT_HI - FAINT_LO), 0, 1)) if plate else F32(1.0)
     dist = np.abs(across + F32(0.08) * (vnoise(x * F32(h / 7.0), y * F32(h / 7.0), 4) - F32(0.5)))
     stagger = F32(1.1) * (vnoise(x / F32(1.4 * p), y / F32(1.4 * p), 2) - F32(0.5))
     hair, swell = F32(q["hairline"]), F32(q["swell"])
-    width = np.where(t > 0.07, hair + (F32(0.9) - hair) * np.power(np.maximum(t, F32(1e-6)), swell), F32(0.0))
+    width = hair + (F32(0.9) - hair) * np.power(np.maximum(t, F32(1e-6)), swell)
+    width = width * faint if plate else np.where(t > 0.07, width, F32(0.0))
 
     def stroke(wd):
         return np.clip((wd * F32(0.5) - dist) / aa + F32(0.5), 0, 1) * (wd > 0.02)
@@ -290,7 +309,7 @@ def draw(state, field, lum_tex, picture, live=1.0, maps=False, **params):
     def seg(n, duty):
         s = F32(n) * along + stagger
         d = np.abs(s - np.floor(s + F32(0.5)))
-        return np.sqrt(np.clip(1 - (d / F32(duty * 0.5)) ** 2, 0, 1))
+        return np.sqrt(np.clip(1 - (d / np.maximum(F32(duty * 0.5), F32(1e-4))) ** 2, 0, 1))
 
     length = q["length"]
     # below 1: a whole number of pieces per period; above 1 the period itself is longer; 3 is unbroken
@@ -298,8 +317,9 @@ def draw(state, field, lum_tex, picture, live=1.0, maps=False, **params):
     whole = length >= 2.99
     single = stroke(width) if whole else stroke(width * seg(pieces, 0.8 + 0.16 * min(length, 1.0)))
     long_line = stroke(width) if whole else stroke(width * seg(pieces, 0.96))
-    mixed = np.where(t < 0.10, F32(0.0),
-                     np.where(t < 0.28, stroke(F32(0.42) * seg(6 * pieces, 0.55)),
+    light = stroke(F32(0.42) * faint * seg(6 * pieces, F32(0.55) * faint))
+    mixed = np.where((t < 0.10) & (not plate), F32(0.0),
+                     np.where(t < 0.28, light,
                               np.where(t < 0.48, stroke((F32(0.2) + F32(0.5) * t) * seg(3 * pieces, 0.8)), long_line)))
     ink = single + (mixed - single) * F32(q["mix"])
     caa = F32(1.0 / (p * PITCHES[2] * h))
@@ -307,9 +327,10 @@ def draw(state, field, lum_tex, picture, live=1.0, maps=False, **params):
     ink = np.maximum(ink, crossed * F32(q["cross"]) * F32(1 - q["lattice"]))
     # lattice: a dot at each cell center, its area a share of the cell (the across period times the along period)
     cell = mult_px * F32(pitches(q["length"], q["lattice"])[1])
-    radius = np.sqrt(t * cell / F32(np.pi)) * F32(1.05)
+    share = np.maximum(t, F32(FAINT_HI) * faint * faint) if plate else t
+    radius = np.sqrt(share * cell / F32(np.pi)) * F32(1.05)
     reach = np.hypot(across * mult_px, along * F32(pitches(q["length"], q["lattice"])[1]))
-    dots = np.clip((radius - reach) * F32(p * h) + F32(0.5), 0, 1) * (t > F32(0.06))
+    dots = np.clip((radius - reach) * F32(p * h) + F32(0.5), 0, 1) * (share > (F32(0.0) if plate else F32(0.06)))
     ink = ink + (dots - ink) * F32(q["lattice"])
     # outline: within about a pixel of a level cut, where the luminance actually changes
     du, dv = F32(1.0 / w), F32(1.0 / h)
@@ -325,6 +346,9 @@ def draw(state, field, lum_tex, picture, live=1.0, maps=False, **params):
     ink = (np.clip(ink, 0, 1) * F32(live) * inside).astype(F32)
     sheet = PAPER + F32(0.05) * (vnoise(x * F32(h / 9.0), y * F32(h / 9.0), 5) - F32(0.5))[..., None]
     printed = (sheet + (INK - sheet) * ink[..., None]) * F32(live)
+    if q["plate"] >= 0.5:
+        color = _clamped(lum_tex, u, v)[..., 1:4]
+        printed = color / np.maximum(color.max(-1, keepdims=True), F32(1e-4)) * ink[..., None]
     out = _rgba(printed[..., 0], printed[..., 1], printed[..., 2], F32(1.0)), ink
     if maps:  # line position as a sawtooth: 0.5 on a line's center, wrapping each period
         return out + ((across + F32(0.5)) * F32(live), (along + F32(0.5)) * F32(live))

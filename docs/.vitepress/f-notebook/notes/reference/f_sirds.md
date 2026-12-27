@@ -1,6 +1,6 @@
 # f_sirds — Bpatcher Spec
 
-_Last updated: 2026-07-03_
+_Last updated: 2026-12-25_
 _Status: Working_
 
 ## Concept
@@ -41,9 +41,8 @@ proven working empirically). See Architecture below.
 ## Architecture
 
 Forward chain of 13 `jit.gl.pix` stages — no `jit.gl.node`/`jit.gl.pass`
-needed, confirmed delay-free (verified at 4 stages; not independently
-re-verified at 13, though no symptom pointing at a cook-order problem has
-turned up).
+needed, confirmed delay-free at all 13 (bench on the shipped patcher, Claude,
+2026-12-25).
 
 - **Stage 0 (reference/seed):** tiles the pattern periodically via
   `mod(uv.x, strip_width) / strip_width`. No depth involvement, no masking
@@ -53,13 +52,27 @@ turned up).
   already-resolved output, displaced by depth within its own strip region,
   passing through everywhere else. Byte-identical codebox apart from a
   baked `stage_index` constant.
+- A stage cannot read the strip it is drawing. With a positive
+  `depth * depth_factor` the read at the right end of a strip falls inside it,
+  so it steps back one repeat more. The chain is read in whole texels, so the
+  dots stay sharp. (Both 2026-12-25; before, such reads got unwritten dots and
+  show as vertical stripes in the raised shape.)
 - `strip_width = 1/(num_strips+1) = 1/13 ≈ 0.0769` — baked as a literal at
   build time into every stage, not a runtime param.
-- `depth_factor` and `bypass` are broadcast to **every** depth-driven
-  stage, not just the final one — each stage's own `in_strip` gate is
-  multiplied by `(1.0 - bypass)`, so the whole chain self-neutralizes back
-  to stage 0's clean tiled output when bypassed. No separate raw-pattern
-  wire into the final stage is needed for this.
+- `depth_factor` is broadcast to **every** depth-driven stage, not just the
+  final one.
+- **The module draws at the render size** (2026-12-25; before that, at the
+  pattern texture's size): `r dim` goes into all 13 stages (`@adapt 0`), so
+  the pattern and depth textures can be any size. Stages 1 to 12 also
+  get the width as `Param render_w`: `dim` read 0 in them in the module
+  (live bench, 2026-12-25), though the same codebox reads it correctly alone.
+- **Bypass is Max's own `@bypass`** (gate `G-bypass-native`): the toggle
+  sends `bypass 1` to all 13 `jit.gl.pix` objects, stage 0 included, so each
+  hands its inlet 0 on and the module outputs the pattern at the render size,
+  not tiled. The depth stages also declare a `Param bypass` and multiply their
+  gate by `(1.0 - bypass)`; the toggle does not drive it (inferred from the
+  wiring and the gate row, read 2026-12-25). The tier-1 mirror's bypass case
+  tests that Param, not the toggle.
 - Depth-map sampling uses a remapped coordinate, not the raw output `uv.x`:
   `depth_uv_x = (uv.x - strip_width) / (1.0 - strip_width)` — linearly
   stretches everything except the reference strip to cover the full depth
@@ -82,11 +95,11 @@ src/f_sirds/codebox_stage0.gen  — reference stage template
 src/f_sirds/codebox_stage_n.gen — depth-driven stage template
                                         ({stage_index}/{strip_width}
                                         baked in via .format() per instance)
-src/f_sirds/build_sirds.py      — generates patchers/f_sirds.maxpat
+src/f_sirds/build_sirds.py      — generates package/patchers/f_sirds.maxpat
 ```
 
 Run: `python3 src/f_sirds/build_sirds.py`
-Validate: `python3 -c "import json; json.load(open('patchers/f_sirds.maxpat'))"`
+Validate: `build/py.sh build/drift.py f_sirds`
 
 Registered in `f_modules` under Processors — `build/generate_menu.py`
 from `src/f_modules/menu.py`, and `javascript/f_addmod.js`'s `SIZES` dict (`"sirds": [190, 130]`).
@@ -116,6 +129,20 @@ the harder case to fuse, not the easier one.**
 Depth map can also animate successfully with smooth/gradual motion
 (tested: sine-driven WFG).
 
+**Measured 2026-12-25** (Claude, live bench, Max 9.2.2; `.specify/stable/f_sirds/tasks.md`
+T001):
+
+- A new pattern or depth map reaches all 13 strips on the same frame.
+- The whole chain costs 1.7 ms a copy at 1920 x 1080 and 11.5 ms at 4K (render
+  size, char textures). An earlier build measured 5.1 and 20.7 ms with float32
+  inputs, which its stages took on (inferred).
+- A read left of the picture (strip 1 at a negative `depth_factor`) wraps to
+  the right-hand side.
+
+**Each strip shows the whole pattern squeezed to 1/13 of the width** (from the
+stage 0 codebox), so for even dots on screen the pattern's cells should be
+about 13 times wider than tall.
+
 ## Open Questions
 
 - **Viewing mode convention.** White=near matches wall-eyed/divergent
@@ -128,10 +155,6 @@ Depth map can also animate successfully with smooth/gradual motion
   Not reconciled.
 - **Strip count ceiling above 12** unexplored — this build is fixed at 12,
   a rebuild is required to test a different count (no live control).
-- **13-stage cook order** confirmed delay-free only at 4 stages in earlier
-  testing; not independently re-verified at 13, though extreme
-  `depth_factor` stress-testing didn't surface anything looking like a
-  desync artifact.
 - `depth_blur` (internal depth preconditioning, mentioned in the original
   spec draft) was never built or tested this round — deferred.
 - Circular screen masking is explicitly out of scope for this module —
@@ -139,7 +162,7 @@ Depth map can also animate successfully with smooth/gradual motion
 
 ## Source File
 
-`patchers/f_sirds.maxpat`
+`package/patchers/f_sirds.maxpat`
 
 ## References
 
@@ -164,6 +187,19 @@ finding above).
   - Policarpo, "Real-Time Stereograms", GPU Gems chapter 41 (https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-41-real-time-stereograms): strip construction, depth remap and shift formula used directly, checked against the chapter's Cg shader.
   - J. M. Otuyama, "Stereogram Tutorial" (https://www.ime.usp.br/~otuyama/stereogram/basic/index.html): cross-check of the row construction and depth polarity.
   - Wikipedia, "Autostereogram" (https://en.wikipedia.org/wiki/Autostereogram): background.
-- **License and notices:** NVIDIA's terms for the GPU Gems sample code have not been checked. Matt chose to keep the module as is (2026-12-11).
+- **Earlier descriptions of the method (looked up 2026-12-25 after the build; not used to build, no code or constants taken):**
+  - Thimbleby, Inglis and Witten, "Displaying 3D Images: Algorithms for Single-Image Random-Dot Stereograms", *IEEE Computer* 27(10), 1994, 38-48 ([copy read](https://www2.cs.sfu.ca/CourseCentral/414/li/material/refs/SIRDS-Computer-94.pdf); © 1994 IEEE). Claude read pp. 38-40 and 42. Pairs of pixels a depth-dependent separation apart must match, built one scan line at a time; nearer points get a smaller separation, s = E(1 - µz)/(2 - µz). Their algorithm is symmetric and differs from ours. It credits Tyler and Clarke with an earlier "simple but asymmetric" algorithm.
+  - Tyler and Clarke, "The Autostereogram", Proc. SPIE 1256, 1990, [doi:10.1117/12.19904](https://doi.org/10.1117/12.19904). Existence and abstract seen in search results only; text not read.
+- **License and notices:** Matt chose to keep the module as is (2026-12-11). Published terms, read 2026-12-25 (Claude, web fetch by a subagent); Matt's call (2026-12-25): the terms don't matter here and the module is fine to release.
+  - The [chapter page](https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-41-real-time-stereograms) and the book's [copyright page](https://developer.nvidia.com/gpugems/gpugems/copyright): "Copyright © 2004 by NVIDIA Corporation", "All rights reserved", with requests to use material from the work to go to Pearson Education, Rights and Contracts. No license for the code on either.
+  - The [CD index](https://http.download.nvidia.com/developer/GPU_Gems/CD_Image/Index.html) says the CD holds sample code "as provided by the contributors". Its "Legal Terms of Use" section has a warranty disclaimer and a limit of liability, and no grant or redistribution clause.
+  - [NVIDIA developer terms](https://developer.nvidia.com/legal/terms) (dated August 20, 2026): a limited, revocable license to NVIDIA content "unless" a separate agreement applies, with limits on derivative works and distribution. The page does not say whether it covers the 2004 book or CD.
+  - Not opened: the CD zips (`GPU_Gems_code.zip`, `Beyond_Triangles/Stereograms.zip`), so a license file inside them, if any, is unread.
+- **Code comparison (2026-12-25, Claude, offline):** `codebox_stage0.gen`, `codebox_stage_n.gen` and `definition.py` against the chapter's Cg shader (Example 41-1). The shader was read through a subagent's statement-by-statement account with short quotes, not a verbatim listing.
+  - Same: the depth-map coordinate (same value, written differently) and the shift formula when `depth_factor` is positive. Both follow from the strip layout.
+  - Different: negative `depth_factor` (they invert the depth map, ours reverses the shift), depth value (red channel there, weighted RGB here), first strip (one tile there, tiled across the frame here), feedback (copy into a result texture there, a chain of 12 `jit.gl.pix` here), strip selection (one strip drawn at a time there, a mask here).
+  - Only ours: the extra repeat for reads within the current strip, whole-texel reads, edge wrapping, bypass.
+  - Shared names: `uv` and `depth_factor` (the latter kept from the chapter on purpose, per `.specify/stable/f_sirds/stereogram_spec.md`).
+  - No copied code found. Our docs' wording was not compared with the chapter's text.
 - **Ours:** The GenExpr module, its pattern handling and animation.
 - **How known:** recorded at the time; checked in the source audit of 2026-12-11 and 12 (Claude, offline; a search of likely sources, not proof).

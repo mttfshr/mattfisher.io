@@ -1,6 +1,6 @@
 // Copies the f_ open-notebook export and self-hosted Pyodide into the site.
 //   f_ export  (build/notebook_out/, from `build/py.sh build/export_notebook.py` in f_):
-//       docs/.vitepress/f-notebook/{manifest.json,notes/}   read by loaders at build time
+//       docs/.vitepress/f-notebook/{manifest.json,demos.json,notes/}   read by loaders at build time
 //       docs/public/f-notebook/{cells.json,mirror/}         fetched by the worker in the browser
 //       docs/public/f-notebook/map.html                     the idea map, a standalone page at /f-notebook/map.html
 //       docs/.vitepress/f-notebook/status.html              the f_ review dashboard as a body fragment, shown at /f/status
@@ -37,6 +37,7 @@ if (fs.existsSync(src)) {
   fs.copyFileSync(path.join(src, 'manifest.json'), path.join(siteData, 'manifest.json'))
   fs.copyFileSync(path.join(src, 'listed.json'), path.join(siteData, 'listed.json'))
   copyDir(path.join(src, 'notes'), path.join(siteData, 'notes'))
+  if (fs.existsSync(path.join(src, 'demos.json'))) fs.copyFileSync(path.join(src, 'demos.json'), path.join(siteData, 'demos.json'))
   fs.mkdirSync(pub, { recursive: true })
   fs.copyFileSync(path.join(src, 'cells.json'), path.join(pub, 'cells.json'))
   fs.copyFileSync(path.join(src, 'cells.json'), path.join(siteData, 'cells.json')) // read by the cell page loader

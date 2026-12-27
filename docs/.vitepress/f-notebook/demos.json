@@ -1,0 +1,937 @@
+[
+ {
+  "heading": "Start here",
+  "demos": [
+   {
+    "file": "uv_what",
+    "name": "What is UV space?",
+    "desc": "Where each pixel looks, and what polar does to it",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_uv_what.maxpat",
+    "modules": [
+     {
+      "name": "f_droste",
+      "reference": "f_droste"
+     }
+    ]
+   },
+   {
+    "file": "vec_what",
+    "name": "What is a vecfield?",
+    "desc": "An arrow at every pixel, seen three ways",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_vec_what.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_vortex",
+      "reference": "f_vf_vortex"
+     },
+     {
+      "name": "f_vf_seeds",
+      "reference": "f_vf_seeds"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     }
+    ]
+   },
+   {
+    "file": "one_field",
+    "name": "What a vecfield can do",
+    "desc": "One swirl bends, smears and focuses a picture",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_one_field.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_vortex",
+      "reference": "f_vf_vortex"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     },
+     {
+      "name": "f_vf_advect",
+      "reference": "f_vf_advect"
+     },
+     {
+      "name": "f_caustic",
+      "reference": "f_caustic"
+     }
+    ]
+   },
+   {
+    "file": "tensor_what",
+    "name": "What is a tensor field?",
+    "desc": "A line with no head at every pixel",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_tensor_what.maxpat",
+    "modules": [
+     {
+      "name": "f_tf_author",
+      "reference": "f_tf_author"
+     },
+     {
+      "name": "f_tf_glyph",
+      "reference": "f_tf_glyph"
+     },
+     {
+      "name": "f_tf_hatch",
+      "reference": "f_tf_hatch"
+     }
+    ]
+   },
+   {
+    "file": "strokes",
+    "name": "What a tensor field can do",
+    "desc": "Brush lines follow edges in a moving picture",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_strokes.maxpat",
+    "modules": [
+     {
+      "name": "f_tf_tensormap",
+      "reference": "f_tf_tensormap"
+     },
+     {
+      "name": "f_tf_author",
+      "reference": "f_tf_author"
+     },
+     {
+      "name": "f_tf_blend",
+      "reference": "f_tf_blend"
+     },
+     {
+      "name": "f_tf_hatch",
+      "reference": "f_tf_hatch"
+     }
+    ]
+   },
+   {
+    "file": "compare",
+    "name": "Texture, vecfield, tensor",
+    "desc": "One soft bar read three ways",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_compare.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_fieldmap",
+      "reference": "f_vf_fieldmap"
+     },
+     {
+      "name": "f_tf_tensormap",
+      "reference": "f_tf_tensormap"
+     },
+     {
+      "name": "f_vf_seeds",
+      "reference": "f_vf_seeds"
+     },
+     {
+      "name": "f_tf_glyph",
+      "reference": "f_tf_glyph"
+     }
+    ]
+   },
+   {
+    "file": "crossed",
+    "name": "Crossed wires",
+    "desc": "What a field does in the wrong inlet",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_crossed.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_vortex",
+      "reference": "f_vf_vortex"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     },
+     {
+      "name": "f_halftone",
+      "reference": "f_halftone"
+     },
+     {
+      "name": "f_tf_glyph",
+      "reference": "f_tf_glyph"
+     },
+     {
+      "name": "f_tf_tensormap",
+      "reference": "f_tf_tensormap"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "heading": "Flow",
+  "demos": [
+   {
+    "file": "stir",
+    "name": "Stir with your hands",
+    "desc": "Camera movement leaves swirls that keep going",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_stir.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_lk",
+      "reference": "f_vf_lk"
+     },
+     {
+      "name": "f_vf_fluid",
+      "reference": "f_vf_fluid"
+     },
+     {
+      "name": "f_vf_advect",
+      "reference": "f_vf_advect"
+     }
+    ]
+   },
+   {
+    "file": "wake",
+    "name": "Around an obstacle",
+    "desc": "Swirls peel off behind a disc in a steady wind",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_wake.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_lbm",
+      "reference": "f_vf_lbm"
+     },
+     {
+      "name": "f_vf_advect",
+      "reference": "f_vf_advect"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     }
+    ]
+   },
+   {
+    "file": "two_fluids",
+    "name": "Fluids that won't mix",
+    "desc": "Two fluids curl together and never blend",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_two_fluids.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_vortex",
+      "reference": "f_vf_vortex"
+     },
+     {
+      "name": "f_vf_fluid",
+      "reference": "f_vf_fluid"
+     },
+     {
+      "name": "f_vf_ch",
+      "reference": "f_vf_ch"
+     },
+     {
+      "name": "f_vf_advect",
+      "reference": "f_vf_advect"
+     }
+    ]
+   },
+   {
+    "file": "plumes",
+    "name": "Fingers and plumes",
+    "desc": "Heavy sinks through light, carrying color",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_plumes.maxpat",
+    "modules": [
+     {
+      "name": "f_rt",
+      "reference": "f_rt"
+     }
+    ]
+   },
+   {
+    "file": "stretch",
+    "name": "Where flow stretches",
+    "desc": "Strokes show where swirls pull a fluid apart",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_stretch.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_vortex_multi",
+      "reference": "f_vf_vortex_multi"
+     },
+     {
+      "name": "f_tf_strain",
+      "reference": "f_tf_strain"
+     },
+     {
+      "name": "f_tf_hatch",
+      "reference": "f_tf_hatch"
+     },
+     {
+      "name": "f_tf_tensormap",
+      "reference": "f_tf_tensormap"
+     },
+     {
+      "name": "f_tf_axisflow",
+      "reference": "f_tf_axisflow"
+     },
+     {
+      "name": "f_vf_advect",
+      "reference": "f_vf_advect"
+     }
+    ]
+   },
+   {
+    "file": "fields",
+    "name": "Fields from pictures",
+    "desc": "One picture becomes pushes that bend and split",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_fields.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_fieldmap",
+      "reference": "f_vf_fieldmap"
+     },
+     {
+      "name": "f_vf_repulse",
+      "reference": "f_vf_repulse"
+     },
+     {
+      "name": "f_vf_split",
+      "reference": "f_vf_split"
+     },
+     {
+      "name": "f_vf_prism",
+      "reference": "f_vf_prism"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     }
+    ]
+   },
+   {
+    "file": "stamp",
+    "name": "Stamp and swirl",
+    "desc": "Moving dots stamp ink, stir fluid and leave echoes",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_stamp.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_stamp",
+      "reference": "f_vf_stamp"
+     },
+     {
+      "name": "f_vf_fluid",
+      "reference": "f_vf_fluid"
+     },
+     {
+      "name": "f_vf_vorticity",
+      "reference": "f_vf_vorticity"
+     },
+     {
+      "name": "f_vf_vortex_multi",
+      "reference": "f_vf_vortex_multi"
+     },
+     {
+      "name": "f_vf_streak",
+      "reference": "f_vf_streak"
+     },
+     {
+      "name": "f_vf_resonate",
+      "reference": "f_vf_resonate"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "heading": "Materials",
+  "demos": [
+   {
+    "file": "soap",
+    "name": "Soap film",
+    "desc": "A draining film to pop and shove",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_soap.maxpat",
+    "modules": [
+     {
+      "name": "f_soap",
+      "reference": "f_soap"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     },
+     {
+      "name": "f_vf_advect",
+      "reference": "f_vf_advect"
+     }
+    ]
+   },
+   {
+    "file": "rain",
+    "name": "Rain on glass",
+    "desc": "Drops run and bend the picture behind",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_rain.maxpat",
+    "modules": [
+     {
+      "name": "f_rain",
+      "reference": "f_rain"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     }
+    ]
+   },
+   {
+    "file": "cracks",
+    "name": "Cracking paint",
+    "desc": "Cracks push the picture and glow as they open",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_cracks.maxpat",
+    "modules": [
+     {
+      "name": "f_crack",
+      "reference": "f_crack"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     },
+     {
+      "name": "f_vf_glow",
+      "reference": "f_vf_glow"
+     }
+    ]
+   },
+   {
+    "file": "dish",
+    "name": "Shaken dish",
+    "desc": "Pitch changes a lattice of focused light",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_dish.maxpat",
+    "modules": [
+     {
+      "name": "f_faraday",
+      "reference": "f_faraday"
+     },
+     {
+      "name": "f_caustic",
+      "reference": "f_caustic"
+     }
+    ]
+   },
+   {
+    "file": "sand",
+    "name": "Singing plate",
+    "desc": "Sand gathers into figures as the note changes",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_sand.maxpat",
+    "modules": [
+     {
+      "name": "f_chladni",
+      "reference": "f_chladni"
+     },
+     {
+      "name": "f_particles",
+      "reference": "f_particles"
+     }
+    ]
+   },
+   {
+    "file": "ink",
+    "name": "Wet ink",
+    "desc": "Three pens paint on wet paper and the ink bleeds",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_ink.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_erode",
+      "reference": "f_vf_erode"
+     },
+     {
+      "name": "f_vf_vortex",
+      "reference": "f_vf_vortex"
+     }
+    ]
+   },
+   {
+    "file": "woven",
+    "name": "Laid and woven",
+    "desc": "Bricks, threads, grain and dots",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_woven.maxpat",
+    "modules": [
+     {
+      "name": "f_masonry",
+      "reference": "f_masonry"
+     },
+     {
+      "name": "f_vf_flow",
+      "reference": "f_vf_flow"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     },
+     {
+      "name": "f_weave",
+      "reference": "f_weave"
+     },
+     {
+      "name": "f_vf_potential",
+      "reference": "f_vf_potential"
+     },
+     {
+      "name": "f_vf_vortex_multi",
+      "reference": "f_vf_vortex_multi"
+     },
+     {
+      "name": "f_grain",
+      "reference": "f_grain"
+     },
+     {
+      "name": "f_stipple",
+      "reference": "f_stipple"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "heading": "Paint & print",
+  "demos": [
+   {
+    "file": "brushwork",
+    "name": "Living brushwork",
+    "desc": "Swimming defects drag the strokes around",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_brushwork.maxpat",
+    "modules": [
+     {
+      "name": "f_nematic",
+      "reference": "f_nematic"
+     },
+     {
+      "name": "f_tf_hatch",
+      "reference": "f_tf_hatch"
+     },
+     {
+      "name": "f_singularities",
+      "reference": "f_singularities"
+     }
+    ]
+   },
+   {
+    "file": "press",
+    "name": "Three-ink press",
+    "desc": "A picture splits into inks and prints",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_press.maxpat",
+    "modules": [
+     {
+      "name": "f_separate",
+      "reference": "f_separate"
+     },
+     {
+      "name": "f_halftone",
+      "reference": "f_halftone"
+     },
+     {
+      "name": "f_engrave",
+      "reference": "f_engrave"
+     }
+    ]
+   },
+   {
+    "file": "crowd",
+    "name": "Crowded marks",
+    "desc": "Discs jam and slip, each carrying a mark",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_crowd.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_vortex",
+      "reference": "f_vf_vortex"
+     },
+     {
+      "name": "f_jam",
+      "reference": "f_jam"
+     },
+     {
+      "name": "f_vf_seeds",
+      "reference": "f_vf_seeds"
+     }
+    ]
+   },
+   {
+    "file": "grain_read",
+    "name": "Reading the grain",
+    "desc": "Little ellipses show which way edges run",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_grain_read.maxpat",
+    "modules": [
+     {
+      "name": "f_tf_tensormap",
+      "reference": "f_tf_tensormap"
+     },
+     {
+      "name": "f_tf_glyph",
+      "reference": "f_tf_glyph"
+     },
+     {
+      "name": "f_tf_smooth",
+      "reference": "f_tf_smooth"
+     },
+     {
+      "name": "f_tf_sharpen",
+      "reference": "f_tf_sharpen"
+     },
+     {
+      "name": "f_tf_aniso_blur",
+      "reference": "f_tf_aniso_blur"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "heading": "Picture effects",
+  "demos": [
+   {
+    "file": "zoom",
+    "name": "Endless zoom",
+    "desc": "Spiral recursion and a hyperbolic tiling",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_zoom.maxpat",
+    "modules": [
+     {
+      "name": "f_droste",
+      "reference": "f_droste"
+     },
+     {
+      "name": "f_poincare",
+      "reference": "f_poincare"
+     },
+     {
+      "name": "f_mobius",
+      "reference": "f_mobius"
+     }
+    ]
+   },
+   {
+    "file": "echoes",
+    "name": "Motion echoes",
+    "desc": "Waves decide how old each part of the picture is",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_echoes.maxpat",
+    "modules": [
+     {
+      "name": "f_fn",
+      "reference": "f_fn"
+     },
+     {
+      "name": "f_timemap",
+      "reference": "f_timemap"
+     }
+    ]
+   },
+   {
+    "file": "dynamics",
+    "name": "Compressor for light",
+    "desc": "Audio dynamics on pixels: trails and cut-outs",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_dynamics.maxpat",
+    "modules": [
+     {
+      "name": "f_dynamics",
+      "reference": "f_dynamics"
+     }
+    ]
+   },
+   {
+    "file": "bands",
+    "name": "Coarse and fine",
+    "desc": "Treat big shapes and texture separately",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_bands.maxpat",
+    "modules": [
+     {
+      "name": "f_crossover",
+      "reference": "f_crossover"
+     },
+     {
+      "name": "f_halftone",
+      "reference": "f_halftone"
+     }
+    ]
+   },
+   {
+    "file": "selective",
+    "name": "Pick one color",
+    "desc": "Change one hue or tone and hold the rest",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_selective.maxpat",
+    "modules": [
+     {
+      "name": "f_hue_processor",
+      "reference": "f_hue_processor"
+     },
+     {
+      "name": "f_luma_processor",
+      "reference": "f_luma_processor"
+     },
+     {
+      "name": "f_tone_curve",
+      "reference": "f_tone_curve"
+     }
+    ]
+   },
+   {
+    "file": "lens",
+    "name": "Lens and dome",
+    "desc": "Grade, mirror, bend, then wrap onto a globe",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_lens.maxpat",
+    "modules": [
+     {
+      "name": "f_channel_grader",
+      "reference": "f_channel_grader"
+     },
+     {
+      "name": "f_ngon",
+      "reference": "f_ngon"
+     },
+     {
+      "name": "f_lens",
+      "reference": "f_lens"
+     },
+     {
+      "name": "f_stereo",
+      "reference": "f_stereo"
+     }
+    ]
+   },
+   {
+    "file": "route",
+    "name": "Cut, route and combine",
+    "desc": "Four pictures switched, cut into wedges, blended",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_route.maxpat",
+    "modules": [
+     {
+      "name": "f_texrouter",
+      "reference": "f_texrouter"
+     },
+     {
+      "name": "f_splitscreen",
+      "reference": "f_splitscreen"
+     },
+     {
+      "name": "f_blend",
+      "reference": "f_blend"
+     }
+    ]
+   },
+   {
+    "file": "transplant",
+    "name": "Frequency transplant",
+    "desc": "One picture borrows another's shapes or grain",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_transplant.maxpat",
+    "modules": [
+     {
+      "name": "f_convolve",
+      "reference": "f_convolve"
+     },
+     {
+      "name": "f_phasemag",
+      "reference": "f_phasemag"
+     }
+    ]
+   },
+   {
+    "file": "hidden",
+    "name": "Hidden depth",
+    "desc": "A stereogram with shapes moving inside",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_hidden.maxpat",
+    "modules": [
+     {
+      "name": "f_sirds",
+      "reference": "f_sirds"
+     }
+    ]
+   },
+   {
+    "file": "sync",
+    "name": "Losing sync",
+    "desc": "Rows slide, roll and recover like a bad signal",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_sync.maxpat",
+    "modules": [
+     {
+      "name": "f_slip",
+      "reference": "f_slip"
+     },
+     {
+      "name": "f_util_profile",
+      "reference": "f_util_profile"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "heading": "Growth, rules & chaos",
+  "demos": [
+   {
+    "file": "tree",
+    "name": "A tree seeks light",
+    "desc": "Branches grow toward the bright spots",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_tree.maxpat",
+    "modules": [
+     {
+      "name": "f_branch",
+      "reference": "f_branch"
+     },
+     {
+      "name": "f_vf_glow",
+      "reference": "f_vf_glow"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     }
+    ]
+   },
+   {
+    "file": "one_byte",
+    "name": "One byte, one world",
+    "desc": "One number sets the whole pattern of a rule",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_one_byte.maxpat",
+    "modules": [
+     {
+      "name": "f_rulerow",
+      "reference": "f_rulerow"
+     },
+     {
+      "name": "f_substitution",
+      "reference": "f_substitution"
+     },
+     {
+      "name": "f_bitfield",
+      "reference": "f_bitfield"
+     }
+    ]
+   },
+   {
+    "file": "avalanche",
+    "name": "Avalanches and fire",
+    "desc": "Small local rules, large events",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_avalanche.maxpat",
+    "modules": [
+     {
+      "name": "f_sandpile",
+      "reference": "f_sandpile"
+     },
+     {
+      "name": "f_vf_vortex",
+      "reference": "f_vf_vortex"
+     },
+     {
+      "name": "f_ca",
+      "reference": "f_ca"
+     }
+    ]
+   },
+   {
+    "file": "pendulums",
+    "name": "Order into chaos",
+    "desc": "Thousands of pendulums drift into chaos",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_pendulums.maxpat",
+    "modules": [
+     {
+      "name": "f_pendulum_field",
+      "reference": "f_pendulum_field"
+     },
+     {
+      "name": "f_timemap",
+      "reference": "f_timemap"
+     }
+    ]
+   },
+   {
+    "file": "modulate",
+    "name": "One pendulum, many knobs",
+    "desc": "A chaotic pendulum plays several controls",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_modulate.maxpat",
+    "modules": [
+     {
+      "name": "f_pendulum_lfo",
+      "reference": "f_pendulum_lfo"
+     },
+     {
+      "name": "f_quasi",
+      "reference": "f_quasi"
+     },
+     {
+      "name": "f_vf_warp",
+      "reference": "f_vf_warp"
+     },
+     {
+      "name": "f_hue_processor",
+      "reference": "f_hue_processor"
+     },
+     {
+      "name": "f_util_matrix_2",
+      "reference": "f_util_matrix_2"
+     },
+     {
+      "name": "f_util_vary",
+      "reference": "f_util_vary"
+     }
+    ]
+   },
+   {
+    "file": "patterns",
+    "name": "Patterns that grow",
+    "desc": "Four local rules build shapes from noise",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_patterns.maxpat",
+    "modules": [
+     {
+      "name": "f_cgl",
+      "reference": "f_cgl"
+     },
+     {
+      "name": "f_ks",
+      "reference": "f_ks"
+     },
+     {
+      "name": "f_gs",
+      "reference": "f_gs"
+     },
+     {
+      "name": "f_wc",
+      "reference": "f_wc"
+     }
+    ]
+   },
+   {
+    "file": "waves",
+    "name": "Waves and rivals",
+    "desc": "Ripples bend stripes, then two pictures compete",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_waves.maxpat",
+    "modules": [
+     {
+      "name": "f_wave_field",
+      "reference": "f_wave_field"
+     },
+     {
+      "name": "f_wavetable",
+      "reference": "f_wavetable"
+     },
+     {
+      "name": "f_rivalry",
+      "reference": "f_rivalry"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "heading": "Sound",
+  "demos": [
+   {
+    "file": "hear",
+    "name": "Hear it",
+    "desc": "A purr and test tones; starts silent",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_hear.maxpat",
+    "modules": [
+     {
+      "name": "f_a_purr",
+      "reference": "f_a_purr"
+     },
+     {
+      "name": "f_a_ripple",
+      "reference": "f_a_ripple"
+     },
+     {
+      "name": "f_a_decorrelate",
+      "reference": "f_a_decorrelate"
+     },
+     {
+      "name": "f_chladni_audio",
+      "reference": "f_chladni_audio"
+     }
+    ]
+   }
+  ]
+ }
+]
