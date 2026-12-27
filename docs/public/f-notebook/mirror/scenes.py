@@ -1,8 +1,8 @@
-"""Base pictures used only by the thumbnail renderer (render-f-thumbs.mjs), so that modules doing
-similar things to a picture are told apart by the picture. The live notebook demos do not use them.
+"""scenes.py -- drawn pictures for f_: input sources in the notebook cells, the thumbnails made from
+those cells, and the stills in package/media/stills (build/export_stills.py).
 
-A cell picks one in f-thumb-overrides.json: "image" (first input), "second" (second input).
-Each scene is f(x, y, t) -> (r, g, b) arrays in 0..1, with x right and y down in 0..1. All drawn here.
+Each scene is f(x, y, t) -> (r, g, b) arrays, y down in 0..1. x is in the same units as y: 0..1 for a
+square, wider on both sides for a wide picture, so shapes keep their proportions. All drawn here.
 """
 import numpy as np
 
@@ -38,6 +38,12 @@ def _sphere(img, x, y, cx, cy, r, color):
     return img * (1 - m) + shade * m
 
 
+def _span(x):
+    """Left and right edges of the picture (0 and 1 for a square)."""
+    a = x.shape[1] / x.shape[0]
+    return 0.5 - a / 2, 0.5 + a / 2
+
+
 def sunset(x, y, t):
     img = np.stack([0.95 - 0.1 * y, 0.25 + 0.75 * y, 0.55 - 0.35 * y], -1)
     img = _paint(img, _disc(x, y, 0.62, 0.4, 0.2), (1.0, 0.93, 0.5))
@@ -53,8 +59,8 @@ def city(x, y, t):
     img = np.stack([0.02 + 0.1 * y, 0.04 + 0.12 * y, 0.16 + 0.22 * y], -1)
     img = _paint(img, _disc(x, y, 0.8, 0.16, 0.08), (0.95, 0.95, 0.85))
     rng = np.random.RandomState(3)
-    x0 = 0.0
-    while x0 < 1:
+    x0 = float(np.floor(x.min() * 10) / 10)
+    while x0 < x.max():
         w, top = 0.1 + 0.09 * rng.rand(), 0.25 + 0.45 * rng.rand()
         body = _box(x, y, x0, top, x0 + w - 0.012, 1.1)
         img = _paint(img, body, (0.03, 0.03, 0.07))
@@ -73,11 +79,12 @@ def blocks(x, y, t):
     for rect, c in [((0, 0, 0.36, 0.55), (0.85, 0.13, 0.1)), ((0.36, 0.0, 0.72, 0.22), (0.1, 0.25, 0.7)),
                     ((0.72, 0.4, 1, 0.74), (0.98, 0.8, 0.1)), ((0.0, 0.55, 0.22, 1), (0.1, 0.25, 0.7)),
                     ((0.22, 0.78, 0.6, 1), (0.98, 0.8, 0.1)), ((0.6, 0.74, 1, 1), (0.05, 0.05, 0.06))]:
-        img = _paint(img, _box(x, y, *rect), c)
+        x0, y0, x1, y1 = rect
+        img = _paint(img, _box(x, y, -9 if x0 == 0 else x0, y0, 10 if x1 == 1 else x1, y1), c)
     for a in (0.36, 0.72):
         img = _paint(img, _box(x, y, a - 0.015, 0, a + 0.015, 1), (0.05, 0.05, 0.06))
     for b in (0.22, 0.55, 0.78):
-        img = _paint(img, _box(x, y, 0, b - 0.015, 1, b + 0.015), (0.05, 0.05, 0.06))
+        img = _paint(img, _box(x, y, -9, b - 0.015, 10, b + 0.015), (0.05, 0.05, 0.06))
     return img
 
 
@@ -143,8 +150,9 @@ def tiles(x, y, t):
 def leaves(x, y, t):
     img = _fill(x, (0.03, 0.12, 0.05))
     rng = np.random.RandomState(11)
-    for _ in range(46):
-        cx, cy, a = rng.rand(), rng.rand(), rng.rand() * np.pi
+    lo, hi = _span(x)
+    for _ in range(int(round(46 * (hi - lo)))):
+        cx, cy, a = lo + (hi - lo) * rng.rand(), rng.rand(), rng.rand() * np.pi
         u = (x - cx) * np.cos(a) + (y - cy) * np.sin(a)
         v = -(x - cx) * np.sin(a) + (y - cy) * np.cos(a)
         m = _edge((np.hypot(u / 2.6, v) - 0.055), x)
@@ -158,7 +166,7 @@ def neon(x, y, t):
     img = _fill(x, (0.01, 0.0, 0.04))
     for d, c in [(np.abs(np.hypot(x - 0.34, y - 0.38) - 0.2), (1.0, 0.1, 0.6)),
                  (np.abs(np.maximum(np.abs(x - 0.66), np.abs(y - 0.64)) - 0.2), (0.1, 0.9, 1.0)),
-                 (np.abs(y - 0.88 + 0.5 * x) + 10 * (np.abs(x - 0.6) > 0.32), (0.8, 1.0, 0.2))]:
+                 (np.hypot(y - 0.88 + 0.5 * x, np.maximum(np.abs(x - 0.6) - 0.32, 0)), (0.8, 1.0, 0.2))]:
         img = img + np.asarray(c, np.float32) * (np.exp(-(d / 0.016) ** 2) + 0.35 * np.exp(-d / 0.05))[..., None]
     return np.clip(img, 0, 1)
 
@@ -176,8 +184,9 @@ def balls(x, y, t):
 def stars(x, y, t):
     img = _fill(x, (0.02, 0.02, 0.07))
     rng = np.random.RandomState(5)
-    for i in range(14):
-        cx, cy = (0.06 + 0.88 * rng.rand() + 0.001 * t) % 1, 0.06 + 0.88 * rng.rand()
+    lo, hi = _span(x)
+    for i in range(int(round(14 * (hi - lo)))):
+        cx, cy = lo + (hi - lo) * ((0.06 + 0.88 * rng.rand() + 0.001 * t) % 1), 0.06 + 0.88 * rng.rand()
         c = [(1.0, 0.9, 0.6), (0.6, 0.85, 1.0), (1.0, 0.5, 0.8)][i % 3]
         img = _paint(img, _disc(x, y, cx, cy, 0.014 + 0.022 * rng.rand()), c)
     return img
@@ -202,33 +211,4 @@ def balloons(x, y, t):
 
 SCENES = {f.__name__: f for f in
           (sunset, city, blocks, fruit, petals, letter, stripes, peaks, tiles, leaves, neon, balls, stars, planet, balloons)}
-
-
-def install(sources, runner, image=None, second=None):
-    """Point the runner's inputs at the named scenes. A tensor or scalar input is derived from the scene."""
-    if not getattr(sources, "_thumb_patched", False):
-        get, draw = sources.get, sources._image
-
-        def draw_scene(name, n, t):
-            if not name.startswith("__"):
-                return draw(name, n, t)
-            x, y = sources._xy(n)
-            rgb = SCENES[name[2:]](x, y, t).astype(np.float32)
-            return np.ascontiguousarray(sources._tex(rgb[..., 0], rgb[..., 1], rgb[..., 2]))
-
-        def get_scene(kind, name, n, t=0):
-            if not name.startswith("__"):
-                return get(kind, name, n, t)
-            if kind == "tensor":
-                return np.ascontiguousarray(sources._tensor(name, n, t), dtype=np.float32)
-            tex = draw_scene(name, n, t)
-            if kind == "scalar":
-                v = tex[..., :3] @ np.array([0.299, 0.587, 0.114], np.float32)
-                return np.ascontiguousarray(sources._tex(v, v, v))
-            return tex
-
-        sources.get, sources._image, sources._thumb_patched = get_scene, draw_scene, True
-    if image:
-        runner.source = "__" + image
-    if second:
-        runner.inputs = dict(runner.inputs, second=dict(runner.inputs["second"], default="__" + second))
+ANIMATED = ("balls", "stars")    # move with t; the rest are stills

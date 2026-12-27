@@ -3,7 +3,7 @@
 // Cells are re-rendered only when their definition, bundle files or override change.
 // Per-cell tuning lives in scripts/f-thumb-overrides.json: { "<id>": { frames, source, params } }
 //   frames: frames to advance before capture (default 40); source: input source name; params: param overrides;
-//   image / second: a scene from scripts/f-thumb-scenes.py as the first / second input.
+//   second: source name for the second input (scene names come from f_'s scenes.py).
 // Usage: node scripts/render-f-thumbs.mjs [--force] [id ...]
 import fs from 'node:fs'
 import zlib from 'node:zlib'
@@ -17,7 +17,6 @@ const outDir = path.join(pub, 'thumbs')
 const manifestFile = path.join(outDir, 'manifest.json')
 const cellsFile = path.join(pub, 'cells.json')
 const overridesFile = path.join(root, 'scripts/f-thumb-overrides.json')
-const scenesSource = fs.readFileSync(path.join(root, 'scripts/f-thumb-scenes.py'), 'utf8')
 const VERSION = 1 // bump to invalidate every thumbnail
 
 const args = process.argv.slice(2)
@@ -37,8 +36,6 @@ fs.mkdirSync(outDir, { recursive: true })
 const hashOf = (cell) => {
   const h = crypto.createHash('sha1')
   h.update(String(VERSION)).update(JSON.stringify(cell)).update(JSON.stringify(overrides[cell.id] || {}))
-  const ov = overrides[cell.id] || {}
-  if (ov.image || ov.second) h.update(scenesSource)
   for (const f of cell.bundle) h.update(fs.readFileSync(path.join(pub, 'mirror', f)))
   return h.digest('hex')
 }
@@ -63,7 +60,6 @@ const { loadPyodide } = await import(pathToFileURL(path.join(root, 'node_modules
 const py = await loadPyodide({ indexURL: path.join(root, 'docs/public/f-pyodide') + '/' })
 await py.loadPackage('numpy')
 py.FS.mkdirTree('/home/pyodide')
-py.FS.writeFile('/home/pyodide/thumb_scenes.py', scenesSource)
 
 for (const cell of todo) {
   const ov = overrides[cell.id] || {}
@@ -80,9 +76,8 @@ ov = json.loads(ov_json)
 r = cellrun.Runner(cell_json)
 if ov.get('params'): r.set_params(ov['params'])
 if ov.get('source'): r.set_source(ov['source'])
-if ov.get('image') or ov.get('second'):
-    import sources, thumb_scenes
-    thumb_scenes.install(sources, r, ov.get('image'), ov.get('second'))
+if ov.get('second'):
+    r.inputs = dict(r.inputs, second=dict(r.inputs['second'], default=ov['second']))
 r.reset(1)
 for _ in range(int(ov.get('frames', 40))): img = r.frame_array()
 base64.b64encode(img.tobytes()).decode()`)

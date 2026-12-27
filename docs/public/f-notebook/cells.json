@@ -170,7 +170,22 @@
    "sources": [
     "bars",
     "gradient",
-    "moving"
+    "moving",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars",
    "second": {
@@ -193,6 +208,7 @@
    "blend.py",
    "blend_mirror.py",
    "cellrun.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -294,7 +310,22 @@
     "noise",
     "rings",
     "gradient",
-    "bars"
+    "bars",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving"
   },
@@ -329,6 +360,7 @@
    "crack_mirror.py",
    "gpu_sim.py",
    "pieces.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -535,7 +567,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings",
    "second": {
@@ -562,6 +609,7 @@
    "cellrun.py",
    "gpu_sim.py",
    "scatter_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -721,7 +769,22 @@
    "sources": [
     "bars",
     "rings",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -744,6 +807,7 @@
    "channel_grader.py",
    "channel_grader_mirror.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -939,7 +1003,22 @@
     "rings",
     "noise",
     "bars",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving"
   },
@@ -960,6 +1039,7 @@
    "cellrun.py",
    "cmap.py",
    "cmap_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -1033,7 +1113,22 @@
    "sources": [
     "moving",
     "bars",
-    "noise"
+    "noise",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving"
   },
@@ -1052,6 +1147,7 @@
    "cellrun.py",
    "convolve.py",
    "convolve_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -1270,7 +1366,22 @@
     "noise",
     "rings",
     "gradient",
-    "bars"
+    "bars",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving"
   },
@@ -1309,6 +1420,7 @@
    "crack_mirror.py",
    "gpu_sim.py",
    "pieces.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -1401,7 +1513,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -1424,6 +1551,7 @@
    "crossover.py",
    "crossover_mirror.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -1492,7 +1620,22 @@
     "rings",
     "bars",
     "moving",
-    "noise"
+    "noise",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -1512,6 +1655,7 @@
    "droste.py",
    "droste_mirror.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -1606,7 +1750,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving",
    "second": {
@@ -1639,6 +1798,7 @@
    "cellrun.py",
    "dynamics.py",
    "dynamics_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -1734,7 +1894,22 @@
     "noise",
     "rings",
     "gradient",
-    "bars"
+    "bars",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "noise"
   },
@@ -1758,6 +1933,7 @@
    "engrave.py",
    "engrave_mirror.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -1853,7 +2029,22 @@
     "bars",
     "rings",
     "noise",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -1889,6 +2080,7 @@
    "faraday_mirror.py",
    "gpu_sim.py",
    "paths.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -2017,6 +2209,7 @@
    "fluid_mirror.py",
    "gpu_sim.py",
    "paths.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -2119,7 +2312,22 @@
     "moving",
     "rings",
     "noise",
-    "bars"
+    "bars",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving"
   },
@@ -2146,6 +2354,7 @@
    "fn.py",
    "fn_mirror.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -2239,7 +2448,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -2262,6 +2486,7 @@
    "gpu_sim.py",
    "grain.py",
    "grain_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -2438,7 +2663,22 @@
    "sources": [
     "bars",
     "rings",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -2463,6 +2703,7 @@
    "halftone.py",
    "halftone_mirror.py",
    "jxf.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -2544,7 +2785,22 @@
    "sources": [
     "bars",
     "rings",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -2566,6 +2822,7 @@
    "gpu_sim.py",
    "hue_processor.py",
    "hue_processor_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -2687,6 +2944,7 @@
    "gpu_sim.py",
    "jam.py",
    "jam_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -2840,7 +3098,22 @@
    "kind": "image",
    "sources": [
     "bars",
-    "rings"
+    "rings",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -2862,6 +3135,7 @@
    "gpu_sim.py",
    "lens.py",
    "lens_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -3055,7 +3329,22 @@
    "sources": [
     "bars",
     "rings",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -3076,6 +3365,7 @@
    "gpu_sim.py",
    "luma_processor.py",
    "luma_processor_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -3250,7 +3540,22 @@
    "kind": "image",
    "sources": [
     "rings",
-    "bars"
+    "bars",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -3271,6 +3576,7 @@
    "gpu_sim.py",
    "mobius.py",
    "mobius_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -3434,7 +3740,22 @@
    "kind": "image",
    "sources": [
     "rings",
-    "bars"
+    "bars",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -3453,6 +3774,7 @@
    "gpu_sim.py",
    "ngon.py",
    "ngon_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -3562,6 +3884,7 @@
    "cellrun.py",
    "particles.py",
    "particles_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -3823,7 +4146,22 @@
    "sources": [
     "bars",
     "noise",
-    "moving"
+    "moving",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars",
    "second": {
@@ -3845,6 +4183,7 @@
    "cellrun.py",
    "phasemag.py",
    "phasemag_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -4144,7 +4483,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -4186,6 +4540,7 @@
    "cellrun.py",
    "rain.py",
    "rain_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -4284,7 +4639,22 @@
     "bars",
     "rings",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars",
    "second": {
@@ -4315,6 +4685,7 @@
    "gradmix_mirror.py",
    "rivalry.py",
    "rivalry_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -4419,7 +4790,22 @@
     "noise",
     "rings",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -4454,6 +4840,7 @@
    "paths.py",
    "rt.py",
    "rt_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -4645,7 +5032,22 @@
     "noise",
     "bars",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings",
    "kind": "image",
@@ -4675,6 +5077,7 @@
    "gpu_sim.py",
    "sandpile.py",
    "sandpile_mirror.py",
+   "scenes.py",
    "sources.py",
    "viz.py"
   ],
@@ -4765,7 +5168,22 @@
    "kind": "image",
    "sources": [
     "bars",
-    "rings"
+    "rings",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -4784,6 +5202,7 @@
   "status": "seen",
   "bundle": [
    "cellrun.py",
+   "scenes.py",
    "separate.py",
    "separate_mirror.py",
    "sources.py",
@@ -4855,6 +5274,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sirds.py",
    "sirds_mirror.py",
    "sources.py",
@@ -4944,7 +5364,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -4978,6 +5413,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "slip.py",
    "slip_mirror.py",
    "sources.py",
@@ -5079,7 +5515,22 @@
     "bars",
     "rings",
     "noise",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -5123,6 +5574,7 @@
    "cellrun.py",
    "dst_mirror.py",
    "gpu_sim.py",
+   "scenes.py",
    "soap.py",
    "soap_mirror.py",
    "sources.py",
@@ -5234,7 +5686,22 @@
     "bars",
     "rings",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars",
    "second": {
@@ -5259,6 +5726,7 @@
   "status": "seen",
   "bundle": [
    "cellrun.py",
+   "scenes.py",
    "sources.py",
    "splitscreen.py",
    "splitscreen_mirror.py",
@@ -5329,7 +5797,22 @@
    "kind": "image",
    "sources": [
     "bars",
-    "rings"
+    "rings",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -5347,6 +5830,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "stereo.py",
    "stereo_mirror.py",
@@ -5444,7 +5928,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "noise"
   },
@@ -5465,6 +5964,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "stipple.py",
    "stipple_mirror.py",
@@ -5630,7 +6130,22 @@
    "kind": "tensor",
    "sources": [
     "rings",
-    "noise"
+    "noise",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings",
    "second": {
@@ -5654,6 +6169,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_aniso_blur.py",
    "tf_aniso_blur_mirror.py",
@@ -5760,7 +6276,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -5781,6 +6312,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_author.py",
    "tf_author_mirror.py",
@@ -5869,7 +6401,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings",
    "second": {
@@ -5898,6 +6445,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_axisflow.py",
    "tf_axisflow_mirror.py",
@@ -6006,7 +6554,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -6027,6 +6590,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_author_mirror.py",
    "tf_blend.py",
@@ -6108,7 +6672,22 @@
    "kind": "tensor",
    "sources": [
     "rings",
-    "noise"
+    "noise",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings",
    "second": {
@@ -6131,6 +6710,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_glyph.py",
    "tf_glyph_mirror.py",
@@ -6225,7 +6805,22 @@
    "kind": "tensor",
    "sources": [
     "rings",
-    "noise"
+    "noise",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -6246,6 +6841,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_hatch.py",
    "tf_hatch_mirror.py",
@@ -6289,7 +6885,22 @@
    "kind": "tensor",
    "sources": [
     "rings",
-    "noise"
+    "noise",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -6303,6 +6914,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_sharpen.py",
    "tf_sharpen_mirror.py",
@@ -6354,7 +6966,22 @@
    "kind": "tensor",
    "sources": [
     "rings",
-    "noise"
+    "noise",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -6369,6 +6996,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_smooth.py",
    "tf_smooth_mirror.py",
@@ -6476,6 +7104,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_glyph_mirror.py",
    "tf_hatch_mirror.py",
@@ -6531,7 +7160,22 @@
     "rings",
     "bars",
     "noise",
-    "moving"
+    "moving",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -6546,6 +7190,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tf_tensormap.py",
    "tf_tensormap_mirror.py",
@@ -6613,7 +7258,22 @@
   "inputs": {
    "kind": "image",
    "sources": [
-    "moving"
+    "moving",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving"
   },
@@ -6629,6 +7289,7 @@
   "status": "seen",
   "bundle": [
    "cellrun.py",
+   "scenes.py",
    "sources.py",
    "timemap.py",
    "timemap_mirror.py",
@@ -6707,7 +7368,22 @@
     "bars",
     "rings",
     "noise",
-    "moving"
+    "moving",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "gradient"
   },
@@ -6726,6 +7402,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "tone_curve.py",
    "tone_curve_mirror.py",
@@ -6803,7 +7480,22 @@
     "noise",
     "rings",
     "gradient",
-    "bars"
+    "bars",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving"
   },
@@ -6824,6 +7516,7 @@
    "cellrun.py",
    "plot.py",
    "profile_mirror.py",
+   "scenes.py",
    "sources.py",
    "util_profile.py",
    "viz.py"
@@ -7022,7 +7715,22 @@
     "bars",
     "rings",
     "noise",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving",
    "second": {
@@ -7054,6 +7762,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_advect.py",
    "vf_advect_mirror.py",
@@ -7180,6 +7889,7 @@
    "fluid_mirror.py",
    "gpu_sim.py",
    "paths.py",
+   "scenes.py",
    "sources.py",
    "vf_ch.py",
    "vf_ch_mirror.py",
@@ -7308,6 +8018,7 @@
   "status": "seen",
   "bundle": [
    "cellrun.py",
+   "scenes.py",
    "sources.py",
    "vf_erode.py",
    "vf_erode_mirror.py",
@@ -7387,6 +8098,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_fieldmap.py",
    "vf_fieldmap_mirror.py",
@@ -7454,6 +8166,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_flow.py",
    "vf_flow_mirror.py",
@@ -7543,7 +8256,22 @@
    "kind": "image",
    "sources": [
     "bars",
-    "rings"
+    "rings",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars",
    "second": {
@@ -7567,6 +8295,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_glow.py",
    "vf_glow_mirror.py",
@@ -7773,7 +8502,22 @@
     "bars",
     "rings",
     "noise",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving"
   },
@@ -7794,6 +8538,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_lk.py",
    "vf_lk_mirror.py",
@@ -7881,6 +8626,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_potential.py",
    "vf_potential_mirror.py",
@@ -7964,7 +8710,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "moving",
    "second": {
@@ -7995,6 +8756,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_prism.py",
    "vf_prism_mirror.py",
@@ -8078,7 +8840,22 @@
    "kind": "image",
    "sources": [
     "bars",
-    "rings"
+    "rings",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -8097,6 +8874,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_repulse.py",
    "vf_repulse_mirror.py",
@@ -8185,7 +8963,22 @@
    "kind": "image",
    "sources": [
     "bars",
-    "rings"
+    "rings",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings",
    "second": {
@@ -8216,6 +9009,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_resonate.py",
    "vf_resonate_mirror.py",
@@ -8315,7 +9109,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings",
    "second": {
@@ -8348,6 +9157,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_seeds.py",
    "vf_seeds_mirror.py",
@@ -8421,6 +9231,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_split.py",
    "vf_split_mirror.py",
@@ -8517,7 +9328,22 @@
     "bars",
     "rings",
     "moving",
-    "noise"
+    "noise",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars"
   },
@@ -8539,6 +9365,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_stamp.py",
    "vf_stamp_mirror.py",
@@ -8618,7 +9445,22 @@
    "kind": "image",
    "sources": [
     "bars",
-    "rings"
+    "rings",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings",
    "second": {
@@ -8641,6 +9483,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_streak.py",
    "vf_streak_mirror.py",
@@ -8917,6 +9760,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_vorticity.py",
    "vf_vorticity_mirror.py",
@@ -8978,7 +9822,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "bars",
    "second": {
@@ -9006,6 +9865,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "vf_warp.py",
    "vf_warp_mirror.py",
@@ -9106,7 +9966,22 @@
     "bars",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -9136,6 +10011,7 @@
    "dft_mirror.py",
    "gpu_sim.py",
    "paths.py",
+   "scenes.py",
    "sources.py",
    "viz.py",
    "wave_field.py",
@@ -9322,7 +10198,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -9344,6 +10235,7 @@
   "status": "seen",
   "bundle": [
    "cellrun.py",
+   "scenes.py",
    "sources.py",
    "viz.py",
    "wc.py",
@@ -9443,7 +10335,22 @@
     "rings",
     "noise",
     "moving",
-    "gradient"
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
    ],
    "default": "rings"
   },
@@ -9464,6 +10371,7 @@
   "bundle": [
    "cellrun.py",
    "gpu_sim.py",
+   "scenes.py",
    "sources.py",
    "viz.py",
    "weave.py",

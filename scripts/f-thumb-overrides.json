@@ -1,28 +1,28 @@
 {
  "channel_grader": {
-  "image": "fruit"
+  "source": "fruit"
  },
  "crossover": {
   "params": {
    "mid": 1.8,
    "low": 0.3
   },
-  "image": "planet"
+  "source": "planet"
  },
  "halftone": {
-  "image": "fruit"
+  "source": "fruit"
  },
  "hue_processor": {
-  "image": "blocks"
+  "source": "blocks"
  },
  "luma_processor": {
-  "image": "peaks"
+  "source": "peaks"
  },
  "vf_glow": {
-  "image": "neon"
+  "source": "neon"
  },
  "lens": {
-  "image": "blocks"
+  "source": "blocks"
  },
  "chladni": {
   "params": {
@@ -37,7 +37,7 @@
    "injection": 0.05,
    "decay": 0.97
   },
-  "image": "balls"
+  "source": "balls"
  },
  "vf_potential": {
   "frames": 150,
@@ -68,10 +68,10 @@
   }
  },
  "dynamics": {
-  "image": "petals"
+  "source": "petals"
  },
  "vf_stamp": {
-  "image": "letter"
+  "source": "letter"
  },
  "wavetable": {
   "params": {
@@ -91,7 +91,7 @@
    "decay": 0.99,
    "inject": 0.1
   },
-  "image": "balloons"
+  "source": "balloons"
  },
  "cores": {
   "frames": 40,
@@ -108,7 +108,7 @@
   "params": {
    "detune": 0.7
   },
-  "image": "letter"
+  "source": "letter"
  },
  "branch": {
   "frames": 360
@@ -127,82 +127,82 @@
   "frames": 300
  },
  "caustic": {
-  "image": "tiles"
+  "source": "tiles"
  },
  "droste": {
-  "image": "letter"
+  "source": "letter"
  },
  "mobius": {
-  "image": "petals"
+  "source": "petals"
  },
  "ngon": {
-  "image": "sunset"
+  "source": "sunset"
  },
  "grain": {
-  "image": "leaves"
+  "source": "leaves"
  },
  "rain": {
-  "image": "city"
+  "source": "city"
  },
  "separate": {
-  "image": "petals"
+  "source": "petals"
  },
  "vf_prism": {
-  "image": "letter"
+  "source": "letter"
  },
  "vf_repulse": {
-  "image": "stripes"
+  "source": "stripes"
  },
  "vf_resonate": {
-  "image": "tiles"
+  "source": "tiles"
  },
  "vf_streak": {
-  "image": "stars"
+  "source": "stars"
  },
  "vf_warp": {
-  "image": "blocks"
+  "source": "blocks"
  },
  "stipple": {
-  "image": "sunset"
+  "source": "sunset"
  },
  "wc": {
-  "image": "stripes"
+  "source": "stripes"
  },
  "tone_curve": {
-  "image": "balloons"
+  "source": "balloons"
  },
  "tf_axisflow": {
-  "image": "leaves"
+  "source": "leaves"
  },
  "tf_tensormap": {
-  "image": "stripes"
+  "source": "stripes"
  },
  "tf_smooth": {
-  "image": "tiles"
+  "source": "tiles"
  },
  "tf_sharpen": {
-  "image": "letter"
+  "source": "letter"
  },
  "tf_hatch": {
-  "image": "fruit"
+  "source": "fruit"
  },
  "timemap": {
-  "image": "balls"
+  "source": "balls"
  },
  "convolve": {
-  "image": "balls",
   "params": {
    "gain": 5,
    "size": 0.22
-  }
+  },
+  "source": "balls"
  },
  "blend": {
-  "image": "sunset",
-  "second": "petals"
+  "second": "petals",
+  "source": "sunset"
  },
  "splitscreen": {
-  "image": "sunset",
-  "second": "city"
+  "second": "city",
+  "source": "sunset"
  },
  "vf_erode": {
   "second": "leaves"
@@ -248,11 +248,11 @@
  },
  "wave_field": {
   "frames": 90,
-  "image": "letter",
   "params": {
    "view": "vecfield",
    "where": "picture outlines"
-  }
+  },
+  "source": "letter"
  },
  "tf_author": {
   "params": {
