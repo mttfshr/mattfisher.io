@@ -1,13 +1,5 @@
 <template>
   <div class="note-page">
-    <!-- Back link -->
-    <nav class="breadcrumb">
-      <a href="/notes/" class="back-link">
-        <ArrowLeft :size="16" />
-        Back to Notes
-      </a>
-    </nav>
-
     <!-- Note container -->
     <article class="note">
       <!-- Draft badge (dev mode only) -->
@@ -82,7 +74,6 @@ import { ref, computed, onMounted } from 'vue';
 import { useData } from 'vitepress';
 import { useDevMode } from '../../composables/useDevMode.js';
 import { renderMarkdown } from '../../utils/sanitize.js';
-import { ArrowLeft } from 'lucide-vue-next';
 import NoteEditor from './NoteEditor.vue';
 
 const props = defineProps({
@@ -214,23 +205,6 @@ function handleDeleted(id) {
 }
 
 /* Breadcrumb */
-.breadcrumb {
-  margin-bottom: 2rem;
-}
-
-.back-link {
-  color: var(--vp-c-brand);
-  text-decoration: none;
-  font-size: 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
 /* Note container */
 .note {
   background: var(--vp-c-bg-soft);

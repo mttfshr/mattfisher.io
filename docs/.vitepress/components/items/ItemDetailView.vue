@@ -123,8 +123,8 @@ const breadcrumbLink = computed(() => {
       return { url, label: collection.name };
     }
   }
-  // Default: back to all items
-  return { url: '/items/', label: 'All Items' };
+  // Otherwise the site header already leads back
+  return null;
 });
 
 // Find collections this item belongs to

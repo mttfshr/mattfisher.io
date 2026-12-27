@@ -1,5 +1,7 @@
 <template>
   <div class="custom-layout">
+    <SiteHeader />
+
     <!-- Single full-width content area -->
     <main class="content-area">
       <Content />
@@ -24,6 +26,7 @@
 import { computed, provide, ref, onMounted } from 'vue';
 import { useRoute, useData, Content } from 'vitepress';
 import AppMenu from '../components/navigation/AppMenu.vue';
+import SiteHeader from '../components/navigation/SiteHeader.vue';
 
 const isDev = import.meta.env.DEV;
 
@@ -88,13 +91,14 @@ provide('globalMetadataAvailable', metadataAvailable);
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Content area - full viewport width */
 .content-area {
   width: 100vw;
-  min-height: 100vh;
-  min-height: 100dvh;
+  flex: 1;
   padding-right: 120px; /* Reserve space for FABStack */
   padding-left: 32px;
   padding-top: 2rem;

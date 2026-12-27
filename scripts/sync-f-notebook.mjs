@@ -42,7 +42,14 @@ if (fs.existsSync(src)) {
   fs.copyFileSync(path.join(src, 'cells.json'), path.join(pub, 'cells.json'))
   fs.copyFileSync(path.join(src, 'cells.json'), path.join(siteData, 'cells.json')) // read by the cell page loader
   if (fs.existsSync(path.join(src, 'status.html'))) fs.copyFileSync(path.join(src, 'status.html'), path.join(siteData, 'status.html'))
-  if (fs.existsSync(path.join(src, 'map.html'))) fs.copyFileSync(path.join(src, 'map.html'), path.join(pub, 'map.html'))
+  // the idea map is a standalone page, so it gets the site header (SiteHeader.vue) written into it
+  if (fs.existsSync(path.join(src, 'map.html'))) {
+    const crumbs = '<nav aria-label="Breadcrumb" style="margin:0 32px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink2)">' +
+      '<a href="/" style="color:inherit;text-decoration:none">Matt Fisher</a> &nbsp;/&nbsp; ' +
+      '<a href="/" style="color:inherit;text-decoration:none">f_ notebook</a> &nbsp;/&nbsp; <span aria-current="page">Idea map</span></nav>'
+    const map = fs.readFileSync(path.join(src, 'map.html'), 'utf-8')
+    fs.writeFileSync(path.join(pub, 'map.html'), map.replace('<body>', `<body><style>#home{display:none!important}</style>${crumbs}`))
+  }
   fs.rmSync(path.join(pub, 'dashboard.html'), { force: true }) // the old static copy
   copyDir(path.join(src, 'mirror'), path.join(pub, 'mirror'))
   console.log('[f:sync] notebook content copied from', src)

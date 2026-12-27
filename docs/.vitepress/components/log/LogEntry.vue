@@ -1,13 +1,5 @@
 <template>
   <div class="log-entry-page">
-    <!-- Back link -->
-    <nav class="breadcrumb">
-      <a href="/log/" class="back-link">
-        <ArrowLeft :size="16" />
-        Back to Log
-      </a>
-    </nav>
-
     <!-- Entry container -->
     <article class="log-entry">
       <!-- Draft badge (dev mode only) -->
@@ -76,7 +68,6 @@ import { ref, computed, onMounted } from 'vue';
 import { useData } from 'vitepress';
 import { useDevMode } from '../../composables/useDevMode.js';
 import { renderMarkdown } from '../../utils/sanitize.js';
-import { ArrowLeft } from 'lucide-vue-next';
 import LogEditor from './LogEditor.vue';
 
 const props = defineProps({
@@ -206,23 +197,6 @@ function handleDeleted(id) {
 }
 
 /* Breadcrumb */
-.breadcrumb {
-  margin-bottom: 2rem;
-}
-
-.back-link {
-  color: var(--vp-c-brand);
-  text-decoration: none;
-  font-size: 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
 /* Entry container */
 .log-entry {
   background: var(--vp-c-bg-soft);
