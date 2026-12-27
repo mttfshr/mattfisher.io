@@ -36,6 +36,18 @@
   }
  },
  {
+  "module": "f_brush",
+  "desc": "Source of brush pictures for Hatch: built-in shapes, your own file or folder, Invert",
+  "patcher": "package/patchers/f_brush.maxpat",
+  "reference": "f_brush",
+  "menu": {
+   "category": "Utility",
+   "display": "Brush",
+   "kinds": [],
+   "order": 1100
+  }
+ },
+ {
   "module": "f_chladni_audio",
   "desc": "Eight-band audio analyzer sending m0amp-m7amp; f_chladni now takes note/amp instead",
   "patcher": "package/patchers/f_chladni_audio.maxpat",
@@ -92,7 +104,7 @@
    "category": "Utility",
    "display": "Tex Router",
    "kinds": [],
-   "order": 1104
+   "order": 1105
   }
  },
  {
@@ -104,7 +116,7 @@
    "category": "Utility",
    "display": "Matrix 2",
    "kinds": [],
-   "order": 1101
+   "order": 1102
   }
  }
 ]

@@ -783,6 +783,15 @@
   "path": "ideas/f_tf_research.md"
  },
  {
+  "title": "f_tf_stripes: continuous lines along a tensor field",
+  "summary": "Continuous lines along a tensor field, grown by feedback. Built into f_tf_hatch as its Lines style; Matt's looks at the module are open.",
+  "status_emoji": "🟡",
+  "status_text": "building",
+  "kind": "ideas",
+  "slug": "f_tf_stripes",
+  "path": "ideas/f_tf_stripes.md"
+ },
+ {
   "title": "f_turing — Turing kinetics menu (working name)",
   "summary": "Turing kinetics menu (Brusselator, Gierer-Meinhardt, Schnakenberg), probably on the f_gs stepper. Not built.",
   "status_emoji": "⚪",
@@ -1719,6 +1728,15 @@
   "path": "ideas/sync_loss_state.md"
  },
  {
+  "title": "Other ways to show off tensors",
+  "summary": "Ways to show off tensors besides hatch: polarized light, painterly smear, crossed strain stripes, brushed metal. Kept for later; none chosen.",
+  "status_emoji": "⚪",
+  "status_text": "concept",
+  "kind": "ideas",
+  "slug": "tensor_showcases",
+  "path": "ideas/tensor_showcases.md"
+ },
+ {
   "title": "Territory map (rewritten 2026-12-15)",
   "summary": "A chart of what f_ covers and what is nearby, to help Matt plan library development and coverage (Matt, 2026-12-15). It is not a statement of intent, a charter, or a set of rules: f_ is open-ended exploration of video synthesis and image generation (Matt, 2026-12-11), so the map shows what has...",
   "status_emoji": "🔵",
@@ -1960,6 +1978,15 @@
   "kind": "reference",
   "slug": "f_branch",
   "path": "docs/f-reference/f_branch.md"
+ },
+ {
+  "title": "f_brush",
+  "summary": "A menu of brush pictures, in the manner of Vsynth's movie source. Patch its outlet into Hatch's second inlet (Strokes style): each stroke is then stamped with the picture, x running along the stroke. White draws, black does not.",
+  "status_emoji": "",
+  "status_text": "built 2026-12-27; feeding Hatch passed Matt's live look (\"it looks great\", 2026-12-27). Browse, Folder, drop, Invert and the helpfile: not reported tried.",
+  "kind": "reference",
+  "slug": "f_brush",
+  "path": "docs/f-reference/f_brush.md"
  },
  {
   "title": "f_ca",
@@ -2467,9 +2494,9 @@
  },
  {
   "title": "f_tf_hatch",
-  "summary": "A per-pixel streamline renderer (line integral convolution) built to make a tensor field's coherence and topology visible. For every pixel it walks a bounded number of steps in both directions along the local structure axis decoded from an incoming structure tensor, adding up a sparse noise...",
+  "summary": "The Style menu (header) picks one of two renderers for the same tensor. The sections below describe Strokes unless they say Lines; Lines has its own section.",
   "status_emoji": "",
-  "status_text": "v2 built 2026-10-29; tier 1 (NumPy mirror, 24/24) and tier 2 (GPU bench vs the mirror, 13/13, 2026-10-30) green; tier 3 live looks passed (the blob strokes, the stroke-texture inlet, Coh Floor). The dial defaults are still provisional. (v1,",
+  "status_text": "two styles. Strokes (drawn as shapes, built 2026-12-27): mirror and GPU parity green; seen running by Claude in Max on a still; Matt's look at the module is open. Dial defaults provisional. It replaced the streamline smear (v2, 2026-10-29),",
   "kind": "reference",
   "slug": "f_tf_hatch",
   "path": "docs/f-reference/f_tf_hatch.md"
