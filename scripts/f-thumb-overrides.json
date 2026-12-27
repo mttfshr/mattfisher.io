@@ -1,28 +1,28 @@
 {
  "channel_grader": {
-  "source": "rings"
+  "image": "fruit"
  },
  "crossover": {
-  "source": "rings",
   "params": {
    "mid": 1.8,
    "low": 0.3
-  }
+  },
+  "image": "planet"
  },
  "halftone": {
-  "source": "rings"
+  "image": "fruit"
  },
  "hue_processor": {
-  "source": "rings"
+  "image": "blocks"
  },
  "luma_processor": {
-  "source": "rings"
+  "image": "peaks"
  },
  "vf_glow": {
-  "source": "rings"
+  "image": "neon"
  },
  "lens": {
-  "source": "rings"
+  "image": "blocks"
  },
  "chladni": {
   "params": {
@@ -32,12 +32,12 @@
  },
  "vf_advect": {
   "frames": 80,
-  "source": "rings",
   "params": {
    "dt": 0.08,
    "injection": 0.05,
    "decay": 0.97
-  }
+  },
+  "image": "balls"
  },
  "vf_potential": {
   "frames": 150,
@@ -68,10 +68,10 @@
   }
  },
  "dynamics": {
-  "source": "rings"
+  "image": "petals"
  },
  "vf_stamp": {
-  "source": "rings"
+  "image": "letter"
  },
  "wavetable": {
   "params": {
@@ -84,19 +84,20 @@
   }
  },
  "cmap": {
-  "source": "rings",
   "frames": 120,
   "params": {
    "radius": 0.3,
    "sweep": 0.2,
    "decay": 0.99,
    "inject": 0.1
-  }
+  },
+  "image": "balloons"
  },
  "cores": {
-  "frames": 120,
+  "frames": 40,
   "params": {
-   "view": "field"
+   "view": "signed",
+   "size": 3
   }
  },
  "rt": {
@@ -106,7 +107,8 @@
   "frames": 16,
   "params": {
    "detune": 0.7
-  }
+  },
+  "image": "letter"
  },
  "branch": {
   "frames": 360
@@ -123,5 +125,144 @@
  },
  "util_vary": {
   "frames": 300
+ },
+ "caustic": {
+  "image": "tiles"
+ },
+ "droste": {
+  "image": "letter"
+ },
+ "mobius": {
+  "image": "petals"
+ },
+ "ngon": {
+  "image": "sunset"
+ },
+ "grain": {
+  "image": "leaves"
+ },
+ "rain": {
+  "image": "city"
+ },
+ "separate": {
+  "image": "petals"
+ },
+ "vf_prism": {
+  "image": "letter"
+ },
+ "vf_repulse": {
+  "image": "stripes"
+ },
+ "vf_resonate": {
+  "image": "tiles"
+ },
+ "vf_streak": {
+  "image": "stars"
+ },
+ "vf_warp": {
+  "image": "blocks"
+ },
+ "stipple": {
+  "image": "sunset"
+ },
+ "wc": {
+  "image": "stripes"
+ },
+ "tone_curve": {
+  "image": "balloons"
+ },
+ "tf_axisflow": {
+  "image": "leaves"
+ },
+ "tf_tensormap": {
+  "image": "stripes"
+ },
+ "tf_smooth": {
+  "image": "tiles"
+ },
+ "tf_sharpen": {
+  "image": "letter"
+ },
+ "tf_hatch": {
+  "image": "fruit"
+ },
+ "timemap": {
+  "image": "balls"
+ },
+ "convolve": {
+  "image": "balls",
+  "params": {
+   "gain": 5,
+   "size": 0.22
+  }
+ },
+ "blend": {
+  "image": "sunset",
+  "second": "petals"
+ },
+ "splitscreen": {
+  "image": "sunset",
+  "second": "city"
+ },
+ "vf_erode": {
+  "second": "leaves"
+ },
+ "tf_aniso_blur": {
+  "second": "planet"
+ },
+ "ca": {
+  "params": {
+   "cells": 48
+  }
+ },
+ "substitution": {
+  "params": {
+   "cells": 32,
+   "levels": 3
+  }
+ },
+ "quasi": {
+  "params": {
+   "view": "vecfield",
+   "density": 1.5,
+   "bands": 3
+  }
+ },
+ "vf_ch": {
+  "second": "sunset"
+ },
+ "vf_vortex": {
+  "params": {
+   "curl": 1.0,
+   "convergence": 0.0,
+   "falloff": 0.5
+  }
+ },
+ "vf_vortex_multi": {
+  "params": {
+   "s1_curl": 1.0,
+   "s2_curl": -1.0,
+   "s3_curl": 1.0,
+   "falloff": 4
+  }
+ },
+ "wave_field": {
+  "frames": 90,
+  "image": "letter",
+  "params": {
+   "view": "vecfield",
+   "where": "picture outlines"
+  }
+ },
+ "tf_author": {
+  "params": {
+   "points": "two loops, two deltas"
+  }
+ },
+ "vf_vorticity": {
+  "source": "curlnoise"
+ },
+ "vf_split": {
+  "source": "curlnoise"
  }
 }
