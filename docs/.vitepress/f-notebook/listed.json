@@ -8,7 +8,7 @@
    "category": "Audio",
    "display": "Decorrelate",
    "kinds": [],
-   "order": 1200
+   "order": 1201
   }
  },
  {
@@ -20,7 +20,7 @@
    "category": "Audio",
    "display": "Purr",
    "kinds": [],
-   "order": 1201
+   "order": 1202
   }
  },
  {
@@ -32,7 +32,19 @@
    "category": "Audio",
    "display": "Ripple",
    "kinds": [],
-   "order": 1202
+   "order": 1203
+  }
+ },
+ {
+  "module": "f_attractor",
+  "desc": "Chaotic circuits you hear and see at once: two audio outlets and a glowing figure; pictures push it",
+  "patcher": "package/patchers/f_attractor.maxpat",
+  "reference": "f_attractor",
+  "menu": {
+   "category": "Audio",
+   "display": "Attractor",
+   "kinds": [],
+   "order": 1200
   }
  },
  {
@@ -57,6 +69,30 @@
    "display": "chladni_audio",
    "kinds": [],
    "order": 9999
+  }
+ },
+ {
+  "module": "f_firefly",
+  "desc": "8 to 16 clocks that nudge each other into shifting groups: bangs, clock numbers, a count and a texture",
+  "patcher": "package/patchers/f_firefly.maxpat",
+  "reference": "f_firefly",
+  "menu": {
+   "category": "Utility",
+   "display": "Firefly",
+   "kinds": [],
+   "order": 1101
+  }
+ },
+ {
+  "module": "f_meander",
+  "desc": "A line that grows in a picture's light and never crosses itself; its inside is a mask",
+  "patcher": "package/patchers/f_meander.maxpat",
+  "reference": "f_meander",
+  "menu": {
+   "category": "Solvers",
+   "display": "Meander",
+   "kinds": [],
+   "order": 9
   }
  },
  {
@@ -96,6 +132,18 @@
   }
  },
  {
+  "module": "f_stylus",
+  "desc": "A circle through a moving picture, played as a note: hear the picture and see what is played",
+  "patcher": "package/patchers/f_stylus.maxpat",
+  "reference": "f_stylus",
+  "menu": {
+   "category": "Audio",
+   "display": "Stylus",
+   "kinds": [],
+   "order": 1204
+  }
+ },
+ {
   "module": "f_texrouter",
   "desc": "4x4 texture routing matrix with preset system",
   "patcher": "package/patchers/f_texrouter.maxpat",
@@ -104,7 +152,7 @@
    "category": "Utility",
    "display": "Tex Router",
    "kinds": [],
-   "order": 1105
+   "order": 1106
   }
  },
  {
@@ -116,7 +164,7 @@
    "category": "Utility",
    "display": "Matrix 2",
    "kinds": [],
-   "order": 1102
+   "order": 1103
   }
  }
 ]

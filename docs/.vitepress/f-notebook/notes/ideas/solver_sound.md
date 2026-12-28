@@ -1,6 +1,6 @@
 # Solver as sound
 
-🔵 **research** (checked 2026-12-22). Read a moving line of a running solver as an audio waveform, so f_ks, f_cgl or f_wave_field can be heard as well as seen. Concept. Offline 2026-12-22: a circle through f_ks or f_cgl gives a clear, shifting pitched tone, not noise. Matt: outstanding. Spec drafted: .specify/f_orbit/.
+🔵 **research** (checked 2026-12-22). Read a moving line of a running solver as an audio waveform, so f_ks, f_cgl or f_wave_field can be heard as well as seen. Concept. Offline 2026-12-22: a circle through f_ks or f_cgl gives a clear, shifting pitched tone, not noise. Matt: outstanding. Spec drafted: .specify/stable/f_stylus/.
 
 
 _History: 2026-12-21, Claude with Matt in chat, one of the 22 candidates in `beyond_pix.md` (Matt: "Capture all 22"). Written offline; nothing was built, run or seen in Max. Overlap grades are inferred from module descriptions._

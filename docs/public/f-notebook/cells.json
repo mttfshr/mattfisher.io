@@ -3269,7 +3269,7 @@
    "category": "Utility",
    "display": "LFO",
    "kinds": [],
-   "order": 1101
+   "order": 1102
   }
  },
  "luma_processor": {
@@ -3702,7 +3702,7 @@
    "kinds": [
     "tensor"
    ],
-   "order": 9
+   "order": 10
   }
  },
  "ngon": {
@@ -3998,7 +3998,7 @@
    "category": "Solvers",
    "display": "Pendulum Field",
    "kinds": [],
-   "order": 10
+   "order": 11
   }
  },
  "pendulum_lfo": {
@@ -4098,7 +4098,7 @@
    "category": "Utility",
    "display": "Pendulum LFO",
    "kinds": [],
-   "order": 1103
+   "order": 1104
   }
  },
  "phasemag": {
@@ -4700,7 +4700,7 @@
    "category": "Solvers",
    "display": "Rivalry",
    "kinds": [],
-   "order": 12
+   "order": 13
   }
  },
  "rt": {
@@ -4857,7 +4857,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 11
+   "order": 12
   }
  },
  "rulerow": {
@@ -5593,7 +5593,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 13
+   "order": 14
   }
  },
  "splitscreen": {
@@ -7524,7 +7524,7 @@
    "category": "Utility",
    "display": "Profile",
    "kinds": [],
-   "order": 1104
+   "order": 1105
   }
  },
  "util_vary": {
@@ -7635,7 +7635,7 @@
    "category": "Utility",
    "display": "Vary",
    "kinds": [],
-   "order": 1106
+   "order": 1107
   }
  },
  "vf_advect": {
@@ -10022,7 +10022,7 @@
    "kinds": [
     "vec"
    ],
-   "order": 14
+   "order": 15
   }
  },
  "wavetable": {
@@ -10244,7 +10244,7 @@
    "category": "Solvers",
    "display": "Wilson-Cowan",
    "kinds": [],
-   "order": 15
+   "order": 16
   }
  },
  "weave": {

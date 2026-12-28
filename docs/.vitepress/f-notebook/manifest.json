@@ -145,7 +145,7 @@
  },
  {
   "title": "Chaotic circuits as modulation sources",
-  "summary": "Chua's double scroll, Lorenz and Duffing as modulation sources, a bridge between analog video synthesis and dynamical systems. Not a field; the ceyron notes called Lorenz a stretch. Sibling of the pendulum LFO. Offline 2026-12-22: stable at audio rate with a wide dial from tone to chaos; the figure and the sound both stay (Matt). Spec drafted: .specify/f_attractor/.",
+  "summary": "Chua's double scroll, Lorenz and Duffing as modulation sources, a bridge between analog video synthesis and dynamical systems. Not a field; the ceyron notes called Lorenz a stretch. Sibling of the pendulum LFO. Offline 2026-12-22: stable at audio rate with a wide dial from tone to chaos; the figure and the sound both stay (Matt). Spec drafted: .specify/stable/f_attractor/.",
   "status_emoji": "⚪",
   "status_text": "concept",
   "kind": "ideas",
@@ -1072,7 +1072,7 @@
  },
  {
   "title": "Firefly clocks",
-  "summary": "A handful of clocks that nudge each other when they fire, drifting in and out of sync. A trigger source with a regime dial. Offline 2026-12-22: when neighbors pull and farther clocks push, groups form over most of the dial and never lock. Matt: useful, hears shifting groups. Spec drafted: .specify/f_firefly/. Nothing in Max.",
+  "summary": "A handful of clocks that nudge each other when they fire, drifting in and out of sync. A trigger source with a regime dial. Offline 2026-12-22: when neighbors pull and farther clocks push, groups form over most of the dial and never lock. Matt: useful, hears shifting groups. Spec drafted: .specify/stable/f_firefly/. Nothing in Max.",
   "status_emoji": "🔵",
   "status_text": "research",
   "kind": "ideas",
@@ -1189,7 +1189,7 @@
  },
  {
   "title": "Growing line",
-  "summary": "One closed curve that keeps lengthening while avoiding itself, so it folds into coral or brain-like shapes. Differential growth. Offline 2026-12-22: fast and stable, and with shrinking in the dark it keeps moving. A scratch patch in Max follows his image well and Matt likes it (live). Spec drafted: .specify/f_meander/.",
+  "summary": "One closed curve that keeps lengthening while avoiding itself, so it folds into coral or brain-like shapes. Differential growth. Offline 2026-12-22: fast and stable, and with shrinking in the dark it keeps moving. A scratch patch in Max follows his image well and Matt likes it (live). Spec drafted: .specify/stable/f_meander/.",
   "status_emoji": "🔵",
   "status_text": "research",
   "kind": "ideas",
@@ -1666,7 +1666,7 @@
  },
  {
   "title": "Solver as sound",
-  "summary": "Read a moving line of a running solver as an audio waveform, so f_ks, f_cgl or f_wave_field can be heard as well as seen. Concept. Offline 2026-12-22: a circle through f_ks or f_cgl gives a clear, shifting pitched tone, not noise. Matt: outstanding. Spec drafted: .specify/f_orbit/.",
+  "summary": "Read a moving line of a running solver as an audio waveform, so f_ks, f_cgl or f_wave_field can be heard as well as seen. Concept. Offline 2026-12-22: a circle through f_ks or f_cgl gives a clear, shifting pitched tone, not noise. Matt: outstanding. Spec drafted: .specify/stable/f_stylus/.",
   "status_emoji": "🔵",
   "status_text": "research",
   "kind": "ideas",
@@ -1953,6 +1953,15 @@
   "path": "docs/f-reference/f_a_ripple.md"
  },
  {
+  "title": "f_attractor",
+  "summary": "One of three simulated chaotic circuits, Chua, Duffing or Lorenz, runs at the audio rate. Its voltages are the sound, and the same voltages draw a glowing figure. One dial takes it from a steady tone, through a doubled one, to chaos, and you hear and see the change together. A steady tone is one...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-27. Offline tests and a recording in Max pass, with one accepted miss (.specify/stable/f_attractor/tasks.md); Matt's playing and panel passes (T019, T020) passed 2026-12-28, and the module was closed that day. Its GPU cost and",
+  "kind": "reference",
+  "slug": "f_attractor",
+  "path": "docs/f-reference/f_attractor.md"
+ },
+ {
   "title": "f_bitfield",
   "summary": "Every cell of a grid evaluates a small integer formula and keeps the low 8 bits, after the idea of bytebeat. Pick a built-in formula from the menu, pick an example, or type your own.",
   "status_emoji": "",
@@ -2115,6 +2124,15 @@
   "path": "docs/f-reference/f_faraday.md"
  },
  {
+  "title": "f_firefly",
+  "summary": "Eight clocks sit in a ring. Each fills up and fires a trigger. Every firing pulls the two neighboring clocks closer to firing and pushes the others back, so the triggers come in small groups that form, trade members and do not settle. Use it to get rhythm for anything that takes a bang:...",
+  "status_emoji": "",
+  "status_text": "built and benched 2026-12-27; live look passed (Matt, 2026-12-27: \"works great -- keep 12 and 16\"; which looks he played is not recorded). The helpfile has not been opened by Matt. Not in .specify/stable/ yet.",
+  "kind": "reference",
+  "slug": "f_firefly",
+  "path": "docs/f-reference/f_firefly.md"
+ },
+ {
   "title": "f_fn",
   "summary": "A medium that rests until it is kicked. A kick above a threshold launches a wave that travels outward, leaves a refractory tail behind it (the medium cannot fire again there for a while), meets other waves and annihilates with them. Patch a picture on inlet 1 and its change from frame to frame...",
   "status_emoji": "",
@@ -2212,6 +2230,15 @@
   "kind": "reference",
   "slug": "f_masonry",
   "path": "docs/f-reference/f_masonry.md"
+ },
+ {
+  "title": "f_meander",
+  "summary": "One closed line that grows where a picture is bright and shortens where it is dark, and never crosses itself. In the light it has more and more length to fit into the same space, so it folds into a meander that fills the bright shape. It is a line to look at, and its inside is a mask with a hard...",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-27. Benches pass and NF-001 is met (.specify/stable/f_meander/tasks.md T010, T012, T016). Matt looked at it and at its helpfile the same day and passed both (T013 to T016, T019). Closed 2026-12-27. Panel name: Meander.",
+  "kind": "reference",
+  "slug": "f_meander",
+  "path": "docs/f-reference/f_meander.md"
  },
  {
   "title": "f_mobius — Bpatcher Spec",
@@ -2419,6 +2446,15 @@
   "kind": "reference",
   "slug": "f_stipple",
   "path": "docs/f-reference/f_stipple.md"
+ },
+ {
+  "title": "f_stylus",
+  "summary": "A circle is drawn through a moving picture, and the brightness along it is one cycle of a sound wave, repeated at the note you choose. As the picture moves, the tone moves with it: what you see and what you hear have one cause. The left and right channels read two circles a little apart.",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-27. Benches pass (.specify/stable/f_stylus/tasks.md T012, T015), the player's recording passes (T013), and Matt's live look passed the same day (T016, T017). Panel name: Stylus.",
+  "kind": "reference",
+  "slug": "f_stylus",
+  "path": "docs/f-reference/f_stylus.md"
  },
  {
   "title": "f_substitution",
