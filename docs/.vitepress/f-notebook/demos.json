@@ -502,6 +502,26 @@
     ]
    },
    {
+    "file": "brush",
+    "name": "Strokes with any brush",
+    "desc": "A picture stamps every stroke",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_brush.maxpat",
+    "modules": [
+     {
+      "name": "f_brush",
+      "reference": "f_brush"
+     },
+     {
+      "name": "f_tf_tensormap",
+      "reference": "f_tf_tensormap"
+     },
+     {
+      "name": "f_tf_hatch",
+      "reference": "f_tf_hatch"
+     }
+    ]
+   },
+   {
     "file": "press",
     "name": "Three-ink press",
     "desc": "A picture splits into inks and prints",
