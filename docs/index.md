@@ -16,8 +16,10 @@ const groups = computed(() => {
   const out = []
   for (const c of cells) {
     let g = out.find(x => x.name === c.menu.category)
-    if (!g) out.push(g = { name: c.menu.category, items: [] })
-    g.items.push(c)
+    if (!g) out.push(g = { name: c.menu.category, sections: [] })
+    let s = g.sections.find(x => x.name === c.menu.section)
+    if (!s) g.sections.push(s = { name: c.menu.section, items: [] })
+    s.items.push(c)
   }
   return out
 })
@@ -47,13 +49,15 @@ The modules don't run natively in a browser, but the NumPy mirrors I use during 
 
 Also I've included links to the Max files. Installation instructions are in the repo. Generally if you have Max 9+ with Vsynth installed you should be able to drop them in to existing patches and off you go, but there are some ins and outs with how they work. I've introduced a couple concepts into the signal chain -- eg float32 vecfields and tensor fields -- so you might want to explore [the repo's docs](https://github.com/mttfshr/f_/tree/main/docs) before you dive in.
 
-Each with a picture opens the module's NumPy mirror; the ones marked "no demo" run only in Max. They are running at much lower resolution here in the browser. Groupings below reflect the `f_modules` menu (∇ takes or makes a vector field, Ⓣ a tensor field).
+Each with a picture opens the module's NumPy mirror; the ones marked "no demo" run only in Max. They are running at much lower resolution here in the browser. Groupings below reflect the `f_` menu bar (∇ takes or makes a vector field, Ⓣ a tensor field).
 
 <div class="f-mirrors">
 <div v-for="g in groups" :key="g.name" class="f-group">
   <h3>{{ g.name }}</h3>
+  <template v-for="s in g.sections" :key="s.name">
+  <h4 v-if="s.name">{{ s.name }}</h4>
   <ul class="f-list f-thumbs">
-    <li v-for="c in g.items" :key="c.id">
+    <li v-for="c in s.items" :key="c.id">
       <span v-if="c.demo === false" class="f-thumb f-nodemo">no demo</span>
       <a v-else :href="`/f/cells/${c.id}.html`" class="f-thumb"><img :src="`/f-notebook/thumbs/${c.id}.png`" :alt="c.menu.display" loading="lazy" /></a>
       <div class="f-body">
@@ -73,6 +77,7 @@ Each with a picture opens the module's NumPy mirror; the ones marked "no demo" r
       </div>
     </li>
   </ul>
+  </template>
 </div>
 </div>
 

@@ -5,10 +5,11 @@
   "patcher": "package/patchers/f_a_decorrelate.maxpat",
   "reference": "f_a_decorrelate",
   "menu": {
-   "category": "Audio",
+   "category": "Utility",
+   "section": "Audio",
    "display": "Decorrelate",
    "kinds": [],
-   "order": 1201
+   "order": 1902
   }
  },
  {
@@ -17,10 +18,11 @@
   "patcher": "package/patchers/f_a_purr.maxpat",
   "reference": "f_a_purr",
   "menu": {
-   "category": "Audio",
+   "category": "Utility",
+   "section": "Audio",
    "display": "Purr",
    "kinds": [],
-   "order": 1202
+   "order": 1903
   }
  },
  {
@@ -29,10 +31,11 @@
   "patcher": "package/patchers/f_a_ripple.maxpat",
   "reference": "f_a_ripple",
   "menu": {
-   "category": "Audio",
+   "category": "Utility",
+   "section": "Audio",
    "display": "Ripple",
    "kinds": [],
-   "order": 1203
+   "order": 1904
   }
  },
  {
@@ -41,10 +44,11 @@
   "patcher": "package/patchers/f_chladni_audio.maxpat",
   "reference": "f_chladni_audio",
   "menu": {
-   "category": "Not in the menu",
-   "display": "chladni_audio",
+   "category": "Utility",
+   "section": "Audio",
+   "display": "Chladni Audio",
    "kinds": [],
-   "order": 9999
+   "order": 1901
   }
  },
  {
@@ -53,10 +57,11 @@
   "patcher": "package/patchers/f_menubar.maxpat",
   "reference": null,
   "menu": {
-   "category": "Not in the menu",
-   "display": "menubar",
+   "category": "Utility",
+   "section": "Menus",
+   "display": "Menu Bar",
    "kinds": [],
-   "order": 9999
+   "order": 2000
   }
  },
  {
@@ -65,10 +70,11 @@
   "patcher": "package/patchers/f_modules.maxpat",
   "reference": "f_modules",
   "menu": {
-   "category": "Not in the menu",
-   "display": "modules",
+   "category": "Utility",
+   "section": "Menus",
+   "display": "Modules",
    "kinds": [],
-   "order": 9999
+   "order": 2001
   }
  },
  {
@@ -77,10 +83,11 @@
   "patcher": "package/patchers/f_search.maxpat",
   "reference": null,
   "menu": {
-   "category": "Not in the menu",
-   "display": "search",
+   "category": "Utility",
+   "section": "Menus",
+   "display": "Search",
    "kinds": [],
-   "order": 9999
+   "order": 2002
   }
  },
  {
@@ -90,9 +97,10 @@
   "reference": "f_texrouter",
   "menu": {
    "category": "Utility",
+   "section": "Routing & measure",
    "display": "Tex Router",
    "kinds": [],
-   "order": 1106
+   "order": 1803
   }
  },
  {
@@ -102,9 +110,10 @@
   "reference": "f_util_matrix_2",
   "menu": {
    "category": "Utility",
+   "section": "Routing & measure",
    "display": "Matrix 2",
    "kinds": [],
-   "order": 1103
+   "order": 1800
   }
  }
 ]

@@ -1,5 +1,5 @@
 // Data loader for the Live list on /f/: the cells in cells.json (copied in by scripts/sync-f-notebook.mjs).
-// Cells are grouped and ordered as the f_modules menu is (c.menu comes from src/f_modules/menu.py via export_notebook.py).
+// Cells are grouped and ordered as the menu bar is (c.menu comes from src/f_menubar/bar.py via export_notebook.py).
 // Same rule as f-notebook-paths.js: production shows only "seen" cells; dev shows all but parked.
 import fs from 'node:fs'
 import path from 'node:path'

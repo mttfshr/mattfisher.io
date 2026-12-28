@@ -82,7 +82,7 @@ export function cellPaths() {
       const step = (x, arrow, label) => x ? `<a href="/f/cells/${x.id}.html">${label}</a>` : ''
       const nav = `<p class="f-banner f-cellnav">${step(prev, '', '&larr; ' + (prev && prev.menu.display))}` +
         `<span>${next ? '' : ''}</span>${step(next, '', next && next.menu.display + ' &rarr;')}</p>`
-      const top = `<p class="f-banner">${c.menu.category}</p>\n\n`
+      const top = `<p class="f-banner">${[c.menu.category, c.menu.section].filter(Boolean).join(' &middot; ')}</p>\n\n`
       const content = `<div class="prose fnb">\n\n${top}# ${c.module}, live\n\n${c.blurb}\n\n` +
         `The cell below steps the NumPy mirror that \`${c.module}\`'s tests are written against, in your browser. ` +
         `It is the NumPy mirror, not the Max patch, and it is not claimed to match the patch bit for bit.${badge}\n\n` +
