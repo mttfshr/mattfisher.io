@@ -1,4 +1,105 @@
 {
+ "attractor": {
+  "id": "attractor",
+  "title": "f_attractor: three chaotic circuits, drawn as they would sound (silent here)",
+  "module": "f_attractor",
+  "class": "S",
+  "adapter": "attractor.py",
+  "size": 256,
+  "fps": 60,
+  "params": {
+   "circuit": {
+    "label": "circuit",
+    "type": "choice",
+    "options": [
+     "chua",
+     "duffing",
+     "lorenz"
+    ],
+    "default": "chua"
+   },
+   "dial": {
+    "label": "chaos",
+    "default": 0.75,
+    "min": 0,
+    "max": 1,
+    "step": 0.005
+   },
+   "pitch": {
+    "label": "pitch (Hz)",
+    "default": 110,
+    "min": 40,
+    "max": 1000,
+    "step": 1,
+    "scale": "log"
+   },
+   "fade": {
+    "label": "fade",
+    "default": 1,
+    "min": 0.25,
+    "max": 4,
+    "step": 0.05
+   },
+   "size": {
+    "label": "size",
+    "default": 1,
+    "min": 0.2,
+    "max": 2,
+    "step": 0.05
+   },
+   "color": {
+    "label": "color",
+    "type": "choice",
+    "options": [
+     "light",
+     "gray"
+    ],
+    "default": "light"
+   }
+  },
+  "fixed": {
+   "gain": 3.5
+  },
+  "inputs": null,
+  "buttons": [
+   {
+    "id": "restart",
+    "label": "Restart"
+   }
+  ],
+  "reseed": true,
+  "note": "chaotic_circuits",
+  "reference": "f_attractor",
+  "blurb": "Three circuits that can turn chaotic, at audio rate. The module plays them and draws the same signal as fading light; this page draws the figure and is silent.",
+  "controls": [
+   "`circuit`: Chua, Duffing or Lorenz.",
+   "`chaos` goes from a steady tone through doubled loops to chaos.",
+   "`pitch` is the note. It changes how fast the figure is traced.",
+   "`fade` is how long old light stays.",
+   "`size` is the size of the figure.",
+   "`color`: cool light that turns warm as it fades, or gray.",
+   "`Restart` starts the circuit again from its stored state.",
+   "Reseed starts from a slightly different place."
+  ],
+  "status": "seen",
+  "bundle": [
+   "attractor.py",
+   "attractor_tables.py",
+   "cellrun.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_attractor.maxpat",
+   "mirrors": []
+  },
+  "desc": "Chaotic circuits you hear and see at once: two audio outlets and a glowing figure; pictures push it",
+  "menu": {
+   "category": "Audio",
+   "display": "Attractor",
+   "kinds": [],
+   "order": 1200
+  }
+ },
  "bitfield": {
   "id": "bitfield",
   "title": "f_bitfield: bit arithmetic patterns (NumPy mirror)",
@@ -378,6 +479,130 @@
     "vec"
    ],
    "order": 0
+  }
+ },
+ "brush": {
+  "id": "brush",
+  "title": "f_brush: pictures stamped along hatching strokes (NumPy mirror)",
+  "module": "f_brush",
+  "class": "P",
+  "adapter": "brush.py",
+  "size": 256,
+  "params": {
+   "brush": {
+    "label": "brush",
+    "type": "choice",
+    "options": [
+     "dot",
+     "ring",
+     "square",
+     "diamond",
+     "cross",
+     "triangle",
+     "bristles",
+     "chalk"
+    ],
+    "default": "bristles"
+   },
+   "invert": {
+    "label": "invert",
+    "type": "choice",
+    "options": [
+     "off",
+     "on"
+    ],
+    "default": "off"
+   },
+   "length": {
+    "label": "length",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "width": {
+    "label": "width",
+    "default": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "density": {
+    "label": "density",
+    "default": 0.55,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   },
+   "contrast": {
+    "label": "contrast",
+    "default": 0.0,
+    "min": 0.0,
+    "max": 1.0,
+    "step": 0.01
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "tensor",
+   "sources": [
+    "rings",
+    "noise",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
+   ],
+   "default": "rings"
+  },
+  "buttons": [],
+  "reseed": false,
+  "reference": "f_brush",
+  "blurb": "A menu of brush pictures for f_tf_hatch: each stroke is stamped with the picture, white drawing and black not. The square at top left is the brush.",
+  "controls": [
+   "`brush` picks one of the module's built-in pictures. The module can also load your own file or folder.",
+   "`invert` swaps black and white, for black drawings on white.",
+   "`length` is Hatch's stroke length.",
+   "`width` is Hatch's stroke width.",
+   "`density` is how much of the frame the strokes cover.",
+   "`contrast` is how different the strokes' grays are.",
+   "The input menu picks the field the strokes follow."
+  ],
+  "status": "seen",
+  "bundle": [
+   "brush.py",
+   "brushes.py",
+   "cellrun.py",
+   "gpu_sim.py",
+   "scenes.py",
+   "sources.py",
+   "tf_hatch_mirror.py",
+   "tf_tensormap_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_brush.maxpat",
+   "mirrors": [
+    "tests/modules/tf_hatch/tf_hatch_mirror.py"
+   ]
+  },
+  "desc": "Source of brush pictures for Hatch: built-in shapes, your own file or folder, Invert",
+  "menu": {
+   "category": "Utility",
+   "display": "Brush",
+   "kinds": [],
+   "order": 1100
   }
  },
  "ca": {
@@ -2100,6 +2325,112 @@
    "order": 400
   }
  },
+ "firefly": {
+  "id": "firefly",
+  "title": "f_firefly: clocks that nudge each other into groups (NumPy mirror)",
+  "module": "f_firefly",
+  "class": "S",
+  "adapter": "firefly.py",
+  "size": 256,
+  "fps": 60,
+  "params": {
+   "clocks": {
+    "label": "clocks",
+    "type": "choice",
+    "options": [
+     "8",
+     "12",
+     "16"
+    ],
+    "default": "8"
+   },
+   "rate": {
+    "label": "rate (Hz)",
+    "default": 1,
+    "min": 0.05,
+    "max": 4,
+    "step": 0.05
+   },
+   "coupling": {
+    "label": "coupling",
+    "default": 0.3,
+    "min": 0,
+    "max": 0.38,
+    "step": 0.01
+   },
+   "balance": {
+    "label": "balance",
+    "default": 1,
+    "min": 0,
+    "max": 1.25,
+    "step": 0.05
+   },
+   "spread": {
+    "label": "spread",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.02
+   },
+   "beat": {
+    "label": "beat",
+    "type": "choice",
+    "options": [
+     "off",
+     "once a second"
+    ],
+    "default": "off"
+   }
+  },
+  "fixed": {},
+  "inputs": null,
+  "buttons": [
+   {
+    "id": "scatter",
+    "label": "Scatter"
+   },
+   {
+    "id": "nudge",
+    "label": "Nudge"
+   }
+  ],
+  "reseed": true,
+  "note": "firefly_clocks",
+  "reference": "f_firefly",
+  "blurb": "Clocks in a ring, each firing a trigger. A firing pulls its two neighbors along and pushes the rest back, so they fire in small groups that trade members. Top: the ring. Bottom: who fired over the last few seconds.",
+  "controls": [
+   "`clocks`: 8, 12 or 16.",
+   "`rate` is how often a clock fires, on average.",
+   "`coupling` is how hard a firing pulls the neighbors. At 0 the clocks run on their own.",
+   "`balance` is how hard it pushes the rest. At 0 they all fall into step; back at 1 the groups break apart.",
+   "`spread` is how different the clocks' speeds are.",
+   "`beat` nudges every clock once a second, and the groups lean toward it.",
+   "`Scatter` moves every clock to a random place.",
+   "`Nudge` pushes every clock toward firing, once.",
+   "Reseed starts the clocks somewhere else."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "firefly.py",
+   "firefly_mirror.py",
+   "plot.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_firefly.maxpat",
+   "mirrors": [
+    "tests/modules/f_firefly/firefly_mirror.py"
+   ]
+  },
+  "desc": "8 to 16 clocks that nudge each other into shifting groups: bangs, clock numbers, a count and a texture",
+  "menu": {
+   "category": "Utility",
+   "display": "Firefly",
+   "kinds": [],
+   "order": 1101
+  }
+ },
  "fluid": {
   "id": "fluid",
   "title": "f_vf_fluid: incompressible flow solver (NumPy mirror)",
@@ -3482,6 +3813,155 @@
    "display": "Masonry",
    "kinds": [],
    "order": 302
+  }
+ },
+ "meander": {
+  "id": "meander",
+  "title": "f_meander: a line that grows in the light (NumPy mirror, growth ported from the script)",
+  "module": "f_meander",
+  "class": "S",
+  "adapter": "meander.py",
+  "size": 256,
+  "fps": 60,
+  "params": {
+   "speed": {
+    "label": "speed",
+    "default": 2,
+    "min": 0,
+    "max": 4,
+    "step": 1
+   },
+   "grow": {
+    "label": "grow",
+    "default": 0.03,
+    "min": 0,
+    "max": 0.2,
+    "step": 0.005
+   },
+   "level": {
+    "label": "level",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.02
+   },
+   "spacing": {
+    "label": "spacing",
+    "default": 36,
+    "min": 24,
+    "max": 90,
+    "step": 1
+   },
+   "stiffness": {
+    "label": "stiff",
+    "default": 0.3,
+    "min": 0,
+    "max": 0.3,
+    "step": 0.01
+   },
+   "width": {
+    "label": "width",
+    "default": 10,
+    "min": 1,
+    "max": 40,
+    "step": 1
+   },
+   "light": {
+    "label": "light",
+    "type": "choice",
+    "options": [
+     "two lights",
+     "input picture"
+    ],
+    "default": "two lights"
+   },
+   "show": {
+    "label": "show",
+    "type": "choice",
+    "options": [
+     "line over the light",
+     "line",
+     "inside mask"
+    ],
+    "default": "line over the light"
+   }
+  },
+  "fixed": {
+   "shrink": 0.05
+  },
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "moving",
+    "rings",
+    "noise",
+    "gradient",
+    "bars",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
+   ],
+   "default": "moving"
+  },
+  "buttons": [
+   {
+    "id": "restart",
+    "label": "Restart"
+   }
+  ],
+  "reseed": true,
+  "note": "growing_line",
+  "reference": "f_meander",
+  "blurb": "One closed line that lengthens where a picture is bright and shortens where it is dark, and never crosses itself, so it folds to fill the bright shape. The growth follows the module's script, rewritten for this page.",
+  "controls": [
+   "`speed` is how many growth steps a frame. 0 holds the line still.",
+   "`grow` is how quickly the line lengthens in the light.",
+   "`level` is the brightness where the picture changes from shrinking the line to growing it.",
+   "`spacing` is how far the line keeps from itself. A change starts over.",
+   "`stiff` is how much it resists bending; low is crinkled.",
+   "`width` is how thick it is drawn.",
+   "`light`: the module's own two slow lights, or the picture from the input menu.",
+   "`show`: the line over a dim view of the light (this page only), or one of the outlets: the line, or its inside as a mask.",
+   "`Restart` starts a small ring in the brightest part.",
+   "The input menu picks the picture, used when light is set to it.",
+   "Reseed starts a different ring."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "crack_mirror.py",
+   "gpu_sim.py",
+   "meander.py",
+   "meander_mirror.py",
+   "pieces.py",
+   "scenes.py",
+   "sources.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_meander.maxpat",
+   "mirrors": [
+    "tests/modules/meander/meander_mirror.py"
+   ]
+  },
+  "desc": "A line that grows in a picture's light and never crosses itself; its inside is a mask",
+  "menu": {
+   "category": "Solvers",
+   "display": "Meander",
+   "kinds": [],
+   "order": 9
   }
  },
  "mobius": {
@@ -5982,6 +6462,107 @@
    "display": "Stipple",
    "kinds": [],
    "order": 305
+  }
+ },
+ "stylus": {
+  "id": "stylus",
+  "title": "f_stylus: a circle through a picture, read as a sound wave (NumPy mirror, silent)",
+  "module": "f_stylus",
+  "class": "P",
+  "adapter": "stylus.py",
+  "size": 256,
+  "params": {
+   "radius": {
+    "label": "radius",
+    "default": 0.3,
+    "min": 0.02,
+    "max": 0.5,
+    "step": 0.01
+   },
+   "center_x": {
+    "label": "x",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "center_y": {
+    "label": "y",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   "width": {
+    "label": "width",
+    "default": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.02
+   }
+  },
+  "fixed": {},
+  "inputs": {
+   "kind": "image",
+   "sources": [
+    "moving",
+    "rings",
+    "noise",
+    "bars",
+    "gradient",
+    "sunset",
+    "city",
+    "blocks",
+    "fruit",
+    "petals",
+    "letter",
+    "stripes",
+    "peaks",
+    "tiles",
+    "leaves",
+    "neon",
+    "balls",
+    "stars",
+    "planet",
+    "balloons"
+   ],
+   "default": "rings"
+  },
+  "buttons": [],
+  "reseed": false,
+  "note": "solver_sound",
+  "reference": "f_stylus",
+  "blurb": "A circle drawn through a picture: the brightness along it is one cycle of a sound wave, so the tone moves with the picture. The module plays it; this page only draws the two waves.",
+  "controls": [
+   "`radius` is the size of the circle. A bigger one crosses more of the picture.",
+   "`x` moves the circle left and right.",
+   "`y` moves it up and down.",
+   "`width` is how far the right channel's circle sits from the left's. At 0 the two waves are the same.",
+   "The input menu picks the picture."
+  ],
+  "status": "seen",
+  "bundle": [
+   "cellrun.py",
+   "gpu_sim.py",
+   "plot.py",
+   "scenes.py",
+   "sources.py",
+   "stylus.py",
+   "stylus_mirror.py",
+   "viz.py"
+  ],
+  "repo": {
+   "patcher": "package/patchers/f_stylus.maxpat",
+   "mirrors": [
+    "tests/modules/stylus/stylus_mirror.py"
+   ]
+  },
+  "desc": "A circle through a moving picture, played as a note: hear the picture and see what is played",
+  "menu": {
+   "category": "Audio",
+   "display": "Stylus",
+   "kinds": [],
+   "order": 1204
   }
  },
  "substitution": {

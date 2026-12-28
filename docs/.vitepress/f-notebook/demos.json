@@ -884,6 +884,38 @@
     ]
    },
    {
+    "file": "firefly",
+    "name": "Clocks that find a rhythm",
+    "desc": "Eight clocks nudge each other and drop ripples",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_firefly.maxpat",
+    "modules": [
+     {
+      "name": "f_firefly",
+      "reference": "f_firefly"
+     },
+     {
+      "name": "f_wave_field",
+      "reference": "f_wave_field"
+     }
+    ]
+   },
+   {
+    "file": "meander",
+    "name": "A line that fills the light",
+    "desc": "It grows where it is bright and never crosses",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_meander.maxpat",
+    "modules": [
+     {
+      "name": "f_meander",
+      "reference": "f_meander"
+     },
+     {
+      "name": "f_blend",
+      "reference": "f_blend"
+     }
+    ]
+   },
+   {
     "file": "waves",
     "name": "Waves and rivals",
     "desc": "Ripples bend stripes, then two pictures compete",
@@ -929,6 +961,38 @@
      {
       "name": "f_chladni_audio",
       "reference": "f_chladni_audio"
+     }
+    ]
+   },
+   {
+    "file": "stylus",
+    "name": "Play a picture",
+    "desc": "A circle through a moving picture is the sound",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_stylus.maxpat",
+    "modules": [
+     {
+      "name": "f_stylus",
+      "reference": "f_stylus"
+     },
+     {
+      "name": "f_lfo",
+      "reference": "f_lfo"
+     }
+    ]
+   },
+   {
+    "file": "attractor",
+    "name": "Hear and see chaos",
+    "desc": "One dial from a steady tone to chaos",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_attractor.maxpat",
+    "modules": [
+     {
+      "name": "f_attractor",
+      "reference": "f_attractor"
+     },
+     {
+      "name": "f_lfo",
+      "reference": "f_lfo"
      }
     ]
    }

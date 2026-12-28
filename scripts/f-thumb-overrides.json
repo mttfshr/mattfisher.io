@@ -264,5 +264,18 @@
  },
  "vf_split": {
   "source": "curlnoise"
+ },
+ "firefly": {
+  "frames": 120
+ },
+ "meander": {
+  "frames": 400
+ },
+ "attractor": {
+  "frames": 90
+ },
+ "stylus": {
+  "frames": 30,
+  "source": "petals"
  }
 }
