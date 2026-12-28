@@ -37,9 +37,9 @@ body:has(.fnb) {
 .fnb .f-sum { font-size: 0.85rem; line-height: 1.5; color: var(--fnb-muted); max-width: 68ch; margin: 0.15rem 0 0 1.7em; }
 
 /* Mirrors section on /f/: the menu groups flow into columns (as many as fit, at most 3); a group stays whole. */
-/* one full-width band per menu; inside it each section flows into its own columns */
-.prose.fnb .f-group ul.f-list { columns: 3 17rem; column-gap: 2.2rem; }
-.fnb .f-group .f-list li { break-inside: avoid; }
+/* one full-width band per menu; inside it each section is a grid read left to right */
+.prose.fnb .f-group ul.f-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); column-gap: 2.2rem; }
+.fnb .f-group .f-list li { min-width: 0; }
 .prose.fnb .f-group h4 { margin: 1.2rem 0 0.1rem; }
 .fnb .f-group { margin-bottom: 1.4rem; }
 .prose.fnb .f-group h3 { margin: 0 0 0.3rem; padding: 0.35rem 0 0.4rem; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fnb-strong); border-bottom: 2px solid var(--fnb-strong); }
