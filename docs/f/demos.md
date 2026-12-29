@@ -1,5 +1,5 @@
 ---
-title: Demo patches
+title: Lessons
 ---
 
 <script setup>
@@ -8,9 +8,9 @@ import { data as groups } from '../.vitepress/loaders/f-demos.data.js'
 
 <div class="prose fnb f-wide">
 
-# Demo patches
+# Lessons
 
-Max patches that put the `f_` modules to work, usually several at a time. You need Max 9+, [Vsynth](https://kevinkripper.com/vsynth/) and `f_` ([install guide](/f/guides/install.html)). Then open `f_Launch` from Max's Extras menu and pick the Demos tab, where one click opens a patch.
+Max patches that each teach one idea, using the `f_` modules, usually several at a time. You need Max 9+, [Vsynth](https://kevinkripper.com/vsynth/) and `f_` ([install guide](/f/guides/install.html)). Then open `f_Launch` from Max's Extras menu and pick the Lessons tab, where one click opens a patch.
 
 ## Three kinds of picture
 
@@ -23,7 +23,7 @@ Max patches that put the `f_` modules to work, usually several at a time. You ne
 | Tensor, outlet 0 | a line and its strength | across-strength | tilt (0.5 is none) | up-and-down strength |
 | Tensor, outlet 1 | the same line, repacked | angle, doubled | angle, doubled | strength (alpha: how sure) |
 
-The **Crossed wires** patch, under Start here, shows what happens when they are mixed up.
+The **Crossed wires** lesson shows what happens when they are mixed up.
 
 <div class="f-mirrors f-demos">
 <div v-for="g in groups" :key="g.heading" class="f-group">

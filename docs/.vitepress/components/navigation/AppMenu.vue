@@ -263,7 +263,7 @@ const menuItems = computed(() => {
     {
       id: 'demos',
       icon: CirclePlay,
-      label: 'Demo patches',
+      label: 'Lessons',
       active: onPath('/f/demos'),
       action: () => router.go('/f/demos.html')
     },
