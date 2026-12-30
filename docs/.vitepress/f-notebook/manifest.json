@@ -1938,7 +1938,7 @@
   "title": "f_a_purr — Patch Reference (As-Built DSP)",
   "summary": "A parametric cat-purr synthesizer: no samples and no loops. A train of short noise clicks, about 25 per second, rings a resonator, and a slow breath cycle modulates level, click rate and a layer of breath noise. Per-click jitter is what keeps it from sounding like a motor. It puts out the audio...",
   "status_emoji": "",
-  "status_text": "⚠ Built 2026-11-16 by the audio_gen archetype; per the docs, the built module has not been opened or heard in Max (.specify/f_a_purr/tasks.md T047). No helpfile (T030). In the f_modules Audio category.",
+  "status_text": "⚠ Built 2026-11-16 by the audio_gen archetype; per the docs, the built module has not been opened or heard in Max (.specify/f_a_purr/tasks.md T047). Helpfile written 2026-12-29 (seen loading in Max by Claude, not heard). In the f_modules Au",
   "kind": "reference",
   "slug": "f_a_purr",
   "path": "docs/f-reference/f_a_purr.md"
@@ -1947,7 +1947,7 @@
   "title": "f_a_ripple — Patch Reference (As-Built DSP)",
   "summary": "A parametric generator of the cross-frequency de-correlating stimulus from Yukhnovich et al. (2025): a broadband harmonic carrier with a dynamic spectral ripple applied to one octave band, where the ripple's own rate of change varies sinusoidally so that no pair of frequencies holds a stable...",
   "status_emoji": "",
-  "status_text": "⚠ Unfinished. DSP is built and confirmed working (2026-09-16); the UI is plain flonums and there is no helpfile. Shipped in package/patchers/ as a hand-built prototype, not in the f_modules menu.",
+  "status_text": "⚠ Unfinished. DSP is built and confirmed working (2026-09-16); the UI half of T002 is open per tasks.md. Helpfile written 2026-12-29 (seen loading in Max by Claude, not heard); the module prints bad number once on opening. Shipped in packag",
   "kind": "reference",
   "slug": "f_a_ripple",
   "path": "docs/f-reference/f_a_ripple.md"
@@ -1972,7 +1972,7 @@
  },
  {
   "title": "f_blend",
-  "summary": "The blend modes other image editors have and Vsynth's vs_blendmode_mixer does not, in float32. Inlet 0 is the base (the backdrop, what is already in the chain), inlet 1 is the blend layer (what is laid on it). Pick one of 18 modes, set the two input levels (In 1, In 2, -1 to 1, the same dials as...",
+  "summary": "The blend modes of an image editor, in float32. Inlet 0 is the base (the backdrop, what is already in the chain), inlet 1 is the blend layer (what is laid on it). Pick one of 26 modes, set the two input levels (In 1, In 2, -1 to 1, the same dials as the mixer), set the result's level with Master...",
   "status_emoji": "",
   "status_text": "",
   "kind": "reference",

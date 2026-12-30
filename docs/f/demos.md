@@ -23,7 +23,7 @@ Max patches that each teach one idea, using the `f_` modules, usually several at
 | Tensor, outlet 0 | a line and its strength | across-strength | tilt (0.5 is none) | up-and-down strength |
 | Tensor, outlet 1 | the same line, repacked | angle, doubled | angle, doubled | strength (alpha: how sure) |
 
-The **Crossed wires** lesson shows what happens when they are mixed up.
+The **Mismatched inlet types** lesson shows what happens when they are mixed up.
 
 <div class="f-mirrors f-demos">
 <div v-for="g in groups" :key="g.heading" class="f-group">
