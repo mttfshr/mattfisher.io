@@ -2896,7 +2896,8 @@
   "kind": "guides",
   "slug": "concepts",
   "path": "docs/guides/concepts.md",
-  "order": 4
+  "order": 4,
+  "section": "Development"
  },
  {
   "title": "Set up a development environment for f_ style modules",
@@ -2906,7 +2907,8 @@
   "kind": "guides",
   "slug": "dev-environment",
   "path": "docs/guides/dev-environment.md",
-  "order": 5
+  "order": 5,
+  "section": "Development"
  },
  {
   "title": "Tutorial: build a module, from idea to finished",
@@ -2916,7 +2918,8 @@
   "kind": "guides",
   "slug": "development-flow",
   "path": "docs/guides/development-flow.md",
-  "order": 6
+  "order": 6,
+  "section": "Development"
  },
  {
   "title": "Where to find a module's documentation",
@@ -2926,7 +2929,8 @@
   "kind": "guides",
   "slug": "documentation-trail",
   "path": "docs/guides/documentation-trail.md",
-  "order": 7
+  "order": 7,
+  "section": "Development"
  },
  {
   "title": "Install Vsynth and f_ in Max",
@@ -2936,7 +2940,8 @@
   "kind": "guides",
   "slug": "install",
   "path": "docs/guides/install.md",
-  "order": 2
+  "order": 2,
+  "section": "Quickstart"
  },
  {
   "title": "How I build with AI and specs",
@@ -2946,17 +2951,19 @@
   "kind": "guides",
   "slug": "method",
   "path": "docs/guides/method.md",
-  "order": 3
+  "order": 3,
+  "section": "Overview"
  },
  {
-  "title": "Start here if you don't write code",
+  "title": "New to Max?",
   "summary": "A tour of the repository and how modules get made.",
   "status_emoji": "",
   "status_text": "",
   "kind": "guides",
   "slug": "newcomers",
   "path": "docs/guides/newcomers.md",
-  "order": 1
+  "order": 1,
+  "section": "Overview"
  },
  {
   "title": "What f_ is",
@@ -2966,6 +2973,7 @@
   "kind": "guides",
   "slug": "overview",
   "path": "docs/guides/overview.md",
-  "order": 0
+  "order": 0,
+  "section": "Overview"
  }
 ]

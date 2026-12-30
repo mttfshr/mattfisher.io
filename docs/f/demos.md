@@ -10,7 +10,7 @@ import { data as groups } from '../.vitepress/loaders/f-demos.data.js'
 
 # Lessons
 
-Max patches that each teach one idea, using the `f_` modules, usually several at a time. You need Max 9+, [Vsynth](https://kevinkripper.com/vsynth/) and `f_` ([install guide](/f/guides/install.html)). Then open `f_Launch` from Max's Extras menu and pick the Lessons tab, where one click opens a patch.
+Interactive lessons you can open in Max. You need Max 9+, [Vsynth](https://kevinkripper.com/vsynth/) and `f_` ([install guide](/f/guides/install.html)). Then open `f_Launch` from Max's Extras menu and pick the Lessons tab, where one click opens a patch.
 
 ## Three kinds of picture
 

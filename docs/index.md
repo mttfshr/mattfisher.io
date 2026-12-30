@@ -10,6 +10,9 @@ import { data as notes } from './.vitepress/loaders/f-notebook.data.js'
 import FStatus from './.vitepress/components/f/FStatus.vue'
 
 const guides = notes.filter(n => n.kind === 'guides').sort((a, b) => a.order - b.order)
+const guideSections = ['Overview', 'Quickstart', 'Development']
+  .map(name => ({ name, guides: guides.filter(g => (g.section || 'Development') === name) }))
+  .filter(s => s.guides.length)
 const wall = cells.filter(c => c.demo !== false)
 </script>
 
@@ -33,11 +36,14 @@ Here are my studio development and research notes in progress. There are Max pat
 
 ## Guides
 
-<ul>
-  <li v-for="g in guides" :key="g.slug"><a :href="`/f/guides/${g.slug}.html`">{{ g.title }}</a>: {{ g.summary }}</li>
-</ul>
+<template v-for="s in guideSections" :key="s.name">
+  <h3>{{ s.name }}</h3>
+  <ul>
+    <li v-for="g in s.guides" :key="g.slug"><a :href="`/f/guides/${g.slug}.html`">{{ g.title }}</a>: {{ g.summary }}</li>
+  </ul>
+</template>
 
-## Lessons
+## Lesson .maxpat files {#lessons}
 
 [Max patches that each teach one idea](/f/demos.html), usually with several modules at a time, grouped as they are in `f_Launch`.
 
