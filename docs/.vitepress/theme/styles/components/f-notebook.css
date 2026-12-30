@@ -126,3 +126,17 @@ html.dark .fnb.fstatus { --fs-warn: #e0953f; --fs-ok: #6cc08a; }
 
 /* /f/demos: no thumbnails here, so the summary is not indented. */
 .fnb .f-demos .f-sum { margin-left: 0; }
+
+/* Front page: the idea map, then every module thumbnail as one wall. */
+.fnb .f-map { margin: 0 0 1.5rem; }
+.fnb .f-map iframe { display: block; width: 100%; height: max(30rem, 75vh); border: 1px solid var(--fnb-line); border-radius: 4px; }
+.fnb .f-map figcaption { margin-top: 0.4rem; font-size: 0.75rem; color: var(--fnb-muted); }
+.fnb .f-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr)); gap: 3px; margin-bottom: 0.9rem; }
+.prose.fnb .f-wall img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #000; border-radius: 2px; }
+.fnb .f-wall a:hover img, .fnb .f-wall a:focus-visible img { outline: 2px solid var(--fnb-link); }
+
+/* The open menu is wider than the layout's right padding: on the f_ pages, make room for it
+   (max-width 240px + its 1rem offset) so it never sits on the content. Narrow screens overlay it. */
+@media (min-width: 769px) {
+  .custom-layout:has(.app-menu:not(.collapsed)) .content-area:has(.fnb) { padding-right: 272px; }
+}
