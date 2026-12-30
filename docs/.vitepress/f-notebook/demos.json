@@ -514,6 +514,34 @@
       "reference": "f_vf_advect"
      }
     ]
+   },
+   {
+    "file": "brushwork",
+    "name": "Nematic line marbling",
+    "desc": "A liquid crystal combs a picture and rules lines",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_brushwork.maxpat",
+    "modules": [
+     {
+      "name": "f_nematic",
+      "reference": "f_nematic"
+     },
+     {
+      "name": "f_tf_axisflow",
+      "reference": "f_tf_axisflow"
+     },
+     {
+      "name": "f_vf_advect",
+      "reference": "f_vf_advect"
+     },
+     {
+      "name": "f_tf_hatch",
+      "reference": "f_tf_hatch"
+     },
+     {
+      "name": "f_blend",
+      "reference": "f_blend"
+     }
+    ]
    }
   ]
  },
@@ -1034,26 +1062,6 @@
      {
       "name": "f_vf_advect",
       "reference": "f_vf_advect"
-     }
-    ]
-   },
-   {
-    "file": "brushwork",
-    "name": "Nematic-driven strokes",
-    "desc": "A simulated nematic field steers brush strokes",
-    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_brushwork.maxpat",
-    "modules": [
-     {
-      "name": "f_nematic",
-      "reference": "f_nematic"
-     },
-     {
-      "name": "f_tf_hatch",
-      "reference": "f_tf_hatch"
-     },
-     {
-      "name": "f_singularities",
-      "reference": "f_singularities"
      }
     ]
    },
