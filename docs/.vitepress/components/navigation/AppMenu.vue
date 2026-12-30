@@ -271,7 +271,8 @@ const menuItems = computed(() => {
       id: 'mirrors',
       icon: LayoutGrid,
       label: 'Mirrors',
-      action: () => jumpTo('mirrors')
+      active: onPath('/f/mirrors') || onPath('/f/cells'),
+      action: () => router.go('/f/mirrors.html')
     },
     {
       id: 'status',

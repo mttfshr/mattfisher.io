@@ -23,7 +23,7 @@ const { page, site } = useData();
 const sections = {
   f: { label: 'f_ notebook', href: '/' },
   'f/guides': { label: 'Guides', href: '/#guides' },
-  'f/cells': { label: 'Mirrors', href: '/#mirrors' },
+  'f/cells': { label: 'Mirrors', href: '/f/mirrors.html' },
   'f/ideas': { label: 'Ideas', href: '/#status-and-notes' },
   'f/reference': { label: 'Reference', href: '/#status-and-notes' },
   tags: { label: 'Tags' }

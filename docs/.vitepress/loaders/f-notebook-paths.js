@@ -63,7 +63,7 @@ export function cellPaths() {
   const cells = JSON.parse(fs.readFileSync(p, 'utf-8'))
   const known = new Set(readManifest().map(e => `${e.kind}/${e.slug}`))
   const prod = process.env.NODE_ENV === 'production'
-  // Menu order (the order of the Mirrors list on /f/), so previous / next walk the list the way it reads.
+  // Menu order (the order of the list on /f/mirrors), so previous / next walk the list the way it reads.
   const list = Object.values(cells)
     .filter(c => c.status !== 'parked' && (!prod || c.status === 'seen'))
     .sort((a, b) => a.menu.order - b.menu.order || a.id.localeCompare(b.id))
