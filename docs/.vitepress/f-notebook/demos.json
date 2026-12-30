@@ -278,6 +278,30 @@
       "reference": "f_vf_advect"
      }
     ]
+   },
+   {
+    "file": "two_fluids",
+    "name": "Phase separation in flow",
+    "desc": "Cahn-Hilliard fluids stirred by two vortices",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_two_fluids.maxpat",
+    "modules": [
+     {
+      "name": "f_vf_vortex",
+      "reference": "f_vf_vortex"
+     },
+     {
+      "name": "f_vf_fluid",
+      "reference": "f_vf_fluid"
+     },
+     {
+      "name": "f_vf_ch",
+      "reference": "f_vf_ch"
+     },
+     {
+      "name": "f_vf_advect",
+      "reference": "f_vf_advect"
+     }
+    ]
    }
   ]
  },
@@ -331,6 +355,26 @@
     "desc": "Strokes follow edge orientation",
     "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_strokes.maxpat",
     "modules": [
+     {
+      "name": "f_tf_tensormap",
+      "reference": "f_tf_tensormap"
+     },
+     {
+      "name": "f_tf_hatch",
+      "reference": "f_tf_hatch"
+     }
+    ]
+   },
+   {
+    "file": "brush",
+    "name": "Custom brush strokes",
+    "desc": "Hatch strokes stamped with a brush picture",
+    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_brush.maxpat",
+    "modules": [
+     {
+      "name": "f_brush",
+      "reference": "f_brush"
+     },
      {
       "name": "f_tf_tensormap",
       "reference": "f_tf_tensormap"
@@ -994,58 +1038,6 @@
     ]
    },
    {
-    "file": "brush",
-    "name": "Custom brush strokes",
-    "desc": "Hatch strokes stamped with a brush picture",
-    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_brush.maxpat",
-    "modules": [
-     {
-      "name": "f_brush",
-      "reference": "f_brush"
-     },
-     {
-      "name": "f_tf_tensormap",
-      "reference": "f_tf_tensormap"
-     },
-     {
-      "name": "f_tf_hatch",
-      "reference": "f_tf_hatch"
-     }
-    ]
-   },
-   {
-    "file": "stretch",
-    "name": "Strain visualization",
-    "desc": "Stretch, spread and spin of a vecfield",
-    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_stretch.maxpat",
-    "modules": [
-     {
-      "name": "f_vf_vortex_multi",
-      "reference": "f_vf_vortex_multi"
-     },
-     {
-      "name": "f_tf_strain",
-      "reference": "f_tf_strain"
-     },
-     {
-      "name": "f_tf_hatch",
-      "reference": "f_tf_hatch"
-     },
-     {
-      "name": "f_tf_tensormap",
-      "reference": "f_tf_tensormap"
-     },
-     {
-      "name": "f_tf_axisflow",
-      "reference": "f_tf_axisflow"
-     },
-     {
-      "name": "f_vf_advect",
-      "reference": "f_vf_advect"
-     }
-    ]
-   },
-   {
     "file": "brushwork",
     "name": "Nematic-driven strokes",
     "desc": "A simulated nematic field steers brush strokes",
@@ -1066,34 +1058,6 @@
     ]
    },
    {
-    "file": "settle",
-    "name": "Tensor-guided filtering",
-    "desc": "Smooth or sharpen a tensor field, or blur along it",
-    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_settle.maxpat",
-    "modules": [
-     {
-      "name": "f_tf_tensormap",
-      "reference": "f_tf_tensormap"
-     },
-     {
-      "name": "f_tf_glyph",
-      "reference": "f_tf_glyph"
-     },
-     {
-      "name": "f_tf_smooth",
-      "reference": "f_tf_smooth"
-     },
-     {
-      "name": "f_tf_sharpen",
-      "reference": "f_tf_sharpen"
-     },
-     {
-      "name": "f_tf_aniso_blur",
-      "reference": "f_tf_aniso_blur"
-     }
-    ]
-   },
-   {
     "file": "soap",
     "name": "Soap film simulation",
     "desc": "A draining film whose flow moves a picture",
@@ -1106,30 +1070,6 @@
      {
       "name": "f_vf_warp",
       "reference": "f_vf_warp"
-     },
-     {
-      "name": "f_vf_advect",
-      "reference": "f_vf_advect"
-     }
-    ]
-   },
-   {
-    "file": "two_fluids",
-    "name": "Phase separation in flow",
-    "desc": "Cahn-Hilliard fluids stirred by two vortices",
-    "patcher": "https://github.com/mttfshr/f_/blob/main/package/examples/f_demo_two_fluids.maxpat",
-    "modules": [
-     {
-      "name": "f_vf_vortex",
-      "reference": "f_vf_vortex"
-     },
-     {
-      "name": "f_vf_fluid",
-      "reference": "f_vf_fluid"
-     },
-     {
-      "name": "f_vf_ch",
-      "reference": "f_vf_ch"
      },
      {
       "name": "f_vf_advect",
