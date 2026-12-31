@@ -50,7 +50,7 @@
  "vf_fieldmap": "116ee4eefa20541a660ac7f47084157c421fbf7d",
  "vf_flow": "0434becb3ef33a4227c5e29e59084c77d85b5401",
  "vf_split": "23d52e81010d5979c3aecdfac92b51f9620dab97",
- "vf_warp": "8f50a081001bfaca5d4a4fe16f4132655b1a40ec",
+ "vf_warp": "0367eebb3d87912592bad84bf9416b891f9e9953",
  "grain": "7ce553de7223e9377f658216226b94fe626fbc0c",
  "vf_prism": "fa3ed04250069b5a68a1e2d3102c6f4118c24721",
  "vf_vorticity": "74d3af69dc618e8d703da6efa91dd7da8b1c9b9e",
@@ -92,5 +92,6 @@
  "brush": "fad2217e6f5dd5a8f684e582409deced7601465b",
  "firefly": "ef36b46e2e56579036b4188bd7191a7d496b2f4b",
  "meander": "c7e6ca3ec555a586337c66cb21e1a7e3b1874075",
- "stylus": "20d472128a8bf8eeab23a8adbecdeaae50e8180a"
+ "stylus": "20d472128a8bf8eeab23a8adbecdeaae50e8180a",
+ "tf_tracer": "15051242563189a476901420d1ad22ddafe9ed49"
 }

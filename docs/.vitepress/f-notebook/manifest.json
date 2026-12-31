@@ -792,6 +792,15 @@
   "path": "ideas/f_tf_stripes.md"
  },
  {
+  "title": "f_tf_tracer: dots on tensor lines",
+  "summary": "Built 2026-12-30 as f_tf_tracer. Drift (dots along camera outlines) and Beads (out and back on a set field's lines).",
+  "status_emoji": "🟢",
+  "status_text": "built",
+  "kind": "ideas",
+  "slug": "f_tf_tracer",
+  "path": "ideas/f_tf_tracer.md"
+ },
+ {
   "title": "f_turing — Turing kinetics menu (working name)",
   "summary": "Turing kinetics menu (Brusselator, Gierer-Meinhardt, Schnakenberg), probably on the f_gs stepper. Not built.",
   "status_emoji": "⚪",
@@ -2572,6 +2581,15 @@
   "kind": "reference",
   "slug": "f_tf_tensormap",
   "path": "docs/f-reference/f_tf_tensormap.md"
+ },
+ {
+  "title": "f_tf_tracer",
+  "summary": "Puts moving dots on the lines of a tensor field. It has two modes:",
+  "status_emoji": "",
+  "status_text": "Built 2026-12-30. Script tests 20/20 (offline). Codebox bench 4/4, module bench 8/8 and contract bench 2/2 (Claude, in Max). Drift and Beads each pass Matt's live look, 2026-12-30. Not tested: saving and restoring a preset.",
+  "kind": "reference",
+  "slug": "f_tf_tracer",
+  "path": "docs/f-reference/f_tf_tracer.md"
  },
  {
   "title": "f_timemap",
