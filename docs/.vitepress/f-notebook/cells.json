@@ -431,7 +431,7 @@
     "tests/modules/blur/blur_mirror.py"
    ]
   },
-  "desc": "Wide blur that keeps color; with Charge on, dots become hills that Fieldmap turns into a field",
+  "desc": "Wide blur that keeps color; it turns dots into hills that Fieldmap makes into a field",
   "menu": {
    "category": "Image",
    "section": "Filter",
