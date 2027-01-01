@@ -39,19 +39,6 @@
   }
  },
  {
-  "module": "f_blur",
-  "desc": "Wide blur that keeps color; with Charge on, dots become hills that Fieldmap turns into a field",
-  "patcher": "package/patchers/f_blur.maxpat",
-  "reference": "f_blur",
-  "menu": {
-   "category": "Image",
-   "section": "Filter",
-   "display": "Blur",
-   "kinds": [],
-   "order": 1200
-  }
- },
- {
   "module": "f_chladni_audio",
   "desc": "Eight-band audio analyzer sending m0amp-m7amp; f_chladni now takes note/amp instead",
   "patcher": "package/patchers/f_chladni_audio.maxpat",
