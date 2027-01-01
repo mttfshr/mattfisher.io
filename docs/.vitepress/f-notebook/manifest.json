@@ -2907,15 +2907,15 @@
   "path": "docs/f-reference/pattern_formation_orientation.md"
  },
  {
-  "title": "How f_ modules are developed: the concepts",
-  "summary": "Definitions, mirrors and the bench, for people who already patch in Max.",
+  "title": "How f_ modules are developed",
+  "summary": "How modules get made and checked, with a start for people new to Max.",
   "status_emoji": "",
   "status_text": "",
   "kind": "guides",
   "slug": "concepts",
   "path": "docs/guides/concepts.md",
-  "order": 4,
-  "section": "Development"
+  "order": 1,
+  "section": "Overview"
  },
  {
   "title": "Set up a development environment for f_ style modules",
@@ -2925,7 +2925,7 @@
   "kind": "guides",
   "slug": "dev-environment",
   "path": "docs/guides/dev-environment.md",
-  "order": 5,
+  "order": 4,
   "section": "Development"
  },
  {
@@ -2936,7 +2936,7 @@
   "kind": "guides",
   "slug": "development-flow",
   "path": "docs/guides/development-flow.md",
-  "order": 6,
+  "order": 5,
   "section": "Development"
  },
  {
@@ -2947,7 +2947,7 @@
   "kind": "guides",
   "slug": "documentation-trail",
   "path": "docs/guides/documentation-trail.md",
-  "order": 7,
+  "order": 6,
   "section": "Development"
  },
  {
@@ -2970,17 +2970,6 @@
   "slug": "method",
   "path": "docs/guides/method.md",
   "order": 3,
-  "section": "Overview"
- },
- {
-  "title": "New to Max?",
-  "summary": "A tour of the repository and how modules get made.",
-  "status_emoji": "",
-  "status_text": "",
-  "kind": "guides",
-  "slug": "newcomers",
-  "path": "docs/guides/newcomers.md",
-  "order": 1,
   "section": "Overview"
  },
  {
