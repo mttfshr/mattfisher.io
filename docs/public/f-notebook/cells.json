@@ -1407,7 +1407,7 @@
    "section": "Filter",
    "display": "Convolve",
    "kinds": [],
-   "order": 1200
+   "order": 1201
   }
  },
  "cores": {
@@ -1814,7 +1814,7 @@
    "section": "Filter",
    "display": "Crossover",
    "kinds": [],
-   "order": 1201
+   "order": 1202
   }
  },
  "droste": {
@@ -2063,7 +2063,7 @@
    "section": "Filter",
    "display": "Dynamics",
    "kinds": [],
-   "order": 1202
+   "order": 1203
   }
  },
  "engrave": {
@@ -4726,7 +4726,7 @@
    "section": "Filter",
    "display": "Phase Mag",
    "kinds": [],
-   "order": 1203
+   "order": 1204
   }
  },
  "poincare": {

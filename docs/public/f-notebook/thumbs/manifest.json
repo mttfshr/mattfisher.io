@@ -5,9 +5,9 @@
  "chladni": "3e66425882f99ddd902325aeab515e6d7567682d",
  "cmap": "cb2d00287b426102aec51725f9de0ad586574a73",
  "cores": "e1e46b9ef3444487a7c31043d8d83b2d5a261aca",
- "crossover": "b757c9fef8bee2dc86e3de9e50cb8d6903cff81b",
+ "crossover": "ecf68685b4b980f96605c3cdb8cf61c0ce12ccd8",
  "droste": "edd2ddd7b2ee189a32fcb1a2ccfa47ef0db75980",
- "dynamics": "544016cf44bceb18f17dda73dc522004b33b1e01",
+ "dynamics": "f0c4ee7b55b328cba76489b595477efd89c9e131",
  "fluid": "916ad45bce2efe3d2dc08c15824ace539e2d52a1",
  "halftone": "03feb28c1d89522f35a15b4bda9e7ee9cb9eb6c4",
  "hue_processor": "de2db923f3704a9407a6c84c2c0feb4c70c15490",
@@ -62,9 +62,9 @@
  "engrave": "4f77c35729162d002dd007d960f9977595cc8d52",
  "bitfield": "dc3ccd103c223fd91ddf79af7b769c9e9b976049",
  "blend": "4379e56e388299e8e91d54f2c0dc151d6a3a09b1",
- "convolve": "5f354d709ab97079d194f47f518d6d4883c99b45",
+ "convolve": "cae066344197929fd2a7e19a4f6f2e9bc08e68c8",
  "gs": "6185c797a8bf4811fbcb99143d68f592217d5423",
- "phasemag": "fc3db0d505dc3f8dbeffc9fb34929efd0c64b997",
+ "phasemag": "baf3cef2ff9bf41a138e70bd606fa69a64829bf9",
  "pendulum_field": "4af099322cb6b12fce66370209a01781270ac1e8",
  "pendulum_lfo": "bd68b5631539cf1bc29d5778de067168ff816a01",
  "rulerow": "d4b2553b3b80c55f610c2b37b244d1e235df1927",
@@ -93,5 +93,5 @@
  "firefly": "ef36b46e2e56579036b4188bd7191a7d496b2f4b",
  "meander": "c7e6ca3ec555a586337c66cb21e1a7e3b1874075",
  "stylus": "20d472128a8bf8eeab23a8adbecdeaae50e8180a",
- "tf_tracer": "15051242563189a476901420d1ad22ddafe9ed49"
+ "tf_tracer": "b93dc1df7ce62dd6152a2df641074df9b24ee8c3"
 }

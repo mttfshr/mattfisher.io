@@ -1,6 +1,6 @@
 # Reader to force field (cores as controllable vortices)
 
-⚪ **concept** (checked 2026-12-22). Every core f_singularities finds becomes a vortex or source with dials for curl and convergence, following its core with no tracking. Offline 2026-12-22: Route 1 works from existing modules.
+⚪ **concept** (checked 2026-12-31). Every core f_singularities finds becomes a vortex or source with dials for curl and convergence, following its core with no tracking. Route 1 passed Matt's live look 2026-12-31; only its blur is not yet a module.
 
 
 _History: 2026-12-15, Claude with Matt in chat. Split out of `point_readers_downstream.md` (what a point reader can emit and ten downstream uses) so it shows on the idea map; the parent keeps the framing and the comparison. Written offline. Nothing here was built, run or seen in Max._
@@ -23,10 +23,14 @@ _Claude, offline NumPy, 2026-12-22: `ideas/point_field_spike.py`; limits written
 
 Route 1 (marks, blur, `f_vf_fieldmap` at `rotate` 90) gives each core a clean vortex, with opposite spin on opposite charges. It needs no new module. `f_vf_fieldmap` stretched the field on wide frames; fixed the same day. Table and limits: `point_readers_downstream.md`, "Tier 1 result".
 
+## Live test (2026-12-31)
+
+Route 1 ran in Max (`scratch/dots/look5.maxpat`) with a blur written for the test patch, and passed Matt's look. Details: `point_readers_downstream.md`, sections 2 and 3. The "nothing tried" lines here date from before it.
+
 ## Open questions
 
 - Keep as its own idea, merge into a sibling, or drop? (Matt keeps everything for now.)
-- Everything here is from the parent note and model memory; nothing was tried in Max.
+- Where the blur comes from: a small dots-to-field module, or an existing blur.
 
 ## Sources
 

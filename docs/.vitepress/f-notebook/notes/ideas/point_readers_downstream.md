@@ -1,55 +1,87 @@
-# Point readers and what to do with them downstream (from `f_singularities`: a general pattern, and cores-to-vortices as the first case)
+# Dots downstream: what a point reader or dot maker can feed
 
-⚪ **concept** (checked 2026-12-22). What a point reader like f_singularities can emit and ten downstream uses. Offline 2026-12-22: cores to a smooth force field works and a closed loop stays bounded; flocking through blurred fields does not flock.
+⚪ **concept** (checked 2026-12-31). Dots from readers, the tracer and others, and what they can drive downstream. Marks per dot shipped; dots as forces passed Matt's live look 2026-12-31; of the lines between dots, Matt kept the two bond rules.
 
 
-_History: ⚪ concept only. Written 2026-12-05 (Claude, offline, docs only) from a conversation with Matt that began with "can the singularities from `f_singularities` drive vortices whose curl we control?" and widened to "what is the general use of a module that finds interesting points, a boids module for instance?" Nothing here was built, run or tried in Max or NumPy. Matt has decided nothing. Items worked out rather than observed are marked *(inferred)*; physics claims from memory are marked *(external)*._
+_History: 2026-12-05, Claude with Matt: a conversation that began with "can the singularities from `f_singularities` drive vortices whose curl we control?" (offline, docs only). 2026-12-22, Claude: offline NumPy tiers for the force field and for defect tracking. 2026-12-31: Matt reopened the question for dots in general (singularities, tracer, convolve); three test patches looked at live by Matt (the third, dots as forces, ran the chain in section 3 for the first time in Max); the tracer's center map outlet built and shipped; the list assessed. The same day `defect_events.md` was merged into this note (Matt) and removed; its content is section 5. Items worked out rather than observed are marked *(inferred)*; physics claims from memory are marked *(external)*._
 
-**Sourcing.** Read this session: `docs/f-reference/f_singularities.md` (in full), `f_vf_vortex_multi.md`, `f_vf_fieldmap.md` (params and rotate section), `f_vf_stamp.md`, `f_particles.md` (head to Notes), `ideas/field_object_bridge.md`, `ideas/cores_next_steps.md`, `ideas/f_particles_spike.md` (head), `docs/f-reference/module-inventory.md` (grep rows only), `.specify/plan.md`, and the `G-cores-next`, `P-cores-sibling-reader` and `P-cores-particles` rows of `.specify/gates.md`. Not read: `docs/max-reference/jit_fx.md` in full (grepped for `an.*` only; `jit_fx_vs_ideas.md` head read), `docs/vsynth-reference/` (not opened: whether a Vsynth blur or channel-subtract exists is **not verified**).
+## Question
 
-## Overlap check
+We can make dots several ways. What can they do downstream?
 
-- **`ideas/field_object_bridge.md`** is the parent. Its section A (field to objects) became `f_singularities`; its stubs B (objects to field) and C (both ways) are what this note develops. This note adds: a general vocabulary of what a reader can emit, a general list of downstream uses, and one concrete chain for B.
-- **`ideas/cores_next_steps.md`** items 4 (sibling reader, parked as `P-cores-sibling-reader`) and 5 (particle layer, built as `f_particles`) are the two readers-and-consumers already in the repo. Nothing there covers objects driving a force field.
-- **`f_vf_vortex_multi`** (three authored sites, additive) is the smallest "objects to force field" case; this note's route 1 generalizes it from three hand-placed sites to as many as the field has.
-- **`f_vf_stamp`** already takes `f_singularities` out0 and injects ink and an impulse (Swirl or Radial). It is route 0 below.
-- **`f_vf_fieldmap`** (scalar texture to vecfield, gradient with a `rotate` dial) is the building block that makes route 1 possibly a chain of existing modules rather than a new one. Nothing in the inventory does "point marks to a force field with spin per charge".
-- **Boids / flocking:** a search of `ideas/` for boid, flock and swarm finds no note on flocking itself (hits in `f_ca`, `f_cgl`, `f_quasi` and others were not opened). `f_particles` is the only agent layer in the library and has no particle-particle interaction.
+## Answer, 2026-12-31
 
-## 1. The general idea: a reader is a conversion with a few possible output forms
+- **Settled:** dots are interesting both to look at and as causes (Matt, live: "it's both"). A mark per dot was worth building and is shipped (`f_tf_tracer` outlet 2, the center map).
+- **Settled:** dots can visibly *cause* motion, through a force field (use 5; Matt, live: "yes defineitely"). Not yet shown for solvers as stimulus (use 2).
+- **Settled:** the force chain's blur is its own module, `f_blur`, built 2026-12-31 (Charge On for `f_singularities`' two kinds).
+- **Settled:** for lines between dots (use 11), keep the bonds and drop the webs (Matt, 2026-12-31: "Keep both bonds"). In the module since 2026-12-31 (Bonds, Link, Snap); passed Matt's look.
 
-`f_singularities` is one instance of a pattern: **a stateless stage that looks at a field and says where the interesting things are**. The detector differs per case (winding for cores, a stencil for peaks, a structure tensor for corners); what leaves the module is one of a small set of forms. The forms are what downstream cares about.
+## What already overlaps
 
-| Form | What it is | Exists in `f_singularities` | Cost to produce | Downstream can |
-|---|---|---|---|---|
-| **Marks** | sparse texture, one mark per object, optionally a kind channel (R plus, G minus) | out0, out1 | one pass | draw, stamp, mask, seed, or smooth into a field |
-| **Spread marks** | the marks grown to discs of a radius | out0 at `size` | two passes (capped at 16 texels) | the same, as a soft shape |
-| **Field from marks** | marks blurred wide, optionally differentiated | not built (route 1) | a blur plus a gradient | push other things; the objects become a force field |
-| **Scalar** | count, density, rate: a 1x1 value | outlets 2 to 5 | a sum ladder plus a readback | modulate any parameter |
-| **Event** | bang when the set changes | outlets 3, 4 | the count plus a compare | trigger envelopes, stamps, sounds |
-| **List** | positions (and kinds) as numbers | not built | a CPU readback of the marks, large | drive a CPU object (js, `jit.gl.mesh`, audio, OSC) |
-| **Tracks** | a list plus identity across frames | not built | list plus matching; cost and latency unmeasured | give an object a name, age, trail, velocity |
+- **`field_object_bridge.md`** is the parent. Its section A (field to objects) became `f_singularities`; its stubs B (objects to field) and C (both ways) are what this note develops.
+- **`cores_next_steps.md`** items 4 (sibling reader, parked as `P-cores-sibling-reader`) and 5 (particle layer, built as `f_particles`). Nothing there covers objects driving a force field.
+- **`f_vf_vortex_multi`** (three authored sites) is the smallest "objects to force field" case.
+- **`f_vf_stamp`** already takes `f_singularities` out0 and injects ink and an impulse (route 0 below).
+- **`f_vf_fieldmap`** (scalar texture to vecfield, with a `rotate` dial) makes the force field from blurred dots; only the blur is missing as a module.
+- **Boids / flocking:** on 2026-12-05 a search of `ideas/` for boid, flock and swarm found no note on flocking itself. `f_particles` is the only agent layer and has no particle-particle interaction.
+- **jit.fx:** `jit_fx.md` grepped 2026-12-31 for centroid, blob and point cloud, no hits. Not read in full.
 
-Cost climbs left to right in the table's order, and so does what downstream can do. `f_singularities` shipped the cheap half of the table (marks, counts and events) because those stay on the GPU or need only a 1x1 readback. The expensive half (list, tracks) is where one-off CPU work enters.
+## 1. Where dots come from, and what form they take
 
-## 2. Ten ways to use a reader's output *(inferred; the first four exist today)*
+| Source | Dots are | Also sends |
+|---|---|---|
+| `f_singularities` | defects of a signed field, with a charge (plus or minus) | count, went up, went down, rate |
+| `f_tf_tracer` | moving points on a tensor field's lines (Drift or Beads) | center map (outlet 2, **Mark**) |
+| `f_jam` | packed circles | center map (outlet 1) |
+| `f_vf_seeds` | placed and oriented marks (a consumer that also makes them) | mask, seed coordinates |
 
-Each is a verb. The module that does it today is named where one exists.
+`f_particles` also keeps points (262,144), but sends a composite and a density, not marks.
 
-1. **Mark.** Draw the objects (rings, glyphs, hue by kind). `f_singularities` out0 into a look; `f_vf_seeds` and `f_tf_glyph` are renderers.
-2. **Inject.** Each object emits ink or momentum into a persistent field. `f_vf_stamp` into `f_vf_advect` or `f_vf_fluid` (Matt saw this work, `demo_singularities`).
-3. **Count and gate.** The number of objects, or a change in it, drives a parameter or fires a trigger. `f_singularities` outlets 2 to 5.
-4. **Seed.** New particles or marks are born at the objects. `f_particles` takes a seed texture, a loader the module already has; whether its Respawn can take a mark texture instead is not checked.
-5. **Force.** Each object pushes the rest of the field: a vortex, a source, an attractor. **Not built** (section 3).
-6. **Select and mask.** An effect applies only near objects (blur away from cores, grain at cores). The marks as a mask on any `mix`; no new module, only a spread large enough.
-7. **Anchor.** Attach another thing to the objects: a lens, a displacement, a droste center, a `f_vf_vortex` site. Needs positions as numbers (a list) unless the effect can read a mark texture.
-8. **Constrain.** Objects are obstacles or targets for something else. `f_vf_lbm` takes an obstacle mask: marks as the mask.
-9. **Measure.** Statistics of the set: nearest-neighbor distance, charge balance, clustering. A scope-style module; none built.
-10. **Close the loop.** The consumer writes into the very field the reader reads, so objects shape the field that makes them. That is bridge direction C (active matter, flocking). Powerful, and the one that can run away (section 4).
+A source is one instance of a pattern, **a stage that knows where the interesting things are**. What leaves it is one of a few forms, and the form is what downstream cares about.
 
-_Per-idea notes, added 2026-12-15:_ uses 5, 7, 9 and 10 that are not built have notes so they show on the idea map: [reader_force_field.md](reader_force_field.md) (also this note's section 3), [reader_anchor.md](reader_anchor.md), [reader_measure.md](reader_measure.md), [reader_closed_loop.md](reader_closed_loop.md). Uses 6 (select and mask) and 8 (constrain) need no new module, and 1 to 4 exist. This note stays the survey of what a reader can emit.
+| Form | What it is | Who has it | Downstream can |
+|---|---|---|---|
+| **Marks** | sparse texture, one mark per object, optionally a kind channel | `f_singularities` out0, out1; tracer outlet 0 (no kind) | draw, stamp, mask, seed, smooth into a field |
+| **Spread marks** | discs of a radius | `f_singularities` `size` | the same, as a soft shape |
+| **Center map** | each pixel knows its dot's center and radius | `f_tf_tracer`, `f_jam` | give each dot its own shape and angle (`f_vf_seeds` inlet 4) |
+| **Field from marks** | marks blurred wide, then differentiated | a test chain only (section 3): `f_vf_fieldmap` after a scratch blur | push other things |
+| **Scalar** | count, density, rate | `f_singularities` outlets 2 to 5 | modulate a parameter |
+| **Event** | bang when the set changes | `f_singularities` outlets 3, 4 | trigger envelopes, stamps, sounds |
+| **List** | positions as numbers | inside the tracer's script only | drive lines, a CPU object, audio, OSC |
+| **Tracks** | a list plus identity across frames | inside the tracer's script only *(inferred)* | give an object a name, age, trail, velocity |
 
-## 3. The first concrete case: cores to a force field you can control
+For a GPU reader, cost and capability climb down the table: the list and tracks need a CPU readback. **A script that already holds its points, as the tracer does, starts at the bottom of the table** *(inferred)*.
+
+## 2. Uses, and where each stands (2026-12-31)
+
+Uses 1 to 10 keep their numbers because `reader_force_field.md`, `reader_anchor.md`, `reader_measure.md` and `reader_closed_loop.md` cite them.
+
+| # | Use | How | Where it stands |
+|---|---|---|---|
+| 1 | **Mark**: draw each dot | center map into `f_vf_seeds`; rings, glyphs | **Shipped** (tracer **Mark**). Added cost 0.65 to 2.2 ms at 1080p (`probe_map_cost_20261231.txt`). Overlapping marks cut each other, which bothers Matt a little |
+| 2 | **Inject**: dots as stimulus or ink | `f_fn`, `f_wave_field`, `f_branch`, `f_meander`; `f_vf_stamp` into `f_vf_advect` or `f_vf_fluid` | `f_fn` and `f_wave_field` looked at live: interesting, but cause was hard to see. Matt saw the singularity ink version (`demo_singularities`). The rest untried |
+| 3 | **Count and gate** | `f_singularities` outlets 2 to 5 | exists |
+| 4 | **Seed**: particles born at dots | `f_particles` seed texture | whether Respawn can take marks is not checked |
+| 5 | **Force**: each dot pushes the field | blur, then `f_vf_fieldmap` `rotate` | **passed Matt's live look 2026-12-31** (below; section 3) |
+| 6 | **Select and mask** | marks as a `mix` mask | no new module; untried |
+| 7 | **Anchor** a lens, droste center or vortex | positions as numbers | `reader_anchor.md`; not built |
+| 8 | **Constrain**: dots as obstacles | `f_vf_lbm` obstacle mask | no new module; untried |
+| 9 | **Measure** the set | scope-style module | `reader_measure.md`; not built |
+| 10 | **Close the loop** | consumer writes into the field the reader reads | `reader_closed_loop.md`; offline loop only, the one that can run away |
+| 11 | **Link**: lines between dots | built for the tracer's dots; singularities would need readback first | **two bond rules kept** (Matt, 2026-12-31): a link holds until stretched to Link times Snap, formed with any near dot or only one sideways to the dot's line. Dropped: a web of whatever is in reach, and the sideways web without memory. Built into `f_tf_tracer` 2026-12-31 (`.specify/stable/f_tf_tracer/tasks_links.md`) |
+| 12 | **Copy**: each dot becomes a picture | `f_convolve` with the dots as source | looked at live, stars on tracer dots. Clips to white where dots crowd |
+
+**Since the list was first made:** the center map means dots can be individual shapes turned by a field, so stars, waves or ink could start from shaped dots rather than round ones *(untried)*. Most of what has been seen is tracer dots; singularity dots were checked on screen in the force patch (`look5.maxpat`).
+
+### Looks, live (Matt, 2026-12-31)
+
+- `scratch/dots/look.maxpat` (local, gitignored; `scratch/dots/build.py`): tracer or singularity dots into `f_convolve` (drawn impulse shapes), `f_fn` and `f_wave_field`. Asked whether dots are more interesting to look at or as causes: "it's both - all these effects are really interestng". Not recorded: which dot source or impulse shape Matt tried.
+- `scratch/dots/look2.maxpat`: waves under stars, and one `f_vf_seeds` mark per tracer dot through a center map. Matt chose the marks; the layers were left as they are.
+- `scratch/dots/look5.maxpat` (`build5.py`): tracer or singularity dots, a two-pass blur written for the patch (`sigma` 0.05 of height, height gain 20), `f_vf_fieldmap` (gain 4, scale 0.004, thresh -1), then `f_vf_seeds` as arrows, `f_vf_warp` and `f_vf_advect`. Matt: the arrows gather round each dot and follow it ("yes"); which `rotate` setting is worth using, "all of them" (pull, spiral, swirl, push); can you see the dots cause the motion, "yes defineitely". Width (the blur's `sigma`, as a fraction of frame height): usable up to about 1, "but really up to .1 is probably most useful". Above roughly 0.1 the test blur's 49 taps are spaced wider than a dot, so what shows there may be partly artifact *(inferred, not looked into)*. Height (the blur's gain, `boost`): "about 20 maybe?". Opposite spin on the two singularity kinds: "it;s just different -- usefule also", so neither is preferred and both are worth having.
+- Claude, building it: the singularity source gave no defects at `f_cgl` Scale 30 and did at Scale 100 with a reset (cause not traced). `f_vf_seeds` draws a horizontal arrow where the field is zero.
+- Claude's observations on the earlier two patches: `f_fn` ran its own spirals over the dots' effect (Life was on Auto in that screenshot); the wave field at Damp 0 washed the individual dots out.
+
+## 3. Use 5: dots to a force field you can control (cores first)
 
 **Goal.** Every core `f_singularities` finds becomes a vortex or a source whose curl and convergence are dials, and each follows its core with no tracking, because the marks are redrawn every frame.
 
@@ -57,7 +89,7 @@ _Per-idea notes, added 2026-12-15:_ uses 5, 7, 9 and 10 that are not built have 
 
 `f_singularities` out0 into `f_vf_stamp` (Impulse = Swirl, `stamp 1` held), the impulse into `f_vf_fluid`, then `f_vf_advect`. Limits: one handedness for all marks, and the vortex radius is the mark radius (capped at about 1.5% of height at 1080p). Whether `demo_singularities` uses Swirl or the default Radial is **not checked**; at fluid's `project` 1 a Radial push is mostly projected out (per `f_vf_stamp.md`).
 
-### Route 1 (a chain of existing modules, to be checked; or a small new module)
+### Route 1: blur, then `f_vf_fieldmap` (run in Max 2026-12-31)
 
 Idea: a point charge is a delta; blurring turns it into a smooth hill (plus) or valley (minus), a **potential** φ. The gradient of φ is a convergence field; the gradient rotated 90 degrees is a circulation. `f_vf_fieldmap` already computes a gradient and rotates it by `rotate` degrees, so one dial blends the two:
 
@@ -118,7 +150,16 @@ _Claude, offline NumPy, 2026-12-22: `ideas/point_field_spike.py`; limits written
 - **Use the discs from `f_singularities` outlet 1, not raw marks.** Then an ordinary cheap small blur is accurate enough.
 - **Radius rule of thumb:** up to about 40% of the average distance between cores before neighbors merge (inferred from the three cases; the densest passed only to about a third).
 - **Stop rules:** 1 not triggered at those radii. 2 not triggered for discs.
-- **Next:** tier 2, a scratch patch from existing modules.
+- **Next, as written then:** tier 2, a scratch patch from existing modules (run 2026-12-31, below).
+
+### Tier 2 result: it works live (2026-12-31)
+
+`scratch/dots/look5.maxpat` (local; `build5.py`). Matt's answers are under "Looks, live" in section 2. What the build showed (Claude, on screen):
+
+- **The blur is the one missing piece.** Two passes written for the patch (49 taps each, `float32`), with a height gain; `f_vf_fieldmap` took the result unchanged.
+- **Signed charges pass through.** The blur outputs 0.5 plus the signed sum, and `f_vf_fieldmap` needs `thresh` below 0: at its default 0 a negative hill would be cut off *(read from its doc, not tried)*.
+- **Too much height or mark size flattens the hill tops** to solid black or white, where the force is zero *(the zero force is inferred)*.
+- **Both sources drove it:** tracer outlet 0 with no change, and `f_singularities` outlet 1. Tracer dots have no charge, so all spin the same way, and fieldmap reads their luma, so a dim or dark-colored dot pushes less *(inferred)*.
 
 ## 4. Commonalities across readers, and what a second reader would test
 
@@ -158,26 +199,47 @@ Boids are the reverse case: the **objects come first** and the field is derived.
 
 Every one of those is the route 1 chain (agents splatted to marks, blurred, differentiated), which is why the force-from-marks chain is probably the most reusable piece here. `f_particles` already keeps position and velocity per particle and scatters into a density (the density output is outlet 1, per its doc), so a velocity splat plus a force input would be the missing part. Whether `f_particles`' scatter can write velocity as well as count, and what the three-field loop does for stability, is **not checked**. Particle-particle interaction through a shared field is an approximation of true boids (no pairwise neighbors, no perception cone) *(inferred)*; for a visual module the approximation may be the point.
 
+## 5. Events: births and deaths as messages (merged from `defect_events.md`)
+
+**Gist:** compare frames of an `f_cgl` or `f_nematic` field and send a message on each defect birth and death, to drive audio or control. **Gap cell:** field to events (axis 11), see `axis_placements.md`. **Chain test: partial** *(inferred)*: `f_singularities` draws the defects as marks and sends count up and down bangs; matching defects between frames and a CPU readback are missing (readback precedent: `f_util_profile`).
+
+**Route** *(2026-12-21, Claude with Matt, offline, inferred)*: matching is a list problem, which suits `v8`. Take this frame's positions, pair each with the nearest from the last frame with the same sign; what is left over is a birth or a death. Outputs: a bang with position and sign per event, and an ID that follows each defect while it lives.
+
+**Missing for `f_singularities`:** positions. Either its marks are read back and located on the CPU (`cv.jit.label` with `cv.jit.blobs.centroids` is one route; its 8-bit coordinates may be too coarse, see `docs/max-reference/cv_jit.md`), or it gains a list outlet.
+
+**Offline test (2026-12-22, Claude, NumPy):** `moving_dots_spike.py`, limits written first; method from model memory. `f_nematic`'s mirror on its 128 grid, 1,200 steps, activity 1, 2 and 4.
+
+- **Tracking works with a wide enough search.** Births and deaths must come in opposite pairs, so unpaired ones are errors. Looking every step with a radius of 10 cells, 88, 97 and 99% paired (limit 90%, just missed at the lowest activity). A radius of 3 was too small: defects sometimes jump.
+- **Matches are safe:** at most 0.1% could be confused at that setting, 2.6% when looking every 6 steps.
+- **Too many events to play as they are:** 37, 102 and 162 a second. A minimum lifetime, or a chosen region, would thin them; not tried.
+
+**Tracer events** *(inferred, not checked in the script)*: the tracer's script decides when a dot is born and fades, so sending those out would need no readback or matching. It would likely be many events too.
+
+`field_object_bridge.md` question 3 records that identity has not been needed so far, so births and deaths only is the cheap first test.
+
 ## Gates and tripwires touched
 
-- **`f_singularities` follow-ups** (gate closed 2026-12-07): this is a possible item 6 for the `f_singularities` follow-up list (objects driving a field). Matt names the next step.
-- **`P-cores-sibling-reader`** (parked): the "common mark currency" and "shared spread step" points above are evidence for whichever way that is reopened; reopening is Matt's call.
-- **`f_particles`**: the boids paragraph depends on `f_particles` accepting a velocity splat and a force input; nothing changes in that module unless Matt asks.
-- No gate row edited in this change.
+- **`P-convolve`** (parked 2026-12-09, unclear what it is best for): use 12 is a use for it. The row already names halos and starbursts on `f_singularities` centers as its niche. Reopening is Matt's call.
+- **`P-cores-sibling-reader`** (parked): the "common mark currency" and "shared spread step" points in section 4 are evidence for whichever way it is reopened. It does not block the force field (see its row). The old defect events note listed it as `needs:`; what events need is positions out of `f_singularities`, so this note carries no `needs:`.
+- **`G-cores-next`** and **`f_particles`**: the boids paragraph depends on `f_particles` accepting a velocity splat and a force input; nothing changes there unless Matt asks.
+- No gate row edited.
 
-## Asks of Matt
+## Open questions
 
-1. **Which to try first:** route 0 with Swirl on `demo_singularities` (a look, no code), or the route 1 NumPy tier (T1.1 to T1.5, offline)?
-2. **Same spin or opposite spin** for plus and minus cores, as the default of a route 1 chain (my lean: opposite, which falls out of P minus M).
-3. **Whether the general vocabulary (sections 1 to 2) should become a doc** under `docs/f-reference/` or stay an idea note; I lean idea note until a second reader exists.
-4. **Whether a boids/agents idea gets its own note** or stays a section here.
+0. **Where the blur comes from** for use 5: a small dots-to-field module, or an existing blur (Vsynth's `vs_2xblur` or `jit.fx.cf.gaussian`). Either needs to cover a width of up to about 0.1 of frame height cleanly (Matt's range). Both tried 2026-12-31 (Claude, on screen, `scratch/dots/look6.maxpat`, `build6.py`, Width 0.05, not yet Matt's look): `vs_2xblur` gives blocky squares and jagged arrows (7 taps spread too far apart); `jit.fx.cf.gaussian` is soft but grainy, and the grain shows in the warp and the arrows (its shader offsets each pixel in a random direction). The test blur is smooth there. Lean: neither replaces it. Matt, same day: the test blur is better "by a large margin", and wants a standalone module, made a general blur: spec in `.specify/f_blur/spec.md`. **Built the same day: `f_blur`** (`docs/f-reference/f_blur.md`); the chain with both dot sources passed Matt's look.
+1. **Same spin or opposite spin** for plus and minus cores. Matt looked at opposite spin 2026-12-31: different, and useful too. A module would offer both; the default is not decided (Claude's lean: opposite, which falls out of P minus M).
+2. **Can a solver make the cause visible?** Untried: `f_fn` with Life on Reactive and Reset, or `f_branch` and `f_meander` led by dots.
+3. Whether the vocabulary in sections 1 and 2 should become a doc under `docs/f-reference/` (Claude's lean: stay a note until a second reader exists).
+4. Whether boids gets its own note or stays a part of section 4.
+
+## Sources
+
+- Matt and Claude, chat, 2026-12-05, 2026-12-15, 2026-12-21 and 2026-12-31. License: not applicable. Took: idea.
+- Repo, read for the 2026-12-05 draft: `docs/f-reference/f_singularities.md`, `f_vf_vortex_multi.md`, `f_vf_fieldmap.md`, `f_vf_stamp.md`, `f_particles.md`, `ideas/field_object_bridge.md`, `cores_next_steps.md`, `f_particles_spike.md` (head). Read 2026-12-31: `defect_events.md`, `module-inventory.md` (grep rows), `.specify/gates.md` (the rows above).
+- Model memory, not checked: the point vortex and Gaussian-potential profile (section 3), pairing of defects in opposite charges and nearest-neighbor matching (section 5), flocking rules (section 4). Took: idea, formula.
+- Linking particles by distance, grid neighbor search and breaking stretched bonds (use 11): standard methods from model memory, not checked. License: not applicable. Took: idea. The sideways condition was worked out here.
+- Object names for the section 5 readback from the installed Max 9.2.0 refpages via `beyond_pix.md`, digests only. License: not checked. Took: idea.
 
 ## Related
 
-[field_object_bridge.md](field_object_bridge.md), [cores_next_steps.md](cores_next_steps.md), [f_particles_spike.md](f_particles_spike.md), [f_peaks_spike.md](f_peaks_spike.md), [f_defects_spike.md](f_defects_spike.md), `docs/f-reference/f_singularities.md`, `docs/f-reference/f_vf_fieldmap.md`, `docs/f-reference/f_vf_stamp.md`, `docs/f-reference/f_particles.md`, `docs/f-reference/f_vf_vortex_multi.md`.
-
-## History: former INDEX.md entry
-
-Moved here 2026-12-13, as written; the header at the top is current.
-
-Concept (2026-12-05, Claude offline, nothing run): what a point-reader like `f_singularities` can emit (marks, field, scalar, event, list, tracks) and ten ways to use it downstream; the first concrete case is cores to a force field with controllable curl and convergence (`f_singularities` out1 to a blur to `f_vf_fieldmap` `rotate`, a chain of existing modules to check), with a NumPy spike plan T1.1 to T1.5; shared traits across readers; boids as the objects-first case via the same density-to-force chain. Touches `G-cores-next`.
+[field_object_bridge.md](field_object_bridge.md), [reader_force_field.md](reader_force_field.md), [reader_anchor.md](reader_anchor.md), [reader_measure.md](reader_measure.md), [reader_closed_loop.md](reader_closed_loop.md), [cores_next_steps.md](cores_next_steps.md), [f_particles_spike.md](f_particles_spike.md), [f_peaks_spike.md](f_peaks_spike.md), [f_defects_spike.md](f_defects_spike.md), `docs/f-reference/f_singularities.md`, `f_tf_tracer.md`, `f_convolve.md`, `f_vf_fieldmap.md`, `f_vf_stamp.md`, `f_vf_seeds.md`.
